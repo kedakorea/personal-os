@@ -130,7 +130,7 @@ function form(u, m) {
   <h3>상품 선택</h3>
   ${PL.filter((p) => CH || p.k === pick).map((p) => `<label class="prod" data-k="${p.k}"><input type="radio" name="p" value="${p.k}"><b>${p.name}</b>${p.chip ? '<span class="badge">🪙 칩</span>' : p.k === "trial" ? '<span class="badge">체험단</span>' : p.ns ? '<span class="badge">셀프</span>' : '<span class="badge">런칭 이벤트</span>'}<span class="pr">${p.list ? `<s>${won(p.list)}</s>` : ""}${won(p.price)} <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small></span><p>${p.inc}</p></label>`).join("")}
   <p class="small">${CH ? "부가세 포함 · 충전한 칩 5년·보너스 칩 1년 유효 · 7일 안 미사용 시 전액 환불" : "부가세 포함 · 1회 결제(정기결제 없음) · Claude 구독료(월 $100)는 고객님 명의로 Claude에 직접 결제"}${pick === "selfplus" ? '<br>🖥️ 설치는 매니저가 원격으로 해 드려요. 원격 날 필요한 건 켜 둔 컴퓨터와 휴대폰(로그인 인증)뿐이에요.' : ""}${pick === "self" ? '<br>📘 시작 전에 <a href="../guide/" target="_blank">셀프 설치 가이드</a>를 한 번 훑어보세요. 맥·윈도우 화면을 한 장씩 보여 드려요.' : ""}</p>
-  ${CH || pick === "trial" || pick === "selfhelp" || pick === "selfplus" ? "" : `<div class="pay" id="refbox" style="margin-top:10px">🎟️ <b>${pick === "self" ? "할인 쿠폰" : "추천인 코드"}</b> <span class="small">(있으신 분만)</span>
+  ${CH ? "" : `<div class="pay" id="refbox" style="margin-top:10px">🎟️ <b>할인 코드 · 추천인 코드</b> <span class="small">(있으신 분만)</span>
    <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="rc" placeholder="예: BRD-XXXX-XXXX" style="flex:1 1 auto;width:auto;min-width:0;text-transform:uppercase;margin:0"><button type="button" class="btn" id="rcb" style="flex:0 0 auto;width:auto;margin:0;padding:0 22px;white-space:nowrap">적용</button></div>
    <p class="small" id="rcm" style="margin:6px 0 0"></p></div>`}
   ${pick === "self" ? `<div class="selfwarn" style="margin:14px 0 4px;padding:16px 18px;border:2px solid #e8a33d;background:#fff7e6;border-radius:14px;line-height:1.75;font-size:14px"><b style="font-size:15.5px">⚠️ 셀프형은 내 컴퓨터에 직접 설치해요</b><br>설치 키트를 받은 뒤 <b>대표님 컴퓨터의 터미널(명령 창)</b>에 한 줄을 붙여 넣고, 맥이라면 <b>시스템 설정 › 개인정보 보호 및 보안</b>에서 직접 허용하는 단계가 있어요. 컴퓨터에 익숙하지 않은 분께는 <b>어려울 수 있어요.</b><br>대신 브랜디움이 <b>화면마다 캡처로 따라 하는 셀프 설치 가이드</b>를 드려요. 먼저 <a href="../guide/" target="_blank" style="font-weight:800">가이드</a>를 훑어보시고, 자신 없으시면 인터뷰는 직접 하고 설치만 매니저가 원격으로 해 드리는 <a href="./?p=selfplus" style="font-weight:800">셀프 플러스</a>를 권해요.</div>` : ""}
@@ -158,20 +158,22 @@ function form(u, m) {
   <input type="hidden" id="ch" value="${CH ? 1 : 0}"><div class="sum"><span>결제 금액 <small style="font-weight:600;opacity:.6">(VAT 포함)</small></span><em id="tot"></em></div>
   <button class="btn dark" id="go" style="margin-top:16px">주문하기</button><p class="err"></p>`;
   let REF = null;   // { code, partner, price } — 추천인 코드 적용 시 (2026-11-04)
-  const priceOf = (k) => { const p = P.find((x) => x.k === k); return REF && ["remote", "visit", "self"].includes(k) ? Math.min(p.price, REF.price) : p.price; };
-  const sel = (k) => { M.querySelectorAll(".prod").forEach((l) => { const on = l.dataset.k === k; l.classList.toggle("on", on); l.querySelector("input").checked = on; }); $("#tot").innerHTML = REF && ["remote", "visit", "self"].includes(k) ? `<s style="opacity:.45;font-size:.8em;margin-right:6px">${won(P.find((p) => p.k === k).price)}</s>${won(priceOf(k))}` : won(priceOf(k)); };
+  const priceOf = (k) => { const p = P.find((x) => x.k === k); return REF && REF.k === k ? Math.min(p.price, REF.price) : p.price; };   // 2026-11-30 모든 설치 상품에 코드 (서버 check_code 가 상품별로 계산)
+  const sel = (k) => { M.querySelectorAll(".prod").forEach((l) => { const on = l.dataset.k === k; l.classList.toggle("on", on); l.querySelector("input").checked = on; }); $("#tot").innerHTML = REF && REF.k === k && REF.price < P.find((p) => p.k === k).price ? `<s style="opacity:.45;font-size:.8em;margin-right:6px">${won(P.find((p) => p.k === k).price)}</s>${won(priceOf(k))}` : won(priceOf(k)); };
   M.querySelectorAll(".prod").forEach((l) => l.onclick = () => sel(l.dataset.k));
   sel(PL.some((p) => p.k === pick) ? pick : PL[0].k);
   if (!CH && pick !== "trial") M.querySelector(".prod").insertAdjacentHTML("afterend", `<p class="small" style="margin:-4px 0 6px"><a href="../product/?p=${pick === "visit" ? "remote" : "visit"}">${pick === "visit" ? "원격형" : "방문형"}으로 바꾸기 →</a></p>`);
   if ($("#rcb")) $("#rcb").onclick = async () => {
     const c = $("#rc").value.trim().toUpperCase(), msg = $("#rcm");
     if (!c) { REF = null; msg.textContent = ""; sel(M.querySelector(".prod.on").dataset.k); return; }
-    const { data, error } = pick === "self" ? await sb.rpc("check_coupon", { c }) : await sb.rpc("check_ref", { c });
-    const lb = pick === "self" ? "쿠폰" : "추천인 코드";
-    if (error || !data || !data.length) { REF = null; msg.style.color = "#c0392b"; msg.textContent = lb + "를 확인해 주세요."; }
-    else { REF = { code: c, partner: data[0].partner || "", price: data[0].price }; msg.style.color = "#1a7f5a"; msg.textContent = `✓ ${lb}가 적용되었어요 — ${won(data[0].price)}`; }
+    const k = M.querySelector(".prod.on").dataset.k, pn = P.find((x) => x.k === k).name;
+    const { data, error } = await sb.rpc("check_code", { c, p: pn });
+    if (error || !data || !data.length) { REF = null; if (window._refAuto) { $("#rc").value = ""; msg.textContent = ""; } else { msg.style.color = "#c0392b"; msg.textContent = "코드를 확인해 주세요. (이 상품에 쓸 수 없는 코드일 수도 있어요)"; } }
+    window._refAuto = false;
+    else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = "#1a7f5a"; msg.textContent = `✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + data[0].partner + ")" : ""} — ${won(data[0].price)}${off > 0 ? " · " + won(off) + " 할인" : ""}`; }
     sel(M.querySelector(".prod.on").dataset.k);
   };
+  { let rq = new URLSearchParams(location.search).get("ref"); try { rq = rq || sessionStorage.getItem("bref"); } catch (_) {} if (rq && $("#rc")) { $("#rc").value = rq.toUpperCase(); window._refAuto = true; $("#rcb").click(); } }   // 추천인 링크(?ref=코드)로 들어오면 자동 적용
   const TXS = () => {   // 세금계산서 칸은 계좌입금+세금계산서일 때만 (카드는 매출전표가 증빙이라 안내만)
     const card = PM() === "card", tx = !card && $("#rt").value === "세금계산서";
     $("#taxbox").style.display = tx ? "block" : "none";
@@ -208,7 +210,7 @@ function form(u, m) {
     const { data, error } = await sb.from("orders").insert({ tax_email: TAX ? v("te") : null, biz_cert: BC, member_id: u.id, product: p.name, price: p.price, name: v("nm"), phone: v("ph"), email: v("em") || null,
       depositor: CARD ? null : v("dp"), receipt_type: CARD ? null : (v("rt") || null), receipt_no: CARD ? null : (TAX ? (v("tbn") || null) : (v("rn") || null)), pay_method: CARD ? "카드(토스)" : "계좌입금", want_dates: v("wd") || null, ref_code: REF ? REF.code : null, memo: ((pick === "trial" ? "[체험단 조건 동의] " : pick === "self" ? "[셀프 설치 난이도 안내 동의] " : "") + v("mo")).trim() || null, slot_at: SLD ? SLD.toISOString() : null, agree_at: new Date().toISOString() }).select().single();
     $("#go").disabled = false;
-    if (error) return err(/orders_slot_once|duplicate/.test(error.message) ? "방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요." : /예약할 수 없는/.test(error.message) ? "예약할 수 없는 시간이에요. 다른 시간을 골라 주세요." : /추천인 코드/.test(error.message) ? "추천인 코드를 확인해 주세요." : "주문을 저장하지 못했습니다: " + error.message);
+    if (error) return err(/orders_slot_once|duplicate/.test(error.message) ? "방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요." : /예약할 수 없는/.test(error.message) ? "예약할 수 없는 시간이에요. 다른 시간을 골라 주세요." : /추천인 코드/.test(error.message) ? "할인 코드(추천인 코드)를 확인해 주세요. 이 상품에 쓸 수 없는 코드일 수 있어요." : "주문을 저장하지 못했습니다: " + error.message);
     if (CARD) return showPay(u, data);
     done(data);
   };

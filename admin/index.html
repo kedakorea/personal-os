@@ -87,7 +87,7 @@ function yymmdd() { const d = new Date(); return String(d.getFullYear()).slice(2
 function tabs(on) {   // 2026-11-16 대표님: 고객 통합을 맨 앞에, 나머지는 '업무'·'설정' 묶음으로
   const b = (k, f, t) => `<button class="${on === k ? "on" : ""}" onclick="${f}()">${t}</button>`;
   if (ROLE && !OWNER()) return `<div class="tabs"><span class="tg">${E(ROLE)}</span>${b("d", "desk", "🛟 지원 데스크")}</div>`;
-  return `<div class="tabs"><span class="tg">지원</span>${b("d", "desk", "🛟 지원 데스크")}<span class="tg">고객</span>${b("p", "people", "👤 고객 통합")}<span class="tg">업무</span>${b("o", "orders", "🛒 주문")}${b("b", "booking", "📅 예약")}${b("cl", "classAdmin", "🎓 강의실")}<span class="tg">설정·원본</span>${b("k", "keys", "🔑 고객 키")}${b("c", "list", "🎙 업무 파악")}${b("m", "members", "🙋 회원 원본")}</div>`;
+  return `<div class="tabs"><span class="tg">지원</span>${b("d", "desk", "🛟 지원 데스크")}<span class="tg">고객</span>${b("p", "people", "👤 고객 통합")}<span class="tg">업무</span>${b("o", "orders", "🛒 주문")}${b("r", "refs", "🎟️ 추천인 코드")}${b("b", "booking", "📅 예약")}${b("cl", "classAdmin", "🎓 강의실")}<span class="tg">설정·원본</span>${b("k", "keys", "🔑 고객 키")}${b("c", "list", "🎙 업무 파악")}${b("m", "members", "🙋 회원 원본")}</div>`;
 }
 // 설치 진행 체크리스트 (2026-10-24) — 1호 회고로 고친 순서. 시간표는 '시작'을 누르면 타이머, 목표 시간을 넘기면 빨간색(15분 넘으면 예비 방법)
 const IC = [
@@ -219,6 +219,67 @@ const cleanMemo = (o) => (o.memo || "").replace(/\n?\[카드결제\][^\n]*/g, ""
 const payBadge = (o) => isCard(o)
   ? `<span class="pb card">💳 카드</span><br><small>${cardLine(o) ? "승인됨" : (o.status === "취소" ? "결제 안 함" : "결제창에서 멈춤")}</small>`
   : `<span class="pb bank">🏦 계좌입금</span>${o.depositor ? `<br><small>입금자 ${E(o.depositor)}</small>` : ""}`;
+
+// 🎟️ 추천인·할인 코드 (2026-11-30 대표님) — 직접 추가·끄기·고치기. 손님은 주문서 '할인 코드 · 추천인 코드' 칸이나 ?ref=코드 링크로 씀
+const RPROD = ["방문형", "원격형", "셀프 플러스", "셀프형", "원격 도움(셀프 차액)", "체험단(방문형)"];
+const RBASE = { "방문형": 990000, "원격형": 880000, "셀프 플러스": 450000, "셀프형": 275000, "원격 도움(셀프 차액)": 200000, "체험단(방문형)": 550000 };
+const RMODE = { amount: "원 할인", percent: "% 할인", price: "이 금액에 판매" };
+const rcalc = (r, p) => { const b = RBASE[p]; if (!b) return null; return r.mode === "amount" ? Math.max(0, b - r.price) : r.mode === "percent" ? b - Math.floor(b * Math.min(100, Math.max(0, r.price)) / 100) : Math.min(b, r.price); };
+const rgen = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return "BRD-" + s.slice(0, 4) + "-" + s.slice(4); };
+async function refs() {
+  $("out").hidden = false; history.replaceState(null, "", "?tab=refs");
+  $("main").innerHTML = `${tabs("r")}<div class="top"><h1>🎟️ 추천인 · 할인 코드</h1><button class="btn g" onclick="refs()">새로고침</button></div>
+  <style>.rf{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px;margin-bottom:18px}.rf .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.rf label{font-size:13px;font-weight:700}.rf input,.rf select{width:100%;margin-top:4px}.rf .pc{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}.rf .pc label{font-weight:600;display:flex;gap:5px;align-items:center}.rf .pc input{width:auto;margin:0}.rv{font-size:13px;opacity:.75;margin-top:8px}.rtw{overflow-x:auto}.rtw td small{word-break:keep-all}.rof{opacity:.45}.rbt{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:5px 9px;font-size:12.5px;font-weight:700;cursor:pointer;margin:2px}</style>
+  <div class="rf" id="rform"><b style="font-size:16px" id="rft">＋ 새 코드 만들기</b>
+   <div class="g" style="margin-top:10px">
+    <label>추천인 이름 (누구 코드인지)<input id="rp" placeholder="예: 조연심"></label>
+    <label>코드 (비우면 자동)<input id="rc" placeholder="예: JYS2026 · 비우면 BRD-XXXX-XXXX" style="text-transform:uppercase"></label>
+    <label>구분<select id="rk"><option>추천</option><option>인터뷰</option><option>할인</option><option>제휴</option></select></label>
+    <label>할인 방식<select id="rm"><option value="amount">원 할인 (금액만큼 빼기)</option><option value="percent">% 할인</option><option value="price">이 금액에 판매 (고정가)</option></select></label>
+    <label>값 <small id="rmu">(원)</small><input id="rv" type="number" min="0" placeholder="예: 50000"></label>
+    <label>메모 (수수료·정산 등)<input id="rme" placeholder="예: 공급가 30% · 세금계산서"></label>
+   </div>
+   <div style="margin-top:10px"><label>적용 상품</label><div class="pc">${RPROD.map((p, i) => `<label><input type="checkbox" class="rpp" value="${p}" ${i < 4 ? "checked" : ""}>${p}</label>`).join("")}</div></div>
+   <p class="rv" id="rprev"></p>
+   <div style="margin-top:12px;display:flex;gap:8px"><button class="btn y" id="rsave">코드 저장</button><button class="btn g" id="rcancel" style="display:none">새로 만들기로</button></div><p class="err" id="rerr"></p></div>
+  <div id="tb">불러오는 중…</div>`;
+  let EDIT = null;
+  const prev = () => { const r = { mode: $("rm").value, price: +$("rv").value || 0 }; $("rmu").textContent = r.mode === "percent" ? "(%)" : "(원)";
+    const ps = [...document.querySelectorAll(".rpp:checked")].map((x) => x.value);
+    $("rprev").innerHTML = ps.length && r.price ? "미리 보기 · " + ps.map((p) => `${E(p)} ${RBASE[p].toLocaleString("ko-KR")} → <b>${rcalc(r, p).toLocaleString("ko-KR")}원</b>`).join(" · ") : "적용 상품과 값을 넣으면 할인된 가격이 여기 보여요."; };
+  ["rm", "rv"].forEach((id) => $(id).oninput = prev); document.querySelectorAll(".rpp").forEach((x) => x.onchange = prev); prev();
+  const fill = (r) => { EDIT = r; $("rft").textContent = "✏️ 코드 고치기 · " + r.code; $("rp").value = r.partner || ""; $("rc").value = r.code; $("rc").disabled = true; $("rk").value = r.kind || "추천"; $("rm").value = r.mode || "price"; $("rv").value = r.price; $("rme").value = r.memo || "";
+    document.querySelectorAll(".rpp").forEach((x) => x.checked = (r.products || []).includes(x.value)); $("rcancel").style.display = ""; prev(); $("rform").scrollIntoView({ behavior: "smooth" }); };
+  $("rcancel").onclick = () => refs();
+  $("rsave").onclick = async () => {
+    const ps = [...document.querySelectorAll(".rpp:checked")].map((x) => x.value), v = +$("rv").value;
+    if (!$("rp").value.trim()) return ($("rerr").textContent = "추천인 이름을 넣어 주세요.");
+    if (!ps.length) return ($("rerr").textContent = "적용 상품을 하나 이상 골라 주세요.");
+    if (!(v > 0) || ($("rm").value === "percent" && v > 100)) return ($("rerr").textContent = "값을 확인해 주세요. (% 할인은 1~100)");
+    const row = { partner: $("rp").value.trim(), kind: $("rk").value, mode: $("rm").value, price: v, products: ps, memo: $("rme").value.trim() || null };
+    let error;
+    if (EDIT) ({ error } = await sb.from("referral_codes").update(row).eq("code", EDIT.code));
+    else ({ error } = await sb.from("referral_codes").insert(Object.assign(row, { code: ($("rc").value.trim() || rgen()).toUpperCase().replace(/\s+/g, ""), active: true })));
+    if (error) return ($("rerr").textContent = /duplicate|unique/.test(error.message) ? "이미 있는 코드예요. 다른 코드를 써 주세요." : "저장 실패: " + error.message);
+    refs();
+  };
+  const [{ data, error }, { data: od }] = await Promise.all([sb.from("referral_codes").select("*").order("created_at", { ascending: false }), sb.from("orders").select("ref_code,status,price").not("ref_code", "is", null)]);
+  if (error) { $("tb").innerHTML = `<p class="err">${E(error.message)}</p>`; return; }
+  const use = {}; (od || []).forEach((o) => { const u = use[o.ref_code] = use[o.ref_code] || { n: 0, ok: 0, sum: 0 }; u.n++; if (o.status !== "취소" && o.status !== "입금대기") { u.ok++; u.sum += o.price; } });
+  const link = (c) => "https://mybrandium.com/setup/?ref=" + encodeURIComponent(c);
+  $("tb").innerHTML = data.length ? `<div class="rtw"><table><tr><th>코드</th><th>추천인 · 구분</th><th>할인</th><th>적용 상품 → 가격</th><th>쓰인 주문</th><th>메모</th><th>관리</th></tr>
+   ${data.map((r, i) => { const u = use[r.code] || { n: 0, ok: 0, sum: 0 }; return `<tr class="${r.active ? "" : "rof"}"><td><b style="white-space:nowrap">${E(r.code)}</b>${r.active ? "" : "<br><small>꺼짐</small>"}</td><td><b>${E(r.partner)}</b><br><small>${E(r.kind || "")}</small></td>
+    <td style="white-space:nowrap">${r.mode === "percent" ? r.price + "%" : r.price.toLocaleString("ko-KR") + "원"}<br><small>${RMODE[r.mode] || ""}</small></td>
+    <td><small>${(r.products || []).map((p) => `${E(p)} <b>${(rcalc(r, p) ?? 0).toLocaleString("ko-KR")}</b>`).join("<br>")}</small></td>
+    <td style="white-space:nowrap">${u.n}건<br><small>결제 ${u.ok}건 · ${u.sum.toLocaleString("ko-KR")}원</small></td><td><small>${E(r.memo || "")}</small></td>
+    <td style="white-space:nowrap"><button class="rbt" data-a="link" data-i="${i}">🔗 링크 복사</button><button class="rbt" data-a="edit" data-i="${i}">✏️ 고치기</button><br><button class="rbt" data-a="tog" data-i="${i}">${r.active ? "⏸ 끄기" : "▶️ 켜기"}</button>${u.n ? "" : `<button class="rbt" data-a="del" data-i="${i}">🗑 지우기</button>`}</td></tr>`; }).join("")}</table></div>
+   <p class="note">🔗 링크 복사 → 그 링크로 들어온 손님은 주문서에 코드가 자동으로 들어가요. 손님이 직접 넣을 땐 주문서의 '할인 코드 · 추천인 코드' 칸에 코드를 쓰면 돼요. 가격은 서버가 다시 계산하니 화면 값을 바꿔도 소용없어요. 쓰인 주문이 있는 코드는 지우지 말고 끄기만 할 수 있어요.</p>` : `<p class="note">아직 코드가 없습니다.</p>`;
+  $("tb").querySelectorAll(".rbt").forEach((b) => b.onclick = async () => { const r = data[+b.dataset.i];
+    if (b.dataset.a === "link") { try { await navigator.clipboard.writeText(link(r.code)); b.textContent = "✓ 복사됨"; } catch (_) { prompt("이 링크를 복사하세요", link(r.code)); } return; }
+    if (b.dataset.a === "edit") return fill(r);
+    if (b.dataset.a === "tog") { const { error } = await sb.from("referral_codes").update({ active: !r.active }).eq("code", r.code); if (error) alert(error.message); return refs(); }
+    if (b.dataset.a === "del" && confirm(r.code + " 코드를 지울까요?")) { const { error } = await sb.from("referral_codes").delete().eq("code", r.code); if (error) alert(error.message); refs(); } });
+}
 let ORD = [];
 async function orders() {
   $("out").hidden = false;
@@ -232,7 +293,7 @@ async function orders() {
   $("tb").innerHTML = `<style>.pb{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}.pb.card{background:#c4dae8}.pb.bank{background:var(--butter)}select.ost{width:auto;min-width:112px;margin:0;padding:8px 10px;font-size:14px}.otw{overflow-x:auto;border-radius:14px}.otw td small{word-break:keep-all;overflow-wrap:anywhere}</style>
    <div class="stats">${OST.map((s) => `<div><b>${n(s)}</b>${s}</div>`).join("")}<div><b>${sum.toLocaleString("ko-KR")}</b>입금 확인 합계(원)<br><small style="opacity:.6">💳 카드 ${sumC.toLocaleString("ko-KR")} · 🏦 계좌 ${(sum - sumC).toLocaleString("ko-KR")}</small></div></div>
    ${data.length ? `<div class="otw"><table><tr><th>주문</th><th>상품</th><th>금액</th><th>주문자</th><th>결제</th><th>증빙</th><th>세팅 일정 · 요청</th><th>상태</th></tr>
-   ${data.map((o, i) => `<tr class="row orow" data-i="${i}"><td><b style="white-space:nowrap">${E(o.order_no)}</b><br><small>${dt(o.created_at)}</small></td><td>${E(o.product)}</td><td style="white-space:nowrap">${o.price.toLocaleString("ko-KR")}</td>
+   ${data.map((o, i) => `<tr class="row orow" data-i="${i}"><td><b style="white-space:nowrap">${E(o.order_no)}</b><br><small>${dt(o.created_at)}</small></td><td>${E(o.product)}${o.ref_code ? `<br><small>🎟️ ${E(o.ref_code)}</small>` : ""}</td><td style="white-space:nowrap">${o.price.toLocaleString("ko-KR")}</td>
     <td><b>${E(o.name || "")}</b><br><small>${E(o.phone || "")}<br>${E(o.email || "")}</small></td><td>${payBadge(o)}</td>
     <td><small>${E(o.receipt_type || "—")}<br>${E(o.receipt_no || "")}${o.tax_email ? "<br>✉️ " + E(o.tax_email) : ""}${o.biz_cert ? `<br><a href="#" class="bcv" data-p="${E(o.biz_cert)}">📎 사업자등록증 보기</a>` : ""}</small></td><td><small>${o.slot_at ? "<b>📅 " + new Date(o.slot_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) + "</b><br>" : ""}${E(o.want_dates || "")}<br>${E(cleanMemo(o))}</small></td>
     <td><select data-id="${o.id}" class="ost">${OST.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
@@ -702,7 +763,7 @@ async function boot() {
   if (!ROLE) { $("out").hidden = false; $("main").innerHTML = `<div class="login"><h1>권한이 없어요</h1><p>${E(ME || "")} 계정은 관리자 등록이 안 돼 있어요. 대표 관리자에게 등록을 요청해 주세요.</p></div>`; return; }
   if (!OWNER()) { const q0 = new URLSearchParams(location.search); return q0.get("t") ? deskOpen(q0.get("t")) : q0.get("v") === "list" ? deskList() : desk(); }
   const q = new URLSearchParams(location.search), id = q.get("id");
-  id ? detail(id) : ({ keys: keys, clients: list, orders: orders, booking: booking, install: installs, people: people, desk: () => (q.get("t") ? deskOpen(q.get("t")) : q.get("v") === "list" ? deskList() : desk()) }[q.get("tab")] || people)();
+  id ? detail(id) : ({ keys: keys, clients: list, orders: orders, refs: refs, booking: booking, install: installs, people: people, desk: () => (q.get("t") ? deskOpen(q.get("t")) : q.get("v") === "list" ? deskList() : desk()) }[q.get("tab")] || people)();
 }
 sb.auth.onAuthStateChange((_e, s) => { JWT = s ? s.access_token : null; });
 $("out").onclick = async () => { await sb.auth.signOut(); loginView(); };
