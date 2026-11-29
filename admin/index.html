@@ -212,20 +212,33 @@ async function booking() {
 const OST = ["입금대기", "입금확인", "칩지급", "일정확정", "세팅완료", "취소"];
 const PV = { kakao: "카카오", google: "구글", naver: "네이버", email: "이메일" };
 const dt = (t) => { const d = new Date(t); return `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+// 결제 방법 한눈에 (2026-11-29 대표님) — 카드인지 계좌입금인지, 카드면 승인됐는지
+const isCard = (o) => /카드/.test(o.pay_method || "");
+const cardLine = (o) => ((o.memo || "").match(/\[카드결제\][^\n]*/) || [""])[0];
+const cleanMemo = (o) => (o.memo || "").replace(/\n?\[카드결제\][^\n]*/g, "").trim();
+const payBadge = (o) => isCard(o)
+  ? `<span class="pb card">💳 카드</span><br><small>${cardLine(o) ? "승인됨" : (o.status === "취소" ? "결제 안 함" : "결제창에서 멈춤")}</small>`
+  : `<span class="pb bank">🏦 계좌입금</span>${o.depositor ? `<br><small>입금자 ${E(o.depositor)}</small>` : ""}`;
+let ORD = [];
 async function orders() {
   $("out").hidden = false;
   $("main").innerHTML = `${tabs("o")}<div class="top"><h1>주문</h1><button class="btn g" onclick="orders()">새로고침</button></div><div id="tb">불러오는 중…</div>`;
   const { data, error } = await sb.from("orders").select("*").order("id", { ascending: false });
   if (error) { $("tb").innerHTML = `<p class="err">${E(error.message)}</p>`; return; }
+  ORD = data;
   const n = (s) => data.filter((x) => x.status === s).length;
-  const sum = data.filter((x) => x.status !== "취소" && x.status !== "입금대기").reduce((a, x) => a + x.price, 0);
-  $("tb").innerHTML = `<div class="stats">${OST.map((s) => `<div><b>${n(s)}</b>${s}</div>`).join("")}<div><b>${sum.toLocaleString("ko-KR")}</b>입금 확인 합계(원)</div></div>
-   ${data.length ? `<table><tr><th>주문</th><th>상품</th><th>금액</th><th>주문자</th><th>입금자</th><th>증빙</th><th>세팅 일정 · 요청</th><th>상태</th></tr>
-   ${data.map((o) => `<tr><td><b>${E(o.order_no)}</b><br><small>${dt(o.created_at)}</small></td><td>${E(o.product)}</td><td>${o.price.toLocaleString("ko-KR")}</td>
-    <td><b>${E(o.name || "")}</b><br><small>${E(o.phone || "")}<br>${E(o.email || "")}</small></td><td>${E(o.depositor || "")}</td>
-    <td><small>${E(o.receipt_type || "—")}<br>${E(o.receipt_no || "")}${o.tax_email ? "<br>✉️ " + E(o.tax_email) : ""}${o.biz_cert ? `<br><a href="#" class="bcv" data-p="${E(o.biz_cert)}">📎 사업자등록증 보기</a>` : ""}</small></td><td><small>${o.slot_at ? "<b>📅 " + new Date(o.slot_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) + "</b><br>" : ""}${E(o.want_dates || "")}<br>${E(o.memo || "")}</small></td>
-    <td><select data-id="${o.id}" class="ost">${OST.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table>` : `<p class="note">아직 주문이 없습니다.</p>`}`;
-  $("tb").querySelectorAll(".bcv").forEach((x) => x.onclick = async (e) => { e.preventDefault(); const { data: su, error: se } = await sb.storage.from("uploads").createSignedUrl(x.dataset.p, 600); if (se) return alert("파일을 열지 못했습니다: " + se.message); window.open(su.signedUrl, "_blank"); });   // 2026-11-16 세금계산서용
+  const ok = data.filter((x) => x.status !== "취소" && x.status !== "입금대기");
+  const sum = ok.reduce((a, x) => a + x.price, 0), sumC = ok.filter(isCard).reduce((a, x) => a + x.price, 0);
+  $("tb").innerHTML = `<style>.pb{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}.pb.card{background:#c4dae8}.pb.bank{background:var(--butter)}select.ost{width:auto;min-width:112px;margin:0;padding:8px 10px;font-size:14px}.otw{overflow-x:auto;border-radius:14px}.otw td small{word-break:keep-all;overflow-wrap:anywhere}</style>
+   <div class="stats">${OST.map((s) => `<div><b>${n(s)}</b>${s}</div>`).join("")}<div><b>${sum.toLocaleString("ko-KR")}</b>입금 확인 합계(원)<br><small style="opacity:.6">💳 카드 ${sumC.toLocaleString("ko-KR")} · 🏦 계좌 ${(sum - sumC).toLocaleString("ko-KR")}</small></div></div>
+   ${data.length ? `<div class="otw"><table><tr><th>주문</th><th>상품</th><th>금액</th><th>주문자</th><th>결제</th><th>증빙</th><th>세팅 일정 · 요청</th><th>상태</th></tr>
+   ${data.map((o, i) => `<tr class="row orow" data-i="${i}"><td><b style="white-space:nowrap">${E(o.order_no)}</b><br><small>${dt(o.created_at)}</small></td><td>${E(o.product)}</td><td style="white-space:nowrap">${o.price.toLocaleString("ko-KR")}</td>
+    <td><b>${E(o.name || "")}</b><br><small>${E(o.phone || "")}<br>${E(o.email || "")}</small></td><td>${payBadge(o)}</td>
+    <td><small>${E(o.receipt_type || "—")}<br>${E(o.receipt_no || "")}${o.tax_email ? "<br>✉️ " + E(o.tax_email) : ""}${o.biz_cert ? `<br><a href="#" class="bcv" data-p="${E(o.biz_cert)}">📎 사업자등록증 보기</a>` : ""}</small></td><td><small>${o.slot_at ? "<b>📅 " + new Date(o.slot_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) + "</b><br>" : ""}${E(o.want_dates || "")}<br>${E(cleanMemo(o))}</small></td>
+    <td><select data-id="${o.id}" class="ost">${OST.map((s) => `<option ${s === o.status ? "selected" : ""}>${s}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
+   <p class="note">한 줄을 누르면 그 주문의 결제 내역(카드사·할부·승인번호·영수증 / 입금 계좌·입금자)을 자세히 봅니다.</p>` : `<p class="note">아직 주문이 없습니다.</p>`}`;
+  $("tb").querySelectorAll(".bcv").forEach((x) => x.onclick = async (e) => { e.preventDefault(); e.stopPropagation(); bizCert(x.dataset.p); });   // 2026-11-16 세금계산서용
+  $("tb").querySelectorAll("tr.orow").forEach((tr) => tr.onclick = (e) => { if (e.target.closest("select,a,button")) return; orderPanel(ORD[+tr.dataset.i]); });
   const { data: cl } = await sb.from("chip_ledger").select("*").not("item_key", "is", null).order("id", { ascending: false }).limit(100);
   const nm = {}; (await sb.from("members").select("id,name,phone")).data?.forEach((m) => nm[m.id] = m);
   $("tb").insertAdjacentHTML("beforeend", `<div class="top" style="margin-top:30px"><h1 style="font-size:22px">🪙 칩 상품 설치 요청</h1></div>
@@ -239,6 +252,43 @@ async function orders() {
     const { error } = await sb.from("orders").update({ status: el.value }).eq("id", el.dataset.id);
     if (error) alert("바꾸지 못했습니다: " + error.message); else orders();
   });
+}
+async function bizCert(path) { const { data: su, error: se } = await sb.storage.from("uploads").createSignedUrl(path, 600); if (se) return alert("파일을 열지 못했습니다: " + se.message); window.open(su.signedUrl, "_blank"); }
+// 주문 한 건 자세히 (2026-11-29 대표님) — 카드면 토스에서 카드사·할부·승인번호·영수증을 바로 읽어 온다(pay 함수 detail, 대표 관리자만)
+async function orderPanel(o) {
+  document.querySelector(".pv")?.remove();
+  const kst = (t) => t ? new Date(t).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) : "—";
+  const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : "";
+  const card = isCard(o), cl = cardLine(o);
+  let mb = null; if (o.member_id) mb = (await sb.from("members").select("name,provider,created_at").eq("id", o.member_id)).data?.[0];
+  const el = document.createElement("div"); el.className = "pv";
+  el.innerHTML = `<div class="pn"><div style="display:flex;justify-content:space-between;align-items:center"><h2>${E(o.order_no)}</h2><button class="btn g" id="pvx">닫기 ✕</button></div>
+   <p class="sub2">${E(o.product)} · <b>${o.price.toLocaleString("ko-KR")}원</b> · 지금 상태 <b>${E(o.status)}</b> · 주문 ${kst(o.created_at)}</p>
+   <div class="box"><h3>${card ? "💳 카드 결제" : "🏦 계좌입금"}</h3><dl class="kv2">
+    ${card ? (cl ? row("결과", "✅ 카드 승인 완료") + `<div id="tossd" style="grid-column:1/-1;font-size:13.5px;opacity:.7">토스에서 카드 내역 불러오는 중…</div>`
+                 : row("결과", o.status === "취소" ? "결제하지 않고 취소된 주문" : "⚠️ 카드 결제창까지 갔지만 승인 기록이 없습니다(결제 안 됨)"))
+      : row("입금 계좌", "기업은행 114-193627-04-019 (㈜캐다)") + row("입금자명", E(o.depositor || "—")) + row("확인", o.status === "입금대기" ? "⏳ 아직 입금 확인 전 — 통장 확인 뒤 상태를 '입금확인'으로" : o.status === "취소" ? "취소된 주문" : "✅ 입금 확인됨")}
+   </dl></div>
+   <div class="box"><h3>🧾 증빙</h3><dl class="kv2">${row("종류", E(o.receipt_type || (card ? "카드 매출전표(토스 영수증)" : "신청 안 함")))}${row("번호", E(o.receipt_no || ""))}${row("계산서 메일", E(o.tax_email || ""))}${o.biz_cert ? row("사업자등록증", `<a href="#" id="pvbc">📎 보기</a>`) : ""}</dl></div>
+   <div class="box"><h3>👤 주문자</h3><dl class="kv2">${row("이름", E(o.name || ""))}${row("휴대폰", E(o.phone || ""))}${row("이메일", E(o.email || ""))}${row("회원", mb ? `${E(mb.name || "")} · ${E(PV[mb.provider] || mb.provider || "")} 가입 (${dt(mb.created_at)})` : "비회원 주문")}${row("추천 코드", E(o.ref_code || ""))}${row("할인", E(o.opt || ""))}${row("고객 키", o.key_code ? `<code>${E(o.key_code)}</code>` : "")}${row("약관 동의", o.agree_at ? kst(o.agree_at) : "")}</dl></div>
+   <div class="box"><h3>📅 일정 · 요청</h3><dl class="kv2">${row("세팅 일정", o.slot_at ? kst(o.slot_at) : "")}${row("희망 날짜", E(o.want_dates || ""))}${row("요청·메모", E(cleanMemo(o)).replace(/\n/g, "<br>"))}${!o.slot_at && !o.want_dates && !cleanMemo(o) ? '<span class="emp">없음</span>' : ""}</dl></div>
+   ${cl ? `<p class="note" style="word-break:break-all">원 기록: ${E(cl)}</p>` : ""}</div>`;
+  document.body.appendChild(el);
+  el.onclick = (e) => { if (e.target === el) el.remove(); };
+  el.querySelector("#pvx").onclick = () => el.remove();
+  el.querySelector("#pvbc")?.addEventListener("click", (e) => { e.preventDefault(); bizCert(o.biz_cert); });
+  if (!(card && cl)) return;
+  const { data: d, error } = await sb.functions.invoke("pay", { body: { action: "detail", no: o.order_no } });
+  const box = el.querySelector("#tossd"); if (!box) return;
+  if (error || !d || !d.ok) { box.textContent = "토스 내역을 불러오지 못했어요: " + ((d && d.error) || (error && error.message) || "") + " — 원 기록은 아래에 있습니다."; return; }
+  const ST = { DONE: "✅ 결제 완료", CANCELED: "↩️ 전액 취소됨", PARTIAL_CANCELED: "↩️ 일부 취소됨", ABORTED: "❌ 승인 실패", EXPIRED: "⌛ 만료", WAITING_FOR_DEPOSIT: "⏳ 입금 대기", IN_PROGRESS: "진행 중", READY: "결제 전" };
+  const c = d.card;
+  box.outerHTML = row("토스 상태", ST[d.status] || E(d.status)) + row("결제 수단", E(d.method || "") + (d.easyPay ? ` · 간편결제 ${E(d.easyPay)}` : ""))
+    + (c ? row("카드", `${E(c.company || "")}카드 ${E(c.cardType || "")} · ${E(c.ownerType || "")}`) + row("카드 번호", E(c.number || "")) + row("할부", c.installment ? `${c.installment}개월${c.interestFree ? " (무이자)" : ""}` : "일시불") + row("승인 번호", E(c.approveNo || "")) : "")
+    + row("결제 금액", (d.totalAmount || 0).toLocaleString("ko-KR") + "원" + (d.balanceAmount !== d.totalAmount ? ` (남은 금액 ${(d.balanceAmount || 0).toLocaleString("ko-KR")}원)` : ""))
+    + row("승인 시각", kst(d.approvedAt))
+    + (d.cancels && d.cancels.length ? row("취소", d.cancels.map((x) => `${(x.amount || 0).toLocaleString("ko-KR")}원 · ${kst(x.at)} · ${E(x.reason || "")}`).join("<br>")) : "")
+    + (d.receipt ? row("영수증", `<a href="${E(d.receipt)}" target="_blank" rel="noopener">🧾 카드 매출전표 열기</a>`) : "");
 }
 async function members() {
   $("out").hidden = false;
