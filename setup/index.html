@@ -602,6 +602,16 @@ body[data-pg=home] section[data-pg~=home][hidden],body[data-pg=os] section[data-
 .gh{display:flex;gap:16px;align-items:flex-start}.gno{flex:none;width:48px;height:48px;border-radius:14px;background:#c4dae8;border:2px solid var(--ink);font-family:'Josefin Sans';font-weight:700;font-size:24px;display:flex;align-items:center;justify-content:center;padding-top:4px}.grp.self .gno{background:#f9d9cb}
 .gh em{font-style:normal;font-size:12.5px;font-weight:800;opacity:.6}.gh b{display:block;font-size:24px;margin:2px 0 6px;line-height:1.35}.gh p{font-size:14.5px;opacity:.75;line-height:1.7}
 .sv .warn{display:inline-block;margin-top:8px;padding:6px 10px;background:#fff3d6;border-radius:8px;font-size:13px}
+.ladder{margin-top:20px;display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.ladder .st{flex:1 1 150px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;justify-content:center}
+.ladder .st small{font-size:12.5px;font-weight:800;opacity:.65}.ladder .st b{font-size:22px;margin-top:2px}.ladder .st i{font-style:normal;font-size:11.5px;font-weight:700;margin-top:4px;opacity:.75}
+.ladder .st:first-child b{opacity:.45;text-decoration:line-through;font-size:19px}
+.ladder .st.hl{background:#fbe9c6}.ladder .st.hl2{background:#f9d9cb}
+.ladder .ar{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;text-align:center;padding:0 2px}
+.ladder .ar em{font-style:normal;font-weight:900;color:#d6452f;font-size:16px;margin-top:2px}.ladder .ar:after{content:"→";font-size:18px;line-height:1;margin-top:2px}
+.sv .pr .off{background:#d6452f;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
+.sv .guide{display:inline-block;margin-top:8px;padding:6px 10px;background:#e3f0e6;border-radius:8px;font-size:13px;font-weight:700}
+@media(max-width:760px){.ladder{flex-direction:column}.ladder .st{flex:none;padding:10px 14px}.ladder .ar{flex-direction:row;gap:6px}.ladder .ar:after{content:"↓"}}
 .scmp{margin-top:20px;background:#fff;border:2px solid var(--ink);border-radius:24px;padding:24px 22px}.scmp .sct{display:block;font-size:19px;margin-bottom:12px}
 .scr{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:10px;padding:11px 0;border-top:1px solid rgba(67,47,46,.15);font-size:14px;line-height:1.5}.scr span:first-child{font-weight:800;opacity:.6}.scr span:last-child{color:#c2412b}.scr.ch{border-top:0;font-weight:800;font-size:13.5px}.scr.ch span:last-child{color:var(--ink)}
 .scmp .scn{margin-top:14px;padding:12px 14px;background:#fffaf0;border-radius:12px;font-size:13px;line-height:1.7}.scmp .scn a{text-decoration:underline}
@@ -837,7 +847,7 @@ nav .links .dd.open .ddm{display:block}
  <div class="reveal"><span class="label">PRODUCTS</span><h2>설치 방법부터 고르세요</h2>
  <div class="howpick">
   <a class="m" href="#mgr"><i>🙋</i><span><small>MANAGER SETUP</small><b>브랜디움 매니저가 설치해 드려요</b><small>방문형 · 원격형 · 업무 인터뷰부터 30일 A/S까지</small></span><em>↓</em></a>
-  <a class="s" href="#self"><i>🧰</i><span><small>SELF SETUP</small><b>내가 직접 설치할게요</b><small>셀프형 · 셀프 플러스 · 인터뷰는 사이트에서 직접</small></span><em>↓</em></a>
+  <a class="s" href="#self"><i>🧰</i><span><small>SELF SETUP</small><b>내가 직접 설치할게요</b><small>셀프 플러스 450,000 · 셀프형 275,000 · 직접 하는 만큼 내려가요</small></span><em>↓</em></a>
  </div>
 
  <div class="grp" id="mgr">
@@ -850,10 +860,17 @@ nav .links .dd.open .ddm{display:block}
  </div>
 
  <div class="grp self" id="self">
-  <div class="gh"><span class="gno">B</span><div><em>SELF SETUP · 셀프 설치</em><b>업무 인터뷰는 고객님이 직접 해요</b><p>매니저 인터뷰 대신 브랜디움 사이트의 AI 인터뷰로 내 업무를 정리하고 제안서를 확정해요. 그다음 <mark class="bb">설치까지 혼자 할지(셀프형)</mark>, <mark class="bb">설치만 매니저에게 맡길지(셀프 플러스)</mark>를 고르세요.</p></div></div>
+  <div class="gh"><span class="gno">B</span><div><em>SELF SETUP · 셀프 설치</em><b>설치 가격이 부담된다면? 셀프 설치도 가능해요!</b><p>매니저 인터뷰 대신 브랜디움 사이트의 AI 인터뷰로 내 업무를 정리하고 제안서를 확정하면, <mark class="bb">직접 하는 만큼 설치비가 내려가요.</mark></p></div></div>
+  <div class="ladder">
+   <div class="st"><small>🙋 매니저 원격 설치</small><b>880,000원</b></div>
+   <div class="ar"><span>인터뷰만 내가 하면</span><em>−430,000원</em></div>
+   <div class="st hl"><small>🖥️ 셀프 플러스</small><b>450,000원!</b></div>
+   <div class="ar"><span>설치까지 셀프로 한다면?</span><em>−175,000원</em></div>
+   <div class="st hl2"><small>🧰 셀프형</small><b>275,000원!</b><i>📘 상세 셀프 설치 가이드 제공</i></div>
+  </div>
   <div class="svc">
-   <a class="sv" href="order/?p=self"><div class="im" style="background-image:url(img/thumb_self.jpg?v=1130b)"><span>NEW · SELF</span></div><div class="tx"><em>🧰 SELF · 셀프형</em><b>퍼스널 OS 셀프형</b><p>처음부터 끝까지 100% 혼자. 튜토리얼 → AI 인터뷰 → 제안서 확정 → 설치 키트 받아 내 컴퓨터에 직접 설치해요. 문의는 카카오톡 채널(영업일 기준 순서대로 답변).<br><span class="warn">⚠️ 터미널에 직접 설치해요. 컴퓨터가 낯설면 셀프 플러스를 권해요.</span></p><div class="pr"><strong>275,000원</strong><small>VAT 포함</small></div><span class="go">셀프형으로 시작하기 →</span></div></a>
-   <a class="sv" href="order/?p=selfplus"><div class="im" style="background-image:url(img/thumb_selfplus.jpg?v=1130b)"><span>NEW · SELF+</span></div><div class="tx"><em>🖥️ SELF+ · 셀프 플러스</em><b>퍼스널 OS 셀프 플러스</b><p>AI 인터뷰로 제안서 확정까지는 직접 하고, <mark class="bb">설치는 브랜디움 매니저가 원격으로 접속해</mark> 끝까지 해 드려요. 터미널·보안 설정은 신경 쓰지 않으셔도 돼요.<br><span class="warn">🖥️ 원격 설치 일정은 제안서 확정 뒤 카카오톡으로 잡아요.</span></p><div class="pr"><strong>450,000원</strong><small>VAT 포함</small></div><span class="go">셀프 플러스로 시작하기 →</span></div></a>
+   <a class="sv" href="order/?p=selfplus"><div class="im" style="background-image:url(img/thumb_selfplus.jpg?v=1130b)"><span>NEW · SELF+</span></div><div class="tx"><em>🖥️ SELF+ · 셀프 플러스</em><b>퍼스널 OS 셀프 플러스</b><p>AI 인터뷰로 제안서 확정까지는 직접 하고, <mark class="bb">설치는 브랜디움 매니저가 원격으로 접속해</mark> 끝까지 해 드려요. 터미널·보안 설정은 신경 쓰지 않으셔도 돼요.<br><span class="warn">🖥️ 원격 설치 일정은 제안서 확정 뒤 카카오톡으로 잡아요.</span></p><div class="pr"><s>880,000원</s><span class="off">430,000원 할인</span><strong>450,000원</strong><small>VAT 포함</small></div><span class="go">셀프 플러스로 시작하기 →</span></div></a>
+   <a class="sv" href="order/?p=self"><div class="im" style="background-image:url(img/thumb_self.jpg?v=1130b)"><span>NEW · SELF</span></div><div class="tx"><em>🧰 SELF · 셀프형</em><b>퍼스널 OS 셀프형</b><p>처음부터 끝까지 100% 혼자. 튜토리얼 → AI 인터뷰 → 제안서 확정 → 설치 키트 받아 내 컴퓨터에 직접 설치해요. 문의는 카카오톡 채널(영업일 기준 순서대로 답변).<br><span class="guide">📘 셀프 설치를 위한 가이드가 화면마다 캡처로 상세하게 제공돼요.</span><br><span class="warn">⚠️ 터미널에 직접 설치해요. 컴퓨터가 낯설면 셀프 플러스를 권해요.</span></p><div class="pr"><s>450,000원</s><span class="off">175,000원 더 할인</span><strong>275,000원</strong><small>VAT 포함</small></div><span class="go">셀프형으로 시작하기 →</span></div></a>
   </div>
   <div class="scmp">
    <b class="sct">한눈에 비교해 보세요</b>
