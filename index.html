@@ -626,10 +626,11 @@ nav .links .dd.open .ddm{display:block}
 @media(max-width:1100px){nav .links .dd:first-child .ddm{left:0;transform:none}nav .links .dd.r .ddm{left:auto;right:0;transform:none}}
 @media(max-width:700px){nav .links{position:relative}nav .links .dd{position:static}nav .links .dd:after{display:none}nav .links .ddm,nav .links .dd.r .ddm,nav .links .dd:first-child .ddm{left:0;right:0;min-width:0;top:calc(100% + 8px)}}
 </style>
+<style id="navtest">@media(max-width:700px){nav .links>a,nav .links .ddt{white-space:nowrap}}@media(max-width:430px){nav .links{font-size:13px;letter-spacing:0}nav .links>a,nav .links .ddt{padding:4px 2px 5px}}</style>
 </head>
 <body data-pg="home">
 <nav><a class="logo" href="#top"><img src="logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
-<div class="links"><div class="dd"><a href="os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="os/">퍼스널 OS란</a><a href="use/">활용 사례</a><a href="dict/">활용 사전</a><a href="test/">유형 테스트</a><a href="how/">진행 방식</a><a href="how/#faq">자주 묻는 질문</a></div></div><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" href="account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
+<div class="links"><div class="dd"><a href="os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="os/">퍼스널 OS란</a><a href="use/">활용 사례</a><a href="dict/">활용 사전</a><a href="how/">진행 방식</a><a href="how/#faq">자주 묻는 질문</a></div></div><a href="test/">TEST</a><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" href="account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
 <div class="wrap">
 
 <section data-pg="home" class="hero" id="top">
@@ -699,6 +700,37 @@ nav .links .dd.open .ddm{display:block}
   <h2 style="margin-top:14px">교육이 아닙니다.<br><em>내 일의 운영체제</em>를 만드는 일입니다.</h2>
   <p class="lead">프롬프트를 외우는 게 아니라, 내 일하는 방식이 컴퓨터 안에 '회사'로 자리 잡습니다. 한 번 만들어 두면 매일 그 위에서 일합니다.</p></div>
 </section>
+<!--ostest-->
+<style>
+.ost{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center;max-width:1240px;margin:0 auto}
+.ost .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ost .types span{font:700 14px Pretendard;background:#fffaf0;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px}
+.ost .meta{margin-top:18px;font:700 14.5px Pretendard;opacity:.7}
+.otc{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:26px 26px 22px;box-shadow:8px 8px 0 var(--ink)}
+.otc .no{font:800 13px 'Josefin Sans',Pretendard;letter-spacing:.1em;opacity:.55}
+.otc .bar{height:7px;background:#eee4cf;border-radius:99px;overflow:hidden;margin:8px 0 14px}.otc .bar i{display:block;width:14%;height:100%;background:var(--ink)}
+.otc h3{font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.3}
+.otc .hint{font-size:14px;opacity:.6;margin:4px 0 6px}
+.otg{margin-top:12px}.otg b{display:block;font:800 12px Pretendard;letter-spacing:.05em;opacity:.55;margin-bottom:6px}
+.otg div{display:flex;flex-wrap:wrap;gap:6px}
+.otg a{display:inline-flex;align-items:center;gap:6px;font:700 14.5px Pretendard;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fffbea;color:var(--ink);text-decoration:none;transition:transform .12s,background .12s}
+.otg a i{font-style:normal}.otg a:hover{background:var(--butter2);transform:translateY(-2px)}
+.otc .go{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1.5px dashed #e3d8c7;font-size:14px}
+.otc .go span{opacity:.6}.otc .go a{background:var(--ink);color:#fffaf0;font:800 15px Pretendard;padding:12px 18px;border-radius:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.ost{grid-template-columns:1fr;gap:30px}.otc{padding:22px 18px 18px;box-shadow:6px 6px 0 var(--ink)}.otc .go{flex-direction:column;align-items:stretch;text-align:center}}
+</style>
+<section data-pg="home" class="pad cream" id="ostest">
+ <div class="ost reveal">
+  <div><span class="label">TEST · WHAT'S MY OS TYPE?</span><h2>내 일에는<br>어떻게 쓰일까?</h2>
+   <p class="lead">7가지만 톡톡 고르면 <b>나의 OS 유형</b>과 바로 써먹을 활용법, 나에게 맞는 시작 방법까지 알려 드려요.</p>
+   <div class="types"><span>📄 문서 폭탄 처리반</span><span>🤹 일정 저글러</span><span>🏭 콘텐츠 공장장</span><span>🧾 서류 울렁증 대표</span><span>💬 응대 만렙 고수</span><span>🗂 폴더 지옥 탈출러</span><span>🎤 행사 총감독</span><span>🦸 혼자 다 하는 슈퍼맨</span></div>
+   <p class="meta">⏱ 1분 · 7문항 · 회원가입 없이 바로</p></div>
+  <div class="otc"><div class="no">Q1 / 7</div><div class="bar"><i></i></div><h3>어떤 일을 하세요?</h3><p class="hint">가장 가까운 걸 누르면 바로 다음 질문으로 넘어가요</p>
+   <div class="otg"><b>대표·자영업</b><div><a href="test/?j=ceo"><i>🚀</i>1인 대표·창업자</a><a href="test/?j=shop"><i>🏪</i>매장·소상공인</a><a href="test/?j=seller"><i>📦</i>온라인 셀러·쇼핑몰</a><a href="test/?j=clinic"><i>💆</i>병원·뷰티·예약 매장</a><a href="test/?j=b2b"><i>🏭</i>제조·유통·B2B</a></div></div><div class="otg"><b>직장·조직</b><div><a href="test/?j=office"><i>💼</i>사무직 직장인</a><a href="test/?j=lead"><i>🧭</i>팀장·관리자</a><a href="test/?j=public"><i>🏛</i>공무원·공공기관·협회</a><a href="test/?j=sales"><i>🤝</i>보험·부동산·영업직</a></div></div><div class="otg"><b>교육·행사·프리랜서</b><div><a href="test/?j=coach"><i>🎓</i>강사·코치·컨설턴트</a><a href="test/?j=edu"><i>🏫</i>학원·교육기관</a><a href="test/?j=event"><i>🎪</i>행사·에이전시</a><a href="test/?j=free"><i>🎨</i>프리랜서·디자이너</a></div></div><div class="otg"><b>창작·학생</b><div><a href="test/?j=creator"><i>📸</i>크리에이터·인플루언서</a><a href="test/?j=writer"><i>✍️</i>작가·연구·출판</a><a href="test/?j=student"><i>🎒</i>대학생·취준생</a></div></div>
+   <div class="go"><span>업종별 활용법만 먼저 보고 싶다면 <a href="dict/" style="background:none;color:var(--ink);padding:0;font-weight:800;text-decoration:underline">OS 활용 사전</a></span><a href="test/">처음부터 테스트하기 →</a></div></div>
+ </div>
+</section>
+<!--/ostest-->
 <section class="pad light" data-pg="home" id="buy">
  <div class="reveal"><span class="label">SETUP</span><h2>지금 바로 구매하세요</h2>
  <div class="svc">

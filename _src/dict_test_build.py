@@ -1,8 +1,33 @@
 """OS 활용 사전(dict/) · 나의 OS 유형 테스트(test/) 페이지 만들기 (2026-11-30 대표님)
 use/index.html 의 머리(메뉴·글꼴·색)와 꼬리(푸터)를 그대로 빌려 와서 본문만 바꾼다. 데이터는 use/dict.json.
+2026-11-30 2판(대표님): 사전 = 문장형 고르기("나는 [직업 ▾] 이고, [업무 ▾] 일이 제일 번거로워요") + 업무별 묶음 + 접힌 카드,
+  메뉴에 TEST 를 따로(PERSONAL OS 묶음에서 뺌), 메인에 테스트 바로 해 보기 칸(#ostest, 1번 질문을 메인에서 고르면 test/?j= 로 이어짐).
+  메뉴·메인 칸은 이 스크립트가 다른 페이지에도 넣어 준다(여러 번 돌려도 한 번만 들어감).
 다시 만들 때: python3 _src/dict_test_build.py"""
-import os, re
+import os, re, json
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+NAV_PAGES = ['index.html', 'os/index.html', 'how/index.html', 'setup/index.html', 'use/index.html', 'chips/index.html', 'class/index.html']
+
+def nav_fix(t):
+    """PERSONAL OS 묶음의 '유형 테스트'를 빼고, 위 메뉴에 TEST 를 따로 둔다(SETUP 앞)."""
+    t = t.replace('<a href="test/">유형 테스트</a>', '').replace('<a href="test/" class="cur">유형 테스트</a>', '')
+    if '>TEST</a>' not in t:
+        t = re.sub(r'(<a href="setup/"[^>]*>SETUP</a>)', r'<a href="test/">TEST</a>\1', t, count=1)
+    if 'id="navtest"' not in t:   # 메뉴 5개가 휴대폰 한 줄에 들어가게
+        t = t.replace('</head>', '<style id="navtest">@media(max-width:700px){nav .links>a,nav .links .ddt{white-space:nowrap}}@media(max-width:430px){nav .links{font-size:13px;letter-spacing:0}nav .links>a,nav .links .ddt{padding:4px 2px 5px}}</style>\n</head>', 1)
+    return t
+
+for f in NAV_PAGES:
+    fp = os.path.join(R, f)
+    t0 = open(fp, encoding='utf-8').read(); t1 = nav_fix(t0)
+    if t1 != t0: open(fp, 'w', encoding='utf-8').write(t1)
+bp = os.path.join(R, '_src/build.py')   # 원본 메뉴(build.py NAV_HTML)도 같게
+b0 = open(bp, encoding='utf-8').read()
+b1 = b0.replace('<a href=\\"test/\\">유형 테스트</a>', '')
+if '>TEST</a>' not in b1:
+    b1 = b1.replace('<a href=\\"setup/\\">SETUP</a>', '<a href=\\"test/\\">TEST</a><a href=\\"setup/\\">SETUP</a>')
+if b1 != b0: open(bp, 'w', encoding='utf-8').write(b1)
+
 src = open(os.path.join(R, 'use/index.html'), encoding='utf-8').read()
 L = src.split('\n')
 i_wrap = next(i for i, l in enumerate(L) if l.strip() == '<div class="wrap">')
@@ -15,7 +40,11 @@ def page(pg, title, desc, body, css, js):
     h = head.replace('<body data-pg="use">', f'<body data-pg="{pg}">')
     h = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', h, count=1)
     h = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{desc}">', h, count=1)
-    h = h.replace('<a href="use/" class="cur">활용 사례</a>', '<a href="use/">활용 사례</a>').replace('<a href="%s/">' % pg, '<a href="%s/" class="cur">' % pg)
+    h = h.replace('<a href="use/" class="cur">활용 사례</a>', '<a href="use/">활용 사례</a>')
+    if pg == 'test':
+        h = h.replace('class="ddt on"', 'class="ddt"').replace('<a href="test/">TEST</a>', '<a href="test/" class="on">TEST</a>')
+    else:
+        h = h.replace('<a href="%s/">' % pg, '<a href="%s/" class="cur">' % pg)
     h = h.replace('</head>', f'<style>{css}</style>\n</head>', 1)
     return h + '\n' + body + '\n</div>\n' + footer + '\n<script>' + js + '</script>\n' + nav_js + '</body>\n</html>\n'
 
@@ -47,30 +76,102 @@ COMMON_CSS = """
 .dnote{font-size:13px;opacity:.65;margin-top:16px;line-height:1.7}
 """
 
-DICT_BODY = """<section class="dhead"><span class="label">OS DICTIONARY</span><h1>OS 활용 사전</h1><p>"내 일에도 쓸 수 있을까?" 업종과 하는 일을 고르면, 퍼스널 OS로 이렇게 쓸 수 있다는 장면을 모아 보여 드려요. <b>실제 사례</b>는 브랜디움이 실제로 한 일, <b>활용 예시</b>는 같은 기능으로 할 수 있는 일이에요.</p></section>
+DICT_CSS = """
+.sent{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px 26px;font-size:clamp(20px,3vw,31px);font-weight:800;line-height:2;letter-spacing:-.015em;box-shadow:6px 6px 0 var(--ink);word-break:keep-all}
+.sent .pk{font:inherit;font-size:.9em;display:inline-flex;align-items:center;gap:6px;padding:0 12px 0 14px;margin:0 3px;border:2px solid var(--ink);border-radius:14px;background:var(--butter2);color:var(--ink);cursor:pointer;line-height:1.55;vertical-align:baseline;transition:transform .12s}
+.sent .pk i{font-style:normal}.sent .pk:after{content:"▾";font-size:.62em;opacity:.65;margin-left:2px}
+.sent .pk.empty{background:#fffbea;border-style:dashed;color:rgba(67,47,46,.62)}
+.sent .pk:hover{transform:translateY(-2px)}
+.stools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:20px 0 4px}
+.stools .srch{margin:0;max-width:340px;border:1.5px solid rgba(67,47,46,.35);font-size:14.5px;padding:10px 14px}
+.stools .rs{font:700 14px Pretendard;background:none;border:0;text-decoration:underline;cursor:pointer;color:var(--ink);opacity:.7;padding:4px}
+.stools .tlink{margin-left:auto;font:800 14.5px Pretendard;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--butter2)}
+.dcount{font-size:15px;opacity:.8;margin:14px 0 0}.dcount b{font-weight:800}
+.grp{margin-top:30px}
+.gh{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:12px}
+.gh i{font-style:normal;font-size:23px}.gh small{font:800 12.5px Pretendard;background:var(--ink);color:#fffaf0;border-radius:99px;padding:2px 9px}
+.grp.real .gh small{background:var(--butter2);color:var(--ink);border:1.5px solid var(--ink)}
+.grp.real .gh span{font:600 13.5px Pretendard;opacity:.6;margin-left:2px}
+.acc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+@media(max-width:760px){.acc{grid-template-columns:minmax(0,1fr)}}
+.ac{min-width:0;background:#fff;border:2px solid var(--ink);border-radius:16px;scroll-margin-top:96px;transition:box-shadow .15s}
+.ac summary{list-style:none;cursor:pointer;padding:13px 50px 13px 16px;position:relative;display:block}
+.ac summary::-webkit-details-marker{display:none}
+.ac summary b{display:block;font-size:16px;line-height:1.45}
+.ac summary .st{display:inline-block;font:800 11px Pretendard;padding:2px 7px;border-radius:99px;border:1.5px solid var(--ink);background:#feefb8;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.ac summary em{display:block;font-style:normal;font-size:13.5px;opacity:.6;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac summary:after{content:"+";position:absolute;right:14px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;border:1.5px solid var(--ink);display:flex;align-items:center;justify-content:center;font:800 17px Pretendard;line-height:1}
+.ac[open] summary:after{content:"−";background:var(--ink);color:#fffaf0;top:24px}
+.ac[open] summary em{display:none}
+.ac[open]{box-shadow:4px 4px 0 var(--butter2)}
+.ac:hover{box-shadow:3px 3px 0 rgba(67,47,46,.18)}.ac[open]:hover{box-shadow:4px 4px 0 var(--butter2)}
+.ac .in{margin:0 16px;padding:12px 0 16px;border-top:1.5px dashed #e3d8c7;display:flex;flex-direction:column;gap:8px}
+.ac .row{font-size:14px;line-height:1.65}.ac .row b{display:inline-block;min-width:68px;font-size:12.5px;opacity:.6}
+.ac .bef{opacity:.72}.ac .hm{background:#fff7e6;border-radius:10px;padding:7px 10px;font-size:13.5px}
+.ac .cd{font-size:12.5px;opacity:.72}.ac .tg{font-size:12px;font-weight:600;opacity:.55;line-height:1.7}
+.ac.hl{box-shadow:0 0 0 4px var(--butter2)}
+.dempty{background:#fff;border:2px dashed rgba(67,47,46,.35);border-radius:16px;padding:22px;margin-top:22px;font-size:15px}
+.spop{position:absolute;z-index:200;background:#fffaf0;border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 rgba(67,47,46,.25);padding:14px;max-height:72vh;overflow:auto}
+.spop .gt{font:800 12.5px Pretendard;letter-spacing:.04em;opacity:.55;margin:12px 2px 6px}
+.spop .go{display:flex;flex-wrap:wrap;gap:6px}
+.spop button{font:700 14.5px Pretendard;padding:8px 12px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.spop button i{font-style:normal}.spop button:hover{background:var(--cream)}.spop button.on{background:var(--ink);color:#fffaf0}
+.spop .sh{font:900 17px Pretendard;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.spop .sh .x{font-size:13px;padding:6px 12px}
+.spop.sheet{position:fixed;left:0;right:0;bottom:0;border-radius:22px 22px 0 0;max-height:80vh;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sdim{position:fixed;inset:0;background:rgba(40,28,27,.35);z-index:199}
+"""
+
+DICT_BODY = """<section class="dhead"><span class="label">OS DICTIONARY</span><h1>OS 활용 사전</h1><p>"내 일에도 쓸 수 있을까?" 아래 문장 한 줄만 채우면, 내 일에 맞는 활용법만 남겨 보여 드려요. <b>실제 사례</b>는 브랜디움이 실제로 한 일, 나머지는 같은 기능으로 할 수 있는 <b>활용 예시</b>예요.</p></section>
 <div class="dbody">
- <div class="flabel">어떤 일을 하세요?</div><div class="chipset" id="fj"></div>
- <div class="flabel">어떤 일이 제일 번거로우세요?</div><div class="chipset" id="fw"></div>
- <input class="srch" id="fq" placeholder="찾아보기 — 예: 견적서, 문자, 블로그">
+ <div class="sent">나는 <button class="pk empty" id="pj">직업 고르기</button> 이고,<br><button class="pk empty" id="pw">업무 고르기</button> 일이 제일 번거로워요.</div>
+ <div class="stools"><input class="srch" id="fq" placeholder="🔍 단어로 찾기 — 견적서, 문자, 블로그"><button class="rs" id="rs" hidden>처음부터 다시</button><a class="tlink" href="test/">잘 모르겠다면? 1분 유형 테스트 →</a></div>
  <div class="dcount" id="fc"></div>
- <div class="dgrid" id="dg"></div>
+ <div id="dg"></div>
  <div class="dcta"><b>내 일에 맞는 활용법만 골라 보고 싶다면?</b><a href="test/">1분 유형 테스트 하기 →</a></div>
  <p class="dnote">✅ 기본 설치에 들어 있고 시험한 기능 · ⚠ 조건이 있는 기능(서비스 연결·컴퓨터 켜짐·처음 한 번 로그인·확장 설치 등). 로그인·결제·발송·제출 같은 마지막 단계는 언제나 사람이 합니다. 새 활용법은 계속 더해집니다.</p>
 </div>"""
 
 DICT_JS = r"""
 (async()=>{const D=await (await fetch('use/dict.json?v='+Date.now())).json();
-const J=Object.fromEntries(D.jobs.map(x=>[x[0],x])),Wk=Object.fromEntries(D.works.map(x=>[x[0],x]));
-const q=new URLSearchParams(location.search);let sj=q.get('j')||'',sw=q.get('w')||'';
+const Jm=Object.fromEntries(D.jobs.map(x=>[x[0],x])),Wm=Object.fromEntries(D.works.map(x=>[x[0],x]));
+const JG=(D.jobGroups||[['',D.jobs.map(x=>x[0])]]).map(g=>({t:g[0],o:g[1].map(k=>Jm[k]).filter(Boolean)}));
+const q=new URLSearchParams(location.search);let sj=Jm[q.get('j')]?q.get('j'):'',sw=Wm[q.get('w')]?q.get('w'):'';
 const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function chips(el,list,cur,on){el.innerHTML='<button data-k="" class="'+(cur?'':'on')+'">전체</button>'+list.map(x=>'<button data-k="'+x[0]+'" class="'+(cur===x[0]?'on':'')+'">'+x[2]+' '+x[1]+'</button>').join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;on(b.dataset.k)}}
-function draw(){chips(fj,D.jobs,sj,k=>{sj=k;draw()});chips(fw,D.works,sw,k=>{sw=k;draw()});
- const t=fq.value.trim();const its=D.items.filter(x=>(!sj||x.jobs.includes('all')||x.jobs.includes(sj))&&(!sw||x.works.includes(sw))&&(!t||(x.title+x.before+x.did+x.human).includes(t)));
- its.sort((a,b)=>(a.kind==='case'?0:1)-(b.kind==='case'?0:1));
- fc.textContent=its.length+'개의 활용법';
- dg.innerHTML=its.map(x=>'<div class="dc" id="'+x.id+'"><div class="bd"><span class="'+x.kind+'">'+(x.kind==='case'?'실제 사례':'활용 예시')+'</span><span class="'+(x.st==='✅'?'ok':'warn')+'">'+x.st+(x.st==='✅'?' 기본 기능':' 조건 있음')+'</span></div><h3>'+esc(x.title)+'</h3><div class="row bef"><b>예전엔</b>'+esc(x.before)+'</div><div class="row"><b>퍼스널 OS</b>'+esc(x.did)+'</div>'+(x.human?'<div class="hm">🙋 사람이 하는 일 · '+esc(x.human)+'</div>':'')+(x.cond?'<div class="cd">⚠ '+esc(x.cond)+'</div>':'')+'<div class="tg">'+x.works.map(w=>Wk[w]?Wk[w][2]+' '+Wk[w][1]:'').join(' · ')+'</div></div>').join('')||'<p>조건에 맞는 활용법이 아직 없어요. 다른 걸 골라 보세요.</p>';
+const $=id=>document.getElementById(id),pj=$('pj'),pw=$('pw'),fq=$('fq'),fc=$('fc'),dg=$('dg'),rs=$('rs');
+let popEl=null,dimEl=null;
+function closePop(){if(popEl){popEl.remove();popEl=null}if(dimEl){dimEl.remove();dimEl=null}document.removeEventListener('click',outside,true)}
+function outside(e){if(popEl&&!popEl.contains(e.target)&&!e.target.closest('.pk'))closePop()}
+function pop(a,title,groups,cur,allLabel,on){const same=popEl&&popEl._a===a;closePop();if(same)return;
+ const p=document.createElement('div');p.className='spop';p._a=a;const sheet=innerWidth<640;
+ const bt=o=>'<button data-k="'+o[0]+'" class="'+(cur===o[0]?'on':'')+'"><i>'+o[2]+'</i>'+esc(o[1])+'</button>';
+ p.innerHTML=(sheet?'<div class="sh">'+title+'<button class="x" data-x="1">닫기</button></div>':'')+'<div class="go"><button data-k="" class="'+(cur?'':'on')+'">'+allLabel+'</button></div>'+groups.map(g=>(g.t?'<div class="gt">'+g.t+'</div>':'<div class="gt"></div>')+'<div class="go">'+g.o.map(bt).join('')+'</div>').join('');
+ document.body.appendChild(p);popEl=p;
+ if(sheet){p.classList.add('sheet');dimEl=document.createElement('div');dimEl.className='sdim';document.body.appendChild(dimEl)}
+ else{const r=a.getBoundingClientRect(),W=Math.min(600,innerWidth-24);p.style.width=W+'px';let l=r.left+scrollX;l=Math.min(l,scrollX+innerWidth-12-W);l=Math.max(scrollX+12,l);p.style.left=l+'px';p.style.top=(r.bottom+scrollY+10)+'px'}
+ p.onclick=e=>{const b=e.target.closest('button');if(!b)return;closePop();if(!b.dataset.x)on(b.dataset.k)};
+ setTimeout(()=>document.addEventListener('click',outside,true),0)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePop()});
+function setPk(el,m,k,ph){if(k&&m[k]){el.innerHTML='<i>'+m[k][2]+'</i>'+esc(m[k][1]);el.classList.remove('empty')}else{el.textContent=ph;el.classList.add('empty')}}
+function card(x){const ok=x.st==='✅';const jobs=x.jobs.includes('all')?'누구나':x.jobs.map(j=>Jm[j]?Jm[j][1]:'').filter(Boolean).join(' · ');
+ return '<details class="ac" id="'+x.id+'"><summary><b>'+esc(x.title)+(ok?'':'<span class="st">⚠ 조건 있음</span>')+'</b><em>'+esc(x.did)+'</em></summary><div class="in"><div class="row bef"><b>예전엔</b>'+esc(x.before)+'</div><div class="row"><b>퍼스널 OS</b>'+esc(x.did)+'</div>'+(x.human?'<div class="hm">🙋 사람이 하는 일 · '+esc(x.human)+'</div>':'')+(x.cond?'<div class="cd">⚠ '+esc(x.cond)+'</div>':'')+'<div class="tg">'+(ok?'✅ 기본 기능':'⚠ 조건 있음')+' · '+x.works.map(w=>Wm[w]?Wm[w][2]+' '+Wm[w][1]:'').filter(Boolean).join(' · ')+'<br>👤 '+esc(jobs)+'</div></div></details>'}
+function grp(cls,ic,t,sub,list){return list.length?'<div class="grp '+cls+'"><h3 class="gh"><i>'+ic+'</i>'+t+'<small>'+list.length+'</small>'+(sub?'<span>'+sub+'</span>':'')+'</h3><div class="acc">'+list.map(card).join('')+'</div></div>':''}
+function draw(){setPk(pj,Jm,sj,'직업 고르기');setPk(pw,Wm,sw,'업무 고르기');
+ const t=fq.value.trim().toLowerCase();
+ const its=D.items.filter(x=>(!sj||x.jobs.includes('all')||x.jobs.includes(sj))&&(!sw||x.works.includes(sw))&&(!t||(x.title+x.before+x.did+(x.human||'')+(x.cond||'')).toLowerCase().includes(t)));
+ const rk=x=>(sj&&x.jobs.includes(sj)?0:1);its.sort((a,b)=>rk(a)-rk(b));
+ const cs=its.filter(x=>x.kind==='case'),ex=its.filter(x=>x.kind!=='case');
+ let h=grp('real','⭐','이렇게 썼어요','브랜디움이 실제로 한 일',cs);
+ D.works.forEach(w=>{h+=grp('',w[2],w[1],'',ex.filter(x=>sw?w[0]===sw:x.works[0]===w[0]))});
+ dg.innerHTML=h||'<div class="dempty">이 조합에 맞는 활용법은 아직 없어요. 다른 걸 골라 보시거나, <a href="test/">1분 유형 테스트</a>로 찾아보세요.</div>';
+ const sel=[sj&&Jm[sj][1],sw&&Wm[sw][1]].filter(Boolean);
+ fc.innerHTML=(sel.length?'<b>'+esc(sel.join(' · '))+'</b>에 맞는 활용법 ':'전체 활용법 ')+'<b>'+its.length+'개</b>'+(sel.length||t?'':' — 위 문장을 채우면 내 일에 맞는 것만 남아요');
+ rs.hidden=!(sj||sw||t);
  const u=new URLSearchParams();if(sj)u.set('j',sj);if(sw)u.set('w',sw);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash);}
-fq.oninput=draw;draw();if(location.hash){const el=document.querySelector(location.hash);if(el)el.scrollIntoView()}})();
+pj.onclick=()=>pop(pj,'어떤 일을 하세요?',JG,sj,'🌐 모든 직업',k=>{sj=k;draw()});
+pw.onclick=()=>pop(pw,'어떤 일이 제일 번거로우세요?',[{t:'',o:D.works}],sw,'🌐 모든 업무',k=>{sw=k;draw()});
+rs.onclick=()=>{sj='';sw='';fq.value='';draw()};fq.oninput=draw;draw();
+if(location.hash){const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el&&el.tagName==='DETAILS'){el.open=true;el.classList.add('hl');setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),80)}}})();
 """
 
 TEST_CSS = """
@@ -81,6 +182,8 @@ TEST_CSS = """
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.opts{grid-template-columns:1fr}}
 .opts button{text-align:left;font:700 16px Pretendard;padding:16px 16px;border-radius:16px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
 .opts button.on{background:var(--butter2)}.opts button i{font-style:normal;font-size:22px}
+.opts .og{grid-column:1/-1;font:800 12.5px Pretendard;letter-spacing:.05em;opacity:.55;margin:12px 2px -2px}.opts .og:first-child{margin-top:0}
+.opts.job button{padding:12px 14px;font-size:15px}.opts.job button i{font-size:19px}
 .tnav{display:flex;justify-content:space-between;margin-top:20px}.tnav button{font:800 15px Pretendard;padding:12px 20px;border-radius:14px;border:2px solid var(--ink);background:#fff;cursor:pointer}
 .tnav .nx{background:var(--ink);color:#fffaf0}.tnav button[disabled]{opacity:.35;cursor:default}
 .rcard{background:var(--ink);color:#fffaf0;border-radius:26px;padding:30px 26px 26px;text-align:center}
@@ -121,8 +224,10 @@ const Q=[
  {k:'pc',t:'일할 때 쓰는 컴퓨터는?',h:'쓰는 걸 모두 골라 주세요 (예: 아이맥 + 맥북)',multi:4,o:[['mac-d','맥 · 데스크톱(아이맥 등)','🖥'],['mac-n','맥 · 노트북(맥북)','💻'],['win-d','윈도우 · 데스크톱','🖥'],['win-n','윈도우 · 노트북','💻']]},
  {k:'ai',t:'AI는 어디까지 써 보셨어요?',h:'',o:[['none','거의 안 써 봤어요','🐣'],['chat','챗봇에 물어보는 정도','💬'],['pro','파일도 만들게 하고 꽤 써요','🧠']]}];
 let A={},n=0;const tm=document.getElementById('tm'),tb=document.getElementById('tb');
+function opts(x,cur){const bt=o=>'<button data-k="'+o[0]+'" class="'+((x.multi?cur.includes(o[0]):cur===o[0])?'on':'')+'"><i>'+o[2]+'</i>'+o[1]+'</button>';
+ if(x.k==='job'&&D.jobGroups)return D.jobGroups.map(g=>'<div class="og">'+g[0]+'</div>'+g[1].map(k=>x.o.find(o=>o[0]===k)).filter(Boolean).map(bt).join('')).join('');return x.o.map(bt).join('')}
 function q(){const x=Q[n];tb.style.width=(n/Q.length*100)+'%';const cur=A[x.k]||(x.multi?[]:'');
- tm.innerHTML='<div class="tq"><div class="no">Q'+(n+1)+' / '+Q.length+'</div><h2>'+x.t+'</h2><div class="hint">'+(x.h||'&nbsp;')+'</div><div class="opts">'+x.o.map(o=>'<button data-k="'+o[0]+'" class="'+((x.multi?cur.includes(o[0]):cur===o[0])?'on':'')+'"><i>'+o[2]+'</i>'+o[1]+'</button>').join('')+'</div><div class="tnav"><button id="pv" '+(n?'':'disabled')+'>‹ 이전</button>'+(x.multi?'<button class="nx" id="nx" '+(cur.length?'':'disabled')+'>다음 ›</button>':'<span></span>')+'</div></div>';
+ tm.innerHTML='<div class="tq"><div class="no">Q'+(n+1)+' / '+Q.length+'</div><h2>'+x.t+'</h2><div class="hint">'+(x.h||'&nbsp;')+'</div><div class="opts'+(x.k==='job'?' job':'')+'">'+opts(x,cur)+'</div><div class="tnav"><button id="pv" '+(n?'':'disabled')+'>‹ 이전</button>'+(x.multi?'<button class="nx" id="nx" '+(cur.length?'':'disabled')+'>다음 ›</button>':'<span></span>')+'</div></div>';
  tm.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   if(x.multi){let a=A[x.k]||[];if(a.includes(k))a=a.filter(v=>v!==k);else{if(k==='none')a=[];a=a.filter(v=>v!=='none');if(a.length<x.multi)a.push(k)}A[x.k]=a;q()}
   else{A[x.k]=k;setTimeout(()=>{n<Q.length-1?(n++,q()):res()},160);b.classList.add('on')}};
@@ -151,9 +256,53 @@ function res(r){tb.style.width='100%';const a=r||A;const [t,top]=r?[r.t,r.top]:t
  document.getElementById('re').onclick=()=>{A={};n=0;history.replaceState(null,'',location.pathname);q()};
  document.getElementById('sh').onclick=async()=>{const txt='나의 OS 유형은 '+T[0]+' '+T[1]+'! 너는 무슨 유형?';try{if(navigator.share){await navigator.share({title:'나의 OS 유형 테스트',text:txt,url:share});return}}catch(_){}try{await navigator.clipboard.writeText(txt+' '+share);document.getElementById('sh').textContent='✓ 링크 복사됨'}catch(_){prompt('이 링크를 복사하세요',share)}};
  history.replaceState(null,'',share.replace(location.origin,''));scrollTo({top:0,behavior:'smooth'})}
-const p=new URLSearchParams(location.search);if(p.get('t')&&TYPES[p.get('t')]){res({t:p.get('t'),top:(p.get('top')||p.get('t')).split(',').filter(k=>JOBW.ceo.concat(['sched','content','cs','files','event']).includes(k)),job:p.get('j')||''})}else q();})();
+const p=new URLSearchParams(location.search);if(p.get('t')&&TYPES[p.get('t')]){res({t:p.get('t'),top:(p.get('top')||p.get('t')).split(',').filter(k=>JOBW.ceo.concat(['sched','content','cs','files','event']).includes(k)),job:p.get('j')||''})}else if(p.get('j')&&D.jobs.some(x=>x[0]===p.get('j'))){A.job=p.get('j');n=1;q()}else q();})();
 """
 
-open(os.path.join(R, 'dict/index.html'), 'w', encoding='utf-8').write(page('dict', 'OS 활용 사전 — 업종·업무별 퍼스널 OS 활용법 | 브랜디움 BRAND!UM', '1인 대표·직장인·강사·학원·매장·프리랜서… 업종과 하는 일별로 퍼스널 OS를 이렇게 쓸 수 있어요. 실제 사례와 활용 예시를 백과사전처럼 모았습니다.', DICT_BODY, COMMON_CSS, DICT_JS))
+open(os.path.join(R, 'dict/index.html'), 'w', encoding='utf-8').write(page('dict', 'OS 활용 사전 — 업종·업무별 퍼스널 OS 활용법 | 브랜디움 BRAND!UM', '1인 대표·직장인·강사·학원·매장·프리랜서… 업종과 하는 일별로 퍼스널 OS를 이렇게 쓸 수 있어요. 실제 사례와 활용 예시를 백과사전처럼 모았습니다.', DICT_BODY, COMMON_CSS + DICT_CSS, DICT_JS))
 open(os.path.join(R, 'test/index.html'), 'w', encoding='utf-8').write(page('test', '나의 OS 유형 테스트 — 1분이면 내 활용법이 나와요 | 브랜디움 BRAND!UM', '7가지만 고르면 나의 OS 유형과 퍼스널 OS 활용법, 맞는 시작 방법을 알려 드려요.', TEST_BODY, COMMON_CSS + TEST_CSS, TEST_JS))
+
+# ── 메인에 테스트 바로 해 보기 칸 (#ostest) — '교육이 아닙니다' 다음, '지금 바로 구매하세요' 앞 ──
+D = json.load(open(os.path.join(R, 'use/dict.json'), encoding='utf-8'))
+JM = {j[0]: j for j in D['jobs']}
+chips = ''.join('<div class="otg"><b>%s</b><div>%s</div></div>' % (g[0], ''.join('<a href="test/?j=%s"><i>%s</i>%s</a>' % (k, JM[k][2], JM[k][1]) for k in g[1])) for g in D['jobGroups'])
+OSTEST = """<!--ostest-->
+<style>
+.ost{display:grid;grid-template-columns:1fr 1.08fr;gap:52px;align-items:center;max-width:1240px;margin:0 auto}
+.ost .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.ost .types span{font:700 14px Pretendard;background:#fffaf0;border:1.5px solid var(--ink);border-radius:99px;padding:6px 12px}
+.ost .meta{margin-top:18px;font:700 14.5px Pretendard;opacity:.7}
+.otc{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:26px 26px 22px;box-shadow:8px 8px 0 var(--ink)}
+.otc .no{font:800 13px 'Josefin Sans',Pretendard;letter-spacing:.1em;opacity:.55}
+.otc .bar{height:7px;background:#eee4cf;border-radius:99px;overflow:hidden;margin:8px 0 14px}.otc .bar i{display:block;width:14%;height:100%;background:var(--ink)}
+.otc h3{font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.3}
+.otc .hint{font-size:14px;opacity:.6;margin:4px 0 6px}
+.otg{margin-top:12px}.otg b{display:block;font:800 12px Pretendard;letter-spacing:.05em;opacity:.55;margin-bottom:6px}
+.otg div{display:flex;flex-wrap:wrap;gap:6px}
+.otg a{display:inline-flex;align-items:center;gap:6px;font:700 14.5px Pretendard;padding:8px 12px;border:1.5px solid var(--ink);border-radius:12px;background:#fffbea;color:var(--ink);text-decoration:none;transition:transform .12s,background .12s}
+.otg a i{font-style:normal}.otg a:hover{background:var(--butter2);transform:translateY(-2px)}
+.otc .go{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:16px;border-top:1.5px dashed #e3d8c7;font-size:14px}
+.otc .go span{opacity:.6}.otc .go a{background:var(--ink);color:#fffaf0;font:800 15px Pretendard;padding:12px 18px;border-radius:14px;text-decoration:none;white-space:nowrap}
+@media(max-width:900px){.ost{grid-template-columns:1fr;gap:30px}.otc{padding:22px 18px 18px;box-shadow:6px 6px 0 var(--ink)}.otc .go{flex-direction:column;align-items:stretch;text-align:center}}
+</style>
+<section data-pg="home" class="pad cream" id="ostest">
+ <div class="ost reveal">
+  <div><span class="label">TEST · WHAT'S MY OS TYPE?</span><h2>내 일에는<br>어떻게 쓰일까?</h2>
+   <p class="lead">7가지만 톡톡 고르면 <b>나의 OS 유형</b>과 바로 써먹을 활용법, 나에게 맞는 시작 방법까지 알려 드려요.</p>
+   <div class="types"><span>📄 문서 폭탄 처리반</span><span>🤹 일정 저글러</span><span>🏭 콘텐츠 공장장</span><span>🧾 서류 울렁증 대표</span><span>💬 응대 만렙 고수</span><span>🗂 폴더 지옥 탈출러</span><span>🎤 행사 총감독</span><span>🦸 혼자 다 하는 슈퍼맨</span></div>
+   <p class="meta">⏱ 1분 · 7문항 · 회원가입 없이 바로</p></div>
+  <div class="otc"><div class="no">Q1 / 7</div><div class="bar"><i></i></div><h3>어떤 일을 하세요?</h3><p class="hint">가장 가까운 걸 누르면 바로 다음 질문으로 넘어가요</p>
+   __CHIPS__
+   <div class="go"><span>업종별 활용법만 먼저 보고 싶다면 <a href="dict/" style="background:none;color:var(--ink);padding:0;font-weight:800;text-decoration:underline">OS 활용 사전</a></span><a href="test/">처음부터 테스트하기 →</a></div></div>
+ </div>
+</section>
+<!--/ostest-->""".replace('__CHIPS__', chips)
+ip = os.path.join(R, 'index.html')
+t = open(ip, encoding='utf-8').read()
+if '<!--ostest-->' in t:
+    t = re.sub(r'<!--ostest-->.*?<!--/ostest-->', lambda m: OSTEST, t, count=1, flags=re.S)
+else:
+    k = t.index('<section class="pad light" data-pg="home" id="buy">')
+    t = t[:k] + OSTEST + '\n' + t[k:]
+open(ip, 'w', encoding='utf-8').write(t)
 print('ok')
