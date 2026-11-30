@@ -118,7 +118,7 @@ const Q=[
  {k:'sink',t:'하루 중 시간을 제일 많이 잡아먹는 일은?',h:'최대 3개까지 골라 주세요',multi:3,o:[['docs','견적·보고서·문서 만들기','📄'],['sched','일정·약속·마감 챙기기','📅'],['content','SNS·블로그 콘텐츠','📣'],['admin','세금·지원사업·관공서 서류','🧾'],['cs','고객 문의·예약·문자 응대','💬'],['files','파일·자료 정리하고 찾기','🗂'],['event','행사·교육 준비','🎤'],['mail','메일 쓰기·답장','✉️']]},
  {k:'hrs',t:'그 일들에 일주일에 몇 시간쯤 쓰세요?',h:'대충이어도 괜찮아요',o:[['2','3시간 안쪽','🙂'],['6','3~10시간','😐'],['15','10~20시간','😵'],['25','20시간 넘게','🫠']]},
  {k:'tool',t:'평소에 자주 쓰는 건?',h:'여러 개 골라도 돼요',multi:7,o:[['cal','구글 캘린더','📆'],['gmail','지메일','📮'],['kakao','카카오톡','💛'],['office','엑셀·한글·워드','📊'],['sns','인스타·블로그','📷'],['notion','노션','📓'],['none','딱히 없어요','🤷']]},
- {k:'pc',t:'일할 때 쓰는 컴퓨터는?',h:'',o:[['mac-d','맥 · 늘 켜 두는 데스크톱','🖥'],['mac-n','맥 · 노트북','💻'],['win-d','윈도우 · 늘 켜 두는 데스크톱','🖥'],['win-n','윈도우 · 노트북','💻']]},
+ {k:'pc',t:'일할 때 쓰는 컴퓨터는?',h:'쓰는 걸 모두 골라 주세요 (예: 아이맥 + 맥북)',multi:4,o:[['mac-d','맥 · 데스크톱(아이맥 등)','🖥'],['mac-n','맥 · 노트북(맥북)','💻'],['win-d','윈도우 · 데스크톱','🖥'],['win-n','윈도우 · 노트북','💻']]},
  {k:'ai',t:'AI는 어디까지 써 보셨어요?',h:'',o:[['none','거의 안 써 봤어요','🐣'],['chat','챗봇에 물어보는 정도','💬'],['pro','파일도 만들게 하고 꽤 써요','🧠']]}];
 let A={},n=0;const tm=document.getElementById('tm'),tb=document.getElementById('tb');
 function q(){const x=Q[n];tb.style.width=(n/Q.length*100)+'%';const cur=A[x.k]||(x.multi?[]:'');
@@ -137,7 +137,11 @@ function res(r){tb.style.width='100%';const a=r||A;const [t,top]=r?[r.t,r.top]:t
  let prod;if(!a.ai)prod=['퍼스널 OS 시작하기','275,000원부터','매니저 설치 · 셀프 플러스 · 셀프형 중에서 나에게 맞는 방법을 고를 수 있어요.','setup/'];else if(a.ai==='none')prod=['매니저 설치','원격형 880,000원 · 방문형 990,000원','인터뷰부터 설치·휴대폰 연결·30일 A/S까지 매니저가 다 해 드려요. 컴퓨터가 낯설어도 괜찮아요.','setup/#mgr'];
  else if(a.ai==='chat')prod=['셀프 플러스','450,000원','AI 인터뷰는 직접, 설치는 브랜디움 매니저가 원격으로 끝까지 해 드려요.','setup/#self'];
  else prod=['셀프형','275,000원','인터뷰부터 설치까지 직접. 화면마다 따라 하는 셀프 설치 가이드를 드려요.','setup/#self'];
- const cond=[];const pc=a.pc||'';if(/-n$/.test(pc))cond.push('💻 노트북이면 <b>켜 둔 동안만</b> 일해요. 늘 켜 두는 데스크톱이면 출근 브리핑·밤 백업까지 가장 좋아요.');if(/^win/.test(pc))cond.push('🪟 윈도우도 설치돼요. 맥과 기능 차이가 있는 일부 확장은 상담 때 확인해 드려요.');
+ const cond=[];const pc=[].concat(a.pc||[]);const hasD=pc.some(x=>/-d$/.test(x)),hasN=pc.some(x=>/-n$/.test(x));
+ if(pc.length>1&&hasD)cond.push('🖥💻 컴퓨터가 여러 대면 <b>늘 켜 두는 데스크톱을 본사</b>로 두고, 노트북·휴대폰에서는 본사에 접속해 같이 지시하면 가장 좋아요(본사 컴퓨터가 켜져 있을 때).');
+ else if(pc.length>1)cond.push('💻💻 노트북이 여러 대면 그중 <b>가장 오래 켜 두는 한 대를 본사</b>로 두고, 나머지에서는 접속해서 같이 써요(본사가 켜져 있을 때).');
+ else if(hasN)cond.push('💻 노트북이면 <b>켜 둔 동안만</b> 일해요. 늘 켜 두는 데스크톱이면 출근 브리핑·밤 백업까지 가장 좋아요.');
+ if(pc.some(x=>/^win/.test(x)))cond.push('🪟 윈도우도 설치돼요. 맥과 기능 차이가 있는 일부 확장은 상담 때 확인해 드려요.');
  const tl=a.tool||[];if(tl.includes('cal')||tl.includes('gmail'))cond.push('📆 구글 캘린더·지메일은 <b>연결하면</b> 일정 브리핑·메일 초안까지 해요(메일은 임시보관함까지, 보내기는 직접).');
  const share=location.origin+location.pathname+'?t='+t+'&j='+job+'&top='+top.join(',');
  tm.innerHTML='<div class="rcard"><div class="em">'+T[0]+'</div><div class="k">'+(J?esc(J)+' · ':'')+'나의 OS 유형은</div><h2>'+T[1]+'</h2><p>'+T[2]+'</p>'+(hrs?'<div class="rhrs">이 일들에 매주 약 '+hrs+'시간 쓰고 계세요</div>':'')+'</div>'
