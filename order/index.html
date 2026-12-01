@@ -169,8 +169,8 @@ function form(u, m) {
     const k = M.querySelector(".prod.on").dataset.k, pn = P.find((x) => x.k === k).name;
     const { data, error } = await sb.rpc("check_code", { c, p: pn });
     if (error || !data || !data.length) { REF = null; if (window._refAuto) { $("#rc").value = ""; msg.textContent = ""; } else { msg.style.color = "#c0392b"; msg.textContent = "코드를 확인해 주세요. (이 상품에 쓸 수 없는 코드일 수도 있어요)"; } }
-    window._refAuto = false;
     else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = "#1a7f5a"; msg.textContent = `✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + data[0].partner + ")" : ""} — ${won(data[0].price)}${off > 0 ? " · " + won(off) + " 할인" : ""}`; }
+    window._refAuto = false;
     sel(M.querySelector(".prod.on").dataset.k);
   };
   { let rq = new URLSearchParams(location.search).get("ref"); try { rq = rq || sessionStorage.getItem("bref"); } catch (_) {} if (rq && $("#rc")) { $("#rc").value = rq.toUpperCase(); window._refAuto = true; $("#rcb").click(); } }   // 추천인 링크(?ref=코드)로 들어오면 자동 적용
