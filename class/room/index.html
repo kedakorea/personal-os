@@ -80,8 +80,8 @@ main{max-width:860px}
 const sb = supabase.createClient(OS_URL, OS_ANON), M = document.getElementById("m");
 const COHORT = new URLSearchParams(location.search).get("c") || "cert2-1";
 // 2026-11-26 수강생 교재(과정 전체 한 권) — 수강생 전용 저장소 uploads/class/<기수>/
-// 2026-12-01: 1~23강 통합본(333쪽)으로 교체 + 1~15강을 이미 받은 분을 위한 16~23강만(105쪽)
-const BOOK = {"cert2-1": { path: "class/cert2-1/textbook_01-23.pdf", label: "1~23강 통합본 · 333쪽", extra: { path: "class/cert2-1/textbook_16-23.pdf", label: "16~23강만 (105쪽)" } }};
+// 2026-12-01 대표님: 교재는 1~23강 통합본(333쪽) 하나만 (헷갈리지 않게). 보조 버튼(extra)은 BOOK 에 extra 를 넣으면 다시 나온다
+const BOOK = {"cert2-1": { path: "class/cert2-1/textbook_01-23.pdf", label: "1~23강 통합본 · 333쪽" }};
 const COHORT_NAME = {"cert2-1": "AI 퍼스널 브랜딩 전문가 2급 · 1기"}[COHORT] || COHORT;
 let U = null, L = [], P = {}, cur = null, player = null, seen = new Set(), dirty = false, timer = null;
 const pctOf = (p) => p ? Math.min(100, p.percent || 0) : 0;
