@@ -783,9 +783,17 @@ function draw(){setPk(pj,Jm,sj,'직업 고르기');setPk(pw,Wm,sw,'업무 고르
  const cs=its.filter(x=>x.kind==='case'),ex=its.filter(x=>x.kind!=='case');
  let h=grp('real','⭐','이렇게 썼어요','브랜디움이 실제로 한 일',cs);
  D.works.forEach(w=>{h+=grp('',w[2],w[1],'',ex.filter(x=>sw?w[0]===sw:x.works[0]===w[0]))});
- dg.innerHTML=h||'<div class="dempty">이 조합에 맞는 활용법은 아직 없어요. 다른 걸 골라 보시거나, <a href="test/">1분 유형 테스트</a>로 찾아보세요.</div>';
- const sel=[sj&&Jm[sj][1],sw&&Wm[sw][1]].filter(Boolean);
- fc.innerHTML=(sel.length?'<b>'+esc(sel.join(' · '))+'</b>에 맞는 활용법 ':'전체 활용법 ')+'<b>'+its.length+'개</b>'+(sel.length||t?'':' — 위 문장을 채우면 내 일에 맞는 것만 남아요');
+ const sel=[sj&&Jm[sj][1],sw&&Wm[sw][1]].filter(Boolean);let near=0;
+ if(!h){/* 딱 맞는 게 없으면 '0개' 대신 가까운 활용법 — 같은 업무(직업 무관) → 같은 직업(업무 무관) → 기본 기능 (2026-12-02 대표님) */
+  const okT=x=>!t||(x.title+x.before+x.did+(x.human||'')+(x.cond||'')).toLowerCase().includes(t);
+  let alt=[],why='';
+  if(sw){alt=D.items.filter(x=>x.works.includes(sw)&&okT(x));why=Wm[sw][2]+' '+Wm[sw][1]+' — 이렇게 덜고 있어요'}
+  if(!alt.length&&sj){alt=D.items.filter(x=>(x.jobs.includes('all')||x.jobs.includes(sj))&&okT(x));why=Jm[sj][2]+' '+Jm[sj][1]+'에게 잘 맞는 활용법'}
+  if(!alt.length){alt=D.items.filter(x=>x.st==='✅').slice(0,6);why='누구나 바로 쓰는 기본 활용법'}
+  near=alt.length;
+  h='<div class="dempty" style="border-style:solid">'+(t?'‘'+esc(fq.value.trim())+'’로 찾은 예시는 아직 없어요. 비슷한 일부터 보여 드릴게요.':'딱 이 조합의 예시는 지금 채우는 중이에요. 그동안 가장 가까운 활용법을 보여 드릴게요.')+' 내 일에 맞춘 활용법은 <a href="test/">1분 유형 테스트</a>로 받아 보세요.</div>'+grp('',why.split(' ')[0],why.slice(why.indexOf(' ')+1),'',alt)}
+ dg.innerHTML=h;
+ fc.innerHTML=(sel.length?'<b>'+esc(sel.join(' · '))+'</b>에 맞는 활용법 ':'전체 활용법 ')+(near?'<b>비슷한 활용법 '+near+'개</b>':'<b>'+its.length+'개</b>')+(sel.length||t?'':' — 위 문장을 채우면 내 일에 맞는 것만 남아요');
  rs.hidden=!(sj||sw||t);
  const u=new URLSearchParams();if(sj)u.set('j',sj);if(sw)u.set('w',sw);history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:'')+location.hash);}
 pj.onclick=()=>pop(pj,'어떤 일을 하세요?',JG,sj,'🌐 모든 직업',k=>{sj=k;draw()});
