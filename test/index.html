@@ -746,6 +746,8 @@ const Q=[
  {k:'pc',t:'일할 때 쓰는 컴퓨터는?',h:'쓰는 걸 모두 골라 주세요 (예: 아이맥 + 맥북)',multi:4,o:[['mac-d','맥 · 데스크톱(아이맥 등)','🖥'],['mac-n','맥 · 노트북(맥북)','💻'],['win-d','윈도우 · 데스크톱','🖥'],['win-n','윈도우 · 노트북','💻']]},
  {k:'ai',t:'AI는 어디까지 써 보셨어요?',h:'',o:[['none','거의 안 써 봤어요','🐣'],['chat','챗봇에 물어보는 정도','💬'],['pro','파일도 만들게 하고 꽤 써요','🧠']]}];
 let A={},n=0;const tm=document.getElementById('tm'),tb=document.getElementById('tb');
+let lastN=0;/* 12/2 대표님: 고를 때마다 맨 위로 올라가지 않게 — 스크롤은 그대로, 질문 칸 윗부분이 화면 위로 지나가 있을 때만 그 칸 머리로 살짝 맞춤 */
+function keepView(){const r=tm.getBoundingClientRect();if(r.top<0)scrollTo({top:scrollY+r.top-90,behavior:'smooth'})}
 function opts(x,cur){const bt=o=>'<button data-k="'+o[0]+'" class="'+((x.multi?cur.includes(o[0]):cur===o[0])?'on':'')+'"><i>'+o[2]+'</i>'+o[1]+'</button>';
  if(x.k==='job'&&D.jobGroups)return D.jobGroups.map(g=>'<div class="og">'+g[0]+'</div>'+g[1].map(k=>x.o.find(o=>o[0]===k)).filter(Boolean).map(bt).join('')).join('');return x.o.map(bt).join('')}
 function q(){const x=Q[n];tb.style.width=(n/Q.length*100)+'%';const cur=A[x.k]||(x.multi?[]:'');
@@ -753,7 +755,7 @@ function q(){const x=Q[n];tb.style.width=(n/Q.length*100)+'%';const cur=A[x.k]||
  tm.querySelector('.opts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
   if(x.multi){let a=A[x.k]||[];if(a.includes(k))a=a.filter(v=>v!==k);else{if(k==='none')a=[];a=a.filter(v=>v!=='none');if(a.length<x.multi)a.push(k)}A[x.k]=a;q()}
   else{A[x.k]=k;setTimeout(()=>{n<Q.length-1?(n++,q()):res()},160);b.classList.add('on')}};
- document.getElementById('pv').onclick=()=>{if(n){n--;q()}};const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{n<Q.length-1?(n++,q()):res()};scrollTo({top:0,behavior:'smooth'})}
+ document.getElementById('pv').onclick=()=>{if(n){n--;q()}};const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{n<Q.length-1?(n++,q()):res()};if(n!==lastN){lastN=n;keepView()}}
 function typeOf(a){const s={docs:0,sched:0,content:0,admin:0,cs:0,files:0,event:0};(a.sink||[]).forEach(k=>{if(k==='mail'){s.docs+=1.5;s.cs+=1.5}else s[k]+=3});(JOBW[a.job]||[]).forEach((k,i)=>s[k]+=i?1:1.5);
  const tl=a.tool||[];if(tl.includes('cal'))s.sched+=.5;if(tl.includes('sns'))s.content+=.5;if(tl.includes('office'))s.docs+=.5;if(tl.includes('kakao'))s.cs+=.5;
  const r=Object.entries(s).sort((x,y)=>y[1]-x[1]);if((a.sink||[]).length>=3&&r[0][1]-r[2][1]<=1.5)return['all',r.slice(0,3).map(x=>x[0])];return[r[0][0],r.slice(0,3).map(x=>x[0])]}
@@ -777,7 +779,7 @@ function res(r){tb.style.width='100%';const a=r||A;const [t,top]=r?[r.t,r.top]:t
  +'<div class="racts"><a class="p" href="dict/?j='+job+'">'+(J?esc(J)+' ':'')+'활용법 더 보기</a><button id="sh">결과 공유하기</button><a href="https://forms.gle/RVWVXJx6NLJqftPLA" target="_blank" rel="noopener">무료 상담 신청(선택)</a><button id="re">다시 하기</button></div>';
  document.getElementById('re').onclick=()=>{A={};n=0;history.replaceState(null,'',location.pathname);q()};
  document.getElementById('sh').onclick=async()=>{const txt='나의 OS 유형은 '+T[0]+' '+T[1]+'! 너는 무슨 유형?';try{if(navigator.share){await navigator.share({title:'나의 OS 유형 테스트',text:txt,url:share});return}}catch(_){}try{await navigator.clipboard.writeText(txt+' '+share);document.getElementById('sh').textContent='✓ 링크 복사됨'}catch(_){prompt('이 링크를 복사하세요',share)}};
- history.replaceState(null,'',share.replace(location.origin,''));scrollTo({top:0,behavior:'smooth'})}
+ history.replaceState(null,'',share.replace(location.origin,''));keepView()}
 const p=new URLSearchParams(location.search);if(p.get('t')&&TYPES[p.get('t')]){res({t:p.get('t'),top:(p.get('top')||p.get('t')).split(',').filter(k=>JOBW.ceo.concat(['sched','content','cs','files','event']).includes(k)),job:p.get('j')||''})}else if(p.get('j')&&D.jobs.some(x=>x[0]===p.get('j'))){A.job=p.get('j');n=1;q()}else q();})();
 </script>
 <script id="ddnavjs">/* 메뉴 묶음 — 터치 화면은 첫 탭에 펼치기, 바깥 누르면 닫기 */
