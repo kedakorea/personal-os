@@ -222,7 +222,7 @@ const payBadge = (o) => isCard(o)
 
 // 🎟️ 추천인·할인 코드 (2026-11-30 대표님) — 직접 추가·끄기·고치기. 손님은 주문서 '할인 코드 · 추천인 코드' 칸이나 ?ref=코드 링크로 씀
 const RPROD = ["방문형", "원격형", "셀프 플러스", "셀프형", "원격 도움(셀프 차액)", "체험단(방문형)"];
-const RBASE = { "방문형": 990000, "원격형": 880000, "셀프 플러스": 450000, "셀프형": 275000, "원격 도움(셀프 차액)": 175000, "체험단(방문형)": 550000 };
+const RBASE = { "방문형": 990000, "원격형": 880000, "셀프 플러스": 450000, "셀프형": 275000, "원격 도움(셀프 차액)": 200000, "체험단(방문형)": 550000 };
 const RMODE = { amount: "원 할인", percent: "% 할인", price: "이 금액에 판매" };
 const rcalc = (r, p) => { const b = RBASE[p]; if (!b) return null; return r.mode === "amount" ? Math.max(0, b - r.price) : r.mode === "percent" ? b - Math.floor(b * Math.min(100, Math.max(0, r.price)) / 100) : Math.min(b, r.price); };
 const rgen = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return "BRD-" + s.slice(0, 4) + "-" + s.slice(4); };
