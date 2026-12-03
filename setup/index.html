@@ -609,6 +609,19 @@ body[data-pg=home] section[data-pg~=home][hidden],body[data-pg=os] section[data-
 .ladder .st.hl{background:#fbe9c6}.ladder .st.hl2{background:#f9d9cb}
 .ladder .ar{flex:0 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;text-align:center;padding:0 2px}
 .ladder .ar em{font-style:normal;font-weight:900;color:#d6452f;font-size:16px;margin-top:2px}.ladder .ar:after{content:"→";font-size:18px;line-height:1;margin-top:2px}
+/* 셀프 끌어당김 (2026-12-03 대표님) — 무료 설계도 · 설치 영상 · 막혀도 손해 없음 · 실제 후기 */
+.trial{display:flex;gap:16px;align-items:center;margin-top:20px;background:var(--ink);color:#fffaf0;border-radius:22px;padding:20px 22px;text-decoration:none;flex-wrap:wrap}
+.trial i{font-style:normal;font-size:34px}.trial div{flex:1 1 260px}.trial em{font-style:normal;font-size:12px;letter-spacing:.12em;font-weight:800;color:#feefb8}.trial div>b{display:block;font-size:20px;margin:4px 0}.trial p{font-size:14px;opacity:.85;line-height:1.6}
+.trial span{flex:none;background:#feefb8;color:var(--ink);font-weight:900;border-radius:99px;padding:12px 18px;font-size:15px}
+.selfv{margin-top:18px;display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:22px;padding:16px}
+.selfv video{width:100%;border-radius:14px;background:#000;display:block;aspect-ratio:16/9}
+.selfv b{display:block;font-size:20px;margin:4px 0 6px}.selfv p{font-size:14.5px;line-height:1.7;opacity:.85}.selfv .vsw{display:flex;gap:6px;margin-top:10px}.selfv .vsw button{border:2px solid var(--ink);background:#fff;border-radius:99px;padding:6px 12px;font:800 13px Pretendard;cursor:pointer}.selfv .vsw button.on{background:var(--ink);color:#feefb8}
+.safe{margin-top:16px;background:#eaf6ee;border-radius:20px;padding:18px 20px}.safe b.t{display:block;font-size:18px;margin-bottom:8px}
+.safe ol{padding-left:20px;font-size:14.5px;line-height:1.8}.safe ol li b{color:#1f7a4f}
+.voice{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.voice div{background:#fff;border:1.5px solid rgba(67,47,46,.25);border-radius:18px;padding:14px 16px}.voice q{display:block;font-weight:800;font-size:15.5px;line-height:1.5;quotes:"“" "”"}.voice small{display:block;margin-top:6px;font-size:12.5px;opacity:.6}
+.voice + .vmore{display:block;margin-top:8px;font-size:13.5px;font-weight:700}
+@media(max-width:760px){.selfv{grid-template-columns:1fr}.voice{grid-template-columns:1fr}}
 .sv .pr .off{background:#d6452f;color:#fff;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px}
 .sv .guide{display:inline-block;margin-top:8px;padding:6px 10px;background:#e3f0e6;border-radius:8px;font-size:13px;font-weight:700}
 @media(max-width:760px){.ladder{flex-direction:column}.ladder .st{flex:none;padding:10px 14px}.ladder .ar{flex-direction:row;gap:6px}.ladder .ar:after{content:"↓"}}
@@ -862,6 +875,7 @@ nav .links .dd.open .ddm{display:block}
 
  <div class="grp self" id="self">
   <div class="gh"><span class="gno">B</span><div><em>SELF SETUP · 셀프 설치</em><b>설치 가격이 부담된다면? 셀프 설치도 가능해요!</b><p>매니저 인터뷰 대신 브랜디움 사이트의 AI 인터뷰로 내 업무를 정리하고 제안서를 확정하면, <mark class="bb">직접 하는 만큼 설치비가 내려가요.</mark></p></div></div>
+  <a class="trial" href="start/?trial=1"><i>📐</i><div><em>FREE · 결제 전에 먼저</em><b>내 퍼스널 OS 설계도, 무료로 받아 보세요</b><p>10분 정도 업무 질문에 답하면 AI 인터뷰어가 <b>내 일에 맞춘 부서·매니저·아침 브리핑·자동 업무</b>를 설계해 보여 드려요. 마음에 들면 그 설계 그대로 설치하면 돼요.</p></div><span>무료 설계 시작 →</span></a>
   <div class="ladder">
    <div class="st"><small>🙋 매니저 원격 설치</small><b>880,000원</b></div>
    <div class="ar"><span>인터뷰만 내가 하면</span><em>−430,000원</em></div>
@@ -871,8 +885,11 @@ nav .links .dd.open .ddm{display:block}
   </div>
   <div class="svc">
    <a class="sv" href="order/?p=selfplus"><div class="im" style="background-image:url(img/thumb_selfplus.jpg?v=1130b)"><span>NEW · SELF+</span></div><div class="tx"><em>🖥️ SELF+ · 셀프 플러스</em><b>퍼스널 OS 셀프 플러스</b><p>AI 인터뷰로 제안서 확정까지는 직접 하고, <mark class="bb">설치는 브랜디움 매니저가 원격으로 접속해</mark> 끝까지 해 드려요. 터미널·보안 설정은 신경 쓰지 않으셔도 돼요.<br><span class="warn">🖥️ 원격 설치 일정은 제안서 확정 뒤 카카오톡으로 잡아요.</span></p><div class="pr"><s>880,000원</s><span class="off">430,000원 할인</span><strong>450,000원</strong><small>VAT 포함</small></div><span class="go">셀프 플러스로 시작하기 →</span></div></a>
-   <a class="sv" href="order/?p=self"><div class="im" style="background-image:url(img/thumb_self.jpg?v=1130b)"><span>NEW · SELF</span></div><div class="tx"><em>🧰 SELF · 셀프형</em><b>퍼스널 OS 셀프형</b><p>처음부터 끝까지 100% 혼자. 튜토리얼 → AI 인터뷰 → 제안서 확정 → 설치 키트 받아 내 컴퓨터에 직접 설치해요. 문의는 카카오톡 채널(영업일 기준 순서대로 답변).<br><span class="guide">📘 셀프 설치를 위한 가이드가 화면마다 캡처로 상세하게 제공돼요.</span><br><span class="warn">⚠️ 터미널에 직접 설치해요. 컴퓨터가 낯설면 셀프 플러스를 권해요.</span></p><div class="pr"><s>450,000원</s><span class="off">175,000원 더 할인</span><strong>275,000원</strong><small>VAT 포함</small></div><span class="go">셀프형으로 시작하기 →</span></div></a>
+   <a class="sv" href="order/?p=self"><div class="im" style="background-image:url(img/thumb_self.jpg?v=1130b)"><span>NEW · SELF</span></div><div class="tx"><em>🧰 SELF · 셀프형</em><b>퍼스널 OS 셀프형</b><p>처음부터 끝까지 100% 혼자. 튜토리얼 → AI 인터뷰 → 제안서 확정 → 설치 키트 받아 내 컴퓨터에 직접 설치해요. 막히면 가이드의 🙋 물어보기로 설치 도우미가 바로 답해요.<br><span class="guide">📘 셀프 설치를 위한 가이드가 화면마다 캡처로 상세하게 제공돼요.</span><br><span class="warn">⚠️ 터미널에 직접 설치해요. 컴퓨터가 낯설면 셀프 플러스를 권해요.</span></p><div class="pr"><s>450,000원</s><span class="off">175,000원 더 할인</span><strong>275,000원</strong><small>VAT 포함</small></div><span class="go">셀프형으로 시작하기 →</span></div></a>
   </div>
+  <div class="selfv"><video id="selfvid" src="guide/video/self_mac.mp4" controls playsinline preload="metadata"></video><div><em style="font-size:12px;letter-spacing:.12em;font-weight:800;opacity:.6">SELF INSTALL · 실제 화면</em><b>혼자 설치, 이만큼이면 끝나요</b><p>결제부터 설치·휴대폰 연결까지 <b>맥 4분 45초 · 윈도우 6분 32초</b>로 줄인 실제 화면이에요. 설치 가이드도 이 영상 그대로 한 장씩 넘기며 따라 하면 돼요.</p><div class="vsw"><button type="button" class="on" data-sv="mac">🍎 맥</button><button type="button" data-sv="win">⊞ 윈도우</button></div><p style="margin-top:8px;font-size:13px"><a href="guide/">📘 셀프 설치 가이드 미리 보기 →</a></p></div></div>
+  <div class="safe"><b class="t">🧰 셀프형으로 시작해도 손해 볼 일이 없어요</b><ol><li>막히면 가이드의 <b>🙋 물어보기</b>로 화면을 보내세요. 설치 도우미가 바로 답해요.</li><li>그래도 안 되면 <b>셀프 플러스와의 차액 175,000원만</b> 내세요. 매니저가 원격으로 설치를 끝까지 마무리해요. 처음부터 셀프 플러스로 산 것과 금액이 같아요.</li><li>인터뷰와 제안서는 하신 그대로 이어져요. 처음부터 다시 하지 않아요.</li></ol></div>
+  <div class="voice"><div><q>그래서 오늘은 7시30분에 퇴근 시켰어요</q><small>교육 사단법인 이사장님 · 설치 6일째, 매니저가 하루 한 일을 보고</small></div><div><q>마케팅 홍보 자동화 하는건 일도 아니겠어요</q><small>촬영 업체 대표님 · 카드뉴스가 영상이 된 걸 보고</small></div><div><q>제꺼보단 훨나음ㅋㅋ</q><small>행사 영상 수정을 맡겨 본 대표님</small></div></div><a class="vmore" href="use/#realcases">퍼스널 OS로 실제로 한 일 더 보기 →</a>
   <div class="scmp">
    <b class="sct">한눈에 비교해 보세요</b>
    <div class="scr s4 ch"><span></span><span>🙋 매니저 설치</span><span>🖥️ 셀프 플러스</span><span>🧰 셀프형</span></div>
@@ -880,9 +897,9 @@ nav .links .dd.open .ddm{display:block}
    <div class="scr s4"><span>제안서 확정</span><span>매니저와 함께</span><span>고객님 직접</span><span>고객님 직접</span></div>
    <div class="scr s4"><span>설치하는 사람</span><span>브랜디움 매니저</span><span><b>브랜디움 매니저 (원격)</b></span><span><b>고객님 직접</b></span></div>
    <div class="scr s4"><span>설치 방법</span><span>마주 앉아 · 원격 접속</span><span>매니저가 원격 접속</span><span>캡처 가이드 보며 터미널에</span></div>
-   <div class="scr s4"><span>설치 후</span><span>30일 무상 A/S</span><span>카톡 채널 문의</span><span>카톡 채널 문의 (영업일 순서)</span></div>
+   <div class="scr s4"><span>막힐 때</span><span>30일 무상 A/S</span><span>카톡 채널 문의</span><span>🙋 설치 도우미 바로 답 · 차액만 내면 원격 설치</span></div>
    <div class="scr s4"><span>가격</span><span>880,000원부터</span><span><b>450,000원</b></span><span><b>275,000원</b></span></div>
-   <p class="scn">🧰 셀프형으로 하다 설치가 막히면 <b>원격 도움(200,000원)</b>으로 설치만 도와 드려요(인터뷰·제안서 확정은 직접 마무리). <a href="order/?p=selfhelp">원격 도움 신청</a> · <a href="refund/">환불 규정</a></p>
+   <p class="scn">🧰 셀프형으로 하다 설치가 막히면 <b>셀프 플러스와의 차액(175,000원)</b>만 내고 매니저 원격 설치로 바꿀 수 있어요(인터뷰·제안서는 하신 그대로). <a href="order/?p=selfhelp">원격 도움 신청</a> · <a href="refund/">환불 규정</a></p>
   </div>
  </div>
  </div>
@@ -1125,5 +1142,6 @@ lb.addEventListener('click',()=>{lb.hidden=true});addEventListener('keydown',e=>
 (()=>{const touch=!matchMedia('(hover:hover)').matches;document.querySelectorAll('nav .dd > .ddt').forEach(t=>t.addEventListener('click',e=>{const d=t.parentElement;if(touch&&!d.classList.contains('open')){e.preventDefault();document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');}}));document.addEventListener('click',e=>{if(!e.target.closest('nav .dd'))document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));});})();
 </script>
 <script>try{const _r=new URLSearchParams(location.search).get("ref");if(_r)sessionStorage.setItem("bref",_r.toUpperCase())}catch(_){}   // 추천인 링크 ?ref=코드 기억 → 주문서에서 자동 적용 (2026-11-30)</script>
+<script>document.querySelectorAll("[data-sv]").forEach((b) => b.onclick = () => { document.querySelectorAll("[data-sv]").forEach((x) => x.classList.toggle("on", x === b)); const v = document.getElementById("selfvid"); v.src = "guide/video/self_" + b.dataset.sv + ".mp4"; v.load(); });</script>
 </body>
 </html>

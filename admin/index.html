@@ -87,7 +87,7 @@ function yymmdd() { const d = new Date(); return String(d.getFullYear()).slice(2
 function tabs(on) {   // 2026-11-16 대표님: 고객 통합을 맨 앞에, 나머지는 '업무'·'설정' 묶음으로
   const b = (k, f, t) => `<button class="${on === k ? "on" : ""}" onclick="${f}()">${t}</button>`;
   if (ROLE && !OWNER()) return `<div class="tabs"><span class="tg">${E(ROLE)}</span>${b("d", "desk", "🛟 지원 데스크")}</div>`;
-  return `<div class="tabs"><span class="tg">지원</span>${b("d", "desk", "🛟 지원 데스크")}<span class="tg">고객</span>${b("p", "people", "👤 고객 통합")}<span class="tg">업무</span>${b("o", "orders", "🛒 주문")}${b("r", "refs", "🎟️ 추천인 코드")}${b("b", "booking", "📅 예약")}${b("cl", "classAdmin", "🎓 강의실")}<span class="tg">설정·원본</span>${b("k", "keys", "🔑 고객 키")}${b("c", "list", "🎙 업무 파악")}${b("m", "members", "🙋 회원 원본")}</div>`;
+  return `<div class="tabs"><span class="tg">지원</span>${b("d", "desk", "🛟 지원 데스크")}${b("sc", "selfChecks", "🛠 설치 점검")}<span class="tg">고객</span>${b("p", "people", "👤 고객 통합")}<span class="tg">업무</span>${b("o", "orders", "🛒 주문")}${b("r", "refs", "🎟️ 추천인 코드")}${b("b", "booking", "📅 예약")}${b("cl", "classAdmin", "🎓 강의실")}<span class="tg">설정·원본</span>${b("k", "keys", "🔑 고객 키")}${b("c", "list", "🎙 업무 파악")}${b("m", "members", "🙋 회원 원본")}</div>`;
 }
 // 설치 진행 체크리스트 (2026-10-24) — 1호 회고로 고친 순서. 시간표는 '시작'을 누르면 타이머, 목표 시간을 넘기면 빨간색(15분 넘으면 예비 방법)
 const IC = [
@@ -222,7 +222,7 @@ const payBadge = (o) => isCard(o)
 
 // 🎟️ 추천인·할인 코드 (2026-11-30 대표님) — 직접 추가·끄기·고치기. 손님은 주문서 '할인 코드 · 추천인 코드' 칸이나 ?ref=코드 링크로 씀
 const RPROD = ["방문형", "원격형", "셀프 플러스", "셀프형", "원격 도움(셀프 차액)", "체험단(방문형)"];
-const RBASE = { "방문형": 990000, "원격형": 880000, "셀프 플러스": 450000, "셀프형": 275000, "원격 도움(셀프 차액)": 200000, "체험단(방문형)": 550000 };
+const RBASE = { "방문형": 990000, "원격형": 880000, "셀프 플러스": 450000, "셀프형": 275000, "원격 도움(셀프 차액)": 175000, "체험단(방문형)": 550000 };
 const RMODE = { amount: "원 할인", percent: "% 할인", price: "이 금액에 판매" };
 const rcalc = (r, p) => { const b = RBASE[p]; if (!b) return null; return r.mode === "amount" ? Math.max(0, b - r.price) : r.mode === "percent" ? b - Math.floor(b * Math.min(100, Math.max(0, r.price)) / 100) : Math.min(b, r.price); };
 const rgen = () => { const a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 8; i++) s += a[Math.floor(Math.random() * a.length)]; return "BRD-" + s.slice(0, 4) + "-" + s.slice(4); };
@@ -608,6 +608,18 @@ async function whoami() {
   return ROLE;
 }
 const nmOf = (em) => { const s = (window.STAFF || []).find((x) => x.email === em); return s ? s.name : (em || ""); };
+
+// 🛠 설치 점검 (2026-12-03 대표님) — 셀프형 고객 키트가 설치 끝에 보낸 자가 점검 결과. ❌ 는 아이맥이 아이폰으로 알려 준다
+async function selfChecks() {
+  clearInterval(DESK_T); $("out").hidden = false; history.replaceState(null, "", location.pathname + "?tab=checks");
+  $("main").innerHTML = `${tabs("sc")}<div class="top"><h1>🛠 설치 점검</h1><button class="btn g" onclick="selfChecks()">새로고침</button></div>
+   <p style="margin:-6px 0 14px;font-size:14px;opacity:.75">셀프형 고객이 설치를 마치면 키트가 스스로 점검한 결과가 여기로 와요. ✅ 정상 · 🔧 그 자리에서 고침 · ❌ 사람이 봐야 함(아이폰 알림·오늘 할 일로도 와요).</p><div id="tb">불러오는 중…</div>`;
+  const { data, error } = await sb.from("install_reports").select("*").order("id", { ascending: false }).limit(200);
+  if (error) { $("tb").innerHTML = `<p class="err">${E(error.message)}</p>`; return; }
+  const n = (f) => (data || []).filter(f).length;
+  $("tb").innerHTML = `<div class="stats"><div><b>${n((x) => x.ok)}</b>정상</div><div><b>${n((x) => !x.ok)}</b>❌ 있음</div><div><b>${n((x) => x.fixed > 0)}</b>🔧 고침</div></div>
+   ${(data || []).length ? `<table><tr><th>때</th><th>고객</th><th>기기</th><th>결과</th><th>내용</th></tr>${data.map((r) => `<tr><td><small>${new Date(r.created_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</small></td><td><b>${E(r.customer || "")}</b><br><code style="font-size:11px">${E(r.key_code || "")}</code></td><td>${E(r.os || "")}</td><td>${r.ok ? "✅ 정상" : `<b style="color:#c0392b">❌ ${r.bad}</b>`}${r.fixed ? ` · 🔧 ${r.fixed}` : ""}</td><td><details><summary style="cursor:pointer">${E((r.lines || []).filter((x) => !x.startsWith("✅")).slice(0, 2).join(" / ") || "모두 정상")}</summary><div style="font-size:13px;line-height:1.7;margin-top:6px">${(r.lines || []).map(E).join("<br>")}</div></details></td></tr>`).join("")}</table>` : '<p class="emp">아직 들어온 점검 결과가 없어요. 셀프형 고객이 설치를 마치면 여기에 쌓여요.</p>'}`;
+}
 async function desk() { return deskChat(); }
 async function deskList() {
   clearInterval(DESK_T); $("out").hidden = false;
@@ -620,7 +632,7 @@ async function deskList() {
   const n = (s) => data.filter((x) => x.status === s).length;
   $("tb").innerHTML = `<div class="stats"><div><b>${n("접수")}</b>접수</div><div><b>${n("처리 중")}</b>처리 중</div><div><b>${n("해결")}</b>해결</div></div>
    <table><tr><th>고객</th><th>기기</th><th>내용</th><th>상태</th><th>담당</th><th>최근</th></tr>
-   ${data.map((t) => `<tr class="row" data-id="${t.id}"><td><b>${E(t.customer)}</b></td><td>${E(t.os || "")}</td><td>${E(t.title || "")}${t.busy ? " <small>✍️ 엘빈 답 쓰는 중</small>" : ""}</td><td><span class="st">${E(t.status)}</span></td><td>${E(nmOf(t.assignee))}</td><td><small>${new Date(t.updated_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</small></td></tr>`).join("") || `<tr><td colspan="6">아직 올라온 건이 없어요</td></tr>`}</table>`;
+   ${data.map((t) => `<tr class="row" data-id="${t.id}"><td><b>${E(t.customer)}</b></td><td>${E(t.os || "")}</td><td>${E(t.title || "")}${t.busy ? " <small>✍️ 엘빈 답 쓰는 중</small>" : ""}${t.member_id ? ' <small style="background:#eaf6ee;border-radius:99px;padding:1px 7px">셀프 고객 직접</small>' : ""}${t.need_human ? ' <b style="color:#c0392b;font-size:12px">🙋 사람 필요</b>' : ""}</td><td><span class="st">${E(t.status)}</span></td><td>${E(nmOf(t.assignee))}</td><td><small>${new Date(t.updated_at).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</small></td></tr>`).join("") || `<tr><td colspan="6">아직 올라온 건이 없어요</td></tr>`}</table>`;
   document.querySelectorAll("tr.row").forEach((tr) => tr.onclick = () => deskOpen(tr.dataset.id));
 }
 async function upImgs(tid, files) {
@@ -696,6 +708,8 @@ async function deskChat() {
   clearInterval(DESK_T); $("out").hidden = false; CH_LAST = 0; CH_PEND = [];
   history.replaceState(null, "", location.pathname + "?tab=desk");
   if (!ROOM_ID) { const { data } = await sb.from("support_tickets").select("id").eq("customer", ROOM).limit(1); ROOM_ID = data && data[0] && data[0].id; }
+  const { data: CQ } = await sb.from("support_tickets").select("id,customer,need_human,status").not("member_id", "is", null).neq("status", "해결");
+  const CQN = (CQ || []).length, CQH = (CQ || []).filter((x) => x.need_human).length;
   $("main").innerHTML = `${tabs("d")}<style>
    .chbox{max-width:900px;height:calc(100vh - 300px);min-height:380px;overflow-y:auto;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
    .chr{display:flex;flex-direction:column;align-items:flex-start}.chr.me{align-items:flex-end}.chn{font-size:12px;opacity:.65;margin:0 0 3px 4px}
@@ -711,6 +725,7 @@ async function deskChat() {
   <div class="chbox" id="chb"><p style="opacity:.6">불러오는 중…</p></div><div id="chw" style="max-width:900px;font-size:13px;opacity:.75;margin-top:6px;min-height:18px"></div>
   <div class="chpv" id="chpv"></div>
   <div class="chin"><label class="btn g" style="padding:11px 14px" title="사진 올리기">📎<input id="chf" type="file" accept="image/*" multiple hidden></label><textarea id="chm" rows="1" placeholder="고객 이름 · 무슨 화면인지 · 막힌 곳 — 짧게 쳐도 돼요"></textarea><button class="btn" id="chgo">보내기</button></div>`;
+  if (CQN) { const bn = document.createElement("div"); bn.innerHTML = `<div style="background:${CQH ? "#fde8e6" : "#eaf6ee"};border-radius:14px;padding:10px 14px;margin:0 0 12px;font-size:14.5px;max-width:900px;cursor:pointer">🙋 셀프 고객이 가이드에서 직접 물은 건 <b>${CQN}건</b>${CQH ? ` · <b style="color:#c0392b">사람 필요 ${CQH}건</b>` : " (엘빈이 답하는 중)"} — 눌러서 건별 기록 보기</div>`; bn.firstChild.onclick = deskList; const tb = $("main").querySelector(".tabs"); tb.after(bn.firstChild); }
   if (!ROOM_ID) { $("chb").innerHTML = `<p class="err">단톡방을 찾지 못했어요. 대표 관리자에게 알려 주세요.</p>`; return; }
   $("chb").innerHTML = "";
   const pv = () => { $("chpv").innerHTML = CH_PEND.map((f, i) => `<img src="${URL.createObjectURL(f)}" title="눌러서 빼기" onclick="CH_PEND.splice(${i},1);this.remove()">`).join(""); };
@@ -763,7 +778,7 @@ async function boot() {
   if (!ROLE) { $("out").hidden = false; $("main").innerHTML = `<div class="login"><h1>권한이 없어요</h1><p>${E(ME || "")} 계정은 관리자 등록이 안 돼 있어요. 대표 관리자에게 등록을 요청해 주세요.</p></div>`; return; }
   if (!OWNER()) { const q0 = new URLSearchParams(location.search); return q0.get("t") ? deskOpen(q0.get("t")) : q0.get("v") === "list" ? deskList() : desk(); }
   const q = new URLSearchParams(location.search), id = q.get("id");
-  id ? detail(id) : ({ keys: keys, clients: list, orders: orders, refs: refs, booking: booking, install: installs, people: people, desk: () => (q.get("t") ? deskOpen(q.get("t")) : q.get("v") === "list" ? deskList() : desk()) }[q.get("tab")] || people)();
+  id ? detail(id) : ({ keys: keys, clients: list, orders: orders, refs: refs, booking: booking, install: installs, checks: selfChecks, people: people, desk: () => (q.get("t") ? deskOpen(q.get("t")) : q.get("v") === "list" ? deskList() : desk()) }[q.get("tab")] || people)();
 }
 sb.auth.onAuthStateChange((_e, s) => { JWT = s ? s.access_token : null; });
 $("out").onclick = async () => { await sb.auth.signOut(); loginView(); };
