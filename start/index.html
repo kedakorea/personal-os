@@ -578,7 +578,30 @@ async function renderAI() {
   } else if (v === "done") {
     const t = (c.design && c.design.설정 && c.design.설정.직함) || "매니저", have = c.assets || [];
     const KINDS = [["로고", "🏷", "회사 로고", "견적서·제안서·카드뉴스에 들어가요"], ["직인", "🔴", "직인·서명 이미지", "견적서·계약서 날인 (배경은 저희가 지워 드려요)"], ["사업자등록증", "📄", "사업자등록증", "상호·주소·번호를 정확히 쓰게요"], ["명함", "📇", "명함 사진", "연락처·직함·메일 서명"], ["양식", "🗂", "자주 쓰는 양식", "견적서·계약서·안내문 등 — 같은 모양으로 만들게요"], ["기타", "📎", "그 밖의 자료", "소개서, 강의 자료, 입금 안내 문구 등"]];
-    $("main").innerHTML = `<style>${OS_PROP_CSS}</style><div class="okbox">🎉 <b>확정되었습니다!</b><br>${osEsc(c.name)} 님의 퍼스널 OS를 준비합니다.<br>담당: <b>${c.chief ? osEsc(c.chief) + " " : ""}${osEsc(t)}</b></div>
+    /* 1차(인터뷰~확정) 완료가 확실히 보이게 — COMPLETE 카드 + 단계 표시 (2026-12-10 대표님: 손영배 선생님이 끝났는지 몰라 전화) */
+    const ik = c.intake || {}, kitOk = !!ik.kit, selfM = !!ik.self, fin = c.stage === "완료";
+    const ST5 = [["📝", "업무 인터뷰", "done"], ["✅", "설계도 확정", "done"],
+      [selfM ? "📦" : "🔎", selfM ? "설치 키트 만들기" : "관리자 승인 · 설치 키트 제작", kitOk ? "done" : "now"],
+      ["🖥️", selfM ? "내 컴퓨터에 설치" : "매니저와 함께 설치", fin ? "done" : kitOk ? "now" : "todo"]];
+    const lead = kitOk ? "설치 키트까지 준비됐어요. 아래에서 설치를 이어가세요." : selfM ? "이제 아래에서 내 설치 키트를 만들면 돼요." : "지금 더 하실 일은 없어요. 이 창은 닫으셔도 괜찮아요.";
+    const doneHero = `<style>.cpl{margin-top:16px;background:var(--ink);color:var(--cream);border-radius:22px;padding:26px 24px 22px;text-align:center;animation:cplIn .5s ease-out}
+      @keyframes cplIn{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
+      .cpl .tag{display:inline-block;background:var(--butter);color:var(--ink);font-weight:900;letter-spacing:.18em;font-size:15px;padding:6px 14px;border-radius:99px}
+      .cpl h1{color:#fff;font-size:28px;line-height:1.35;margin:14px 0 6px}.cpl p{margin:0;font-size:16px;line-height:1.7;opacity:.92}
+      .cpl .who{margin-top:8px;font-size:15px;opacity:.8}
+      .cst{list-style:none;padding:0;margin:20px auto 0;max-width:460px;text-align:left}
+      .cst li{display:flex;gap:12px;align-items:center;padding:10px 14px;margin:6px 0;border-radius:12px;background:rgba(255,255,255,.08);font-size:16px}
+      .cst li .n{flex:0 0 28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;background:rgba(255,255,255,.18)}
+      .cst li.done .n{background:var(--butter);color:var(--ink)}.cst li.done{opacity:.95}
+      .cst li.now{background:#fff;color:var(--ink);font-weight:800}.cst li.now .n{background:var(--ink);color:var(--cream)}
+      .cst li.todo{opacity:.55}.cst li em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap}
+      .cst li.now em{animation:bb 1.2s infinite}</style>
+      <div class="cpl"><span class="tag">COMPLETE!</span>
+      <h1>🎉 1차 업무 인터뷰 완료!</h1>
+      <p><b>${osEsc(c.name)}</b> 님, 인터뷰부터 설계도 확정까지 모두 잘 마치셨어요.<br>${lead}</p>
+      <p class="who">담당 매니저: <b>${c.chief ? osEsc(c.chief) + " " : ""}${osEsc(t)}</b></p>
+      <ol class="cst">${ST5.map(([ic, tx, stt], i) => `<li class="${stt}"><span class="n">${stt === "done" ? "✓" : i + 1}</span>${ic} ${tx}<em>${stt === "done" ? "완료" : stt === "now" ? "진행 중" : "다음 단계"}</em></li>`).join("")}</ol></div>`;
+    $("main").innerHTML = `<style>${OS_PROP_CSS}</style>${doneHero}
       ${(c.intake || {}).guide ? `<a class="guidebox" href="${osEsc(c.intake.guide)}" target="_blank" rel="noopener"><b>📘 내 사용 가이드 열기</b><small>하루 쓰는 법 · 처음 한 달 · 따라 해 보는 실습 — 막힐 때마다 여기서 다시 보세요</small></a>` : ""}
       ${(c.intake || {}).kit ? `<div class="kitbox"><div class="lab" style="margin:0 0 6px">STEP 5 · 설치</div><h2>📦 내 설치 키트가 준비됐어요</h2>
         <p>인터뷰로 만든 <b>${osEsc(c.name)} 님 전용</b> 키트입니다. 부서·매니저·업무 기준이 다 들어 있어요.</p>
@@ -600,7 +623,7 @@ async function renderAI() {
         <p class="note" style="margin-top:8px">⚠️ 셀프형은 <b>설치 키트를 받은 뒤에는 환불되지 않아요.</b> (<a href="../refund/" target="_blank">환불 규정</a>)</p>
         <button class="bigb" id="kitdl" data-self="1" type="button" style="background:var(--ink);color:var(--cream);margin-top:12px">⬇️ 내 설치 키트 만들고 받기</button>
         <p class="note" style="margin-top:10px">받은 다음엔 이 페이지가 설치 순서를 보여 드려요. 막히면 <a href="../guide/" target="_blank">📘 셀프 설치 가이드</a> · 카카오톡 채널에 남겨 주세요(영업일 기준 순서대로 답변).</p></div>`
-      : `<div class="kitbox wait"><b>⏳ 담당자 승인을 기다리고 있어요</b><br>승인되면 <b>이 페이지에 설치 키트 받기 버튼</b>이 나타나요. (자동으로 확인 중)</div>`}${(c.intake || {}).kit ? `<div class="kitbox" style="box-shadow:5px 5px 0 #ffd84d"><div class="lab" style="margin:0 0 6px">FINISH · 설치를 마쳤다면</div><h2>🎉 퍼스널 OS 화면에 COMPLETE!가 떴나요?</h2><p class="sub" style="margin:4px 0 12px">마지막으로 매일 쓰면서 알아 둘 것(로그인 연장·기록 보관·구독·문의처)을 확인해 주세요.</p><button type="button" class="btn" id="finGo" style="width:100%">마무리 안내 보기 ›</button></div>` : ""}
+      : `<div class="kitbox wait"><div class="lab" style="margin:0 0 6px">NEXT · 다음 단계</div><b style="font-size:17px">🔎 관리자가 설계도를 확인하고 ${osEsc(c.name)} 님 전용 설치 키트를 만들고 있어요</b><br>다 되면 <b>이 페이지에 '설치 키트 받기' 버튼</b>이 생기고, 약속한 <b>원격 설치 날 매니저가 함께 설치</b>해 드려요.<br>나중에 같은 링크로 들어오시면 언제든 이 화면을 다시 볼 수 있어요.</div>`}${(c.intake || {}).kit ? `<div class="kitbox" style="box-shadow:5px 5px 0 #ffd84d"><div class="lab" style="margin:0 0 6px">FINISH · 설치를 마쳤다면</div><h2>🎉 퍼스널 OS 화면에 COMPLETE!가 떴나요?</h2><p class="sub" style="margin:4px 0 12px">마지막으로 매일 쓰면서 알아 둘 것(로그인 연장·기록 보관·구독·문의처)을 확인해 주세요.</p><button type="button" class="btn" id="finGo" style="width:100%">마무리 안내 보기 ›</button></div>` : ""}
       <h3 style="margin-top:30px">확정한 제안서</h3><p class="note" style="margin-top:4px">✏️ 고칠 곳이 있으면 점선 글자를 눌러 바로 고치세요. 저절로 저장됩니다. <span id="esv2"></span></p><div style="margin-top:10px" id="pv2">${osProposal(c.design, c.chief, c.stage === "컨펌" ? { edit: true } : { done: true })}</div>`;
     if (c.stage === "컨펌") { const pv2 = $("pv2"); osEditBind(pv2, async () => { const nd = osCollect(pv2, AI.customer.design); $("esv2").textContent = "저장 중…"; const r = await osCall({ action: "edit", token: S.token, design: nd }); if (r.ok) { AI.customer.design = nd; $("esv2").textContent = "저장됨 ✓"; } else $("esv2").textContent = "저장 못 함 — " + (r.error || ""); }); }
     document.querySelectorAll("[data-kind]").forEach((inp) => inp.onchange = async (e) => {
