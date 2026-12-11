@@ -205,6 +205,22 @@ nav .links .dd.open .ddm{display:block}
 @media(max-width:1100px){nav .links .dd:first-child .ddm{left:0;transform:none}nav .links .dd.r .ddm{left:auto;right:0;transform:none}}
 @media(max-width:700px){nav .links{position:relative}nav .links .dd{position:static}nav .links .dd:after{display:none}nav .links .ddm,nav .links .dd.r .ddm,nav .links .dd:first-child .ddm{left:0;right:0;min-width:0;top:calc(100% + 8px)}}
 #how,#pit,#top{scroll-margin-top:72px}
+/* 12/11 대표님 — 핀셋 아래 브랜디움·캐다 소개(브랜디움 메인 ABOUT 형식, 핀셋 기준 글) */
+.pabout{background:#fffbea;padding:80px 20px 90px;text-align:center;border-bottom:2px solid var(--ink)}
+.pabout .en2{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.12em;font-size:14px;opacity:.6}
+.pabout h3{font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;margin:8px 0 0}
+.pabout .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1080px;margin:40px auto 0;text-align:left}
+.pabout .abox{border:3px solid var(--ink);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
+.pabout .abox.ab{background:var(--ink);color:var(--cream)}
+.pabout .abox.ak{background:var(--sky)}
+.pabout .abox img{height:32px;width:auto;display:block;align-self:flex-start}
+.pabout .abox.ak img{height:44px}
+.pabout .abox h4{font-size:clamp(20px,2.2vw,25px);font-weight:900;margin:22px 0 0;line-height:1.4;letter-spacing:-.01em}
+.pabout .abox p{font-size:16px;line-height:1.8;margin:12px 0 0}
+.pabout .abox .ax{font-size:13px;font-weight:800;letter-spacing:.06em;opacity:.75}
+.pabout .pill{display:inline-block;align-self:flex-start;margin-top:18px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:800;color:inherit}
+@media (max-width:860px){.pabout .two{grid-template-columns:1fr}.pabout{padding:60px 16px 70px}}
+
 /* 12/11 대표님 — HOW TO 세 단계 더 예쁘고 잘 읽히게: 색 머리띠 + 큰 번호 + 그림 + 큰 글씨 + 형식 꼬리표 + 화살표 */
 .howto .hsub{font-size:17px;color:#6b5552;margin:12px 0 0}
 .hsteps{display:flex;align-items:stretch;justify-content:center;gap:10px;max-width:1120px;margin:40px auto 0;text-align:left}
@@ -278,6 +294,21 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
   <section class="pit" id="pit"><p class="big"><span>pin it.</span><span>it&rsquo;s <em>fixed.</em></span></p><p class="ko2">콕 집으면, 고쳐집니다.</p></section>
   <section class="pshow" id="pshow"><div class="pstage" id="pstage"><div class="phint">SCROLL ↓</div><div class="pdots" id="pdots"></div></div></section>
   <section class="endcta"><h3>고칠 곳, 이제 말 대신<br>콕 집어 보내세요.</h3><a class="cta" href="#new">핀셋 만들기 <i>→</i></a></section>
+  <section class="pabout" id="about"><span class="en2">MADE BY</span><h3>핀셋을 만든 곳</h3>
+    <div class="two">
+      <div class="abox ab"><img src="/logo_butter.png" alt="BRANDiUM">
+        <h4>From ? to !<br>수정 요청의 물음표를 느낌표로</h4>
+        <p>"이 부분, 어떻게 고쳐 달라고 하지?" 하는 물음표를 콕 찍은 핀 하나로 "아, 여기구나!" 하는 느낌표로 바꿉니다. 핀셋은 <b>브랜디움(BRAND!UM)</b>이 만든 무료 도구예요.</p>
+        <p>브랜디움은 디자인·콘텐츠 현장에서 직접 써 보고 효과를 본 방식만 골라 서비스로 만듭니다. 퍼스널 OS를 쓰신다면 핀셋 정리본을 매니저에게 바로 넘겨 고치게 할 수 있어요.</p>
+        <a class="pill" href="/os/">퍼스널 OS 알아보기 →</a></div>
+      <div class="abox ak"><img src="/keda_choco.png" alt="keda">
+        <h4>We Dig Your Brand<br>시안이 오가는 현장에서 태어났어요</h4>
+        <p>포스터·PPT·현수막 시안을 주고받을 때마다 "여기 조금 위로, 이건 더 크게"를 말로 설명하느라 길어지던 대화. <b>크리에이티브 브랜드 웍스 캐다</b>가 그 수고를 덜려고 만든 게 핀셋입니다.</p>
+        <p class="ax">BRAND DESIGN · VISUAL CONTENT · AI WORK SYSTEM</p>
+        <p><b>브랜디움과 핀셋은 주식회사 캐다가 운영합니다.</b></p>
+        <a class="pill" href="https://kedakorea.com/" target="_blank" rel="noopener">캐다 홈페이지 보기 ↗</a></div>
+    </div>
+  </section>
   </div>
   <div id="create">
   <div class="mbody">
