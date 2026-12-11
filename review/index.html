@@ -2,96 +2,150 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>리뷰보드 · BRAND!UM</title>
+<title>P!NSET 핀셋 · 고칠 곳만 콕 집어 메모</title>
+<meta property="og:title" content="P!NSET 핀셋 — 고칠 곳만 콕 집어 메모">
+<meta property="og:description" content="자료 위에 네모로 긋고 콕 찍어 메모를 남겨요. 링크 하나로 여럿이 같이 고쳐요.">
+<meta property="og:image" content="https://mybrandium.com/review/og.jpg?v=1">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#432f2e">
+<link rel="icon" type="image/png" href="favicon.png?v=1"><link rel="apple-touch-icon" href="favicon.png?v=1">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-/* 리뷰보드(옛 이름 공유 수정판, 12/11 대표님 이름 정함) (2026-12-11 대표님) — 링크 하나로 여럿이 장마다 핀·영역 + 메모(이름), 파일 올려 새로 만들기, 만든 사람이 '수정 메모 완료' → AI·매니저용 정리본 */
-:root{--ink:#1f2a33;--line:#e3e1dc;--bg:#f5f3ef;--acc:#e8a43a;--ok:#2e9e6b;--mint:#7FEFBD}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all}
-button{font:inherit}
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
-header h1{font-size:16px;margin:0;flex:1;min-width:180px}
-.me{display:flex;gap:6px;align-items:center;font-size:14px}.me input{width:110px;padding:7px 10px;border:1.5px solid var(--ink);border-radius:8px;font:inherit}
-.tg{display:flex;gap:4px}.tg button,.hb{border:1.5px solid var(--ink);background:#fff;border-radius:99px;padding:6px 12px;font-size:13px;cursor:pointer;white-space:nowrap}.tg button.on{background:var(--ink);color:#fff}
-.hb.main{background:var(--ink);color:#fff}.hb.fin{background:var(--mint);border-color:var(--ink);font-weight:800}
-.bar{background:#fff7e6;border-bottom:1px solid #f0dcb0;padding:9px 16px;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}.bar.on{display:flex}
-.bar.done{background:#eafaf2;border-color:#bfe8d2}
+/* P!NSET 핀셋(옛 이름 리뷰보드·공유 수정판) — 12/11 대표님 이름 '핀셋(P!NSET)'으로 정함 + 브랜디움 사이트 톤으로 다시 칠함.
+   링크 하나로 여럿이 장마다 핀·영역 + 메모(이름), 파일 올려 새로 만들기, 만든 사람이 '수정 메모 완료' → AI·매니저용 정리본 */
+:root{--ink:#432f2e;--cream:#feefb8;--paper:#fffaf0;--sand:#ead9c6;--sky:#c4dae8;--butter:#f6d36b;--mint:#7FEFBD;--line:#e6d8c3;--ok:#2e9e6b;--acc:#f6d36b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}a{color:inherit}
+.en{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.wm{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;text-decoration:none;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.wm em{font-style:normal;color:var(--mint)}
+/* 보는 화면 머리 */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header .wm{font-size:21px;padding-top:3px;color:var(--paper)}
+header .sep{width:1.5px;height:20px;background:rgba(255,250,240,.3)}
+header h1{font-size:15.5px;font-weight:700;margin:0;flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me{display:flex;gap:6px;align-items:center;font-size:13.5px;opacity:.95}.me input{width:110px;padding:7px 12px;border:1.5px solid var(--paper);border-radius:99px;font:inherit;background:var(--paper);color:var(--ink)}
+.tg{display:flex;gap:3px;background:rgba(255,250,240,.12);border-radius:99px;padding:3px}.tg button{border:0;background:transparent;color:var(--paper);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:600}.tg button.on{background:var(--paper);color:var(--ink)}
+.hb{border:1.5px solid var(--paper);background:transparent;color:var(--paper);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,transform .12s}
+.hb:hover{background:var(--paper);color:var(--ink)}
+.hb.fin{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:800}.hb.fin:hover{transform:translateY(-1px)}
+.bar .hb{border-color:var(--ink);color:var(--ink);background:#fff}.bar .hb:hover{background:var(--ink);color:var(--paper)}
+.bar{background:var(--cream);border-bottom:2px solid var(--ink);padding:9px 16px;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}.bar.on{display:flex}
+.bar.done{background:#dcf8ea}
 main{display:grid;grid-template-columns:150px 1fr 360px;gap:0;height:calc(100vh - 58px)}
-body.hasbar main{height:calc(100vh - 100px)}
-#thumbs{overflow:auto;border-right:1px solid var(--line);background:#fff;padding:8px}
-.th{position:relative;margin-bottom:8px;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden}.th.on{border-color:var(--acc)}
-.th img{width:100%;display:block}.th b{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
-.th i{position:absolute;right:4px;top:4px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:1px 6px;border-radius:99px}
-#stage{overflow:auto;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
-.nav{display:flex;gap:10px;align-items:center;font-size:14px}.nav button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer}
-.wrap{position:relative;max-width:100%;box-shadow:0 4px 24px rgba(0,0,0,.12);background:#fff;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+body.hasbar main{height:calc(100vh - 102px)}
+#thumbs{overflow:auto;border-right:2px solid var(--ink);background:var(--paper);padding:10px 10px 4px}
+.th{position:relative;margin-bottom:10px;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:transform .12s}
+.th:hover{transform:translateY(-1px)}.th.on{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.th img{width:100%;display:block}.th b{position:absolute;left:4px;bottom:4px;background:var(--ink);color:var(--paper);font-size:11px;padding:1px 6px;border-radius:5px}
+.th i{position:absolute;right:4px;top:4px;background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);font-style:normal;font-size:11px;font-weight:800;padding:0 6px;border-radius:99px}
+#stage{overflow:auto;padding:20px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#f5ecdf radial-gradient(#e3d3bc 1px,transparent 1.2px) 0 0/18px 18px}
+.nav{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}.nav button{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 16px;cursor:pointer;font-weight:700;transition:background .12s}.nav button:hover{background:var(--butter)}
+.wrap{position:relative;max-width:100%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fff;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
 .wrap.locked{cursor:default;touch-action:auto}
-.wrap img{display:block;max-width:100%;max-height:calc(100vh - 170px);pointer-events:none}
+.wrap img{display:block;max-width:100%;max-height:calc(100vh - 180px);pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 0;rotate:-45deg;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
 .pin span{rotate:45deg;color:#fff;font-size:12px;font-weight:800}.pin.done,.box.done{opacity:.45}
 .pin.sel{outline:3px solid var(--ink)}
 .box{position:absolute;border:3px solid;border-radius:4px;cursor:pointer}
 .box.sel{box-shadow:0 0 0 3px var(--ink)}
 .box span{position:absolute;left:-3px;top:-24px;color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px 6px 6px 0;white-space:nowrap}
-.drag{position:absolute;border:2.5px dashed var(--ink);background:rgba(232,164,58,.18);pointer-events:none}
-.hint{font-size:13px;color:#777;text-align:center}
-#side{overflow:auto;border-left:1px solid var(--line);background:#fff;padding:14px}
-#side h3{margin:4px 0 10px;font-size:15px}
-.memo{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.55}
-.memo.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}.memo.done{background:#f3faf6}
-.memo .hd{display:flex;gap:6px;align-items:center;font-size:12px;color:#666;margin-bottom:4px;flex-wrap:wrap}.memo .who{font-weight:800;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px}
-.memo .tx{white-space:pre-wrap}.memo .ac{display:flex;gap:10px;margin-top:6px;font-size:12px}.memo .ac a{color:#555;cursor:pointer;text-decoration:underline}
+.drag{position:absolute;border:2.5px dashed var(--ink);background:rgba(246,211,107,.28);pointer-events:none}
+.hint{font-size:13px;color:#7a6461;text-align:center}
+#side{overflow:auto;border-left:2px solid var(--ink);background:var(--paper);padding:16px}
+#side h3{margin:4px 0 10px;font-size:15px;font-weight:900}
+.memo{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.55;transition:box-shadow .12s}
+.memo.sel{box-shadow:4px 4px 0 var(--ink)}.memo.done{background:#f0faf4;border-color:#a9d9bf}
+.memo .hd{display:flex;gap:6px;align-items:center;font-size:12px;color:#7a6461;margin-bottom:4px;flex-wrap:wrap}.memo .who{font-weight:800;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px}
+.memo .tx{white-space:pre-wrap}.memo .ac{display:flex;gap:10px;margin-top:6px;font-size:12px}.memo .ac a{color:#6e5552;cursor:pointer;text-decoration:underline}
 .memo .ok{color:var(--ok);font-weight:700}
-.pop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.pop.on{display:flex}
-.pop .box2{background:#fff;border-radius:14px;padding:18px;width:min(460px,96vw);max-height:92vh;overflow:auto}.pop textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1.5px solid var(--ink);border-radius:10px}
-.pop .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;flex-wrap:wrap}.pop button{border:0;border-radius:8px;padding:9px 16px;font-weight:700;cursor:pointer}
-.b1{background:var(--ink);color:#fff}.b2{background:#eee}
+.pop{position:fixed;inset:0;background:rgba(67,47,46,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.pop.on{display:flex}
+.pop .box2{background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:20px;width:min(470px,94vw);max-height:92vh;overflow:auto}
+.pop .box2>b:first-child{font-size:17px;font-weight:900}
+.pop textarea{width:100%;min-height:110px;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:14px;margin-top:10px;background:#fff;color:var(--ink)}
+.pop .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.pop button{border:2px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:800;cursor:pointer}
+.b1{background:var(--ink);color:var(--paper)!important}.b2{background:#fff}
 .legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.legend span{font-size:12px;color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
-.ex{display:grid;gap:10px;margin-top:12px}.ex button{text-align:left;border:1.5px solid var(--ink);background:#fff;border-radius:12px;padding:12px 14px;cursor:pointer;line-height:1.45}
-.ex button b{display:block;font-size:15px}.ex button small{color:#666;font-size:12.5px;font-weight:400}
+.ex{display:grid;gap:10px;margin-top:14px}.ex button{text-align:left;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;line-height:1.45;transition:transform .12s,background .12s}
+.ex button:hover{background:var(--cream);transform:translateY(-2px)}
+.ex button b{display:block;font-size:15px}.ex button small{color:#7a6461;font-size:12.5px;font-weight:400}
 /* 만들기 화면 */
-#make{display:none;max-width:620px;margin:34px auto;padding:0 16px}
-#make h2{font-size:24px;margin:0 0 6px}#make p.sub{color:#555;margin:0 0 22px;line-height:1.6}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
-.drop{border:2.5px dashed #b9b4aa;border-radius:14px;padding:34px 16px;text-align:center;cursor:pointer;background:#fbfaf7}
-.drop.over{border-color:var(--ink);background:#fff}.drop b{font-size:17px}.drop small{display:block;color:#777;margin-top:6px;line-height:1.6}
-.fld{display:grid;gap:5px;margin-top:14px;font-size:14px;font-weight:700}.fld input{padding:10px 12px;border:1.5px solid var(--ink);border-radius:10px;font:inherit;font-weight:400}
-.go{width:100%;margin-top:18px;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:800;cursor:pointer}.go:disabled{opacity:.4}
-.prog{height:8px;background:#eee;border-radius:99px;overflow:hidden;margin-top:12px;display:none}.prog i{display:block;height:100%;width:0;background:var(--ok);transition:width .2s}
-#msg{margin-top:10px;font-size:14px;color:#555;white-space:pre-wrap}
-.lk{display:flex;gap:6px;margin-top:6px}.lk input{flex:1;padding:9px;border:1px solid var(--line);border-radius:8px;font-size:13px}.lk button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:0 12px;cursor:pointer;font-weight:700}
+#make{display:none;min-height:100vh;flex-direction:column}
+.mnav{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+.mnav .wm{font-size:22px;padding-top:3px}.mnav a.by{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.85;text-decoration:none}.mnav a.by img{height:15px;display:block}
+.mhero{background:var(--cream);padding:46px 20px 64px;border-bottom:2px solid var(--ink)}
+.mhero .in{max-width:760px;margin:0 auto;text-align:center}
+.mhero .tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:6px 15px;font-weight:800;font-size:14px;background:var(--sky)}
+.mhero .big{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(72px,15vw,150px);line-height:.9;letter-spacing:.01em;margin:22px 0 6px;padding-top:.12em}
+.mhero .big em{font-style:normal;color:var(--mint);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;display:inline-block;transform:rotate(8deg);margin:0 .02em}
+.mhero .ko{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.mhero .sub{font-size:clamp(15px,2vw,17.5px);line-height:1.75;color:#5a4442;margin:14px auto 0;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:34px auto 0;text-align:left}
+.steps div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);font-size:14px;line-height:1.5}
+.steps .n{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.55;display:block;margin-bottom:4px}
+.steps b{display:block;font-size:15.5px;margin-bottom:2px}
+.mbody{flex:1;background:var(--paper);padding:40px 16px 50px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:24px;margin:0 auto 22px;max-width:640px;box-shadow:8px 8px 0 var(--ink)}
+.card>.en{display:block;font-size:13px;letter-spacing:.1em;opacity:.55;margin-bottom:12px}
+.drop{border:2.5px dashed #c9b59b;border-radius:18px;padding:34px 16px;text-align:center;cursor:pointer;background:var(--paper);transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--ink);background:var(--cream)}.drop b{font-size:17px}.drop small{display:block;color:#7a6461;margin-top:6px;line-height:1.6}
+.fld{display:grid;gap:6px;margin-top:16px;font-size:14px;font-weight:800}.fld input{padding:11px 14px;border:2px solid var(--ink);border-radius:12px;font:inherit;font-weight:400;background:var(--paper);color:var(--ink)}
+.go{width:100%;margin-top:20px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:16px;font-size:16.5px;font-weight:800;cursor:pointer;transition:background .15s}.go:hover{background:#6e4f4c}.go:disabled{opacity:.35;cursor:default}
+.prog{height:9px;background:var(--sand);border-radius:99px;overflow:hidden;margin-top:14px;display:none;border:1.5px solid var(--ink)}.prog i{display:block;height:100%;width:0;background:var(--mint);transition:width .2s}
+#msg{margin-top:10px;font-size:14px;color:#5a4442;white-space:pre-wrap}
+.lk{display:flex;gap:6px;margin-top:2px}.lk input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;background:var(--paper);color:var(--ink)}.lk button{border:2px solid var(--ink);background:var(--butter);border-radius:10px;padding:0 14px;cursor:pointer;font-weight:800}
+.mfoot{background:var(--ink);color:var(--paper);text-align:center;font-size:12.5px;padding:18px;opacity:.97}.mfoot a{text-decoration:none;opacity:.8}
 .wait{display:none;text-align:center;padding:80px 20px;font-size:16px;line-height:1.7}
-@media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:6px;overflow-x:auto;border:0;padding:6px}.th{flex:0 0 90px;margin:0}#side{border:0}.wrap img{max-height:70vh}}
+@media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:8px;overflow-x:auto;border:0;border-bottom:2px solid var(--ink);padding:8px}.th{flex:0 0 90px;margin:0}#side{border:0;border-top:2px solid var(--ink)}.wrap img{max-height:70vh}.wrap{box-shadow:5px 5px 0 var(--ink)}#stage{padding:16px 14px}}
+@media (max-width:640px){.steps{grid-template-columns:1fr;gap:10px}.mhero{padding:34px 18px 46px}.card{padding:18px;box-shadow:6px 6px 0 var(--ink)}header .sep{display:none}header h1{flex-basis:calc(100% - 120px)}.mhero .big em{-webkit-text-stroke:3px var(--ink)}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-<!-- 새 리뷰보드 만들기 -->
+<!-- 새 핀셋 만들기 -->
 <div id="make">
-  <h2>📝 리뷰보드 만들기</h2>
-  <p class="sub">파일을 올리면 장마다 그림으로 펼쳐지고, 링크를 받은 사람 누구나 이름을 적고 <b>고칠 곳을 네모로 긋거나 콕 찍어</b> 메모를 남길 수 있어요. 다 모이면 만든 분이 <b>수정 메모 완료</b> → AI나 퍼스널 OS 매니저에게 바로 넘길 정리본이 나와요.</p>
+  <div class="mnav"><a class="wm" href="./">P<em>!</em>NSET</a><a class="by" href="https://mybrandium.com/" target="_blank">made by <img src="../logo_butter.png" alt="BRANDiUM"></a></div>
+  <section class="mhero"><div class="in">
+    <span class="tag">📌 콕 집어 고치는 리뷰보드</span>
+    <div class="big">P<em>!</em>NSET</div>
+    <div class="ko">고칠 곳만 콕, 핀셋</div>
+    <p class="sub">"여기 조금 위로, 이건 더 크게" — 말로 설명하기 어려운 수정, 이제 자료 위에 <b>네모로 긋고 콕 찍어</b> 남기세요. 링크 하나로 여럿이 같이 고쳐요.</p>
+    <div class="steps">
+      <div><span class="n">STEP 01</span><b>📎 파일 올리기</b>PDF·PPT·워드·한글·그림 무엇이든 장마다 펼쳐져요</div>
+      <div><span class="n">STEP 02</span><b>📍 링크로 같이 메모</b>받은 사람 누구나 이름 적고 네모·핀으로 메모</div>
+      <div><span class="n">STEP 03</span><b>📦 정리본 받기</b>수정 메모 완료 → AI·퍼스널 OS 매니저에게 바로 넘겨요</div>
+    </div>
+  </div></section>
+  <div class="mbody">
   <div class="card">
+    <span class="en">New P!nset</span>
     <div class="drop" id="drop"><b>📎 여기에 파일을 끌어 놓거나 눌러서 고르기</b>
       <small>그림(JPG·PNG·WEBP) 여러 장 · PDF · PPT · 워드 · 한글(HWP) · 엑셀<br>한 번에 50MB까지 · 최대 200장</small>
       <div id="fname" style="margin-top:10px;font-weight:700"></div></div>
     <input type="file" id="file" multiple hidden accept="image/*,.pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xlsx,.odp,.odt">
     <label class="fld">제목<input id="mtitle" placeholder="예) 12월 행사 포스터 시안"></label>
     <label class="fld">만드는 사람<input id="mowner" placeholder="예) 유정"></label>
-    <button class="go" id="go" disabled>리뷰보드 만들기</button>
+    <button class="go" id="go" disabled>핀셋 만들기</button>
     <div class="prog" id="prog"><i></i></div>
     <div id="msg"></div>
   </div>
   <div class="card" id="madeCard" style="display:none">
-    <b style="font-size:17px">✅ 만들었어요</b>
+    <span class="en">Ready</span>
+    <b style="font-size:19px">✅ 핀셋을 만들었어요</b>
     <div class="fld">함께 볼 사람에게 보낼 링크<div class="lk"><input id="lnkShare" readonly><button onclick="copy($('lnkShare').value,this)">복사</button></div></div>
-    <div class="fld">내 관리 링크 <span style="font-weight:400;color:#b54">(나만 간직 — '수정 메모 완료'·지우기는 이 링크로)</span><div class="lk"><input id="lnkAdmin" readonly><button onclick="copy($('lnkAdmin').value,this)">복사</button></div></div>
-    <button class="go" id="openIt">리뷰보드 열기 ›</button>
+    <div class="fld">내 관리 링크 <span style="font-weight:500;color:#b5483a">(나만 간직 — '수정 메모 완료'·지우기는 이 링크로)</span><div class="lk"><input id="lnkAdmin" readonly><button onclick="copy($('lnkAdmin').value,this)">복사</button></div></div>
+    <button class="go" id="openIt">핀셋 열기 ›</button>
   </div>
+  </div>
+  <div class="mfoot"><span class="wm" style="font-size:14px">P<em>!</em>NSET</span> &nbsp;·&nbsp; <a href="https://mybrandium.com/" target="_blank">BRANDiUM 퍼스널 OS</a></div>
 </div>
 
 <!-- 보는 화면 -->
 <div id="view" style="display:none">
 <header>
+  <a class="wm" href="./" target="_blank" title="새 핀셋 만들기">P<em>!</em>NSET</a><span class="sep"></span>
   <h1 id="ttl">불러오는 중…</h1>
   <div class="me">내 이름 <input id="me" placeholder="예) 유정"></div>
   <div class="tg"><button data-f="all" class="on">전체</button><button data-f="open">남은 것</button><button data-f="done">반영됨</button></div>
@@ -113,7 +167,7 @@ body.hasbar main{height:calc(100vh - 100px)}
 </div>
 
 <div class="pop" id="pop"><div class="box2">
-  <b id="popT">메모 남기기</b>
+  <b id="popT">📍 메모 남기기</b>
   <textarea id="note" placeholder="어떻게 고치면 좋을지 적어 주세요&#10;예) 이 제목을 위로 올리고 지금보다 1.5배 크게"></textarea>
   <div class="bt"><button class="b2" id="cancel">취소</button><button class="b1" id="save">저장</button></div>
 </div></div>
@@ -141,7 +195,7 @@ if (DOC && Q.get("o")) { localStorage.setItem("rv_own_" + DOC, Q.get("o")); Q.de
 const OWN = DOC ? localStorage.getItem("rv_own_" + DOC) || "" : "";
 let D = null, URLS = [], PINS = [], PAGE = +(localStorage.getItem("rv_p_" + DOC) || 1), FILTER = "all", SEL = null, NEW = null, EDIT = null, IS_OWNER = false;
 const COLORS = ["#e8a43a", "#2f7de1", "#d9467a", "#2e9e6b", "#8a5cd6", "#e0662f", "#1a9bb0", "#7a6a2f"];
-const colorOf = (n) => { if (n === "엘빈" || n === "매니저") return "#1f2a33"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const colorOf = (n) => { if (n === "엘빈" || n === "매니저") return "#432f2e"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
 const isBox = (p) => p.w > 0.5 && p.h > 0.5;
 const where = (x, y) => `${y < 33 ? "위" : y < 66 ? "가운데" : "아래"}${x < 33 ? " 왼쪽" : x < 66 ? "" : " 오른쪽"}`;
 async function api(b) {
@@ -194,7 +248,7 @@ function memoHtml(p, n) {
 function bar() {
   const b = $("bar"); let h = "";
   if (D.finished_at) { b.className = "bar on done"; h = `✅ <b>${fmt(D.finished_at)}</b> 만든 분이 수정 메모를 마감했어요. 이제 정리본으로 고치는 단계예요.` + (IS_OWNER ? ` <button class="hb" onclick="openExp()">📦 정리본 받기</button> <button class="hb" onclick="reopen()">메모 다시 받기</button>` : ""); }
-  else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 리뷰보드예요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 리뷰보드 지우기</button>`; }
+  else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 핀셋이에요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 핀셋 지우기</button>`; }
   else b.className = "bar";
   b.innerHTML = h; document.body.classList.toggle("hasbar", b.classList.contains("on"));
   $("fin").style.display = IS_OWNER && !D.finished_at ? "" : "none";
@@ -203,7 +257,7 @@ let waitT = null;
 async function load(first) {
   const r = await api({ action: "get", withImages: first || !URLS.length });
   if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
-  D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · 리뷰보드";
+  D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · P!NSET 핀셋";
   if (D.status !== "ready") {
     $("main").style.display = "none"; $("wait").style.display = "block";
     $("wait").innerHTML = D.status === "failed" ? `😢 파일을 그림으로 바꾸지 못했어요.<br><small>${esc(D.err || "")}</small><br><br>PDF로 저장해서 다시 올려 주시면 바로 열려요.` :
@@ -263,7 +317,7 @@ $("fin").onclick = async () => {
   const r = await api({ action: "finish" }); if (!r.ok) return alert(r.error); D = r.doc; bar(); draw(); openExp();
 };
 window.reopen = async () => { const r = await api({ action: "finish", reopen: true }); if (r.ok) { D = r.doc; bar(); draw(); } };
-window.removeDoc = async () => { if (!confirm("이 리뷰보드를 그림·메모까지 통째로 지울까요? 되살릴 수 없어요.")) return; const r = await api({ action: "remove" }); if (r.ok) { localStorage.removeItem("rv_own_" + DOC); location.href = location.pathname; } else alert(r.error); };
+window.removeDoc = async () => { if (!confirm("이 핀셋을 그림·메모까지 통째로 지울까요? 되살릴 수 없어요.")) return; const r = await api({ action: "remove" }); if (r.ok) { localStorage.removeItem("rv_own_" + DOC); location.href = location.pathname; } else alert(r.error); };
 
 /* ───────── 정리본: PDF · AI 요청 글 · 매니저 요청 글 ───────── */
 const expPins = () => PINS.filter((p) => $("expAll").checked || !p.done);
@@ -292,7 +346,7 @@ $("exAi").onclick = () => {
 };
 $("exMgr").onclick = () => {
   const m = memoText();
-  copy(`리뷰보드 메모를 원본에 반영해 줘.\n- 리뷰보드: ${shareLink()}\n- 제목: ${D.title}${D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
+  copy(`핀셋(P!NSET) 메모를 원본에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title}${D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
   $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요.";
 };
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -303,13 +357,13 @@ $("exPdf").onclick = async () => {
   if (!window.jspdf) return alert("잠시 뒤 다시 눌러 주세요(PDF 도구 불러오는 중)");
   const ps = expPins(), pages = [...new Set(ps.map((p) => p.page))].sort((a, b) => a - b);
   if (!pages.length) return alert("정리할 메모가 없어요");
-  $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard");
+  $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard"); try { await document.fonts.load('700 40px "Josefin Sans"'); } catch (e) {}
   const W = 1600, F = "Pretendard, -apple-system, sans-serif"; let pdf = null;
   const addPage = (cv) => { const w = 210, h = (cv.height / cv.width) * 210; if (!pdf) pdf = new jspdf.jsPDF({ unit: "mm", format: [w, h] }); else pdf.addPage([w, h]); pdf.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h); };
   // 표지
-  { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#f5f3ef"; c.fillRect(0, 0, W, 900);
-    c.fillStyle = "#1f2a33"; c.font = `700 30px ${F}`; c.fillText("수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
-    c.font = `400 34px ${F}`; c.fillStyle = "#555";
+  { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#feefb8"; c.fillRect(0, 0, W, 900); c.fillStyle = "#432f2e"; c.fillRect(0, 0, W, 90); c.fillStyle = "#fffaf0"; c.font = `700 40px "Josefin Sans", ${F}`; c.fillText("P!NSET", 100, 60);
+    c.fillStyle = "#432f2e"; c.font = `700 30px ${F}`; c.fillText("핀셋 수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
+    c.font = `400 34px ${F}`; c.fillStyle = "#5a4442";
     [`메모 ${ps.length}개 · ${pages.length}장 (원본 ${D.pages}장)`, `남긴 사람: ${[...new Set(ps.map((p) => p.author))].join(", ")}`, `정리한 때: ${fmt(new Date().toISOString())}`, "그림 위 번호 = 아래 메모 번호 · ▭ 네모는 고칠 영역, 📍 핀은 고칠 자리"].forEach((l, i) => c.fillText(l, 100, 520 + i * 60));
     addPage(cv); }
   for (const pg of pages) {
@@ -329,11 +383,11 @@ $("exPdf").onclick = async () => {
       c.font = `800 30px ${F}`; const tw = c.measureText(String(n)).width + 26; const bx = Math.min(Math.max(lx - 3, 0), W - tw), by = Math.max(ly - 44, 0);
       c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(bx, by, tw, 44, 8) : c.rect(bx, by, tw, 44); c.fill(); c.fillStyle = "#fff"; c.fillText(String(n), bx + 13, by + 33);
     });
-    let y = ih + 30; c.fillStyle = "#1f2a33"; c.fillRect(0, ih, W, 6); c.font = `800 40px ${F}`; c.fillText(`${pg}쪽 · 메모 ${items.length}개`, 60, y + 46); y += 90;
+    let y = ih + 30; c.fillStyle = "#432f2e"; c.fillRect(0, ih, W, 6); c.font = `800 40px ${F}`; c.fillText(`${pg}쪽 · 메모 ${items.length}개`, 60, y + 46); y += 90;
     items.forEach(({ p, n, lines }) => {
       const col = colorOf(p.author); c.fillStyle = col; c.beginPath(); c.arc(90, y + 20, 26, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = `800 28px ${F}`; c.textAlign = "center"; c.fillText(String(n), 90, y + 30); c.textAlign = "left";
       c.fillStyle = "#777"; c.font = `600 26px ${F}`; c.fillText(`${p.author}${p.done ? " · ✓ 반영됨" : ""} · ${isBox(p) ? "▭ 영역 " + where(p.x + p.w / 2, p.y + p.h / 2) : "📍 " + where(p.x, p.y)}`, 140, y + 30);
-      c.fillStyle = "#1f2a33"; c.font = `400 34px ${F}`; lines.forEach((l, i) => c.fillText(l, 140, y + 82 + i * 46)); y += 56 + lines.length * 46 + 24;
+      c.fillStyle = "#432f2e"; c.font = `400 34px ${F}`; lines.forEach((l, i) => c.fillText(l, 140, y + 82 + i * 46)); y += 56 + lines.length * 46 + 24;
     });
     addPage(cv);
   }
@@ -341,7 +395,7 @@ $("exPdf").onclick = async () => {
   $("expMsg").textContent = "📄 PDF를 받았어요 — AI 채팅에 첨부하고 'AI에게 보낼 말'을 같이 붙여 넣으세요.";
 };
 
-/* ───────── 새 리뷰보드 만들기 ───────── */
+/* ───────── 새 핀셋 만들기 ───────── */
 const RAW = ["pptx", "ppt", "key", "docx", "doc", "hwp", "hwpx", "xlsx", "odp", "odt"];
 let FILES = [];
 const extOf = (f) => (f.name.split(".").pop() || "").toLowerCase();
@@ -405,7 +459,7 @@ $("go").onclick = async () => {
 };
 
 /* ───────── 시작 ───────── */
-if (!DOC || !KEY) { $("make").style.display = "block"; }
+if (!DOC || !KEY) { $("make").style.display = "flex"; }
 else {
   $("view").style.display = "block";
   $("me").value = localStorage.getItem("rv_me") || "";
