@@ -126,27 +126,101 @@ body.hasbar main{height:calc(100vh - 102px)}
 @media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:8px;overflow-x:auto;border:0;border-bottom:2px solid var(--ink);padding:8px}.th{flex:0 0 90px;margin:0}#side{border:0;border-top:2px solid var(--ink)}.wrap img{max-height:70vh}.wrap{box-shadow:5px 5px 0 var(--ink)}#stage{padding:16px 14px}}
 @media (max-width:860px){.pshow{height:auto}.pstage{position:relative;height:min(640px,92vh)}.play .word{display:none}.play svg{width:min(56vw,240px);margin-top:16vh}.play .cap{top:6%}.phint{display:none}.pit{padding:80px 18px}}
 @media (max-width:640px){.steps{grid-template-columns:1fr;gap:10px}.mhero{padding:34px 18px 46px}.card{padding:18px;box-shadow:6px 6px 0 var(--ink)}header .sep{display:none}header h1{flex-basis:calc(100% - 120px)}.mhero .big em{-webkit-text-stroke:3px var(--ink)}}
+
+/* ── 12/11 오후 대표님: 첫 화면을 브랜디움 메인처럼(갈색 테두리·큰 글자·그림 꼬리표·알약 버튼·흐르는 띠) + 만들기는 버튼 눌러 바로 가는 화면(#new) ── */
+.mnav{position:sticky;top:0;z-index:30;gap:14px}
+.mnav .links{display:flex;gap:26px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:13px;letter-spacing:.09em}
+.mnav .links a{text-decoration:none;opacity:.82}.mnav .links a:hover{opacity:1}
+.mnav .rt{display:flex;align-items:center;gap:14px}
+.mnav .mk{background:var(--butter);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.mnav .mk:hover{background:var(--mint)}
+.bhero{background:var(--ink);padding:0 12px 12px}
+.bhero .fr{background:var(--cream);border-radius:4px;padding:34px 3.5vw 44px;overflow:hidden}
+.bigw{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(86px,17.5vw,262px);line-height:.82;text-align:center;letter-spacing:.015em;padding-top:.12em;margin:0}
+.bigw em{font-style:normal;color:var(--mint);-webkit-text-stroke:.035em var(--ink);paint-order:stroke fill;display:inline-block;transform:rotate(8deg)}
+.tiles{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,1.2vw,18px);max-width:1220px;margin:clamp(14px,2vw,26px) auto 0;position:relative}
+.tile{display:flex;flex-direction:column;align-items:center;flex:0 1 auto}
+.tile svg{width:clamp(66px,9.6vw,138px);height:auto;display:block;margin-bottom:-4px;position:relative;z-index:1}
+.tile .lb{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(21px,3.5vw,52px);line-height:.92;text-align:center;padding:.2em .24em .06em;letter-spacing:.005em}
+.tile .lb u{text-decoration:none;display:inline-block;border-bottom:.07em solid var(--ink);line-height:.9}
+.tile:nth-child(2){margin-bottom:clamp(-30px,-2vw,-10px)}.tile:nth-child(4){margin-bottom:clamp(-38px,-2.6vw,-12px)}
+.hrow{display:flex;justify-content:space-between;align-items:center;max-width:1220px;margin:clamp(20px,3vw,38px) auto 0;gap:18px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:9px 10px 9px 26px;font-weight:900;font-size:clamp(17px,1.7vw,21px);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.cta i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:20px}
+.cta.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}.cta.dark i{background:var(--mint);color:var(--ink)}
+.tagl{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(24px,3.1vw,44px);letter-spacing:.01em}
+.tagl em{font-style:normal;color:#2e9e6b}
+.pres{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(15px,1.7vw,22px);display:flex;align-items:center;gap:10px;text-decoration:none}
+.pres img{height:1.25em;display:block}
+.hlow{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;max-width:1220px;margin:clamp(28px,4vw,52px) auto 0;align-items:end}
+.hlow .tg{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:5px 13px;font-weight:800;font-size:13px;background:var(--sky)}
+.hlow h2{font-size:clamp(26px,3vw,42px);font-weight:900;line-height:1.28;margin:12px 0 0;letter-spacing:-.025em}
+.hlow h2 mark{background:linear-gradient(transparent 58%,var(--mint) 58%);color:inherit}
+.hlow p{font-size:15px;line-height:1.85;color:#5a4442;margin:0}
+.hlow .bts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pbtn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 22px;font-weight:800;font-size:14.5px;text-decoration:none;border:2px solid var(--ink)}
+.pbtn.ghost{background:transparent;color:var(--ink)}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:13px 0 11px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:.07em}
+.ticker span{display:inline-block;animation:tk 34s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.howto{background:var(--paper);padding:70px 20px 76px;border-bottom:2px solid var(--ink);text-align:center}
+.howto .en2{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.12em;font-size:14px;opacity:.6}
+.howto h3{font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;margin:8px 0 0}
+.howto .steps{max-width:900px}
+.howto .go2{margin-top:34px}
+.endcta{background:var(--sky);text-align:center;padding:90px 20px;border-bottom:2px solid var(--ink)}
+.endcta h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;letter-spacing:-.025em;margin:0 0 26px;line-height:1.3}
+#create{display:none}
+body.mk #landing{display:none}body.mk #create{display:block}
+.ctop{max-width:640px;margin:0 auto 22px}
+.ctop .back{display:inline-block;font-weight:800;font-size:14px;text-decoration:none;opacity:.75;margin-bottom:14px}.ctop .back:hover{opacity:1}
+.ctop h2{font-size:clamp(28px,4vw,38px);font-weight:900;letter-spacing:-.02em;margin:0}
+.ctop h2 .wm{font-size:.9em}
+.ctop p{margin:8px 0 0;color:#5a4442;font-size:15px;line-height:1.7}
+@media (max-width:900px){.mnav .links{display:none}.hlow{grid-template-columns:1fr;gap:18px}.hrow{justify-content:center}.hrow .tagl{order:2;width:100%;text-align:center}.hrow .pres{order:3;width:100%;justify-content:center}}
+@media (max-width:640px){.bhero{padding:0 8px 8px}.bhero .fr{padding:26px 14px 32px}.tiles{flex-wrap:wrap;row-gap:14px}.tile{flex:0 0 46%}.tile:nth-child(2),.tile:nth-child(4){margin-bottom:0}.mnav a.by{display:none}.cta{font-size:17px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
 <!-- 새 핀셋 만들기 -->
 <div id="make">
-  <div class="mnav"><a class="wm" href="./">P<em>!</em>NSET</a><a class="by" href="https://mybrandium.com/" target="_blank">made by <img src="../logo_butter.png" alt="BRANDiUM"></a></div>
-  <section class="mhero"><div class="in">
-    <span class="tag">📌 콕 집어 고치는 수정 메모판</span>
-    <div class="big">P<em>!</em>NSET</div>
-    <div class="ko">고칠 곳만 콕, 핀셋</div>
-    <p class="sub">"여기 조금 위로, 이건 더 크게" — 말로 설명하기 어려운 수정, 이제 자료 위에 <b>네모로 긋고 콕 찍어</b> 남기세요. 링크 하나로 여럿이 같이 고쳐요.</p>
+  <div class="mnav"><a class="wm" href="#">P<em>!</em>NSET</a>
+    <nav class="links"><a href="#how">HOW TO</a><a href="#pit">FEATURES</a><a href="#new">MAKE</a></nav>
+    <div class="rt"><a class="by" href="https://mybrandium.com/" target="_blank">made by <img src="../logo_butter.png" alt="BRANDiUM"></a><a class="mk" href="#new">핀셋 만들기 ›</a></div></div>
+  <div id="landing">
+  <section class="bhero" id="top"><div class="fr">
+    <h1 class="bigw">P<em>!</em>NSET</h1>
+    <div class="tiles"><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="22" width="78" height="84" rx="7" fill="#fffaf0"/><path d="M28 40h44M28 52h30" fill="none"/><rect x="26" y="64" width="54" height="30" fill="#c4dae8" stroke-dasharray="8 6"/><path d="M108 96V18M92 34l16-16 16 16" fill="none"/></g></svg><div class="lb" style="background:#c4dae8">MOVE UP<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="56" cy="50" r="36" fill="#f6d36b"/><circle cx="56" cy="50" r="24" fill="#fffaf0"/><path d="M56 38v24M44 50h24" fill="none"/><path d="M83 77l30 30" stroke-width="13"/><path d="M83 77l30 30" stroke="#ead9c6" stroke-width="5"/></g></svg><div class="lb" style="background:#ead9c6">BIGGER<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102l6-26 66-66 20 20-66 66z" fill="#f6d36b"/><path d="M24 76l20 20" fill="none"/><path d="M78 22l20 20" fill="none"/><path d="M18 102l6-26 20 20z" fill="#ead9c6"/><path d="M84 16l8-8a8 8 0 0 1 12 0l8 8a8 8 0 0 1 0 12l-8 8" fill="#d97a6c"/><path d="M70 104c10-8 18 8 28 0s18 8 26 0" fill="none"/></g></svg><div class="lb" style="background:#f6d36b">TYPO<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M52 8c-20 28-32 44-32 62a32 32 0 0 0 64 0C84 52 72 36 52 8z" fill="#7FEFBD"/><path d="M38 72a16 16 0 0 0 12 16" fill="none"/><rect x="88" y="30" width="30" height="22" rx="5" fill="#c4dae8"/><rect x="88" y="58" width="30" height="22" rx="5" fill="#f6d36b"/><rect x="88" y="86" width="30" height="20" rx="5" fill="#d97a6c"/></g></svg><div class="lb" style="background:#c4dae8">COLOR<br><u>FIXED</u></div></div></div>
+    <div class="hrow">
+      <a class="cta" href="#new">핀셋 만들기 <i>→</i></a>
+      <span class="tagl">:Pin it, it’s <em>fixed.</em></span>
+      <a class="pres" href="https://mybrandium.com/" target="_blank">Presented by <img src="../logo_choco.png" alt="BRANDiUM"></a>
+    </div>
+    <div class="hlow">
+      <div><span class="tg">📌 콕 집어 고치는 수정 메모판</span>
+        <h2>"여기 조금 위로, 이건 더 크게"<br>말로 하기 어려운 수정, <mark>콕 찍어 보내세요.</mark></h2></div>
+      <div><p>포스터·PPT·워드·한글·사이트 주소까지 올리면 장마다 펼쳐져요. 링크 하나 보내면 누구나 이름 적고 네모로 긋고 핀을 꽂아 메모해요. 다 모이면 AI·퍼스널 OS 매니저에게 그대로 넘기는 정리본이 나와요.</p>
+        <div class="bts"><a class="pbtn" href="#new">지금 만들기 →</a><a class="pbtn ghost" href="#how">사용법 보기 ↓</a></div></div>
+    </div>
+  </div></section>
+  <div class="ticker"><span>PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · </span><span>PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · </span></div>
+  <section class="howto" id="how"><span class="en2">HOW TO</span><h3>세 단계면 끝나요</h3>
     <div class="steps">
       <div><span class="n">STEP 01</span><b>📎 파일 · 🔗 주소 넣기</b>PDF·PPT·워드·한글·그림, 사이트 주소도 장마다 펼쳐져요</div>
       <div><span class="n">STEP 02</span><b>📍 링크로 같이 메모</b>받은 사람 누구나 이름 적고 네모·핀으로 메모</div>
       <div><span class="n">STEP 03</span><b>📦 정리본 받기</b>수정 메모 완료 → AI·퍼스널 OS 매니저에게 바로 넘겨요</div>
     </div>
-  </div></section>
+    <a class="cta dark go2" href="#new">핀셋 만들기 <i>→</i></a>
+  </section>
   <section class="pit" id="pit"><p class="big"><span>pin it.</span><span>it&rsquo;s <em>fixed.</em></span></p><p class="ko2">콕 집으면, 고쳐집니다.</p></section>
   <section class="pshow" id="pshow"><div class="pstage" id="pstage"><div class="phint">SCROLL ↓</div><div class="pdots" id="pdots"></div></div></section>
+  <section class="endcta"><h3>고칠 곳, 이제 말 대신<br>콕 집어 보내세요.</h3><a class="cta" href="#new">핀셋 만들기 <i>→</i></a></section>
+  </div>
+  <div id="create">
   <div class="mbody">
+  <div class="ctop"><a class="back" href="#">← 핀셋 소개</a><h2>새 <span class="wm">P<em>!</em>NSET</span> 만들기</h2><p>파일을 올리거나 사이트 주소를 넣으면 같이 볼 링크가 바로 나와요.</p></div>
   <div class="card">
     <span class="en">New P!nset</span>
     <div class="mode" id="mode"><button data-m="file" class="on">📎 파일 올리기</button><button data-m="url">🔗 사이트 주소</button></div>
@@ -171,6 +245,7 @@ body.hasbar main{height:calc(100vh - 102px)}
     <div class="fld">함께 볼 사람에게 보낼 링크<div class="lk"><input id="lnkShare" readonly><button onclick="copy($('lnkShare').value,this)">복사</button></div></div>
     <div class="fld">내 관리 링크 <span style="font-weight:500;color:#b5483a">(나만 간직 — '수정 메모 완료'·지우기는 이 링크로)</span><div class="lk"><input id="lnkAdmin" readonly><button onclick="copy($('lnkAdmin').value,this)">복사</button></div></div>
     <button class="go" id="openIt">핀셋 열기 ›</button>
+  </div>
   </div>
   </div>
   <div class="mfoot"><span class="wm" style="font-size:14px">P<em>!</em>NSET</span> &nbsp;·&nbsp; <a href="https://mybrandium.com/" target="_blank">BRANDiUM 퍼스널 OS</a></div>
@@ -547,7 +622,7 @@ $("go").onclick = async () => {
   let cur = -1, timer = null;
   const show = (i) => { if (i === cur) return; cur = i; L.forEach((l, k) => l.classList.toggle("on", k === i)); ST.style.background = S[i][4]; [...$("pdots").children].forEach((d, k) => d.classList.toggle("on", k === i)); };
   function onScroll() {
-    if ($("make").style.display !== "flex") return;
+    if ($("make").style.display !== "flex" || document.body.classList.contains("mk")) return;
     const vh = innerHeight, r = PIT.getBoundingClientRect();
     PIT.style.setProperty("--p", Math.max(0, Math.min(1, (vh - r.top) / (vh * .75))).toFixed(3));
     if (innerWidth <= 860) { if (!timer) { show(0); timer = setInterval(() => show((cur + 1) % S.length), 2800); } return; }
@@ -560,7 +635,12 @@ $("go").onclick = async () => {
 })();
 
 /* ───────── 시작 ───────── */
-if (!DOC || !KEY) { $("make").style.display = "flex"; window.pinsetIntro && pinsetIntro(); }
+if (!DOC || !KEY) {
+  $("make").style.display = "flex";
+  const route = () => { const mk = location.hash === "#new"; document.body.classList.toggle("mk", mk);
+    if (mk) { scrollTo(0, 0); } else { if (!location.hash || location.hash === "#" || location.hash === "#top") scrollTo(0, 0); window.pinsetIntro && pinsetIntro(); } };
+  addEventListener("hashchange", route); route();
+}
 else {
   $("view").style.display = "block";
   $("me").value = localStorage.getItem("rv_me") || "";
