@@ -2,10 +2,10 @@
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>공유 수정판 · BRAND!UM</title>
+<title>리뷰보드 · BRAND!UM</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-/* 공유 수정판 (2026-12-11 대표님) — 링크 하나로 여럿이 장마다 핀·영역 + 메모(이름), 파일 올려 새로 만들기, 만든 사람이 '수정 메모 완료' → AI·매니저용 정리본 */
+/* 리뷰보드(옛 이름 공유 수정판, 12/11 대표님 이름 정함) (2026-12-11 대표님) — 링크 하나로 여럿이 장마다 핀·영역 + 메모(이름), 파일 올려 새로 만들기, 만든 사람이 '수정 메모 완료' → AI·매니저용 정리본 */
 :root{--ink:#1f2a33;--line:#e3e1dc;--bg:#f5f3ef;--acc:#e8a43a;--ok:#2e9e6b;--mint:#7FEFBD}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all}
 button{font:inherit}
@@ -66,9 +66,9 @@ body.hasbar main{height:calc(100vh - 100px)}
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-<!-- 새 수정판 만들기 -->
+<!-- 새 리뷰보드 만들기 -->
 <div id="make">
-  <h2>📝 공유 수정판 만들기</h2>
+  <h2>📝 리뷰보드 만들기</h2>
   <p class="sub">파일을 올리면 장마다 그림으로 펼쳐지고, 링크를 받은 사람 누구나 이름을 적고 <b>고칠 곳을 네모로 긋거나 콕 찍어</b> 메모를 남길 수 있어요. 다 모이면 만든 분이 <b>수정 메모 완료</b> → AI나 퍼스널 OS 매니저에게 바로 넘길 정리본이 나와요.</p>
   <div class="card">
     <div class="drop" id="drop"><b>📎 여기에 파일을 끌어 놓거나 눌러서 고르기</b>
@@ -77,7 +77,7 @@ body.hasbar main{height:calc(100vh - 100px)}
     <input type="file" id="file" multiple hidden accept="image/*,.pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xlsx,.odp,.odt">
     <label class="fld">제목<input id="mtitle" placeholder="예) 12월 행사 포스터 시안"></label>
     <label class="fld">만드는 사람<input id="mowner" placeholder="예) 유정"></label>
-    <button class="go" id="go" disabled>수정판 만들기</button>
+    <button class="go" id="go" disabled>리뷰보드 만들기</button>
     <div class="prog" id="prog"><i></i></div>
     <div id="msg"></div>
   </div>
@@ -85,7 +85,7 @@ body.hasbar main{height:calc(100vh - 100px)}
     <b style="font-size:17px">✅ 만들었어요</b>
     <div class="fld">함께 볼 사람에게 보낼 링크<div class="lk"><input id="lnkShare" readonly><button onclick="copy($('lnkShare').value,this)">복사</button></div></div>
     <div class="fld">내 관리 링크 <span style="font-weight:400;color:#b54">(나만 간직 — '수정 메모 완료'·지우기는 이 링크로)</span><div class="lk"><input id="lnkAdmin" readonly><button onclick="copy($('lnkAdmin').value,this)">복사</button></div></div>
-    <button class="go" id="openIt">수정판 열기 ›</button>
+    <button class="go" id="openIt">리뷰보드 열기 ›</button>
   </div>
 </div>
 
@@ -194,7 +194,7 @@ function memoHtml(p, n) {
 function bar() {
   const b = $("bar"); let h = "";
   if (D.finished_at) { b.className = "bar on done"; h = `✅ <b>${fmt(D.finished_at)}</b> 만든 분이 수정 메모를 마감했어요. 이제 정리본으로 고치는 단계예요.` + (IS_OWNER ? ` <button class="hb" onclick="openExp()">📦 정리본 받기</button> <button class="hb" onclick="reopen()">메모 다시 받기</button>` : ""); }
-  else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 수정판이에요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 수정판 지우기</button>`; }
+  else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 리뷰보드예요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 리뷰보드 지우기</button>`; }
   else b.className = "bar";
   b.innerHTML = h; document.body.classList.toggle("hasbar", b.classList.contains("on"));
   $("fin").style.display = IS_OWNER && !D.finished_at ? "" : "none";
@@ -203,7 +203,7 @@ let waitT = null;
 async function load(first) {
   const r = await api({ action: "get", withImages: first || !URLS.length });
   if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
-  D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · 공유 수정판";
+  D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · 리뷰보드";
   if (D.status !== "ready") {
     $("main").style.display = "none"; $("wait").style.display = "block";
     $("wait").innerHTML = D.status === "failed" ? `😢 파일을 그림으로 바꾸지 못했어요.<br><small>${esc(D.err || "")}</small><br><br>PDF로 저장해서 다시 올려 주시면 바로 열려요.` :
@@ -263,7 +263,7 @@ $("fin").onclick = async () => {
   const r = await api({ action: "finish" }); if (!r.ok) return alert(r.error); D = r.doc; bar(); draw(); openExp();
 };
 window.reopen = async () => { const r = await api({ action: "finish", reopen: true }); if (r.ok) { D = r.doc; bar(); draw(); } };
-window.removeDoc = async () => { if (!confirm("이 수정판을 그림·메모까지 통째로 지울까요? 되살릴 수 없어요.")) return; const r = await api({ action: "remove" }); if (r.ok) { localStorage.removeItem("rv_own_" + DOC); location.href = location.pathname; } else alert(r.error); };
+window.removeDoc = async () => { if (!confirm("이 리뷰보드를 그림·메모까지 통째로 지울까요? 되살릴 수 없어요.")) return; const r = await api({ action: "remove" }); if (r.ok) { localStorage.removeItem("rv_own_" + DOC); location.href = location.pathname; } else alert(r.error); };
 
 /* ───────── 정리본: PDF · AI 요청 글 · 매니저 요청 글 ───────── */
 const expPins = () => PINS.filter((p) => $("expAll").checked || !p.done);
@@ -292,7 +292,7 @@ $("exAi").onclick = () => {
 };
 $("exMgr").onclick = () => {
   const m = memoText();
-  copy(`공유 수정판 메모를 원본에 반영해 줘.\n- 수정판: ${shareLink()}\n- 제목: ${D.title}${D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
+  copy(`리뷰보드 메모를 원본에 반영해 줘.\n- 리뷰보드: ${shareLink()}\n- 제목: ${D.title}${D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
   $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요.";
 };
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
@@ -341,7 +341,7 @@ $("exPdf").onclick = async () => {
   $("expMsg").textContent = "📄 PDF를 받았어요 — AI 채팅에 첨부하고 'AI에게 보낼 말'을 같이 붙여 넣으세요.";
 };
 
-/* ───────── 새 수정판 만들기 ───────── */
+/* ───────── 새 리뷰보드 만들기 ───────── */
 const RAW = ["pptx", "ppt", "key", "docx", "doc", "hwp", "hwpx", "xlsx", "odp", "odt"];
 let FILES = [];
 const extOf = (f) => (f.name.split(".").pop() || "").toLowerCase();
