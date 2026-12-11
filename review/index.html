@@ -182,13 +182,50 @@ body.mk #landing{display:none}body.mk #create{display:block}
 @media (max-width:640px){.bhero{padding:0 8px 8px}.bhero .fr{padding:26px 14px 32px}.tiles{flex-wrap:wrap;row-gap:14px}.tile{flex:0 0 46%}.tile:nth-child(2),.tile:nth-child(4){margin-bottom:0}.mnav a.by{display:none}.cta{font-size:17px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
-</head>
+<style id="bnav">/* 12/11 대표님 — 핀셋 소개·만들기 화면은 브랜디움 사이트 안 페이지처럼(브랜디움 메뉴·푸터). 메모 보는 화면은 핀셋 단독 그대로 */
+:root{--frame:14px}
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#fffaf0;display:flex;align-items:center;justify-content:space-between;padding:14px calc(var(--frame) + 8px)}
+nav .logo{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none}
+nav .logo{display:flex;align-items:center}nav .logo img{height:20px;width:auto;display:block}
+nav .kd{flex:none;text-decoration:none;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;padding:7px 15px 6px;border-radius:999px;border:1.5px solid #fffaf0;transition:background .2s,color .2s}nav .kd:hover{background:#fffaf0;color:var(--ink)}
+nav .logo small{font-family:Pretendard;font-weight:500;font-size:11px;opacity:.6;margin-left:8px;letter-spacing:0}
+nav .links{display:flex;gap:22px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+nav .links a{text-decoration:none;opacity:.75;padding-bottom:3px;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}nav .links a.on{opacity:1;border-color:var(--cream)}
+nav .navr{display:flex;align-items:center;gap:12px;flex:none}@media(max-width:520px){nav .logo small{display:none}nav .navr{gap:6px;margin-left:8px}nav .navr .kd{padding:6px 10px 5px;font-size:13px}}nav .ks{background:var(--cream);color:var(--ink)!important}
+@media (max-width:860px){:root{--frame:8px} nav{flex-wrap:wrap;row-gap:10px} nav .links{display:flex;order:3;width:100%;justify-content:space-between;gap:4px;font-size:14px;letter-spacing:.02em;border-top:1px solid rgba(255,250,240,.18);padding-top:10px} nav .links a{padding:4px 6px 5px;opacity:.85}}
+nav .links{align-items:center}nav .links .dd{position:relative}
+nav .links>a,nav .links .ddt{display:inline-flex;align-items:center;line-height:1.2;vertical-align:middle}nav .links .dd{display:inline-flex;align-items:center}
+nav .links .ddt i{font-style:normal;font-size:.7em;line-height:1;opacity:.7;margin-left:4px;display:inline-block;transform:translateY(-1px)}
+nav .links .dd:after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+nav .links .ddm{display:none;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);z-index:60;min-width:210px;background:#fffaf0;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:6px;overflow:hidden}
+nav .links .ddm a{display:block;color:var(--ink);opacity:1;text-transform:none;font-family:Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:0;padding:10px 14px;border:0;border-radius:10px;white-space:nowrap}
+nav .links .ddm a:hover,nav .links .ddm a.cur{background:var(--cream)}
+@media(hover:hover){nav .links .dd:hover .ddm{display:block}}
+nav .links .dd.open .ddm{display:block}
+@media(max-width:1100px){nav .links .dd:first-child .ddm{left:0;transform:none}nav .links .dd.r .ddm{left:auto;right:0;transform:none}}
+@media(max-width:700px){nav .links{position:relative}nav .links .dd{position:static}nav .links .dd:after{display:none}nav .links .ddm,nav .links .dd.r .ddm,nav .links .dd:first-child .ddm{left:0;right:0;min-width:0;top:calc(100% + 8px)}}
+#how,#pit,#top{scroll-margin-top:72px}
+.bfoot{background:var(--ink);color:#bbb;font-size:13px;line-height:1.8;padding:40px calc(var(--frame) + 14px) 70px}.bfoot a{color:inherit}.bfoot b{color:#e8e2d6}
+nav .links a{color:inherit}nav .logo{color:#fffaf0}
+</style><style id="navtest">@media(max-width:700px){nav .links>a,nav .links .ddt{white-space:nowrap}}@media(max-width:430px){nav .links{font-size:13px;letter-spacing:0}nav .links>a,nav .links .ddt{padding:4px 2px 5px}}</style><style id="upgrade">/* 12/11 대표님 — UPGRADE 메뉴: 퍼스널 OS를 더 키워 쓰는 것들(칩상점·핀셋·컨설팅) 한곳에 */
+nav .links .ddm.up{min-width:340px;padding:8px}
+nav .links .ddm.up .hd{display:block;font-family:Pretendard,sans-serif;font-weight:800;font-size:12px;letter-spacing:0;opacity:.55;padding:6px 12px 6px;text-transform:none;white-space:nowrap;color:var(--ink)}
+nav .links .ddm.up a,nav .links .ddm.up .soon{display:grid;grid-template-columns:38px 1fr auto;column-gap:12px;row-gap:1px;align-items:center;padding:10px 12px;border-radius:12px;white-space:normal;text-transform:none;letter-spacing:0;color:var(--ink);font-family:Pretendard,sans-serif}
+nav .links .ddm.up .ic{grid-row:1 / span 2;width:38px;height:38px;border:2px solid var(--ink);border-radius:11px;display:grid;place-items:center;font-size:18px;background:#fff;box-sizing:border-box;padding:0;margin:0}
+nav .links .ddm.up .t{font-weight:800;font-size:15px;line-height:1.25}
+nav .links .ddm.up .t em{font-style:normal;color:#2e9e6b}
+nav .links .ddm.up .s{grid-column:2;font-weight:500;font-size:12.5px;line-height:1.35;opacity:.68}
+nav .links .ddm.up .b{grid-column:3;grid-row:1 / span 2;font-family:Pretendard,sans-serif;font-weight:800;font-size:11px;border:1.5px solid var(--ink);border-radius:99px;padding:3px 8px;white-space:nowrap;background:#fff}
+nav .links .ddm.up .b.free{background:#7FEFBD}
+nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hover{background:none}
+@media(max-width:700px){nav .links .ddm.up{min-width:0;transform:none}}
+@media(max-width:430px){nav .links .ddt i{display:none}nav .links{font-size:12.5px}}
+</style></head>
 <body>
 <!-- 새 핀셋 만들기 -->
 <div id="make">
-  <div class="mnav"><a class="wm" href="#">P<em>!</em>NSET</a>
-    <nav class="links"><a href="#how">HOW TO</a><a href="#pit">FEATURES</a><a href="#new">MAKE</a></nav>
-    <div class="rt"><a class="by" href="https://mybrandium.com/" target="_blank">made by <img src="../logo_butter.png" alt="BRANDiUM"></a><a class="mk" href="#new">핀셋 만들기 ›</a></div></div>
+  <nav><a class="logo" href="/"><img src="/logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
+<div class="links"><div class="dd"><a href="/os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="/os/">퍼스널 OS란</a><a href="/use/">활용 사례</a><a href="/dict/">활용 사전</a><a href="/how/">진행 방식</a><a href="/how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="/chips/" class="ddt on">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/review/" class="cur"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="/test/">TEST</a><a href="/setup/">SETUP</a><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="/#apply">APPLY</a></div><div class="navr"><a class="kd" href="/account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="/start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
   <div id="landing">
   <section class="bhero" id="top"><div class="fr">
     <h1 class="bigw">P<em>!</em>NSET</h1>
@@ -248,7 +285,7 @@ body.mk #landing{display:none}body.mk #create{display:block}
   </div>
   </div>
   </div>
-  <div class="mfoot"><span class="wm" style="font-size:14px">P<em>!</em>NSET</span> &nbsp;·&nbsp; <a href="https://mybrandium.com/" target="_blank">BRANDiUM 퍼스널 OS</a></div>
+  <footer class="bfoot"><b>BRANDiUM</b> · 퍼스널 OS<br>운영 <a href="https://kedakorea.com/" target="_blank" rel="noopener">주식회사 캐다</a> · 대표 최유정 · 사업자등록번호 118-86-03525 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1188603525" target="_blank" rel="noopener" style="opacity:.7">[사업자정보확인]</a><br>통신판매업신고 제2026-인천부평-1769호 · 개인정보 보호책임자 최유정 · 호스팅 서비스 GitHub<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="/terms/">이용약관</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/refund/">환불 규정</a><br>Instagram @brandium__official · <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="/start/">고객 전용 시작하기</a> · <a href="/admin/" style="opacity:.5">관리자</a></footer>
 </div>
 
 <!-- 보는 화면 -->
@@ -648,4 +685,5 @@ else {
   load(true); setInterval(() => { if (D && D.status === "ready" && !$("pop").classList.contains("on") && !DR) load(false); }, 6000);
 }
 </script>
+<script>(()=>{const touch=!matchMedia('(hover:hover)').matches;document.querySelectorAll('nav .dd > .ddt').forEach(t=>t.addEventListener('click',e=>{const d=t.parentElement;if(touch&&!d.classList.contains('open')){e.preventDefault();document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');}}));document.addEventListener('click',e=>{if(!e.target.closest('nav .dd'))document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));});})();</script>
 </body></html>
