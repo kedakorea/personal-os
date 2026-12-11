@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>공유 수정판 · BRAND!UM</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+/* 공유 수정판 (2026-12-11 대표님) — 링크 하나로 여럿이 장마다 핀 + 메모, 누가 남겼는지 이름 */
+:root{--ink:#1f2a33;--line:#e3e1dc;--bg:#f5f3ef;--acc:#e8a43a;--ok:#2e9e6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header h1{font-size:16px;margin:0;flex:1;min-width:200px}
+.me{display:flex;gap:6px;align-items:center;font-size:14px}.me input{width:110px;padding:7px 10px;border:1.5px solid var(--ink);border-radius:8px;font:inherit}
+.tg{display:flex;gap:4px}.tg button{border:1.5px solid var(--ink);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}.tg button.on{background:var(--ink);color:#fff}
+main{display:grid;grid-template-columns:150px 1fr 360px;gap:0;height:calc(100vh - 58px)}
+#thumbs{overflow:auto;border-right:1px solid var(--line);background:#fff;padding:8px}
+.th{position:relative;margin-bottom:8px;cursor:pointer;border:2px solid transparent;border-radius:6px;overflow:hidden}.th.on{border-color:var(--acc)}
+.th img{width:100%;display:block}.th b{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:1px 5px;border-radius:4px}
+.th i{position:absolute;right:4px;top:4px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;font-weight:800;padding:1px 6px;border-radius:99px}
+#stage{overflow:auto;padding:18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.nav{display:flex;gap:10px;align-items:center;font-size:14px}.nav button{border:1.5px solid var(--ink);background:#fff;border-radius:8px;padding:6px 14px;font:inherit;cursor:pointer}
+.wrap{position:relative;max-width:100%;box-shadow:0 4px 24px rgba(0,0,0,.12);background:#fff;cursor:crosshair}
+.wrap img{display:block;max-width:100%;max-height:calc(100vh - 160px)}
+.pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 0;rotate:-45deg;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
+.pin span{rotate:45deg;color:#fff;font-size:12px;font-weight:800}.pin.done{opacity:.45}
+.pin.sel{outline:3px solid var(--ink)}
+.hint{font-size:13px;color:#777}
+#side{overflow:auto;border-left:1px solid var(--line);background:#fff;padding:14px}
+#side h3{margin:4px 0 10px;font-size:15px}
+.memo{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.55}
+.memo.sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}.memo.done{background:#f3faf6}
+.memo .hd{display:flex;gap:6px;align-items:center;font-size:12px;color:#666;margin-bottom:4px}.memo .who{font-weight:800;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px}
+.memo .tx{white-space:pre-wrap}.memo .ac{display:flex;gap:10px;margin-top:6px;font-size:12px}.memo .ac a{color:#555;cursor:pointer;text-decoration:underline}
+.memo .ok{color:var(--ok);font-weight:700}
+.pop{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:50}.pop.on{display:flex}
+.pop .box{background:#fff;border-radius:14px;padding:18px;width:min(440px,92vw)}.pop textarea{width:100%;min-height:110px;font:inherit;padding:10px;border:1.5px solid var(--ink);border-radius:10px}
+.pop .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.pop button{border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.b1{background:var(--ink);color:#fff}.b2{background:#eee}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.legend span{font-size:12px;color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
+@media (max-width:900px){main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:6px;overflow-x:auto;border:0;padding:6px}.th{flex:0 0 90px;margin:0}#side{border:0}}
+</style></head>
+<body>
+<header>
+  <h1 id="ttl">불러오는 중…</h1>
+  <div class="me">내 이름 <input id="me" placeholder="예) 유정"></div>
+  <div class="tg"><button data-f="all" class="on">전체</button><button data-f="open">남은 것</button><button data-f="done">반영됨</button></div>
+</header>
+<main>
+  <div id="thumbs"></div>
+  <div id="stage">
+    <div class="nav"><button id="prev">‹ 이전</button><span id="pno"></span><button id="next">다음 ›</button></div>
+    <div class="wrap" id="wrap"><img id="img" alt=""></div>
+    <div class="hint">고칠 곳을 누르면 그 자리에 핀이 꽂히고 메모를 적을 수 있어요 · 키보드 ← → 로 넘기기</div>
+  </div>
+  <aside id="side"></aside>
+</main>
+<div class="pop" id="pop"><div class="box">
+  <b id="popT">메모 남기기</b>
+  <textarea id="note" placeholder="어떻게 고치면 좋을지 적어 주세요"></textarea>
+  <div class="bt"><button class="b2" id="cancel">취소</button><button class="b1" id="save">저장</button></div>
+</div></div>
+<script>
+const URL_ = "https://ergkmihtllkpuiaevvcv.supabase.co/functions/v1/review";
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyZ2ttaWh0bGxrcHVpYWV2dmN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMTc5MDMsImV4cCI6MjEwNzc5MzkwM30.DRB657px48hlg6tmPp16RK2YVfjh6OXDoHXAsono7AY";
+const Q = new URLSearchParams(location.search), DOC = Q.get("d"), KEY = Q.get("k");
+const $ = (i) => document.getElementById(i), esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let D = null, URLS = [], PINS = [], PAGE = +(localStorage.getItem("rv_p_" + DOC) || 1), FILTER = "all", SEL = null, NEW = null, EDIT = null;
+$("me").value = localStorage.getItem("rv_me") || "";
+$("me").oninput = () => localStorage.setItem("rv_me", $("me").value.trim());
+const COLORS = ["#e8a43a", "#2f7de1", "#d9467a", "#2e9e6b", "#8a5cd6", "#e0662f", "#1a9bb0", "#7a6a2f"];
+const colorOf = (n) => { if (n === "엘빈") return "#1f2a33"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+async function api(b) {
+  const r = await fetch(URL_, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ doc: DOC, key: KEY, ...b }) });
+  try { return await r.json(); } catch (e) { return { ok: false, error: "응답 오류" }; }
+}
+function vis(p) { return FILTER === "all" || (FILTER === "open" ? !p.done : p.done); }
+function draw() {
+  if (!D) return;
+  PAGE = Math.max(1, Math.min(D.pages, PAGE)); localStorage.setItem("rv_p_" + DOC, PAGE);
+  $("pno").textContent = `${PAGE} / ${D.pages}`;
+  if ($("img").dataset.p != PAGE) { $("img").src = URLS[PAGE - 1]; $("img").dataset.p = PAGE; }
+  // 썸네일
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => p.page === n && !p.done).length; t.classList.toggle("on", n === PAGE); t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
+  // 핀
+  document.querySelectorAll(".pin").forEach((x) => x.remove());
+  const here = PINS.filter((p) => p.page === PAGE && vis(p));
+  here.forEach((p, i) => {
+    const e = document.createElement("div"); e.className = "pin" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : "");
+    e.style.left = p.x + "%"; e.style.top = p.y + "%"; e.style.background = colorOf(p.author); e.innerHTML = `<span>${i + 1}</span>`; e.title = p.author + ": " + p.note;
+    e.onclick = (ev) => { ev.stopPropagation(); SEL = p.id; draw(); const m = document.querySelector(`[data-id="${p.id}"]`); m && m.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    $("wrap").appendChild(e);
+  });
+  // 옆 메모
+  const people = [...new Set(PINS.map((p) => p.author))];
+  const left = PINS.filter((p) => !p.done).length;
+  let h = `<h3>${PAGE}쪽 메모 ${here.length}개</h3><div class="legend">${people.map((n) => `<span style="background:${colorOf(n)}">${esc(n)}</span>`).join("")}</div>`;
+  h += here.length ? here.map((p, i) => memoHtml(p, i + 1)).join("") : `<p class="hint">이 장에는 아직 메모가 없어요.</p>`;
+  const others = PINS.filter((p) => p.page !== PAGE && vis(p));
+  h += `<h3 style="margin-top:22px">다른 장 메모 ${others.length}개 <small style="font-weight:500;color:#777">· 남은 것 전체 ${left}개</small></h3>`;
+  h += others.map((p) => `<div class="memo${p.done ? " done" : ""}" style="cursor:pointer" onclick="PAGE=${p.page};SEL='${p.id}';draw()"><div class="hd"><b>${p.page}쪽</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${p.done ? '<span class="ok">✓ 반영</span>' : ""}</div><div class="tx">${esc(p.note)}</div></div>`).join("");
+  $("side").innerHTML = h;
+}
+function memoHtml(p, n) {
+  const t = (p.created_at || "").slice(5, 16).replace("T", " ");
+  return `<div class="memo${p.done ? " done" : ""}${SEL === p.id ? " sel" : ""}" data-id="${p.id}"><div class="hd"><b>${n}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span><span>${t}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : ""}</div>
+  <div class="tx">${esc(p.note)}</div><div class="ac"><a onclick="toggleDone('${p.id}',${!p.done})">${p.done ? "다시 열기" : "✓ 반영함"}</a><a onclick="editMemo('${p.id}')">고치기</a><a onclick="delMemo('${p.id}')">지우기</a></div></div>`;
+}
+async function load(first) {
+  const r = await api({ action: "get", withImages: first });
+  if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
+  D = r.doc; if (first) { URLS = r.urls; $("ttl").textContent = D.title; document.title = D.title + " · 공유 수정판";
+    $("thumbs").innerHTML = URLS.map((u, i) => `<div class="th" data-p="${i + 1}"><img loading="lazy" src="${u}"><b>${i + 1}</b><i></i></div>`).join("");
+    document.querySelectorAll(".th").forEach((t) => t.onclick = () => { PAGE = +t.dataset.p; SEL = null; draw(); }); }
+  PINS = r.pins; draw();
+}
+function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 위에 '내 이름'을 적어 주세요. 누가 남긴 메모인지 보여요."); $("me").focus(); } return n; }
+$("wrap").onclick = (e) => {
+  if (!needName()) return;
+  const r = $("img").getBoundingClientRect();
+  NEW = { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 }; EDIT = null;
+  $("popT").textContent = `${PAGE}쪽 · 메모 남기기`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
+};
+window.editMemo = (id) => { const p = PINS.find((x) => x.id === id); EDIT = id; NEW = null; $("popT").textContent = "메모 고치기"; $("note").value = p.note; $("pop").classList.add("on"); $("note").focus(); };
+window.delMemo = async (id) => { if (!confirm("이 메모를 지울까요?")) return; const r = await api({ action: "del", id }); if (r.ok) { PINS = r.pins; draw(); } };
+window.toggleDone = async (id, done) => { const r = await api({ action: "done", id, done, by: $("me").value.trim() }); if (r.ok) { PINS = r.pins; draw(); } };
+$("cancel").onclick = () => $("pop").classList.remove("on");
+$("save").onclick = async () => {
+  const note = $("note").value.trim(); if (!note) return;
+  $("save").disabled = true;
+  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: PAGE, x: NEW.x, y: NEW.y, note, author: $("me").value.trim() });
+  $("save").disabled = false;
+  if (!r.ok) { alert(r.error || "저장 못 했어요"); return; }
+  PINS = r.pins; $("pop").classList.remove("on"); draw();
+};
+$("prev").onclick = () => { PAGE--; SEL = null; draw(); }; $("next").onclick = () => { PAGE++; SEL = null; draw(); };
+document.addEventListener("keydown", (e) => { if ($("pop").classList.contains("on") || e.target.tagName === "INPUT") return; if (e.key === "ArrowLeft") { PAGE--; draw(); } if (e.key === "ArrowRight") { PAGE++; draw(); } });
+document.querySelectorAll(".tg button").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; document.querySelectorAll(".tg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
+if (!DOC || !KEY) $("ttl").textContent = "링크가 올바르지 않아요"; else { load(true); setInterval(() => load(false), 6000); }
+</script>
+</body></html>
