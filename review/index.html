@@ -105,7 +105,7 @@ body.hasbar main{height:calc(100vh - 102px)}
 .pit .big em{font-style:normal;color:var(--mint);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
 .pit .ko2{font-size:clamp(20px,2.6vw,30px);font-weight:900;margin-top:26px}
 .pshow{position:relative;height:560vh;background:var(--cream);border-bottom:2px solid var(--ink)}
-.pstage{position:sticky;top:0;height:100vh;overflow:hidden;transition:background .5s}
+.pstage{position:sticky;top:var(--navh,64px);height:calc(100vh - var(--navh,64px));overflow:hidden;transition:background .5s} /* 12/11 대표님 — 브랜디움 메뉴 아래에 붙게(위 글씨 가림 막기) */
 .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .35s,filter .35s;filter:blur(14px)}
 .play.on{opacity:1;filter:none}
 .play .cap{position:absolute;top:8%;left:0;right:0;text-align:center;padding:0 20px}
@@ -124,7 +124,7 @@ body.hasbar main{height:calc(100vh - 102px)}
 .unote{font-size:13px;color:#6e5552;line-height:1.65;margin-top:12px;background:var(--paper);border-radius:12px;padding:10px 12px}
 .wait{display:none;text-align:center;padding:80px 20px;font-size:16px;line-height:1.7}
 @media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:8px;overflow-x:auto;border:0;border-bottom:2px solid var(--ink);padding:8px}.th{flex:0 0 90px;margin:0}#side{border:0;border-top:2px solid var(--ink)}.wrap img{max-height:70vh}.wrap{box-shadow:5px 5px 0 var(--ink)}#stage{padding:16px 14px}}
-@media (max-width:860px){.pshow{height:auto}.pstage{position:relative;height:min(640px,92vh)}.play .word{display:none}.play svg{width:min(56vw,240px);margin-top:16vh}.play .cap{top:6%}.phint{display:none}.pit{padding:80px 18px}}
+@media (max-width:860px){.pshow{height:auto}.pstage{position:relative;top:0;height:min(640px,92vh)}.play .word{display:none}.play svg{width:min(56vw,240px);margin-top:16vh}.play .cap{top:6%}.phint{display:none}.pit{padding:80px 18px}}
 @media (max-width:640px){.steps{grid-template-columns:1fr;gap:10px}.mhero{padding:34px 18px 46px}.card{padding:18px;box-shadow:6px 6px 0 var(--ink)}header .sep{display:none}header h1{flex-basis:calc(100% - 120px)}.mhero .big em{-webkit-text-stroke:3px var(--ink)}}
 
 /* ── 12/11 오후 대표님: 첫 화면을 브랜디움 메인처럼(갈색 테두리·큰 글자·그림 꼬리표·알약 버튼·흐르는 띠) + 만들기는 버튼 눌러 바로 가는 화면(#new) ── */
@@ -688,7 +688,8 @@ $("go").onclick = async () => {
     PIT.style.setProperty("--p", Math.max(0, Math.min(1, (vh - r.top) / (vh * .75))).toFixed(3));
     if (innerWidth <= 860) { if (!timer) { show(0); timer = setInterval(() => show((cur + 1) % S.length), 2800); } return; }
     if (timer) { clearInterval(timer); timer = null; }
-    const b = SH.getBoundingClientRect(), span = b.height - vh, pr = Math.max(0, Math.min(.999, -b.top / span)) * S.length, i = Math.floor(pr), t = pr - i;
+    const nv = document.querySelector("nav"), nh = nv ? nv.offsetHeight : 0; document.documentElement.style.setProperty("--navh", nh + "px");
+    const b = SH.getBoundingClientRect(), span = b.height - (vh - nh), pr = Math.max(0, Math.min(.999, (nh - b.top) / span)) * S.length, i = Math.floor(pr), t = pr - i;
     show(i); L[i].querySelector(".word").style.setProperty("--x", (40 - t * 95).toFixed(1) + "vw");
   }
   let tick = false; addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, { passive: true });
