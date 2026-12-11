@@ -627,10 +627,23 @@ nav .links .dd.open .ddm{display:block}
 @media(max-width:700px){nav .links{position:relative}nav .links .dd{position:static}nav .links .dd:after{display:none}nav .links .ddm,nav .links .dd.r .ddm,nav .links .dd:first-child .ddm{left:0;right:0;min-width:0;top:calc(100% + 8px)}}
 </style>
 <style id="navtest">@media(max-width:700px){nav .links>a,nav .links .ddt{white-space:nowrap}}@media(max-width:430px){nav .links{font-size:13px;letter-spacing:0}nav .links>a,nav .links .ddt{padding:4px 2px 5px}}</style>
-</head>
+<style id="upgrade">/* 12/11 대표님 — UPGRADE 메뉴: 퍼스널 OS를 더 키워 쓰는 것들(칩상점·핀셋·컨설팅) 한곳에 */
+nav .links .ddm.up{min-width:340px;padding:8px}
+nav .links .ddm.up .hd{display:block;font-family:Pretendard,sans-serif;font-weight:800;font-size:12px;letter-spacing:0;opacity:.55;padding:6px 12px 6px;text-transform:none;white-space:nowrap;color:var(--ink)}
+nav .links .ddm.up a,nav .links .ddm.up .soon{display:grid;grid-template-columns:38px 1fr auto;column-gap:12px;row-gap:1px;align-items:center;padding:10px 12px;border-radius:12px;white-space:normal;text-transform:none;letter-spacing:0;color:var(--ink);font-family:Pretendard,sans-serif}
+nav .links .ddm.up .ic{grid-row:1 / span 2;width:38px;height:38px;border:2px solid var(--ink);border-radius:11px;display:grid;place-items:center;font-size:18px;background:#fff;box-sizing:border-box;padding:0;margin:0}
+nav .links .ddm.up .t{font-weight:800;font-size:15px;line-height:1.25}
+nav .links .ddm.up .t em{font-style:normal;color:#2e9e6b}
+nav .links .ddm.up .s{grid-column:2;font-weight:500;font-size:12.5px;line-height:1.35;opacity:.68}
+nav .links .ddm.up .b{grid-column:3;grid-row:1 / span 2;font-family:Pretendard,sans-serif;font-weight:800;font-size:11px;border:1.5px solid var(--ink);border-radius:99px;padding:3px 8px;white-space:nowrap;background:#fff}
+nav .links .ddm.up .b.free{background:#7FEFBD}
+nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hover{background:none}
+@media(max-width:700px){nav .links .ddm.up{min-width:0;transform:none}}
+@media(max-width:430px){nav .links .ddt i{display:none}nav .links{font-size:12.5px}}
+</style></head>
 <body data-pg="chips">
 <nav><a class="logo" href="#top"><img src="logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
-<div class="links"><div class="dd"><a href="os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="os/">퍼스널 OS란</a><a href="use/">활용 사례</a><a href="dict/">활용 사전</a><a href="how/">진행 방식</a><a href="how/#faq">자주 묻는 질문</a></div></div><a href="test/">TEST</a><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" href="account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
+<div class="links"><div class="dd"><a href="os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="os/">퍼스널 OS란</a><a href="use/">활용 사례</a><a href="dict/">활용 사전</a><a href="how/">진행 방식</a><a href="how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="chips/" class="ddt on">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="chips/" class="cur"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="review/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="test/">TEST</a><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" href="account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
 <div class="wrap">
 
 <section class="pghead" data-pg="chips"><span class="label">OS PLUS STORE</span><h1>OS 확장<br>상점</h1><p>퍼스널 OS를 세팅받은 뒤에도, 필요한 기능을 하나씩 골라 내 OS에 더하는 곳입니다. 앱스토어처럼 고르고, 붙여넣으면 매니저가 설치해요.</p></section>
