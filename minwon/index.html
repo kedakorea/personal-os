@@ -1,35 +1,80 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>민원 답변 도우미</title><meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<title>CL!P 클립 · 민원 답변 초안</title><meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="CL!P 클립 — 민원 답변, 조문까지 클립">
+<meta property="og:description" content="민원 글을 붙여 넣으면 법 조문을 집어 답변 초안을 만들어요. 복사해서 바로 붙여요.">
+<meta property="og:image" content="https://mybrandium.com/minwon/og.jpg?v=1">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#432f2e">
+<link rel="icon" type="image/png" href="favicon.png?v=1"><link rel="apple-touch-icon" href="favicon.png?v=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1d2a24;--sub:#5d6b64;--line:#e3e8e5;--bg:#f5f7f6;--acc:#1f6b4f;--acc2:#e8f3ee;--warn:#b4472f}
-*{box-sizing:border-box}body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
-.wrap{max-width:860px;margin:0 auto;padding:28px 18px 80px}
-h1{font-size:26px;margin:0 0 4px;letter-spacing:-.5px}.lead{color:var(--sub);margin:0 0 22px;font-size:15px}
-.tabs{display:flex;gap:8px;margin-bottom:14px}.tab{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;color:var(--sub)}
-.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
-label{display:block;font-weight:700;margin:0 0 6px;font-size:15px}
-textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;resize:vertical;background:#fbfcfb}
-textarea:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
-.drop{margin-top:10px;border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--sub);cursor:pointer;font-size:15px}
-.drop.hot{border-color:var(--acc);background:var(--acc2)}.drop img{max-width:100%;max-height:260px;border-radius:8px;display:block;margin:8px auto 0}
-.row{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.btn{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:13px 20px;font:inherit;font-weight:700;cursor:pointer;font-size:16px}
-.btn:disabled{opacity:.5}.ghost{background:#fff;color:var(--acc);border:1px solid var(--acc)}.mini{padding:7px 12px;font-size:14px;border-radius:9px}
+/* CL!P 클립(옛 이름 '민원 답변 도우미') — 2026-12-11 대표님 이름 정함 + 브랜디움·핀셋 톤(갈색·크림·민트 느낌표) */
+:root{--ink:#432f2e;--cream:#feefb8;--paper:#fffaf0;--sand:#ead9c6;--sky:#c4dae8;--butter:#f6d36b;--mint:#7FEFBD;--line:#e6d8c3;--sub:#7a6461;--warn:#c0442b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.wm{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.wm em{font-style:normal;color:var(--mint)}
+nav{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+nav .wm{font-size:23px;padding-top:4px}nav .by{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.85;color:var(--paper);text-decoration:none}nav .by img{height:15px;display:block}
+.hero{background:var(--cream);border-bottom:2px solid var(--ink);padding:34px 20px 40px;position:relative;overflow:hidden}
+.hero .in{max-width:860px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.hero .tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:5px 15px;font-weight:800;font-size:14px;background:var(--sky)}
+.hero .big{font-size:clamp(64px,13vw,124px);margin:18px 0 4px;padding-top:.12em}
+.hero .big em{display:inline-block;transform:rotate(8deg);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill;margin:0 .02em}
+.hero h1{font-size:clamp(21px,3.4vw,28px);font-weight:900;margin:10px 0 6px;letter-spacing:-.5px}
+.hero p{margin:0;font-size:15.5px;color:#5e4644}
+.laws{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.laws span{background:var(--paper);border:1.5px solid var(--ink);border-radius:99px;padding:4px 13px;font-size:13.5px;font-weight:700}
+.hero svg{position:absolute;opacity:.95}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+.tabs{display:inline-flex;gap:4px;margin-bottom:16px;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:4px}
+.tab{border:0;background:transparent;padding:9px 18px;border-radius:99px;font-weight:800;cursor:pointer;color:var(--ink);font-size:15px}
+.tab.on{background:var(--ink);color:var(--paper)}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:6px 6px 0 var(--ink)}
+label{display:block;font-weight:900;margin:0 0 8px;font-size:15.5px}
+textarea{width:100%;min-height:180px;border:2px solid var(--line);border-radius:14px;padding:13px;font:inherit;resize:vertical;background:var(--paper);color:var(--ink)}
+textarea:focus{outline:0;border-color:var(--ink);background:#fff}
+.drop{margin-top:12px;border:2px dashed #cdb89f;border-radius:14px;padding:15px;text-align:center;color:var(--sub);cursor:pointer;font-size:15px;transition:background .15s,border-color .15s}
+.drop:hover{background:var(--paper)}
+.drop.hot{border-color:var(--ink);background:var(--cream)}.drop img{max-width:100%;max-height:260px;border-radius:10px;border:1.5px solid var(--line);display:block;margin:8px auto 0}
+.row{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.btn{background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:12px 24px;font-weight:800;cursor:pointer;font-size:16px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:3px 3px 0 var(--mint)}
+.btn:disabled{opacity:.5;transform:none;box-shadow:none}
+.ghost{background:#fff;color:var(--ink)}.ghost:hover{background:var(--cream);box-shadow:none}
+.mini{padding:6px 13px;font-size:13.5px}
+.cp{background:var(--mint);color:var(--ink)}.cp:hover{box-shadow:3px 3px 0 var(--ink)}
 .hint{color:var(--sub);font-size:13.5px}
-.job{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-.job .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;color:var(--sub)}
-.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:700}
-.b-wait{background:#fff4d6;color:#8a6100}.b-done{background:var(--acc2);color:var(--acc)}.b-err{background:#fde8e3;color:var(--warn)}.b-case{background:#ece9fb;color:#4b3ca7}
-.q{margin:8px 0;color:var(--sub);font-size:14px;white-space:pre-wrap;max-height:70px;overflow:hidden}
-.ans{white-space:pre-wrap;background:#fbfcfb;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15.5px;margin-top:8px}
-.meta{margin-top:10px;font-size:14px}.meta b{display:block;margin-top:8px;color:var(--acc)}.meta div{white-space:pre-wrap}
-.spin{display:inline-block;width:14px;height:14px;border:2px solid #d9c27a;border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
-.err{color:var(--warn);font-weight:600}.hide{display:none}
-</style></head><body><div class="wrap">
-<h1>민원 답변 도우미</h1>
-<p class="lead">국민신문고 민원을 붙여 넣거나 캡처를 넣으면, 전자상거래법·방문판매법·직업안정법을 근거로 답변 초안을 만들어 드려요. <span id="ttl"></span></p>
+h3.sec{display:flex;align-items:center;gap:10px;margin:34px 0 12px;font-size:18px;font-weight:900}
+h3.sec .wm{font-size:14px;background:var(--ink);color:var(--paper);border-radius:6px;padding:5px 9px 2px;letter-spacing:.08em}
+.job{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.job .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13.5px;color:var(--sub);flex-wrap:wrap}
+.badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:13px;font-weight:800;border:1.5px solid var(--ink);color:var(--ink)}
+.b-wait{background:var(--butter)}.b-done{background:var(--mint)}.b-err{background:#fbd5cb;color:var(--warn);border-color:var(--warn)}.b-case{background:var(--sky)}
+.q{margin:10px 0 6px;color:var(--sub);font-size:14px;white-space:pre-wrap;max-height:70px;overflow:hidden;border-left:3px solid var(--sand);padding-left:10px}
+.ans{white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:15px;font-size:15.5px;margin-top:10px;line-height:1.75}
+.meta{margin-top:12px;font-size:14px}.meta b{display:inline-block;margin-top:10px;font-size:13px;background:var(--cream);border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px}.meta div{white-space:pre-wrap;margin-top:4px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--ink);border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
+.err{color:var(--warn);font-weight:700}.hide{display:none}
+footer{border-top:2px solid var(--ink);background:var(--cream);text-align:center;padding:18px 16px 22px;font-size:13px;color:#5e4644}
+footer .wm{font-size:15px;color:var(--ink)}
+@media(max-width:600px){nav{padding:12px 16px}.hero{padding:26px 16px 30px}.hero svg{display:none}.card{padding:16px;box-shadow:4px 4px 0 var(--ink)}.wrap{padding:22px 14px 50px}.tab{padding:8px 13px;font-size:14px}}
+</style></head><body>
+<nav><span class="wm">CL<em>!</em>P</span><a class="by" href="https://mybrandium.com" target="_blank">by <img src="/logo_butter.png" alt="BRANDiUM"></a></nav>
+<section class="hero">
+ <svg width="74" height="190" viewBox="0 0 84 192" style="right:7%;top:26px;transform:rotate(-18deg)"><path d="M30 54V142A15 15 0 0 0 60 142V38A21 21 0 0 0 18 38V154A24 24 0 0 0 66 154V66" fill="none" stroke="#432f2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 54V142A15 15 0 0 0 60 142V38A21 21 0 0 0 18 38V154A24 24 0 0 0 66 154V66" fill="none" stroke="#7FEFBD" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <svg width="56" height="144" viewBox="0 0 84 192" style="left:6%;bottom:14px;transform:rotate(24deg)"><path d="M30 54V142A15 15 0 0 0 60 142V38A21 21 0 0 0 18 38V154A24 24 0 0 0 66 154V66" fill="none" stroke="#432f2e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 54V142A15 15 0 0 0 60 142V38A21 21 0 0 0 18 38V154A24 24 0 0 0 66 154V66" fill="none" stroke="#c4dae8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div class="in">
+  <span class="tag">국민신문고 민원 답변 초안</span>
+  <div class="wm big">CL<em>!</em>P</div>
+  <h1>민원 답변, 조문까지 클립</h1>
+  <p>민원 글을 붙여 넣거나 캡처를 넣으면, 법 조문을 원문 그대로 집어 답변 초안을 만들어 드려요. <span id="ttl"></span></p>
+  <div class="laws"><span>전자상거래법</span><span>방문판매법</span><span>직업안정법</span></div>
+ </div>
+</section>
+<div class="wrap">
 <div class="tabs"><button class="tab on" data-t="draft">✍️ 답변 만들기</button><button class="tab" data-t="case">📚 확정 답변 보내기</button></div>
 
 <div class="card" id="fdraft">
@@ -42,13 +87,14 @@ textarea:focus{outline:2px solid var(--acc2);border-color:var(--acc)}
 
 <div class="card hide" id="fcase">
  <label>민원 원문</label><textarea id="ctxt" placeholder="민원 글(개인정보 가림)" style="min-height:120px"></textarea>
- <label style="margin-top:12px">실제로 나간 답변</label><textarea id="cfin" placeholder="컨펌되어 실제로 등록한 답변을 그대로 붙여 넣어 주세요." style="min-height:160px"></textarea>
+ <label style="margin-top:14px">실제로 나간 답변</label><textarea id="cfin" placeholder="컨펌되어 실제로 등록한 답변을 그대로 붙여 넣어 주세요." style="min-height:160px"></textarea>
  <div class="row"><button class="btn" id="cgo">사례로 보내기</button><span class="hint">쌓일수록 우리 기관 말투로 초안을 써요.</span></div>
  <div id="cmsg" class="err"></div>
 </div>
 
-<h3 style="margin:26px 0 10px">최근 요청</h3><div id="list"><p class="hint">불러오는 중…</p></div>
+<h3 class="sec"><span class="wm">CLIPS</span>최근 요청</h3><div id="list"><p class="hint">불러오는 중…</p></div>
 </div>
+<footer><span class="wm">CL<em>!</em>P</span> by BRANDiUM · 초안은 참고용이에요. 최종 판단과 등록은 담당자가 해요.</footer>
 <script>
 const FN="https://ergkmihtllkpuiaevvcv.supabase.co/functions/v1/minwon";
 const P=new URLSearchParams(location.search),R=P.get("r"),K=P.get("k");let IMG=null;
@@ -73,7 +119,7 @@ async function load(){const r=await call({action:"list"});if(!r.ok){$("#list").i
   const st=j.kind==="case"?(j.status==="done"?'<span class="badge b-case">📚 사례 저장됨</span>':'<span class="badge b-wait"><span class="spin"></span>사례 정리 중</span>'):j.status==="done"?'<span class="badge b-done">초안 완성</span>':j.status==="error"?'<span class="badge b-err">다시 보내 주세요</span>':'<span class="badge b-wait"><span class="spin"></span>'+(j.status==="working"?"작성 중":"순서 기다리는 중")+'</span>';
   let h='<div class="job"><div class="top"><span>'+st+'</span><span>'+dt+' <button class="btn ghost mini" onclick="del(\''+j.id+'\')">지우기</button></span></div>';
   h+='<div class="q">'+esc(j.text||"")+(j.img?' 📷 캡처 첨부':'')+'</div>';
-  if(j.status==="done"&&j.kind!=="case"){h+='<div class="ans" id="a'+j.id+'">'+esc(j.answer)+'</div><div class="row"><button class="btn mini" id="c'+j.id+'" onclick="copy(\''+j.id+'\')">답변 복사</button></div>';
+  if(j.status==="done"&&j.kind!=="case"){h+='<div class="ans" id="a'+j.id+'">'+esc(j.answer)+'</div><div class="row"><button class="btn mini cp" id="c'+j.id+'" onclick="copy(\''+j.id+'\')">답변 복사</button></div>';
    h+='<div class="meta">'+(j.cites?'<b>인용 조문</b><div>'+esc(j.cites)+'</div>':'')+(j.checks?'<b>담당자가 확인할 것</b><div>'+esc(j.checks)+'</div>':'')+(j.similar_case?'<b>참고한 확정 사례</b><div>'+esc(j.similar_case)+'</div>':'')+'</div>'}
   else if(j.status==="done"||j.status==="error"){h+='<div class="meta"><div>'+esc(j.answer)+'</div>'+(j.checks?'<div class="hint">'+esc(j.checks)+'</div>':'')+'</div>'}
   return h+'</div>'}).join("");
