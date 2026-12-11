@@ -57,7 +57,8 @@ h3.sec .wm{font-size:14px;background:var(--ink);color:var(--paper);border-radius
 .ans{white-space:pre-wrap;background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:15px;font-size:15.5px;margin-top:10px;line-height:1.75}
 .meta{margin-top:12px;font-size:14px}.meta b{display:inline-block;margin-top:10px;font-size:13px;background:var(--cream);border:1.5px solid var(--ink);border-radius:99px;padding:1px 10px}.meta div{white-space:pre-wrap;margin-top:4px}
 .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--ink);border-top-color:transparent;border-radius:50%;animation:s 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes s{to{transform:rotate(360deg)}}
-.err{color:var(--warn);font-weight:700}.hide{display:none}
+.err{color:var(--warn);font-weight:700}
+.edit{margin-top:6px;border-top:1.5px dashed var(--line);padding-top:6px}.hide{display:none}
 footer{border-top:2px solid var(--ink);background:var(--cream);text-align:center;padding:18px 16px 22px;font-size:13px;color:#5e4644}
 footer .wm{font-size:15px;color:var(--ink)}
 @media(max-width:600px){nav{padding:12px 16px}.hero{padding:26px 16px 30px}.hero svg{display:none}.card{padding:16px;box-shadow:4px 4px 0 var(--ink)}.wrap{padding:22px 14px 50px}.tab{padding:8px 13px;font-size:14px}}
@@ -182,7 +183,7 @@ nav .mn{display:flex;gap:18px;align-items:center}nav .mn a{color:var(--paper);te
 <section class="learn"><span class="en2">GETS BETTER</span><h3>쓸수록 우리 기관 말투로</h3>
  <p class="hsub">실제로 나간 답변을 보내 주면, 다음 초안부터 그 말투·순서·맺음말을 따라 써요.</p>
  <div class="lsteps">
-  <div class="ls"><span class="n">STEP 1</span><b>📚 확정 답변 보내기</b><p>위 탭에서 민원 원문과 실제로 등록한 답변을 붙여 넣어요.</p></div>
+  <div class="ls"><span class="n">STEP 1</span><b>📚 확정 답변 보내기</b><p>초안 아래 '✏️ 고쳐서 보내기'로 바로 고쳐 보내거나, 위 탭에서 민원 원문과 실제로 등록한 답변을 붙여 넣어요.</p></div>
   <div class="ls"><span class="n">STEP 2</span><b>유형별로 쌓여요</b><p>신고 면제·환불·직업소개 요금처럼 유형별 사례집에 정리돼요.</p></div>
   <div class="ls"><span class="n">STEP 3</span><b>말투가 닮아 가요</b><p>같은 유형이 3건 넘게 모이면 인사말·번호 매김·맺음말까지 맞춰요.</p></div>
  </div>
@@ -217,14 +218,21 @@ $("#cgo").onclick=async()=>{const r=await call({action:"case",text:$("#ctxt").va
  $("#cmsg").textContent="";$("#ctxt").value="";$("#cfin").value="";load()};
 function copy(id){const t=document.getElementById("a"+id).innerText;navigator.clipboard.writeText(t);const b=document.getElementById("c"+id);b.textContent="복사됨 ✓";setTimeout(()=>b.textContent="답변 복사",1500)}
 async function del(id){if(!confirm("이 항목을 지울까요?"))return;await call({action:"remove",id});load()}
+const ED={},ANS={};
+function edBox(j){ANS[j.id]=j.answer;if(ED[j.id]===undefined)return '<div id="e'+j.id+'"></div>';
+ return '<div id="e'+j.id+'" class="edit"><label style="margin-top:12px">실제로 나간(또는 나갈) 답변으로 고쳐 주세요</label><textarea class="edt" id="t'+j.id+'" oninput="ED[\''+j.id+'\']=this.value" style="min-height:220px">'+esc(ED[j.id])+'</textarea><div class="row"><button class="btn mini" onclick="edSend(\''+j.id+'\')">보내서 가르치기</button><button class="btn mini ghost" onclick="delete ED[\''+j.id+'\'];load()">취소</button><span class="hint">고친 내용을 보고 다음 초안부터 그 말투·길이로 써요.</span></div><div class="err" id="m'+j.id+'"></div></div>'}
+function edOpen(id){ED[id]=ANS[id]||"";load().then(()=>{const t=document.getElementById("t"+id);if(t){t.focus();t.scrollIntoView({block:"center",behavior:"smooth"})}})}
+async function edSend(id){const v=(ED[id]||"").trim();if(!v){document.getElementById("m"+id).textContent="고친 답변을 넣어 주세요.";return}
+ const r=await call({action:"case",from:id,final:v});if(!r.ok){document.getElementById("m"+id).textContent=r.error;return}
+ delete ED[id];load()}
 let timer=null;
-async function load(){const r=await call({action:"list"});if(!r.ok){$("#list").innerHTML='<p class="err">'+esc(r.error)+'</p>';return}
+async function load(){if(document.activeElement&&document.activeElement.classList&&document.activeElement.classList.contains('edt')){clearTimeout(timer);timer=setTimeout(load,5000);return}const r=await call({action:"list"});if(!r.ok){$("#list").innerHTML='<p class="err">'+esc(r.error)+'</p>';return}
  if(!r.jobs.length){$("#list").innerHTML='<p class="hint">아직 요청이 없어요.</p>'}else
  $("#list").innerHTML=r.jobs.map(j=>{const dt=new Date(j.created_at).toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"});
   const st=j.kind==="case"?(j.status==="done"?'<span class="badge b-case">📚 사례 저장됨</span>':'<span class="badge b-wait"><span class="spin"></span>사례 정리 중</span>'):j.status==="done"?'<span class="badge b-done">초안 완성</span>':j.status==="error"?'<span class="badge b-err">다시 보내 주세요</span>':'<span class="badge b-wait"><span class="spin"></span>'+(j.status==="working"?"작성 중":"순서 기다리는 중")+'</span>';
   let h='<div class="job"><div class="top"><span>'+st+'</span><span>'+dt+' <button class="btn ghost mini" onclick="del(\''+j.id+'\')">지우기</button></span></div>';
   h+='<div class="q">'+esc(j.text||"")+(j.img?' 📷 캡처 첨부':'')+'</div>';
-  if(j.status==="done"&&j.kind!=="case"){h+='<div class="ans" id="a'+j.id+'">'+esc(j.answer)+'</div><div class="row"><button class="btn mini cp" id="c'+j.id+'" onclick="copy(\''+j.id+'\')">답변 복사</button></div>';
+  if(j.status==="done"&&j.kind!=="case"){h+='<div class="ans" id="a'+j.id+'">'+esc(j.answer)+'</div><div class="row"><button class="btn mini cp" id="c'+j.id+'" onclick="copy(\''+j.id+'\')">답변 복사</button><button class="btn mini ghost" onclick="edOpen(\''+j.id+'\')">✏️ 고쳐서 보내기</button></div>'+edBox(j);
    h+='<div class="meta">'+(j.cites?'<b>인용 조문</b><div>'+esc(j.cites)+'</div>':'')+(j.checks?'<b>담당자가 확인할 것</b><div>'+esc(j.checks)+'</div>':'')+(j.similar_case?'<b>참고한 확정 사례</b><div>'+esc(j.similar_case)+'</div>':'')+'</div>'}
   else if(j.status==="done"||j.status==="error"){h+='<div class="meta"><div>'+esc(j.answer)+'</div>'+(j.checks?'<div class="hint">'+esc(j.checks)+'</div>':'')+'</div>'}
   return h+'</div>'}).join("");
