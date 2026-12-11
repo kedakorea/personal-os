@@ -101,7 +101,7 @@ function draw() {
   $("side").innerHTML = h;
 }
 function memoHtml(p, n) {
-  const t = (p.created_at || "").slice(5, 16).replace("T", " ");
+  const dt = new Date(p.created_at), t = isNaN(dt) ? "" : `${dt.getMonth() + 1}/${dt.getDate()} ${String(dt.getHours()).padStart(2, "0")}:${String(dt.getMinutes()).padStart(2, "0")}`;
   return `<div class="memo${p.done ? " done" : ""}${SEL === p.id ? " sel" : ""}" data-id="${p.id}"><div class="hd"><b>${n}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span><span>${t}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : ""}</div>
   <div class="tx">${esc(p.note)}</div><div class="ac"><a onclick="toggleDone('${p.id}',${!p.done})">${p.done ? "다시 열기" : "✓ 반영함"}</a><a onclick="editMemo('${p.id}')">고치기</a><a onclick="delMemo('${p.id}')">지우기</a></div></div>`;
 }
