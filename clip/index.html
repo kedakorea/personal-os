@@ -212,6 +212,9 @@ const P=new URLSearchParams(location.search);let R=P.get("r"),K=P.get("k"),IMG=n
 /* 12/11 대표님: 주소 깔끔하게 — 받은 링크(?r=&k=)로 한 번 열면 이 기기에 기억하고 주소창은 mybrandium.com/clip/ 만 남김 */
 (()=>{let ok=false;try{if(R&&K){localStorage.setItem("clip_rk",JSON.stringify([R,K]));ok=true}else{const v=JSON.parse(localStorage.getItem("clip_rk")||"null");if(v&&v[0]&&v[1]){R=v[0];K=v[1];ok=true}}}catch(e){}
  if(ok&&(location.search||location.hash))history.replaceState(null,"",location.pathname)})();
+/* 12/12 대표님: 짧은 링크 mybrandium.com/clip?코드 — 코드로 방·키를 받아 기억 */
+(()=>{const m=location.search.match(/^\?([a-z0-9]{5,12})$/i);if(!m||(R&&K))return;
+ fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"short",c:m[1]})}).then(r=>r.json()).then(j=>{if(j.ok)location.replace(location.pathname+"?r="+encodeURIComponent(j.r)+"&k="+encodeURIComponent(j.k))}).catch(()=>{})})();
 /* 메뉴·버튼(#use 등)은 주소에 #을 붙이지 않고 부드럽게 이동, CL!P 로고는 첫 화면(맨 위)으로 */
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href")||"";
  if(a.classList.contains("home")){if(R&&K){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}return}
