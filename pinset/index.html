@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>P!NSET 핀셋 · 고칠 곳만 콕 집어 메모</title>
+<meta property="og:title" content="P!NSET 핀셋 — 고칠 곳만 콕 집어 메모">
+<meta property="og:description" content="자료·사이트 위에 네모로 긋고 콕 찍어 메모를 남겨요. 링크 하나로 여럿이 같이 고쳐요.">
+<meta property="og:image" content="https://mybrandium.com/pinset/og.jpg?v=1">
+<meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#432f2e">
+<link rel="icon" type="image/png" href="favicon.png?v=1"><link rel="apple-touch-icon" href="favicon.png?v=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&family=Fraunces:opsz,wght@9..144,900&display=swap" rel="stylesheet">
+<style>
+/* P!NSET 핀셋(옛 이름 리뷰보드·공유 수정판) — 12/11 대표님 이름 '핀셋(P!NSET)'으로 정함 + 브랜디움 사이트 톤으로 다시 칠함.
+   링크 하나로 여럿이 장마다 핀·영역 + 메모(이름), 파일 올려 새로 만들기, 만든 사람이 '수정 메모 완료' → AI·매니저용 정리본 */
+:root{--ink:#432f2e;--cream:#feefb8;--paper:#fffaf0;--sand:#ead9c6;--sky:#c4dae8;--butter:#f6d36b;--mint:#7FEFBD;--line:#e6d8c3;--ok:#2e9e6b;--acc:#f6d36b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}a{color:inherit}
+.en{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.01em;text-transform:uppercase}
+.wm{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;text-decoration:none;letter-spacing:.02em;line-height:1;white-space:nowrap}
+.wm em{font-style:normal;color:var(--mint)}
+/* 보는 화면 머리 */
+header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--paper);display:flex;gap:10px;align-items:center;padding:10px 16px;flex-wrap:wrap}
+header .wm{font-size:21px;padding-top:3px;color:var(--paper)}
+header .sep{width:1.5px;height:20px;background:rgba(255,250,240,.3)}
+header h1{font-size:15.5px;font-weight:700;margin:0;flex:1;min-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.me{display:flex;gap:6px;align-items:center;font-size:13.5px;opacity:.95}.me input{width:110px;padding:7px 12px;border:1.5px solid var(--paper);border-radius:99px;font:inherit;background:var(--paper);color:var(--ink)}
+.tg{display:flex;gap:3px;background:rgba(255,250,240,.12);border-radius:99px;padding:3px}.tg button{border:0;background:transparent;color:var(--paper);border-radius:99px;padding:5px 12px;font-size:13px;cursor:pointer;white-space:nowrap;font-weight:600}.tg button.on{background:var(--paper);color:var(--ink)}
+.hb{border:1.5px solid var(--paper);background:transparent;color:var(--paper);border-radius:99px;padding:6px 13px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,transform .12s}
+.hb:hover{background:var(--paper);color:var(--ink)}
+.hb.fin{background:var(--mint);border-color:var(--mint);color:var(--ink);font-weight:800}.hb.fin:hover{transform:translateY(-1px)}
+.bar .hb{border-color:var(--ink);color:var(--ink);background:#fff}.bar .hb:hover{background:var(--ink);color:var(--paper)}
+.bar{background:var(--cream);border-bottom:2px solid var(--ink);padding:9px 16px;font-size:14px;display:none;gap:10px;align-items:center;flex-wrap:wrap}.bar.on{display:flex}
+.bar.done{background:#dcf8ea}
+main{display:grid;grid-template-columns:150px 1fr 360px;gap:0;height:calc(100vh - 58px)}
+body.hasbar main{height:calc(100vh - 102px)}
+#thumbs{overflow:auto;border-right:2px solid var(--ink);background:var(--paper);padding:10px 10px 4px}
+.th{position:relative;margin-bottom:10px;cursor:pointer;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;transition:transform .12s}
+.th:hover{transform:translateY(-1px)}.th.on{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink)}
+.th img{width:100%;display:block}.th b{position:absolute;left:4px;bottom:4px;background:var(--ink);color:var(--paper);font-size:11px;padding:1px 6px;border-radius:5px}
+.th i{position:absolute;right:4px;top:4px;background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);font-style:normal;font-size:11px;font-weight:800;padding:0 6px;border-radius:99px}
+#stage{overflow:auto;padding:20px 22px;display:flex;flex-direction:column;align-items:center;gap:12px;background:#f5ecdf radial-gradient(#e3d3bc 1px,transparent 1.2px) 0 0/18px 18px}
+.nav{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}.nav button{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 16px;cursor:pointer;font-weight:700;transition:background .12s}.nav button:hover{background:var(--butter)}
+.wrap{position:relative;max-width:100%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fff;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.wrap.locked{cursor:default;touch-action:auto}
+.wrap img{display:block;max-width:100%;max-height:calc(100vh - 180px);pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 0;rotate:-45deg;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
+.pin span{rotate:45deg;color:#fff;font-size:12px;font-weight:800}.pin.done,.box.done{opacity:.45}
+.pin.sel{outline:3px solid var(--ink)}
+.box{position:absolute;border:3px solid;border-radius:4px;cursor:pointer}
+.box.sel{box-shadow:0 0 0 3px var(--ink)}
+.box span{position:absolute;left:-3px;top:-24px;color:#fff;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px 6px 6px 0;white-space:nowrap}
+.drag{position:absolute;border:2.5px dashed var(--ink);background:rgba(246,211,107,.28);pointer-events:none}
+.hint{font-size:13px;color:#7a6461;text-align:center}
+#side{overflow:auto;border-left:2px solid var(--ink);background:var(--paper);padding:16px}
+#side h3{margin:4px 0 10px;font-size:15px;font-weight:900}
+.memo{background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px;line-height:1.55;transition:box-shadow .12s}
+.memo.sel{box-shadow:4px 4px 0 var(--ink)}.memo.done{background:#f0faf4;border-color:#a9d9bf}
+.memo .hd{display:flex;gap:6px;align-items:center;font-size:12px;color:#7a6461;margin-bottom:4px;flex-wrap:wrap}.memo .who{font-weight:800;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px}
+.memo .tx{white-space:pre-wrap}.memo .ac{display:flex;gap:10px;margin-top:6px;font-size:12px}.memo .ac a{color:#6e5552;cursor:pointer;text-decoration:underline}
+.memo .ok{color:var(--ok);font-weight:700}
+.pop{position:fixed;inset:0;background:rgba(67,47,46,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:12px}.pop.on{display:flex}
+.pop .box2{background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:20px;width:min(470px,94vw);max-height:92vh;overflow:auto}
+.pop .box2>b:first-child{font-size:17px;font-weight:900}
+.pop textarea{width:100%;min-height:110px;font:inherit;padding:12px;border:2px solid var(--ink);border-radius:14px;margin-top:10px;background:#fff;color:var(--ink)}
+.pop .bt{display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap}.pop button{border:2px solid var(--ink);border-radius:99px;padding:9px 18px;font-weight:800;cursor:pointer}
+.b1{background:var(--ink);color:var(--paper)!important}.b2{background:#fff}
+.legend{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.legend span{font-size:12px;color:#fff;border-radius:99px;padding:2px 9px;font-weight:700}
+.ex{display:grid;gap:10px;margin-top:14px}.ex button{text-align:left;border:2px solid var(--ink);background:#fff;border-radius:16px;padding:12px 14px;cursor:pointer;line-height:1.45;transition:transform .12s,background .12s}
+.ex button:hover{background:var(--cream);transform:translateY(-2px)}
+.ex button b{display:block;font-size:15px}.ex button small{color:#7a6461;font-size:12.5px;font-weight:400}
+/* 만들기 화면 */
+#make{display:none;min-height:100vh;flex-direction:column}
+.mnav{background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;padding:14px 22px}
+.mnav .wm{font-size:22px;padding-top:3px}.mnav a.by{display:flex;align-items:center;gap:8px;font-size:12px;opacity:.85;text-decoration:none}.mnav a.by img{height:15px;display:block}
+.mhero{background:var(--cream);padding:46px 20px 64px;border-bottom:2px solid var(--ink)}
+.mhero .in{max-width:760px;margin:0 auto;text-align:center}
+.mhero .tag{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:6px 15px;font-weight:800;font-size:14px;background:var(--sky)}
+.mhero .big{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(72px,15vw,150px);line-height:.9;letter-spacing:.01em;margin:22px 0 6px;padding-top:.12em}
+.mhero .big em{font-style:normal;color:var(--mint);-webkit-text-stroke:4px var(--ink);paint-order:stroke fill;display:inline-block;transform:rotate(8deg);margin:0 .02em}
+.mhero .ko{font-size:clamp(24px,4vw,36px);font-weight:900;letter-spacing:-.02em;line-height:1.3}
+.mhero .sub{font-size:clamp(15px,2vw,17.5px);line-height:1.75;color:#5a4442;margin:14px auto 0;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:34px auto 0;text-align:left}
+.steps div{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);font-size:14px;line-height:1.5}
+.steps .n{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:13px;letter-spacing:.08em;opacity:.55;display:block;margin-bottom:4px}
+.steps b{display:block;font-size:15.5px;margin-bottom:2px}
+.mbody{flex:1;background:var(--paper);padding:40px 16px 50px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:26px;padding:24px;margin:0 auto 22px;max-width:640px;box-shadow:8px 8px 0 var(--ink)}
+.card>.en{display:block;font-size:13px;letter-spacing:.1em;opacity:.55;margin-bottom:12px}
+.drop{border:2.5px dashed #c9b59b;border-radius:18px;padding:34px 16px;text-align:center;cursor:pointer;background:var(--paper);transition:background .15s,border-color .15s}
+.drop:hover,.drop.over{border-color:var(--ink);background:var(--cream)}.drop b{font-size:17px}.drop small{display:block;color:#7a6461;margin-top:6px;line-height:1.6}
+.fld{display:grid;gap:6px;margin-top:16px;font-size:14px;font-weight:800}.fld input{padding:11px 14px;border:2px solid var(--ink);border-radius:12px;font:inherit;font-weight:400;background:var(--paper);color:var(--ink)}
+.go{width:100%;margin-top:20px;background:var(--ink);color:var(--paper);border:0;border-radius:99px;padding:16px;font-size:16.5px;font-weight:800;cursor:pointer;transition:background .15s}.go:hover{background:#6e4f4c}.go:disabled{opacity:.35;cursor:default}
+.prog{height:9px;background:var(--sand);border-radius:99px;overflow:hidden;margin-top:14px;display:none;border:1.5px solid var(--ink)}.prog i{display:block;height:100%;width:0;background:var(--mint);transition:width .2s}
+#msg{margin-top:10px;font-size:14px;color:#5a4442;white-space:pre-wrap}
+.lk{display:flex;gap:6px;margin-top:2px}.lk input{flex:1;min-width:0;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font-size:13px;background:var(--paper);color:var(--ink)}.lk button{border:2px solid var(--ink);background:var(--butter);border-radius:10px;padding:0 14px;cursor:pointer;font-weight:800}
+.mfoot{background:var(--ink);color:var(--paper);text-align:center;font-size:12.5px;padding:18px;opacity:.97}.mfoot a{text-decoration:none;opacity:.8}
+/* 핀셋 소개 — 브랜디움 메인 'say it / QUOTE DONE' 처럼 스크롤하면 한 장면씩 (12/11 대표님) */
+.pit{background:var(--ink);color:var(--paper);padding:110px 24px;text-align:center;border-bottom:2px solid var(--ink);overflow:hidden}
+.pit .big{font-family:Fraunces,'Josefin Sans',serif;font-weight:900;font-size:clamp(60px,12vw,190px);line-height:.95;letter-spacing:-.03em;margin:0}
+.pit .big span{display:block;transform:translateX(calc((1 - var(--p,1)) * -30vw));opacity:var(--p,1)}
+.pit .big span+span{transform:translateX(calc((1 - var(--p,1)) * 30vw))}
+.pit .big em{font-style:normal;color:var(--mint);-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.pit .ko2{font-size:clamp(20px,2.6vw,30px);font-weight:900;margin-top:26px}
+.pshow{position:relative;height:560vh;background:var(--cream);border-bottom:2px solid var(--ink)}
+.pstage{position:sticky;top:var(--navh,64px);height:calc(100vh - var(--navh,64px));overflow:hidden;transition:background .5s} /* 12/11 대표님 — 브랜디움 메뉴 아래에 붙게(위 글씨 가림 막기) */
+.play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .35s,filter .35s;filter:blur(14px)}
+.play.on{opacity:1;filter:none}
+.play .cap{position:absolute;top:8%;left:0;right:0;text-align:center;padding:0 20px}
+.play .cap b{font-family:'Josefin Sans',Pretendard,sans-serif;font-size:26px;border-bottom:3px solid var(--ink);letter-spacing:.02em}
+.play .cap p{font-size:clamp(19px,2vw,25px);font-weight:900;margin:14px 0 0}
+.play .cap small{display:block;font-size:15.5px;font-weight:600;margin-top:8px;opacity:.75;line-height:1.6}
+.play .cap .new{display:inline-block;background:var(--ink);color:var(--mint);font-family:'Josefin Sans',sans-serif;font-size:13px;padding:4px 9px 2px;border-radius:6px;margin-left:8px;vertical-align:4px;letter-spacing:.06em}
+.play .word{position:absolute;top:52%;left:0;white-space:nowrap;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:15vw;line-height:1;transform:translate(var(--x,0),-30%);color:var(--ink)}
+.play svg{position:relative;width:min(28vw,320px);height:auto;margin-top:12vh;z-index:2}
+.pdots{position:absolute;bottom:26px;left:0;right:0;display:flex;gap:8px;justify-content:center}.pdots i{width:9px;height:9px;border-radius:99px;border:2px solid var(--ink);transition:all .3s}.pdots i.on{background:var(--ink);width:26px}
+.phint{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-family:'Josefin Sans',sans-serif;font-size:14px;letter-spacing:.06em}
+/* 파일 / 사이트 주소 고르기 */
+.mode{display:flex;gap:6px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;padding:4px;margin-bottom:16px}
+.mode button{flex:1;border:0;background:transparent;border-radius:99px;padding:10px 8px;font-weight:800;cursor:pointer;font-size:15px}.mode button.on{background:var(--ink);color:var(--paper)}
+.dev{display:flex;gap:8px;margin-top:12px}.dev button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px;font-weight:800;cursor:pointer}.dev button.on{background:var(--butter)}
+.unote{font-size:13px;color:#6e5552;line-height:1.65;margin-top:12px;background:var(--paper);border-radius:12px;padding:10px 12px}
+.wait{display:none;text-align:center;padding:80px 20px;font-size:16px;line-height:1.7}
+@media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:8px;overflow-x:auto;border:0;border-bottom:2px solid var(--ink);padding:8px}.th{flex:0 0 90px;margin:0}#side{border:0;border-top:2px solid var(--ink)}.wrap img{max-height:70vh}.wrap{box-shadow:5px 5px 0 var(--ink)}#stage{padding:16px 14px}}
+@media (max-width:860px){.pshow{height:auto}.pstage{position:relative;top:0;height:min(640px,92vh)}.play .word{display:none}.play svg{width:min(56vw,240px);margin-top:16vh}.play .cap{top:6%}.phint{display:none}.pit{padding:80px 18px}}
+@media (max-width:640px){.steps{grid-template-columns:1fr;gap:10px}.mhero{padding:34px 18px 46px}.card{padding:18px;box-shadow:6px 6px 0 var(--ink)}header .sep{display:none}header h1{flex-basis:calc(100% - 120px)}.mhero .big em{-webkit-text-stroke:3px var(--ink)}}
+
+/* ── 12/11 오후 대표님: 첫 화면을 브랜디움 메인처럼(갈색 테두리·큰 글자·그림 꼬리표·알약 버튼·흐르는 띠) + 만들기는 버튼 눌러 바로 가는 화면(#new) ── */
+.mnav{position:sticky;top:0;z-index:30;gap:14px}
+.mnav .links{display:flex;gap:26px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:13px;letter-spacing:.09em}
+.mnav .links a{text-decoration:none;opacity:.82}.mnav .links a:hover{opacity:1}
+.mnav .rt{display:flex;align-items:center;gap:14px}
+.mnav .mk{background:var(--butter);color:var(--ink);border-radius:99px;padding:8px 16px;font-weight:900;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.mnav .mk:hover{background:var(--mint)}
+.bhero{background:var(--ink);padding:0 12px 12px}
+.bhero .fr{background:var(--cream);border-radius:4px;padding:34px 3.5vw 44px;overflow:hidden}
+.bigw{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(86px,17.5vw,262px);line-height:.82;text-align:center;letter-spacing:.015em;padding-top:.12em;margin:0}
+.bigw em{font-style:normal;color:var(--mint);-webkit-text-stroke:.035em var(--ink);paint-order:stroke fill;display:inline-block;transform:rotate(8deg)}
+.tiles{display:flex;justify-content:center;align-items:flex-end;gap:clamp(6px,1.2vw,18px);max-width:1220px;margin:clamp(14px,2vw,26px) auto 0;position:relative}
+.tile{display:flex;flex-direction:column;align-items:center;flex:0 1 auto}
+.tile svg{width:clamp(66px,9.6vw,138px);height:auto;display:block;margin-bottom:-4px;position:relative;z-index:1}
+.tile .lb{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(21px,3.5vw,52px);line-height:.92;text-align:center;padding:.2em .24em .06em;letter-spacing:.005em}
+.tile .lb u{text-decoration:none;display:inline-block;border-bottom:.07em solid var(--ink);line-height:.9}
+.tile:nth-child(2){margin-bottom:clamp(-30px,-2vw,-10px)}.tile:nth-child(4){margin-bottom:clamp(-38px,-2.6vw,-12px)}
+.hrow{display:flex;justify-content:space-between;align-items:center;max-width:1220px;margin:clamp(20px,3vw,38px) auto 0;gap:18px;flex-wrap:wrap}
+.cta{display:inline-flex;align-items:center;gap:16px;background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:9px 10px 9px 26px;font-weight:900;font-size:clamp(17px,1.7vw,21px);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s;cursor:pointer}
+.cta:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}
+.cta i{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-style:normal;font-size:20px}
+.cta.dark{background:var(--ink);color:var(--paper);border-color:var(--ink)}.cta.dark i{background:var(--mint);color:var(--ink)}
+.tagl{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(24px,3.1vw,44px);letter-spacing:.01em}
+.tagl em{font-style:normal;color:#2e9e6b}
+.pres{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:clamp(15px,1.7vw,22px);display:flex;align-items:center;gap:10px;text-decoration:none}
+.pres img{height:1.25em;display:block}
+.hlow{display:grid;grid-template-columns:1.15fr 1fr;gap:34px;max-width:1220px;margin:clamp(28px,4vw,52px) auto 0;align-items:end}
+.hlow .tg{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:5px 13px;font-weight:800;font-size:13px;background:var(--sky)}
+.hlow h2{font-size:clamp(26px,3vw,42px);font-weight:900;line-height:1.28;margin:12px 0 0;letter-spacing:-.025em}
+.hlow h2 mark{background:linear-gradient(transparent 58%,var(--mint) 58%);color:inherit}
+.hlow p{font-size:15px;line-height:1.85;color:#5a4442;margin:0}
+.hlow .bts{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.pbtn{display:inline-block;background:var(--ink);color:var(--paper);border-radius:99px;padding:12px 22px;font-weight:800;font-size:14.5px;text-decoration:none;border:2px solid var(--ink)}
+.pbtn.ghost{background:transparent;color:var(--ink)}
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap;padding:13px 0 11px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:.07em}
+.ticker span{display:inline-block;animation:tk 34s linear infinite}
+@keyframes tk{to{transform:translateX(-50%)}}
+.howto{background:var(--paper);padding:70px 20px 76px;border-bottom:2px solid var(--ink);text-align:center}
+.howto .en2{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.12em;font-size:14px;opacity:.6}
+.howto h3{font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;margin:8px 0 0}
+.howto .steps{max-width:900px}
+.howto .go2{margin-top:34px}
+.endcta{background:var(--sky);text-align:center;padding:90px 20px;border-bottom:2px solid var(--ink)}
+.endcta h3{font-size:clamp(28px,3.6vw,46px);font-weight:900;letter-spacing:-.025em;margin:0 0 26px;line-height:1.3}
+#create{display:none}
+body.mk #landing{display:none}body.mk #create{display:block}
+.ctop{max-width:640px;margin:0 auto 22px}
+.ctop .back{display:inline-block;font-weight:800;font-size:14px;text-decoration:none;opacity:.75;margin-bottom:14px}.ctop .back:hover{opacity:1}
+.ctop h2{font-size:clamp(28px,4vw,38px);font-weight:900;letter-spacing:-.02em;margin:0}
+.ctop h2 .wm{font-size:.9em}
+.ctop p{margin:8px 0 0;color:#5a4442;font-size:15px;line-height:1.7}
+@media (max-width:900px){.mnav .links{display:none}.hlow{grid-template-columns:1fr;gap:18px}.hrow{justify-content:center}.hrow .tagl{order:2;width:100%;text-align:center}.hrow .pres{order:3;width:100%;justify-content:center}}
+@media (max-width:640px){.bhero{padding:0 8px 8px}.bhero .fr{padding:26px 14px 32px}.tiles{flex-wrap:wrap;row-gap:14px}.tile{flex:0 0 46%}.tile:nth-child(2),.tile:nth-child(4){margin-bottom:0}.mnav a.by{display:none}.cta{font-size:17px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+<style id="bnav">/* 12/11 대표님 — 핀셋 소개·만들기 화면은 브랜디움 사이트 안 페이지처럼(브랜디움 메뉴·푸터). 메모 보는 화면은 핀셋 단독 그대로 */
+:root{--frame:14px}
+nav{position:sticky;top:0;z-index:20;background:var(--ink);color:#fffaf0;display:flex;align-items:center;justify-content:space-between;padding:14px calc(var(--frame) + 8px)}
+nav .logo{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:900;font-size:20px;letter-spacing:.02em;text-decoration:none}
+nav .logo{display:flex;align-items:center}nav .logo img{height:20px;width:auto;display:block}
+nav .kd{flex:none;text-decoration:none;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;padding:7px 15px 6px;border-radius:999px;border:1.5px solid #fffaf0;transition:background .2s,color .2s}nav .kd:hover{background:#fffaf0;color:var(--ink)}
+nav .logo small{font-family:Pretendard;font-weight:500;font-size:11px;opacity:.6;margin-left:8px;letter-spacing:0}
+nav .links{display:flex;gap:22px;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase}
+nav .links a{text-decoration:none;opacity:.75;padding-bottom:3px;border-bottom:2px solid transparent;transition:opacity .2s,border-color .2s}nav .links a.on{opacity:1;border-color:var(--cream)}
+nav .navr{display:flex;align-items:center;gap:12px;flex:none}@media(max-width:520px){nav .logo small{display:none}nav .navr{gap:6px;margin-left:8px}nav .navr .kd{padding:6px 10px 5px;font-size:13px}}nav .ks{background:var(--cream);color:var(--ink)!important}
+@media (max-width:860px){:root{--frame:8px} nav{flex-wrap:wrap;row-gap:10px} nav .links{display:flex;order:3;width:100%;justify-content:space-between;gap:4px;font-size:14px;letter-spacing:.02em;border-top:1px solid rgba(255,250,240,.18);padding-top:10px} nav .links a{padding:4px 6px 5px;opacity:.85}}
+nav .links{align-items:center}nav .links .dd{position:relative}
+nav .links>a,nav .links .ddt{display:inline-flex;align-items:center;line-height:1.2;vertical-align:middle}nav .links .dd{display:inline-flex;align-items:center}
+nav .links .ddt i{font-style:normal;font-size:.7em;line-height:1;opacity:.7;margin-left:4px;display:inline-block;transform:translateY(-1px)}
+nav .links .dd:after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+nav .links .ddm{display:none;position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);z-index:60;min-width:210px;background:#fffaf0;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 rgba(0,0,0,.25);padding:6px;overflow:hidden}
+nav .links .ddm a{display:block;color:var(--ink);opacity:1;text-transform:none;font-family:Pretendard,sans-serif;font-weight:700;font-size:15px;letter-spacing:0;padding:10px 14px;border:0;border-radius:10px;white-space:nowrap}
+nav .links .ddm a:hover,nav .links .ddm a.cur{background:var(--cream)}
+@media(hover:hover){nav .links .dd:hover .ddm{display:block}}
+nav .links .dd.open .ddm{display:block}
+@media(max-width:1100px){nav .links .dd:first-child .ddm{left:0;transform:none}nav .links .dd.r .ddm{left:auto;right:0;transform:none}}
+@media(max-width:700px){nav .links{position:relative}nav .links .dd{position:static}nav .links .dd:after{display:none}nav .links .ddm,nav .links .dd.r .ddm,nav .links .dd:first-child .ddm{left:0;right:0;min-width:0;top:calc(100% + 8px)}}
+#how,#pit,#top{scroll-margin-top:72px}
+/* 12/11 대표님 — 핀셋 아래 브랜디움·캐다 소개(브랜디움 메인 ABOUT 형식, 핀셋 기준 글) */
+.pabout{background:#fffbea;padding:80px 20px 90px;text-align:center;border-bottom:2px solid var(--ink)}
+.pabout .en2{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;letter-spacing:.12em;font-size:14px;opacity:.6}
+.pabout h3{font-size:clamp(26px,3.2vw,40px);font-weight:900;letter-spacing:-.02em;margin:8px 0 0}
+.pabout .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1080px;margin:40px auto 0;text-align:left}
+.pabout .abox{border:3px solid var(--ink);border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
+.pabout .abox.ab{background:var(--ink);color:var(--cream)}
+.pabout .abox.ak{background:var(--sky)}
+.pabout .abox img{height:32px;width:auto;display:block;align-self:flex-start}
+.pabout .abox.ak img{height:44px}
+.pabout .abox h4{font-size:clamp(20px,2.2vw,25px);font-weight:900;margin:22px 0 0;line-height:1.4;letter-spacing:-.01em}
+.pabout .abox p{font-size:16px;line-height:1.8;margin:12px 0 0}
+.pabout .abox .ax{font-size:13px;font-weight:800;letter-spacing:.06em;opacity:.75}
+.pabout .pill{display:inline-block;align-self:flex-start;margin-top:18px;padding:10px 18px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-weight:800;color:inherit}
+@media (max-width:860px){.pabout .two{grid-template-columns:1fr}.pabout{padding:60px 16px 70px}}
+
+/* 12/11 대표님 — HOW TO 세 단계 더 예쁘고 잘 읽히게: 색 머리띠 + 큰 번호 + 그림 + 큰 글씨 + 형식 꼬리표 + 화살표 */
+.howto .hsub{font-size:17px;color:#6b5552;margin:12px 0 0}
+.hsteps{display:flex;align-items:stretch;justify-content:center;gap:10px;max-width:1120px;margin:40px auto 0;text-align:left}
+.hs{flex:1 1 0;background:#fff;border:2.5px solid var(--ink);border-radius:24px;overflow:hidden;box-shadow:7px 7px 0 var(--ink);display:flex;flex-direction:column}
+.hs .top{background:var(--c);border-bottom:2.5px solid var(--ink);display:flex;align-items:center;justify-content:space-between;padding:16px 20px 14px 24px}
+.hs .no{font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:64px;line-height:.8;padding-top:.14em;letter-spacing:-.01em}
+.hs .top svg{width:96px;height:auto;display:block}
+.hs .bd{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.hs b{font-size:23px;font-weight:900;letter-spacing:-.02em}
+.hs p{font-size:16px;line-height:1.7;color:#5a4442;margin:10px 0 16px}
+.hs .tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;background:none;padding:0;border-radius:0}
+.hs .tg span{font-size:13px;font-weight:700;border:1.5px solid var(--ink);border-radius:99px;padding:4px 10px;background:var(--paper)}
+.hsteps .arr{align-self:center;font-family:'Josefin Sans',Pretendard,sans-serif;font-weight:700;font-size:34px;flex:none;padding:0 2px}
+@media (max-width:900px){.hsteps{flex-direction:column;max-width:520px}.hs{flex:none}.hsteps .arr{transform:rotate(90deg);margin:-4px auto}.hs .no{font-size:54px}}
+
+.bfoot{background:var(--ink);color:#bbb;font-size:13px;line-height:1.8;padding:40px calc(var(--frame) + 14px) 70px}.bfoot a{color:inherit}.bfoot b{color:#e8e2d6}
+nav .links a{color:inherit}nav .logo{color:#fffaf0}
+</style><style id="navtest">@media(max-width:700px){nav .links>a,nav .links .ddt{white-space:nowrap}}@media(max-width:430px){nav .links{font-size:13px;letter-spacing:0}nav .links>a,nav .links .ddt{padding:4px 2px 5px}}</style><style id="upgrade">/* 12/11 대표님 — UPGRADE 메뉴: 퍼스널 OS를 더 키워 쓰는 것들(칩상점·핀셋·컨설팅) 한곳에 */
+nav .links .ddm.up{min-width:340px;padding:8px}
+nav .links .ddm.up .hd{display:block;font-family:Pretendard,sans-serif;font-weight:800;font-size:12px;letter-spacing:0;opacity:.55;padding:6px 12px 6px;text-transform:none;white-space:nowrap;color:var(--ink)}
+nav .links .ddm.up a,nav .links .ddm.up .soon{display:grid;grid-template-columns:38px 1fr auto;column-gap:12px;row-gap:1px;align-items:center;padding:10px 12px;border-radius:12px;white-space:normal;text-transform:none;letter-spacing:0;color:var(--ink);font-family:Pretendard,sans-serif}
+nav .links .ddm.up .ic{grid-row:1 / span 2;width:38px;height:38px;border:2px solid var(--ink);border-radius:11px;display:grid;place-items:center;font-size:18px;background:#fff;box-sizing:border-box;padding:0;margin:0}
+nav .links .ddm.up .t{font-weight:800;font-size:15px;line-height:1.25}
+nav .links .ddm.up .t em{font-style:normal;color:#2e9e6b}
+nav .links .ddm.up .s{grid-column:2;font-weight:500;font-size:12.5px;line-height:1.35;opacity:.68}
+nav .links .ddm.up .b{grid-column:3;grid-row:1 / span 2;font-family:Pretendard,sans-serif;font-weight:800;font-size:11px;border:1.5px solid var(--ink);border-radius:99px;padding:3px 8px;white-space:nowrap;background:#fff}
+nav .links .ddm.up .b.free{background:#7FEFBD}
+nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hover{background:none}
+@media(max-width:700px){nav .links .ddm.up{min-width:0;transform:none}}
+@media(max-width:430px){nav .links .ddt i{display:none}nav .links{font-size:12.5px}}
+</style></head>
+<body>
+<!-- 새 핀셋 만들기 -->
+<div id="make">
+  <nav><a class="logo" href="/"><img src="/logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
+<div class="links"><div class="dd"><a href="/os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="/os/">퍼스널 OS란</a><a href="/use/">활용 사례</a><a href="/dict/">활용 사전</a><a href="/how/">진행 방식</a><a href="/how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="/chips/" class="ddt on">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/" class="cur"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="/test/">TEST</a><a href="/setup/">SETUP</a><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="/#apply">APPLY</a></div><div class="navr"><a class="kd" href="/account/" title="회원가입·로그인">로그인</a><a class="kd ks" href="/start/" title="고객 키를 받으신 분 — 업무 파악 시작">🔑 고객 전용</a><a class="kd" href="https://kedakorea.com/" target="_blank" rel="noopener" title="운영사 캐다 홈페이지">keda ↗</a></div></nav>
+  <div id="landing">
+  <section class="bhero" id="top"><div class="fr">
+    <h1 class="bigw">P<em>!</em>NSET</h1>
+    <div class="tiles"><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="22" width="78" height="84" rx="7" fill="#fffaf0"/><path d="M28 40h44M28 52h30" fill="none"/><rect x="26" y="64" width="54" height="30" fill="#c4dae8" stroke-dasharray="8 6"/><path d="M108 96V18M92 34l16-16 16 16" fill="none"/></g></svg><div class="lb" style="background:#c4dae8">MOVE UP<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="56" cy="50" r="36" fill="#f6d36b"/><circle cx="56" cy="50" r="24" fill="#fffaf0"/><path d="M56 38v24M44 50h24" fill="none"/><path d="M83 77l30 30" stroke-width="13"/><path d="M83 77l30 30" stroke="#ead9c6" stroke-width="5"/></g></svg><div class="lb" style="background:#ead9c6">BIGGER<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M18 102l6-26 66-66 20 20-66 66z" fill="#f6d36b"/><path d="M24 76l20 20" fill="none"/><path d="M78 22l20 20" fill="none"/><path d="M18 102l6-26 20 20z" fill="#ead9c6"/><path d="M84 16l8-8a8 8 0 0 1 12 0l8 8a8 8 0 0 1 0 12l-8 8" fill="#d97a6c"/><path d="M70 104c10-8 18 8 28 0s18 8 26 0" fill="none"/></g></svg><div class="lb" style="background:#f6d36b">TYPO<br><u>FIXED</u></div></div><div class="tile"><svg viewBox="0 0 130 112"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M52 8c-20 28-32 44-32 62a32 32 0 0 0 64 0C84 52 72 36 52 8z" fill="#7FEFBD"/><path d="M38 72a16 16 0 0 0 12 16" fill="none"/><rect x="88" y="30" width="30" height="22" rx="5" fill="#c4dae8"/><rect x="88" y="58" width="30" height="22" rx="5" fill="#f6d36b"/><rect x="88" y="86" width="30" height="20" rx="5" fill="#d97a6c"/></g></svg><div class="lb" style="background:#c4dae8">COLOR<br><u>FIXED</u></div></div></div>
+    <div class="hrow">
+      <a class="cta" href="#new">핀셋 만들기 <i>→</i></a>
+      <span class="tagl">:Pin it, it’s <em>fixed.</em></span>
+      <a class="pres" href="https://mybrandium.com/" target="_blank">Presented by <img src="../logo_choco.png" alt="BRANDiUM"></a>
+    </div>
+    <div class="hlow">
+      <div><span class="tg">📌 콕 집어 고치는 수정 메모판</span>
+        <h2>"여기 조금 위로, 이건 더 크게"<br>말로 하기 어려운 수정, <mark>콕 찍어 보내세요.</mark></h2></div>
+      <div><p>포스터·PPT·워드·한글·사이트 주소까지 올리면 장마다 펼쳐져요. 링크 하나 보내면 누구나 이름 적고 네모로 긋고 핀을 꽂아 메모해요. 다 모이면 AI·퍼스널 OS 매니저에게 그대로 넘기는 정리본이 나와요.</p>
+        <div class="bts"><a class="pbtn" href="#new">지금 만들기 →</a><a class="pbtn ghost" href="#how">사용법 보기 ↓</a></div></div>
+    </div>
+  </div></section>
+  <div class="ticker"><span>PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · </span><span>PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · PIN IT, IT’S FIXED · 고칠 곳만 콕 · DRAG &amp; PIN · 링크 하나로 같이 · ANY FILE · 사이트 주소도 · HAND OFF · 정리본은 AI·매니저에게 · </span></div>
+  <section class="howto" id="how"><span class="en2">HOW TO</span><h3>세 단계면 끝나요</h3>
+    <p class="hsub">올리고, 같이 찍고, 정리본으로 넘기면 끝.</p>
+    <div class="hsteps">
+      <div class="hs" style="--c:#c4dae8"><div class="top"><span class="no">01</span><svg viewBox="0 0 120 100"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="16" y="22" width="56" height="70" rx="6" fill="#fffaf0"/><path d="M28 40h32M28 52h22" fill="none"/><rect x="40" y="10" width="56" height="70" rx="6" fill="#fffaf0"/><path d="M52 30h32M52 42h22" fill="none"/></g><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="92" cy="70" r="20" fill="#432f2e"/><path d="M92 80V60M83 68l9-9 9 9" stroke="#fffaf0" fill="none"/></g></svg></div>
+        <div class="bd"><b>파일 · 주소 넣기</b><p>올리면 장마다 펼쳐져요.<br>참고하고 싶은 사이트 주소도 돼요.</p>
+        <div class="tg"><span>PDF</span><span>PPT</span><span>워드</span><span>한글</span><span>그림</span><span>사이트 주소</span></div></div></div>
+      <div class="arr">→</div>
+      <div class="hs" style="--c:#f6d36b"><div class="top"><span class="no">02</span><svg viewBox="0 0 120 100"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="14" width="80" height="72" rx="6" fill="#fffaf0"/><rect x="24" y="38" width="44" height="26" fill="#c4dae8" stroke-dasharray="7 5"/></g><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M84 18c-10 0-17 7-17 17 0 12 17 26 17 26s17-14 17-26c0-10-7-17-17-17z" fill="#e8a43a"/><circle cx="84" cy="34" r="5" fill="#fffaf0" stroke-width="4"/></g><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="34" cy="90" r="7" fill="#2f7de1"/><circle cx="54" cy="90" r="7" fill="#d9467a"/><circle cx="74" cy="90" r="7" fill="#2e9e6b"/></g></svg></div>
+        <div class="bd"><b>링크로 같이 메모</b><p>링크만 보내면 로그인 없이 누구나.<br>이름 적고 네모로 긋거나 콕 핀.</p>
+        <div class="tg"><span>네모 영역</span><span>콕 핀</span><span>이름별 색</span></div></div></div>
+      <div class="arr">→</div>
+      <div class="hs" style="--c:#7FEFBD"><div class="top"><span class="no">03</span><svg viewBox="0 0 120 100"><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><rect x="14" y="10" width="62" height="80" rx="6" fill="#fffaf0"/><path d="M26 54h38M26 66h28M26 78h34" fill="none"/><rect x="24" y="20" width="22" height="20" rx="4" fill="#f6d36b"/></g><text x="31" y="36" font-family="Josefin Sans" font-weight="700" font-size="16" fill="#432f2e">1</text><g stroke="#432f2e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><path d="M74 44l36-16-13 42-9-16z" fill="#c4dae8"/><path d="M88 54l22-26" fill="none"/></g></svg></div>
+        <div class="bd"><b>정리본 받기</b><p>'수정 메모 완료'를 누르면 번호 붙은<br>수정 요청서가 바로 나와요.</p>
+        <div class="tg"><span>수정 요청서 PDF</span><span>AI에게 보낼 말</span><span>매니저 지시문</span></div></div></div>
+    </div>
+    <a class="cta dark go2" href="#new">핀셋 만들기 <i>→</i></a>
+  </section>
+  <section class="pit" id="pit"><p class="big"><span>pin it.</span><span>it&rsquo;s <em>fixed.</em></span></p><p class="ko2">콕 집으면, 고쳐집니다.</p></section>
+  <section class="pshow" id="pshow"><div class="pstage" id="pstage"><div class="phint">SCROLL ↓</div><div class="pdots" id="pdots"></div></div></section>
+  <section class="endcta"><h3>고칠 곳, 이제 말 대신<br>콕 집어 보내세요.</h3><a class="cta" href="#new">핀셋 만들기 <i>→</i></a></section>
+  <section class="pabout" id="about"><span class="en2">MADE BY</span><h3>핀셋을 만든 곳</h3>
+    <div class="two">
+      <div class="abox ab"><img src="/logo_butter.png" alt="BRANDiUM">
+        <h4>From ? to !<br>수정 요청의 물음표를 느낌표로</h4>
+        <p>"이 부분, 어떻게 고쳐 달라고 하지?" 하는 물음표를 콕 찍은 핀 하나로 "아, 여기구나!" 하는 느낌표로 바꿉니다. 핀셋은 <b>브랜디움(BRAND!UM)</b>이 만든 무료 도구예요.</p>
+        <p>브랜디움은 디자인·콘텐츠 현장에서 직접 써 보고 효과를 본 방식만 골라 서비스로 만듭니다. 퍼스널 OS를 쓰신다면 핀셋 정리본을 매니저에게 바로 넘겨 고치게 할 수 있어요.</p>
+        <a class="pill" href="/os/">퍼스널 OS 알아보기 →</a></div>
+      <div class="abox ak"><img src="/keda_choco.png" alt="keda">
+        <h4>We Dig Your Brand<br>시안이 오가는 현장에서 태어났어요</h4>
+        <p>포스터·PPT·현수막 시안을 주고받을 때마다 "여기 조금 위로, 이건 더 크게"를 말로 설명하느라 길어지던 대화. <b>크리에이티브 브랜드 웍스 캐다</b>가 그 수고를 덜려고 만든 게 핀셋입니다.</p>
+        <p class="ax">BRAND DESIGN · VISUAL CONTENT · AI WORK SYSTEM</p>
+        <p><b>브랜디움과 핀셋은 주식회사 캐다가 운영합니다.</b></p>
+        <a class="pill" href="https://kedakorea.com/" target="_blank" rel="noopener">캐다 홈페이지 보기 ↗</a></div>
+    </div>
+  </section>
+  </div>
+  <div id="create">
+  <div class="mbody">
+  <div class="ctop"><a class="back" href="#">← 핀셋 소개</a><h2>새 <span class="wm">P<em>!</em>NSET</span> 만들기</h2><p>파일을 올리거나 사이트 주소를 넣으면 같이 볼 링크가 바로 나와요.</p></div>
+  <div class="card">
+    <span class="en">New P!nset</span>
+    <div class="mode" id="mode"><button data-m="file" class="on">📎 파일 올리기</button><button data-m="url">🔗 사이트 주소</button></div>
+    <div id="urlBox" style="display:none">
+      <label class="fld" style="margin-top:0">사이트 주소<input id="murl" inputmode="url" autocomplete="off" placeholder="예) mybrandium.com · 참고하고 싶은 사이트 · 내 사이트"></label>
+      <div class="dev" id="dev"><button data-d="pc" class="on">💻 컴퓨터 화면</button><button data-d="mobile">📱 휴대폰 화면</button></div>
+      <div class="unote">🌐 맨 위부터 <b>한 화면씩 스크롤하며 찍어</b> 장으로 만들어요(최대 40장 · 1~3분). 스크롤하면 나오는 효과도 그 순간 화면으로 남아요.<br>"여기 이 효과 넣고 싶어요"처럼 핀을 꽂으면, 정리본에 <b>원본 사이트 주소</b>가 같이 들어가 AI·매니저가 직접 열어 봐요.<br><span style="opacity:.8">로그인해야 보이는 페이지는 화면 캡처를 📎 파일로 올려 주세요.</span></div>
+    </div>
+    <div class="drop" id="drop"><b>📎 여기에 파일을 끌어 놓거나 눌러서 고르기</b>
+      <small>그림(JPG·PNG·WEBP) 여러 장 · PDF · PPT · 워드 · 한글(HWP) · 엑셀<br>한 번에 50MB까지 · 최대 200장</small>
+      <div id="fname" style="margin-top:10px;font-weight:700"></div></div>
+    <input type="file" id="file" multiple hidden accept="image/*,.pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xlsx,.odp,.odt">
+    <label class="fld">제목<input id="mtitle" placeholder="예) 12월 행사 포스터 시안"></label>
+    <label class="fld">만드는 사람<input id="mowner" placeholder="예) 유정"></label>
+    <button class="go" id="go" disabled>핀셋 만들기</button>
+    <div class="prog" id="prog"><i></i></div>
+    <div id="msg"></div>
+  </div>
+  <div class="card" id="madeCard" style="display:none">
+    <span class="en">Ready</span>
+    <b style="font-size:19px">✅ 핀셋을 만들었어요</b>
+    <div class="fld">함께 볼 사람에게 보낼 링크<div class="lk"><input id="lnkShare" readonly><button onclick="copy($('lnkShare').value,this)">복사</button></div></div>
+    <div class="fld">내 관리 링크 <span style="font-weight:500;color:#b5483a">(나만 간직 — '수정 메모 완료'·지우기는 이 링크로)</span><div class="lk"><input id="lnkAdmin" readonly><button onclick="copy($('lnkAdmin').value,this)">복사</button></div></div>
+    <button class="go" id="openIt">핀셋 열기 ›</button>
+  </div>
+  </div>
+  </div>
+  <footer class="bfoot"><b>BRANDiUM</b> · 퍼스널 OS<br>운영 <a href="https://kedakorea.com/" target="_blank" rel="noopener">주식회사 캐다</a> · 대표 최유정 · 사업자등록번호 118-86-03525 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1188603525" target="_blank" rel="noopener" style="opacity:.7">[사업자정보확인]</a><br>통신판매업신고 제2026-인천부평-1769호 · 개인정보 보호책임자 최유정 · 호스팅 서비스 GitHub<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="/terms/">이용약관</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/refund/">환불 규정</a><br>Instagram @brandium__official · <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="/start/">고객 전용 시작하기</a> · <a href="/admin/" style="opacity:.5">관리자</a></footer>
+</div>
+
+<!-- 보는 화면 -->
+<div id="view" style="display:none">
+<header>
+  <a class="wm" href="./" target="_blank" title="새 핀셋 만들기">P<em>!</em>NSET</a><span class="sep"></span>
+  <h1 id="ttl">불러오는 중…</h1>
+  <div class="me">내 이름 <input id="me" placeholder="예) 유정"></div>
+  <div class="tg"><button data-f="all" class="on">전체</button><button data-f="open">남은 것</button><button data-f="done">반영됨</button></div>
+  <a class="hb" id="srcLink" target="_blank" rel="noopener" style="display:none;text-decoration:none">🌐 원본 사이트</a>
+  <button class="hb" id="share">🔗 링크 복사</button>
+  <button class="hb" id="exp">📦 정리본</button>
+  <button class="hb fin" id="fin" style="display:none">✅ 수정 메모 완료</button>
+</header>
+<div class="bar" id="bar"></div>
+<div class="wait" id="wait"></div>
+<main id="main">
+  <div id="thumbs"></div>
+  <div id="stage">
+    <div class="nav"><button id="prev">‹ 이전</button><span id="pno"></span><button id="next">다음 ›</button></div>
+    <div class="wrap" id="wrap"><img id="img" alt="" crossorigin="anonymous"></div>
+    <div class="hint" id="hint">고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러 메모를 남겨요 · 키보드 ← → 로 넘기기</div>
+  </div>
+  <aside id="side"></aside>
+</main>
+</div>
+
+<div class="pop" id="pop"><div class="box2">
+  <b id="popT">📍 메모 남기기</b>
+  <textarea id="note" placeholder="어떻게 고치면 좋을지 적어 주세요&#10;예) 이 제목을 위로 올리고 지금보다 1.5배 크게"></textarea>
+  <div class="bt"><button class="b2" id="cancel">취소</button><button class="b1" id="save">저장</button></div>
+</div></div>
+
+<div class="pop" id="expPop"><div class="box2">
+  <b style="font-size:17px">📦 수정 요청 정리본</b>
+  <div style="font-size:13.5px;color:#555;margin-top:6px;line-height:1.6" id="expInfo"></div>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px;margin-top:10px"><input type="checkbox" id="expAll"> 반영된 메모도 같이 넣기</label>
+  <div class="ex">
+    <button id="exPdf"><b>📄 수정 요청서 PDF 받기</b><small>장마다 그림 위에 번호 네모·핀을 그리고 아래에 메모를 정리. ChatGPT·클로드·제미나이·코비서 등 어떤 AI에든 이 파일을 첨부하면 돼요.</small></button>
+    <button id="exAi"><b>📋 AI에게 보낼 말 복사</b><small>PDF와 같이 붙여 넣을 요청 글(장별 메모·위치 정리)</small></button>
+    <button id="exMgr"><b>🤖 내 퍼스널 OS 매니저에게 맡기기</b><small>이 글을 매니저 채팅에 붙여 넣으면, 매니저가 메모를 읽어 원본 파일을 고치고 반영한 메모에 ✓ 를 찍어요.</small></button>
+  </div>
+  <div id="expMsg" style="font-size:13px;color:var(--ok);margin-top:8px;font-weight:700"></div>
+  <div class="bt"><button class="b2" onclick="$('expPop').classList.remove('on')">닫기</button></div>
+</div></div>
+
+<script>
+const FN = "https://ergkmihtllkpuiaevvcv.supabase.co/functions/v1/review";
+const ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVyZ2ttaWh0bGxrcHVpYWV2dmN2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTIyMTc5MDMsImV4cCI6MjEwNzc5MzkwM30.DRB657px48hlg6tmPp16RK2YVfjh6OXDoHXAsono7AY";
+const Q = new URLSearchParams(location.search), DOC = Q.get("d"), KEY = Q.get("k");
+const $ = (i) => document.getElementById(i), esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 관리 링크(&o=)로 들어오면 이 브라우저에 기억하고 주소창에선 지움(링크 복사할 때 새지 않게)
+if (DOC && Q.get("o")) { localStorage.setItem("rv_own_" + DOC, Q.get("o")); Q.delete("o"); history.replaceState(null, "", location.pathname + "?" + Q.toString()); }
+const OWN = DOC ? localStorage.getItem("rv_own_" + DOC) || "" : "";
+let D = null, URLS = [], PINS = [], PAGE = +(localStorage.getItem("rv_p_" + DOC) || 1), FILTER = "all", SEL = null, NEW = null, EDIT = null, IS_OWNER = false;
+const COLORS = ["#e8a43a", "#2f7de1", "#d9467a", "#2e9e6b", "#8a5cd6", "#e0662f", "#1a9bb0", "#7a6a2f"];
+const colorOf = (n) => { if (n === "엘빈" || n === "매니저") return "#432f2e"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
+const isBox = (p) => p.w > 0.5 && p.h > 0.5;
+const where = (x, y) => `${y < 33 ? "위" : y < 66 ? "가운데" : "아래"}${x < 33 ? " 왼쪽" : x < 66 ? "" : " 오른쪽"}`;
+async function api(b) {
+  const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ doc: DOC, key: KEY, owner_key: OWN, ...b }) });
+  try { return await r.json(); } catch (e) { return { ok: false, error: "응답 오류" }; }
+}
+window.copy = async (t, btn) => { try { await navigator.clipboard.writeText(t); } catch (e) { const a = document.createElement("textarea"); a.value = t; document.body.appendChild(a); a.select(); document.execCommand("copy"); a.remove(); } if (btn) { const o = btn.textContent; btn.textContent = "복사됨 ✓"; setTimeout(() => (btn.textContent = o), 1500); } };
+const fmt = (s) => { const d = new Date(s); return isNaN(d) ? "" : `${d.getMonth() + 1}/${d.getDate()} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+
+/* ───────── 보는 화면 ───────── */
+function vis(p) { return FILTER === "all" || (FILTER === "open" ? !p.done : p.done); }
+function draw() {
+  if (!D || !URLS.length) return;
+  PAGE = Math.max(1, Math.min(D.pages, PAGE)); localStorage.setItem("rv_p_" + DOC, PAGE);
+  $("pno").textContent = `${PAGE} / ${D.pages}`;
+  if ($("img").dataset.p != PAGE) { $("img").src = URLS[PAGE - 1]; $("img").dataset.p = PAGE; }
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => p.page === n && !p.done).length; t.classList.toggle("on", n === PAGE); t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
+  document.querySelectorAll(".pin,.box").forEach((x) => x.remove());
+  const here = PINS.filter((p) => p.page === PAGE && vis(p));
+  here.forEach((p, i) => {
+    const e = document.createElement("div"), col = colorOf(p.author);
+    if (isBox(p)) {
+      e.className = "box" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : "");
+      Object.assign(e.style, { left: p.x + "%", top: p.y + "%", width: p.w + "%", height: p.h + "%", borderColor: col, background: col + "22" });
+      e.innerHTML = `<span style="background:${col}">${i + 1} ${esc(p.author)}</span>`;
+    } else {
+      e.className = "pin" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : "");
+      e.style.left = p.x + "%"; e.style.top = p.y + "%"; e.style.background = col; e.innerHTML = `<span>${i + 1}</span>`;
+    }
+    e.title = p.author + ": " + p.note;
+    e.onpointerdown = (ev) => ev.stopPropagation();
+    e.onclick = (ev) => { ev.stopPropagation(); SEL = p.id; draw(); const m = document.querySelector(`[data-id="${p.id}"]`); m && m.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    $("wrap").appendChild(e);
+  });
+  const people = [...new Set(PINS.map((p) => p.author))];
+  const left = PINS.filter((p) => !p.done).length;
+  let h = `<h3>${PAGE}쪽 메모 ${here.length}개</h3><div class="legend">${people.map((n) => `<span style="background:${colorOf(n)}">${esc(n)}</span>`).join("")}</div>`;
+  h += here.length ? here.map((p, i) => memoHtml(p, i + 1)).join("") : `<p class="hint" style="text-align:left">이 장에는 아직 메모가 없어요.</p>`;
+  const others = PINS.filter((p) => p.page !== PAGE && vis(p));
+  h += `<h3 style="margin-top:22px">다른 장 메모 ${others.length}개 <small style="font-weight:500;color:#777">· 남은 것 전체 ${left}개</small></h3>`;
+  h += others.map((p) => `<div class="memo${p.done ? " done" : ""}" style="cursor:pointer" onclick="PAGE=${p.page};SEL='${p.id}';draw()"><div class="hd"><b>${p.page}쪽</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${isBox(p) ? "▭" : "📍"}${p.done ? '<span class="ok">✓ 반영</span>' : ""}</div><div class="tx">${esc(p.note)}</div></div>`).join("");
+  $("side").innerHTML = h;
+  $("wrap").classList.toggle("locked", !!D.finished_at);
+  $("hint").innerHTML = D.finished_at ? "메모가 마감됐어요 · 키보드 ← → 로 넘기기" : "고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러 메모를 남겨요 · 키보드 ← → 로 넘기기";
+}
+function memoHtml(p, n) {
+  return `<div class="memo${p.done ? " done" : ""}${SEL === p.id ? " sel" : ""}" data-id="${p.id}"><div class="hd"><b>${n}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${isBox(p) ? "▭ 영역" : "📍"}<span>${fmt(p.created_at)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : ""}</div>
+  <div class="tx">${esc(p.note)}</div><div class="ac"><a onclick="toggleDone('${p.id}',${!p.done})">${p.done ? "다시 열기" : "✓ 반영함"}</a><a onclick="editMemo('${p.id}')">고치기</a><a onclick="delMemo('${p.id}')">지우기</a></div></div>`;
+}
+function bar() {
+  const b = $("bar"); let h = "";
+  if (D.finished_at) { b.className = "bar on done"; h = `✅ <b>${fmt(D.finished_at)}</b> 만든 분이 수정 메모를 마감했어요. 이제 정리본으로 고치는 단계예요.` + (IS_OWNER ? ` <button class="hb" onclick="openExp()">📦 정리본 받기</button> <button class="hb" onclick="reopen()">메모 다시 받기</button>` : ""); }
+  else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 핀셋이에요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 핀셋 지우기</button>`; }
+  else b.className = "bar";
+  b.innerHTML = h; document.body.classList.toggle("hasbar", b.classList.contains("on"));
+  $("fin").style.display = IS_OWNER && !D.finished_at ? "" : "none";
+}
+let waitT = null;
+async function load(first) {
+  const r = await api({ action: "get", withImages: first || !URLS.length });
+  if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
+  D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · P!NSET 핀셋";
+  if (D.src && /^https?:\/\//.test(D.src)) { $("srcLink").href = D.src; $("srcLink").style.display = ""; $("srcLink").title = D.src; }
+  if (D.status !== "ready") {
+    $("main").style.display = "none"; $("wait").style.display = "block";
+    const isUrl = D.kind === "url" || D.kind === "urlm";
+    $("wait").innerHTML = D.status === "failed" ? (isUrl ? `😢 사이트를 찍어 오지 못했어요.<br><small>${esc(D.err || "")}</small><br><br>주소를 확인해 주세요. 로그인해야 보이는 페이지면 화면 캡처를 파일로 올려 주시면 바로 열려요.` : `😢 파일을 그림으로 바꾸지 못했어요.<br><small>${esc(D.err || "")}</small><br><br>PDF로 저장해서 다시 올려 주시면 바로 열려요.`) :
+      D.status === "uploading" ? "파일을 올리는 중이에요…" : isUrl ? `🌐 <b>${esc(D.src || "")}</b><br>사이트를 맨 위부터 한 화면씩 스크롤하며 찍는 중이에요.<br>보통 1~3분 걸려요. 이 화면은 저절로 열려요.` : `⏳ <b>${esc(D.kind?.toUpperCase())}</b> 파일을 장마다 그림으로 바꾸는 중이에요.<br>보통 1~3분 걸려요. 이 화면은 저절로 열려요.`;
+    clearTimeout(waitT); waitT = setTimeout(() => load(true), 5000); return;
+  }
+  $("main").style.display = ""; $("wait").style.display = "none";
+  if (r.urls && r.urls.length) {
+    URLS = r.urls;
+    $("thumbs").innerHTML = URLS.map((u, i) => `<div class="th" data-p="${i + 1}"><img loading="lazy" src="${u}"><b>${i + 1}</b><i></i></div>`).join("");
+    document.querySelectorAll(".th").forEach((t) => t.onclick = () => { PAGE = +t.dataset.p; SEL = null; draw(); });
+  }
+  PINS = r.pins; bar(); draw();
+}
+function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 위에 '내 이름'을 적어 주세요. 누가 남긴 메모인지 보여요."); $("me").focus(); } return n; }
+// 끌어 그으면 네모 영역, 콕 누르면 핀
+let DR = null;
+const rel = (e) => { const r = $("img").getBoundingClientRect(); return { x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) }; };
+$("wrap").addEventListener("pointerdown", (e) => {
+  if (!D || D.finished_at || e.button > 0) return;
+  DR = { s: rel(e), el: null }; $("wrap").setPointerCapture(e.pointerId);
+});
+$("wrap").addEventListener("pointermove", (e) => {
+  if (!DR) return; const c = rel(e), x = Math.min(DR.s.x, c.x), y = Math.min(DR.s.y, c.y), w = Math.abs(c.x - DR.s.x), h = Math.abs(c.y - DR.s.y);
+  if (w < 1.2 && h < 1.2 && !DR.el) return;
+  if (!DR.el) { DR.el = document.createElement("div"); DR.el.className = "drag"; $("wrap").appendChild(DR.el); }
+  Object.assign(DR.el.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" }); DR.c = { x, y, w, h };
+});
+$("wrap").addEventListener("pointerup", (e) => {
+  if (!DR) return; const d = DR; DR = null;
+  const n = needName(); if (!n) { d.el && d.el.remove(); return; }
+  NEW = d.el && d.c && d.c.w > 1.2 && d.c.h > 1.2 ? d.c : { ...rel(e), w: 0, h: 0 };
+  NEW._el = d.el; EDIT = null;
+  $("popT").textContent = `${PAGE}쪽 · ${NEW.w ? "이 영역" : "이 자리"}에 메모 남기기`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
+});
+window.editMemo = (id) => { const p = PINS.find((x) => x.id === id); EDIT = id; NEW = null; $("popT").textContent = "메모 고치기"; $("note").value = p.note; $("pop").classList.add("on"); $("note").focus(); };
+window.delMemo = async (id) => { if (!confirm("이 메모를 지울까요?")) return; const r = await api({ action: "del", id }); if (r.ok) { PINS = r.pins; draw(); } };
+window.toggleDone = async (id, done) => { const r = await api({ action: "done", id, done, by: $("me").value.trim() }); if (r.ok) { PINS = r.pins; draw(); } };
+const closePop = () => { $("pop").classList.remove("on"); if (NEW && NEW._el) NEW._el.remove(); };
+$("cancel").onclick = closePop;
+$("save").onclick = async () => {
+  const note = $("note").value.trim(); if (!note) return;
+  $("save").disabled = true;
+  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: PAGE, x: NEW.x, y: NEW.y, w: NEW.w, h: NEW.h, note, author: $("me").value.trim() });
+  $("save").disabled = false;
+  if (!r.ok) { alert(r.error || "저장 못 했어요"); return; }
+  PINS = r.pins; closePop(); draw();
+};
+$("prev").onclick = () => { PAGE--; SEL = null; draw(); }; $("next").onclick = () => { PAGE++; SEL = null; draw(); };
+document.addEventListener("keydown", (e) => { if ($("pop").classList.contains("on") || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return; if (e.key === "ArrowLeft") { PAGE--; draw(); } if (e.key === "ArrowRight") { PAGE++; draw(); } });
+document.querySelectorAll(".tg button").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; document.querySelectorAll(".tg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
+const shareLink = () => `${location.origin}${location.pathname}?d=${DOC}&k=${KEY}`;
+$("share").onclick = () => copy(shareLink(), $("share"));
+$("fin").onclick = async () => {
+  const left = PINS.filter((p) => !p.done).length;
+  if (!confirm(`메모를 마감할까요?\n남은 메모 ${left}개를 정리본으로 만들어 드려요. (마감 뒤엔 새 메모를 못 남겨요 · 언제든 다시 열 수 있어요)`)) return;
+  const r = await api({ action: "finish" }); if (!r.ok) return alert(r.error); D = r.doc; bar(); draw(); openExp();
+};
+window.reopen = async () => { const r = await api({ action: "finish", reopen: true }); if (r.ok) { D = r.doc; bar(); draw(); } };
+window.removeDoc = async () => { if (!confirm("이 핀셋을 그림·메모까지 통째로 지울까요? 되살릴 수 없어요.")) return; const r = await api({ action: "remove" }); if (r.ok) { localStorage.removeItem("rv_own_" + DOC); location.href = location.pathname; } else alert(r.error); };
+
+/* ───────── 정리본: PDF · AI 요청 글 · 매니저 요청 글 ───────── */
+const expPins = () => PINS.filter((p) => $("expAll").checked || !p.done);
+window.openExp = () => {
+  const ps = expPins(), pg = new Set(ps.map((p) => p.page)).size, ppl = [...new Set(ps.map((p) => p.author))].join("·");
+  $("expInfo").innerHTML = `<b>${esc(D.title)}</b> · ${pg}장에 메모 ${ps.length}개${ppl ? " (" + esc(ppl) + ")" : ""}`; $("expMsg").textContent = ""; $("expPop").classList.add("on");
+};
+$("expAll").onchange = openExp;
+$("exp").onclick = openExp;
+const SITE_NOTE = () => D && D.src ? `원본 사이트: ${D.src}\n(${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면으로 맨 위부터 스크롤하며 찍은 ${D.pages}장 — N쪽 = 위에서 N번째 화면. 움직임·효과는 그림에 안 보이니 사이트를 직접 열어 확인해 주세요.)\n` : "";
+const scrollAt = (pg) => D && D.shots && D.shots.y && D.shots.y[pg - 1] != null ? ` · 스크롤 ${D.shots.y[pg - 1]}px 지점` : "";
+function memoText(withUrl) {
+  const ps = expPins(), pages = [...new Set(ps.map((p) => p.page))].sort((a, b) => a - b);
+  let t = "";
+  for (const pg of pages) {
+    t += `\n[${pg}쪽${scrollAt(pg)}]\n`;
+    ps.filter((p) => p.page === pg).forEach((p, i) => {
+      const area = isBox(p) ? `▭ 영역 ${where(p.x + p.w / 2, p.y + p.h / 2)} (가로 ${p.x.toFixed(0)}~${(p.x + p.w).toFixed(0)}%, 세로 ${p.y.toFixed(0)}~${(p.y + p.h).toFixed(0)}%)` : `📍 ${where(p.x, p.y)} (가로 ${p.x.toFixed(0)}%, 세로 ${p.y.toFixed(0)}%)`;
+      t += `${i + 1}. ${p.note.replace(/\n+/g, " / ")} — ${p.author}\n   ${area}\n`;
+    });
+  }
+  return { t, n: ps.length, pages };
+}
+$("exAi").onclick = () => {
+  const m = memoText();
+  copy(`'${D.title}' 수정 요청이에요. 첨부한 'PDF 수정 요청서'에 장마다 고칠 곳을 번호 네모(▭)·핀(📍)으로 표시하고 메모를 적어 뒀어요.\n${SITE_NOTE()}${D.src ? "아래 메모대로 만들어 주세요(내 사이트면 그 부분을 고치고, 참고 사이트면 메모에 적은 효과·디자인을 제 작업물에 옮겨 주세요)." : "원본 파일에서 아래 메모대로 고쳐 주세요."} 번호는 그림 위 표시 번호와 같아요. 위치 %는 그 장 왼쪽 위를 0으로 잰 값이에요. 애매한 건 고치기 전에 먼저 물어봐 주세요.\n${m.t}\n총 ${m.pages.length}장 · ${m.n}개`, null);
+  $("expMsg").textContent = "📋 복사됐어요 — AI 채팅에 붙여 넣고, PDF 수정 요청서를 같이 첨부하세요.";
+};
+$("exMgr").onclick = () => {
+  const m = memoText();
+  copy(`핀셋(P!NSET) 메모를 원본에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title}${D.src ? `\n- 원본 사이트: ${D.src} (${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면을 위에서부터 찍은 장 · N쪽 = N번째 화면)\n  내 사이트면 그 코드를 고치고, 참고 사이트면 메모에 적은 효과·디자인을 내 작업물(사이트·자료)에 옮겨 줘. 움직임·효과는 사이트를 직접 열어(헤드리스 브라우저 등) 스크롤해 보며 확인해.` : D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
+  $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요.";
+};
+const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
+function wrapLines(ctx, text, maxW) {
+  const out = []; for (const para of String(text).split("\n")) { let line = ""; for (const ch of para) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); } return out;
+}
+$("exPdf").onclick = async () => {
+  if (!window.jspdf) return alert("잠시 뒤 다시 눌러 주세요(PDF 도구 불러오는 중)");
+  const ps = expPins(), pages = [...new Set(ps.map((p) => p.page))].sort((a, b) => a - b);
+  if (!pages.length) return alert("정리할 메모가 없어요");
+  $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard"); try { await document.fonts.load('700 40px "Josefin Sans"'); } catch (e) {}
+  const W = 1600, F = "Pretendard, -apple-system, sans-serif"; let pdf = null;
+  const addPage = (cv) => { const w = 210, h = (cv.height / cv.width) * 210; if (!pdf) pdf = new jspdf.jsPDF({ unit: "mm", format: [w, h] }); else pdf.addPage([w, h]); pdf.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h); };
+  // 표지
+  { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#feefb8"; c.fillRect(0, 0, W, 900); c.fillStyle = "#432f2e"; c.fillRect(0, 0, W, 90); c.fillStyle = "#fffaf0"; c.font = `700 40px "Josefin Sans", ${F}`; c.fillText("P!NSET", 100, 60);
+    c.fillStyle = "#432f2e"; c.font = `700 30px ${F}`; c.fillText("핀셋 수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
+    c.font = `400 34px ${F}`; c.fillStyle = "#5a4442";
+    [`메모 ${ps.length}개 · ${pages.length}장 (원본 ${D.pages}장)`, `남긴 사람: ${[...new Set(ps.map((p) => p.author))].join(", ")}`, `정리한 때: ${fmt(new Date().toISOString())}`, "그림 위 번호 = 아래 메모 번호 · ▭ 네모는 고칠 영역, 📍 핀은 고칠 자리", ...(D.src ? ["원본 사이트: " + D.src.slice(0, 70)] : [])].forEach((l, i) => c.fillText(l, 100, 520 + i * 60));
+    addPage(cv); }
+  for (const pg of pages) {
+    $("expMsg").textContent = `📄 만드는 중… ${pg}쪽`;
+    const img = await loadImg(URLS[pg - 1]), ih = Math.round(img.height * W / img.width), here = ps.filter((p) => p.page === pg);
+    const mc = document.createElement("canvas").getContext("2d"); mc.font = `400 34px ${F}`;
+    const items = here.map((p, i) => ({ p, n: i + 1, lines: wrapLines(mc, p.note, W - 260) }));
+    const memoH = 120 + items.reduce((s, it) => s + 56 + it.lines.length * 46 + 24, 0);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = ih + memoH; const c = cv.getContext("2d");
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, cv.height); c.drawImage(img, 0, 0, W, ih);
+    items.forEach(({ p, n }) => {
+      const col = colorOf(p.author), x = p.x / 100 * W, y = p.y / 100 * ih;
+      c.lineWidth = 6; c.strokeStyle = col; c.fillStyle = col + "22";
+      let lx = x, ly = y;
+      if (isBox(p)) { const w = p.w / 100 * W, h = p.h / 100 * ih; c.fillRect(x, y, w, h); c.strokeRect(x, y, w, h); lx = x; ly = y; }
+      else { c.beginPath(); c.arc(x, y, 18, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 4; c.strokeStyle = "#fff"; c.stroke(); lx = x + 14; ly = y - 14; }
+      c.font = `800 30px ${F}`; const tw = c.measureText(String(n)).width + 26; const bx = Math.min(Math.max(lx - 3, 0), W - tw), by = Math.max(ly - 44, 0);
+      c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(bx, by, tw, 44, 8) : c.rect(bx, by, tw, 44); c.fill(); c.fillStyle = "#fff"; c.fillText(String(n), bx + 13, by + 33);
+    });
+    let y = ih + 30; c.fillStyle = "#432f2e"; c.fillRect(0, ih, W, 6); c.font = `800 40px ${F}`; c.fillText(`${pg}쪽 · 메모 ${items.length}개${scrollAt(pg)}`, 60, y + 46); y += 90;
+    items.forEach(({ p, n, lines }) => {
+      const col = colorOf(p.author); c.fillStyle = col; c.beginPath(); c.arc(90, y + 20, 26, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = `800 28px ${F}`; c.textAlign = "center"; c.fillText(String(n), 90, y + 30); c.textAlign = "left";
+      c.fillStyle = "#777"; c.font = `600 26px ${F}`; c.fillText(`${p.author}${p.done ? " · ✓ 반영됨" : ""} · ${isBox(p) ? "▭ 영역 " + where(p.x + p.w / 2, p.y + p.h / 2) : "📍 " + where(p.x, p.y)}`, 140, y + 30);
+      c.fillStyle = "#432f2e"; c.font = `400 34px ${F}`; lines.forEach((l, i) => c.fillText(l, 140, y + 82 + i * 46)); y += 56 + lines.length * 46 + 24;
+    });
+    addPage(cv);
+  }
+  pdf.save(`수정요청서_${D.title.replace(/[\\/:*?"<>|]/g, "")}.pdf`);
+  $("expMsg").textContent = "📄 PDF를 받았어요 — AI 채팅에 첨부하고 'AI에게 보낼 말'을 같이 붙여 넣으세요.";
+};
+
+/* ───────── 새 핀셋 만들기 ───────── */
+const RAW = ["pptx", "ppt", "key", "docx", "doc", "hwp", "hwpx", "xlsx", "odp", "odt"];
+let FILES = [];
+const extOf = (f) => (f.name.split(".").pop() || "").toLowerCase();
+function pickFiles(list) {
+  FILES = [...list]; if (!FILES.length) return;
+  const raws = FILES.filter((f) => RAW.includes(extOf(f)));
+  if (raws.length && FILES.length > 1) { alert("PPT·워드·한글·엑셀 파일은 한 번에 하나만 올려 주세요."); FILES = []; return; }
+  const big = FILES.reduce((s, f) => s + f.size, 0); if (big > 50 * 1024 * 1024) { alert("50MB까지 올릴 수 있어요. PDF로 저장하거나 그림 크기를 줄여 주세요."); FILES = []; return; }
+  $("fname").textContent = FILES.length > 1 ? `${FILES.length}개 파일 · ${FILES[0].name} 외` : FILES[0].name;
+  if (!$("mtitle").value) $("mtitle").value = FILES[0].name.replace(/\.[^.]+$/, "");
+  $("go").disabled = false;
+}
+let MODE = "file", DEV = "pc";
+document.querySelectorAll("#mode button").forEach((b) => b.onclick = () => {
+  MODE = b.dataset.m; document.querySelectorAll("#mode button").forEach((x) => x.classList.toggle("on", x === b));
+  $("drop").style.display = MODE === "file" ? "" : "none"; $("urlBox").style.display = MODE === "url" ? "" : "none";
+  $("go").disabled = MODE === "file" ? !FILES.length : !$("murl").value.trim(); if (MODE === "url") $("murl").focus();
+});
+document.querySelectorAll("#dev button").forEach((b) => b.onclick = () => { DEV = b.dataset.d; document.querySelectorAll("#dev button").forEach((x) => x.classList.toggle("on", x === b)); });
+$("murl").oninput = () => { $("go").disabled = !$("murl").value.trim(); };
+$("murl").onkeydown = (e) => { if (e.key === "Enter" && !$("go").disabled) $("go").click(); };
+$("drop").onclick = () => $("file").click();
+$("file").onchange = (e) => pickFiles(e.target.files);
+["dragover", "dragenter"].forEach((t) => $("drop").addEventListener(t, (e) => { e.preventDefault(); $("drop").classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => $("drop").addEventListener(t, (e) => { e.preventDefault(); $("drop").classList.remove("over"); }));
+$("drop").addEventListener("drop", (e) => pickFiles(e.dataTransfer.files));
+$("mowner").value = localStorage.getItem("rv_me") || "";
+const loadJs = (u) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+const toJpg = (cv) => new Promise((ok) => cv.toBlob(ok, "image/jpeg", 0.85));
+async function fileToCanvases(f, onp) {
+  const ext = extOf(f), out = [];
+  if (ext === "pdf") {
+    if (!window.pdfjsLib) { await loadJs("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"); pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js"; }
+    const pdf = await pdfjsLib.getDocument({ data: await f.arrayBuffer(), cMapUrl: "https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/", cMapPacked: true }).promise;
+    for (let i = 1; i <= pdf.numPages && out.length < 200; i++) {
+      onp && onp(`PDF ${i}/${pdf.numPages}쪽 펼치는 중…`);
+      const pg = await pdf.getPage(i), v0 = pg.getViewport({ scale: 1 }), v = pg.getViewport({ scale: 1600 / v0.width });
+      const cv = document.createElement("canvas"); cv.width = v.width; cv.height = v.height; const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: c, viewport: v }).promise; out.push(await toJpg(cv));
+    }
+    return out;
+  }
+  const bmp = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(f.name + " 그림을 못 읽었어요(HEIC면 JPG로 바꿔 주세요)")); i.src = URL.createObjectURL(f); });
+  const s = Math.min(1, 2000 / bmp.naturalWidth), cv = document.createElement("canvas"); cv.width = Math.round(bmp.naturalWidth * s); cv.height = Math.round(bmp.naturalHeight * s);
+  const c = cv.getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, cv.width, cv.height); c.drawImage(bmp, 0, 0, cv.width, cv.height); out.push(await toJpg(cv)); return out;
+}
+const put = (u, body, type) => fetch(u, { method: "PUT", headers: { "Content-Type": type, "x-upsert": "true" }, body }).then((r) => { if (!r.ok) throw new Error("올리기 실패 " + r.status); });
+const prog = (v) => { $("prog").style.display = "block"; $("prog").firstElementChild.style.width = v + "%"; };
+$("go").onclick = async () => {
+  const owner = $("mowner").value.trim(); if (!owner) { alert("만드는 사람 이름을 적어 주세요"); return $("mowner").focus(); }
+  localStorage.setItem("rv_me", owner);
+  $("go").disabled = true; const say = (t) => ($("msg").textContent = t);
+  if (MODE === "url") {
+    try {
+      let u = $("murl").value.trim(); if (!/^https?:\/\//i.test(u)) u = "https://" + u;
+      say("만드는 중…");
+      const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ action: "create", url: u, device: DEV, title: $("mtitle").value.trim(), owner }) }).then((x) => x.json());
+      if (!r.ok) throw new Error(r.error);
+      localStorage.setItem("rv_own_" + r.id, r.owner_key);
+      say("🌐 사이트를 한 화면씩 찍어 오는 데 1~3분 걸려요(링크는 지금 보내도 돼요).");
+      $("lnkShare").value = r.link; $("lnkAdmin").value = r.admin; $("madeCard").style.display = "block";
+      $("openIt").onclick = () => (location.href = r.link);
+    } catch (e) { say("😢 " + e.message); $("go").disabled = false; }
+    return;
+  }
+  try {
+    const raw = FILES.length === 1 && RAW.includes(extOf(FILES[0]));
+    let blobs = [];
+    if (!raw) { for (const f of FILES) { say(`${f.name} 펼치는 중…`); blobs.push(...(await fileToCanvases(f, say))); if (blobs.length > 200) { blobs = blobs.slice(0, 200); break; } } }
+    const body = { action: "create", title: $("mtitle").value.trim() || FILES[0].name, owner, name: FILES[0].name, ext: raw ? extOf(FILES[0]) : "images", pages: blobs.length };
+    if (!raw && FILES.length === 1) body.ext = extOf(FILES[0]) === "pdf" ? "pdf" : "images";
+    const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify(body) }).then((x) => x.json());
+    if (!r.ok) throw new Error(r.error);
+    if (raw) { say("파일 올리는 중…"); prog(30); await put(r.uploads[0], FILES[0], FILES[0].type || "application/octet-stream"); prog(100); }
+    else for (let i = 0; i < blobs.length; i++) { say(`올리는 중… ${i + 1}/${blobs.length}장`); prog(((i + 1) / blobs.length) * 100); await put(r.uploads[i], blobs[i], "image/jpeg"); }
+    const rd = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ action: "ready", doc: r.id, key: r.key, owner_key: r.owner_key }) }).then((x) => x.json());
+    if (!rd.ok) throw new Error(rd.error);
+    localStorage.setItem("rv_own_" + r.id, r.owner_key);
+    say(raw ? "올렸어요. PPT·워드·한글은 그림으로 바꾸는 데 1~3분 걸려요(링크는 지금 보내도 돼요)." : "");
+    $("lnkShare").value = r.link; $("lnkAdmin").value = r.admin; $("madeCard").style.display = "block";
+    $("openIt").onclick = () => (location.href = r.link);
+  } catch (e) { say("😢 " + e.message); $("go").disabled = false; }
+};
+
+/* ───────── 핀셋 소개: 스크롤하면 한 장면씩 (브랜디움 메인처럼) ───────── */
+(function () {
+  const ST = $("pstage"), SH = $("pshow"), PIT = $("pit"); if (!ST) return;
+  const K = 'stroke="#432f2e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"';
+  const PIN = (x, y, c, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0c-17 0-29 12-29 28 0 21 29 45 29 45s29-24 29-45C29 12 17 0 0 0z" fill="${c}" ${K}/><circle cx="0" cy="27" r="9" fill="#fffaf0" ${K} stroke-width="5"/></g>`;
+  const SV = [
+    // 1 영역·핀
+    `<g ${K}><rect x="34" y="14" width="152" height="196" rx="10" fill="#fffaf0"/><path d="M58 44h80M58 62h104" fill="none"/><rect x="54" y="88" width="112" height="66" fill="#f6d36b" stroke-dasharray="12 9"/><path d="M58 178h60M58 194h90" fill="none"/></g>${PIN(160, 64, "#e8a43a")}`,
+    // 2 링크 하나 · 여럿이
+    `<g ${K} transform="rotate(-30 110 100)"><rect x="18" y="72" width="116" height="58" rx="29" fill="#f6d36b"/><rect x="38" y="88" width="76" height="26" rx="13" fill="#c4dae8"/><rect x="86" y="72" width="116" height="58" rx="29" fill="#fffaf0"/><rect x="106" y="88" width="76" height="26" rx="13" fill="#c4dae8"/><path d="M86 101a29 29 0 0 1 0-0" fill="none"/></g><g ${K}><circle cx="52" cy="186" r="16" fill="#e8a43a"/><circle cx="110" cy="186" r="16" fill="#2f7de1"/><circle cx="168" cy="186" r="16" fill="#d9467a"/></g>`,
+    // 3 어떤 파일이든
+    `<g ${K}><rect x="70" y="14" width="120" height="150" rx="8" fill="#c4dae8"/><rect x="50" y="38" width="120" height="150" rx="8" fill="#f6d36b"/><rect x="30" y="62" width="120" height="150" rx="8" fill="#fffaf0"/></g><g font-family="Josefin Sans" font-weight="700" fill="#432f2e"><text x="48" y="112" font-size="34">PDF</text><text x="48" y="146" font-size="24">PPT</text><text x="48" y="174" font-size="24">HWP</text></g><g ${K}><path d="M50 192h80" fill="none"/></g>`,
+    // 4 사이트 주소
+    `<g ${K}><rect x="14" y="30" width="192" height="160" rx="12" fill="#fffaf0"/><path d="M14 64h192" fill="none"/><rect x="34" y="84" width="78" height="86" rx="6" fill="#c4dae8"/><path d="M128 92h58M128 112h46M128 132h58" fill="none"/><path d="M150 152h36" fill="none"/></g><g fill="#432f2e"><circle cx="34" cy="47" r="6"/><circle cx="54" cy="47" r="6"/><circle cx="74" cy="47" r="6"/></g><g ${K} fill="none" stroke-width="5"><path d="M196 14l10-10M206 30h12M182 8V-4"/></g>${PIN(84, 100, "#2e9e6b", .95)}`,
+    // 5 정리본 → AI·매니저
+    `<g ${K}><rect x="24" y="30" width="122" height="166" rx="8" fill="#fffaf0"/><path d="M48 112h76M48 140h60M48 168h70" fill="none"/></g><g ${K}><rect x="46" y="54" width="34" height="30" rx="6" fill="#f6d36b"/></g><text x="56" y="77" font-family="Josefin Sans" font-weight="700" font-size="22" fill="#432f2e">1</text><g ${K}><path d="M118 92l94-40-34 108-24-40z" fill="#c4dae8"/><path d="M154 120l58-68" fill="none"/></g>`];
+  const S = [
+    ["DRAG & PIN", "영역 메모 · “여기 조금 위로”", "끌어 그으면 네모, 콕 누르면 핀.<br>말로 설명하기 어려운 수정을 그 자리에서 짚어요.", "( PIN IT", "#feefb8"],
+    ["ONE LINK", "같이 보기 · 링크 하나 보내면 끝", "로그인 없이 이름만 적고 메모해요.<br>누가 남긴 메모인지 색으로 보여요.", "( ONE LINK", "#c4dae8"],
+    ["ANY FILE", "무엇이든 · PDF·PPT·워드·한글·그림", "올리면 장마다 펼쳐져요. 200장까지.<br>휴대폰에서도 그대로 메모해요.", "( ANY FILE", "#ead9c6"],
+    ["WEB LINK<span class=new>NEW</span>", "사이트 주소 · “이 효과 넣고 싶어요”", "주소만 넣으면 맨 위부터 한 화면씩 찍어 와요.<br>마음에 드는 부분에 핀을 꽂아 매니저에게 보내요.", "( WEB LINK", "#fffbea"],
+    ["HAND OFF", "정리본 · AI·매니저에게 바로", "수정 메모 완료 → 번호 붙은 수정 요청서 PDF,<br>AI에게 보낼 말, 퍼스널 OS 매니저 지시문까지.", "( HAND OFF", "#7FEFBD"]];
+  const L = S.map((e, i) => { const d = document.createElement("div"); d.className = "play";
+    d.innerHTML = `<div class="cap"><b>${e[0]}</b><p>${e[1]}</p><small>${e[2]}</small></div><div class="word">${e[3]}</div><svg viewBox="0 -14 220 240">${SV[i]}</svg>`; ST.appendChild(d); return d; });
+  $("pdots").innerHTML = S.map(() => "<i></i>").join("");
+  let cur = -1, timer = null;
+  const show = (i) => { if (i === cur) return; cur = i; L.forEach((l, k) => l.classList.toggle("on", k === i)); ST.style.background = S[i][4]; [...$("pdots").children].forEach((d, k) => d.classList.toggle("on", k === i)); };
+  function onScroll() {
+    if ($("make").style.display !== "flex" || document.body.classList.contains("mk")) return;
+    const vh = innerHeight, r = PIT.getBoundingClientRect();
+    PIT.style.setProperty("--p", Math.max(0, Math.min(1, (vh - r.top) / (vh * .75))).toFixed(3));
+    if (innerWidth <= 860) { if (!timer) { show(0); timer = setInterval(() => show((cur + 1) % S.length), 2800); } return; }
+    if (timer) { clearInterval(timer); timer = null; }
+    const nv = document.querySelector("nav"), nh = nv ? nv.offsetHeight : 0; document.documentElement.style.setProperty("--navh", nh + "px");
+    const b = SH.getBoundingClientRect(), span = b.height - (vh - nh), pr = Math.max(0, Math.min(.999, (nh - b.top) / span)) * S.length, i = Math.floor(pr), t = pr - i;
+    show(i); L[i].querySelector(".word").style.setProperty("--x", (40 - t * 95).toFixed(1) + "vw");
+  }
+  let tick = false; addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; onScroll(); }); } }, { passive: true });
+  addEventListener("resize", onScroll); window.pinsetIntro = onScroll;
+})();
+
+/* ───────── 시작 ───────── */
+if (!DOC || !KEY) {
+  $("make").style.display = "flex";
+  const route = () => { const mk = location.hash === "#new"; document.body.classList.toggle("mk", mk);
+    if (mk) { scrollTo(0, 0); } else { if (!location.hash || location.hash === "#" || location.hash === "#top") scrollTo(0, 0); window.pinsetIntro && pinsetIntro(); } };
+  addEventListener("hashchange", route); route();
+}
+else {
+  $("view").style.display = "block";
+  $("me").value = localStorage.getItem("rv_me") || "";
+  $("me").oninput = () => localStorage.setItem("rv_me", $("me").value.trim());
+  load(true); setInterval(() => { if (D && D.status === "ready" && !$("pop").classList.contains("on") && !DR) load(false); }, 6000);
+}
+</script>
+<script>(()=>{const touch=!matchMedia('(hover:hover)').matches;document.querySelectorAll('nav .dd > .ddt').forEach(t=>t.addEventListener('click',e=>{const d=t.parentElement;if(touch&&!d.classList.contains('open')){e.preventDefault();document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');}}));document.addEventListener('click',e=>{if(!e.target.closest('nav .dd'))document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));});})();</script>
+</body></html>
