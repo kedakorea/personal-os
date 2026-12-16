@@ -106,6 +106,7 @@ header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-ra
 /* AI 칩 */
 .aic{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:#fffdf8;border:1px solid #fff;box-shadow:0 12px 30px #000b;will-change:transform,opacity;z-index:6}
 .aic .lg{width:32px;height:32px}
+.lgi{background:none;-webkit-mask:none;mask:none;object-fit:contain}
 .aic b{font-size:18px;font-weight:900;color:#2a1f1d;white-space:nowrap}
 .aic small{display:block;font-size:12px;color:#8a7a72;font-weight:700}
 .aic.txt .dot{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:900 16px Pretendard;color:#0d0a09}
@@ -279,7 +280,7 @@ header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-ra
 
 <script>
 const $=id=>document.getElementById(id);
-const L=(s,c)=>`<i class="lg" style="--m:url(logo/${s}.svg);--c:${c}"></i>`;
+const L=(s,c)=>s.endsWith(".png")?`<img class="lg lgi" src="logo/${s}" alt="">`:`<i class="lg" style="--m:url(logo/${s}.svg);--c:${c}"></i>`;
 /* 장면 0: 노트북 안 — 창 난장판 */
 const DESK=[["gmail","#EA4335","메일","23",3,6],["kakaotalk","#3A1D1D","카톡","41",38,3],["microsoftexcel","#21A366","견적서.xlsx","",70,8],["googlecalendar","#4285F4","일정","7",12,36],["notion","#111","회의록","",46,30],["instagram","#E4405F","인스타 DM","5",73,38],["naver","#03C75A","블로그","",4,66],["googlesheets","#34A853","정산 시트","",33,60],["youtube","#FF0000","영상 업로드","",62,66],["canva","#00C4CC","카드뉴스","2",22,18],["slack","#E01E5A","팀 채팅","9",55,16],["googledrive","#4285F4","공유 폴더","",40,80]];
 DESK.forEach(([s,c,n,b,x,y])=>{const d=document.createElement("div");d.className="mw";d.style.cssText=`left:${x}%;top:${y}%;--h:${c}`;
@@ -294,7 +295,7 @@ WINS.forEach(([s,c,n,b],k)=>{const d=document.createElement("div");d.className="
   const a=k/WINS.length*Math.PI*2+(k%3)*.4, r=0.30+((k*37)%100)/100*0.22;
   W.push({el:d,x:Math.cos(a)*r,y:Math.sin(a)*r*0.78,rot:((k*53)%30)-15,dl:(k%8)/8});});
 /* 바깥: AI 비 → 아래층 */
-const AIS=[["openai","#111","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],[null,"#ffd84d","피클","전화·예약","P"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#1f9d6a","닷츠","오픈AI · 늘 켜진 비서"],[null,"#e9dfd3","미드저니","그림","M"],["anthropic","#b07a4f","MCP","도구 연결"],["notion","#111","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","링크 하나면 붙여요","?"]];
+const AIS=[["openai","#111","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],["pickle.png","","피클","전화·예약"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#1f9d6a","닷츠","오픈AI · 늘 켜진 비서"],["midjourney","#111","미드저니","그림"],["anthropic","#b07a4f","MCP","도구 연결"],["notion","#111","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","링크 하나면 붙여요","?"]];
 const A=[];
 AIS.forEach(([s,c,n,sub,t],k)=>{const d=document.createElement("div");d.className="aic"+(s?"":" txt");
   d.innerHTML=(s?L(s,c):`<span class="dot" style="background:${c}">${t}</span>`)+`<div><b>${n}</b><small>${sub}</small></div>`;$("ais").appendChild(d);
