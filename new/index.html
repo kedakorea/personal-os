@@ -482,7 +482,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 }
 @media(max-width:1000px){header.mn{background:#0d0a09f7;backdrop-filter:blur(8px)}header.mn .links>a,header.mn .links .ddt{white-space:nowrap}}
 @media(max-width:520px){header.mn .links{font-size:11.5px;letter-spacing:0;gap:2px}header.mn .links .ddt i{margin-left:2px}header.mn{padding:12px 16px}}
-@media(max-width:760px){.lay{padding:96px 20px 0}.pin{height:680px}.pd{scroll-margin-top:96px}}
+@media(max-width:760px){.meter{display:none!important}.lay{padding:96px 20px 0}.pin{height:680px}.pd{scroll-margin-top:96px}}
 
 /* 2026-12-17 대표님: 이미 검증된 방식 — 터미널 AI */
 #proven{background:linear-gradient(#120d0b,#0d0a09)}
@@ -829,6 +829,8 @@ function layout(vw,vh,m){
   $("lap").style.width=w+"px";
   const H=w*.625+36, cy=top0+Math.max(H,avail)/2;
   LY={k:key,capTop,top0,H,base:cy/vh*100};
+  // 2026-12-17 대표님: 휴대폰은 자막을 노트북 바로 아래로
+  if(m){c.style.top=Math.round(cy+H/2+26)+'px';c.style.bottom='auto'}else{c.style.top='';c.style.bottom=''}
   $("glow").style.top=LY.base+"%"; $("word").style.top=LY.base+"%"; $("spill").style.top=(cy+H*.55)/vh*100+"%";
   return LY;
 }
