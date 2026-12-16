@@ -243,11 +243,12 @@ header img{filter:brightness(0) invert(1)}
 .hchip b{font-size:13px;font-weight:800;white-space:nowrap}
 @keyframes hb{50%{transform:translate(-50%,calc(-50% - 8px))}}
 @media(max-width:760px){.hchip{display:none}.hchip.m{display:flex}#hero .hbg{background-image:url(img/hero_above_m.jpg);background-position:50% 60%}.hchip{padding:5px 9px 5px 6px}.hchip b{font-size:11px}.hchip .lg,.hchip img{width:16px;height:16px}#hero .htop{margin-top:16vh}}
+
+header nav a.pill{color:#fff8e6;border:1.5px solid #fff8e6cc;border-radius:999px;padding:8px 16px 7px;font-weight:800;font-size:14px}header nav a.pill:hover{background:#fff8e6;color:#0d0a09}header nav a.pill.hl{background:#fff8e6;color:#0d0a09}@media(max-width:760px){header nav a.pill{display:inline-block!important;padding:6px 11px 5px;font-size:12.5px}}
 </style>
 </head>
 <body>
-<header><a href="/"><img src="/logo_butter.png" alt="BRAND!UM"></a>
-<nav><a href="/os/">퍼스널 OS란?</a><a href="/intro/">소개 자료</a><a href="/setup/">세팅 상품</a><a class="cta" href="/start/?trial=1">무료 설계도</a></nav></header>
+<header><a href="/"><img src="/logo_butter.png" alt="BRAND!UM"></a><nav><a id="navAcc" class="pill" href="/account/">로그인</a><a class="pill hl" href="/">← 브랜디움</a></nav></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
 <section id="hero">
   <div class="hbg"></div><div class="hshade"></div>
