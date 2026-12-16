@@ -482,7 +482,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 }
 @media(max-width:1000px){header.mn{background:#0d0a09f7;backdrop-filter:blur(8px)}header.mn .links>a,header.mn .links .ddt{white-space:nowrap}}
 @media(max-width:520px){header.mn .links{font-size:11.5px;letter-spacing:0;gap:2px}header.mn .links .ddt i{margin-left:2px}header.mn{padding:12px 16px}}
-@media(max-width:760px){.meter{display:none!important}.lay{padding:96px 20px 0}.pin{height:680px}.pd{scroll-margin-top:96px}}
+@media(max-width:760px){.meter{display:none!important}.lay{padding:112px 20px 0}.pin{height:680px}.pd{scroll-margin-top:96px}}
 
 /* 2026-12-17 대표님: 이미 검증된 방식 — 터미널 AI */
 #proven{background:linear-gradient(#120d0b,#0d0a09)}
@@ -652,13 +652,6 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
    <p class="cnote">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 77%</b>를 맡겨요. <span>Anthropic Economic Index 2025</span></p></div>
    <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
     <div class="rt"><b id="rn">40<small>%</small></b><span id="rl">채팅창 AI 대화 중<br>일을 '시키는' 대화</span><em class="src">OpenAI·NBER · 2025 · 150만 대화</em></div></div></div>
-  <div class="vsx"><div class="vh2"><span class="a">💬 대답하는 AI <em>CHATBOT</em></span><span class="b">🏢 일하는 AI · 퍼스널 OS <em>AGENT</em></span></div>
-   <div class="vr"><i>어디서</i><span>브라우저 탭 안</span><b>내 컴퓨터 안 — 내 폴더·내 파일에서</b></div>
-   <div class="vr"><i>기억</i><span>대화와 메모 조금</span><b>회사 지침·단가·말투·거래처를 부서별 파일로</b></div>
-   <div class="vr"><i>결과물</i><span>초안까지 — 마무리는 내가</span><b>완성본을 저장·정리하고 임시보관함까지</b></div>
-   <div class="vr"><i>먼저 움직임</i><span>내가 물어봐야 대답</span><b>정한 시간에 알아서 — 아침 브리핑·마감 알림</b></div>
-   <div class="vr"><i>AI 고르기</i><span>그 서비스 하나 안에서</span><b>필요한 AI·도구를 골라 지휘 — 오케스트레이션</b></div>
-   <div class="vr"><i>맡기는 범위</i><span>질문 하나, 답 하나</span><b>부서별로 내 업무 전체</b></div></div>
   <p class="close">나머지 60%까지 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
 </section>
 
@@ -837,7 +830,7 @@ function layout(vw,vh,m){
 }
 function frame(){
   const tr=$("track"), max=tr.offsetHeight-innerHeight, P=cl((scrollY-tr.offsetTop)/max), vw=innerWidth, vh=innerHeight, m=vw<760;
-  const Y=layout(vw,vh,m);
+  const Y=layout(vw,vh,m); const hd=(document.querySelector('header')||{offsetHeight:70}).offsetHeight;
   const f=P*N, i=Math.min(N-1,Math.floor(f)), t=P>=1?1:f-i; setScene(i);
   $("hint").style.opacity=P<.02?1:0;
   // 큰 단어
@@ -846,8 +839,8 @@ function frame(){
   let ly=Y.base, ls=1;
   // 04 AI 위의 OS: 노트북을 줄여 올리고, 그 아래 두 줄 AI 칩이 자막에 닿지 않게
   const rowG=m?40:58, chipsH=(m?52:58)+rowG+(m?34:44);
-  const ls3=Math.min(.72,Math.max(m?.3:.42,(Y.capTop-Y.top0-(m?44:58)-chipsH-16)/Y.H));
-  const cy3=Y.top0+(m?44:58)+Y.H*ls3/2;
+  const ls3=Math.min(.72,Math.max(m?.3:.42,(Y.capTop-Math.max(Y.top0,hd+8)-(m?44:58)-chipsH-16)/Y.H));
+  const cy3=Math.max(Y.top0,hd+8)+(m?44:58)+Y.H*ls3/2;
   if(i===3){const a=ease(seg(t,0,.3))*(1-ease(seg(t,.88,1))); ly=Y.base+(cy3/vh*100-Y.base)*a; ls=1-(1-ls3)*a;}
   if(i===7){ls=1+.08*ease(t);}
   const lap=$("lap"); lap.style.top=ly+"%"; lap.style.transform=`translate(-50%,-50%) scale(${ls}) rotateX(${i===0?6*(1-t):0}deg)`;
@@ -872,18 +865,18 @@ function frame(){
     o.el.style.opacity=op; o.el.style.transform=`translate(${vw/2+x}px,${vh/2+y}px) translate(-50%,-50%) scale(${sc})`;});
   // 층 이름
   const lv=i===3?ease(seg(t,.3,.55))*(1-ease(seg(t,.9,1))):0;
-  $("you").style.opacity=lv; $("you").style.transform=`translate(-50%,${Math.max(m?64:70,R.top-(m?44:58))}px)`;
+  $("you").style.opacity=lv; $("you").style.transform=`translate(-50%,${Math.max(hd+8,R.top-(m?44:58))}px)`;
   $("mgr").style.opacity=lv; $("mgr").style.transform=`translate(-50%,${R.bottom-(m?14:20)}px)`;
   // 05 NEXT: 체크리스트 · 채팅창 AI 카드
   const ck=[...$("ck").children]; ck.forEach((li,k)=>li.classList.toggle("ok",i>4||(i===4&&t>.22+k*.1)));
   $("send").classList.toggle("on",i>4||(i===4&&t>.74));
   const g=$("gpt"), go=i===4?ease(seg(t,.02,.2))*(1-ease(seg(t,.9,1))):0; g.style.opacity=go;
-  if(m){g.style.transform=`translate(${vw/2-g.offsetWidth/2}px,${R.top-g.offsetHeight-14+(1-go)*20}px)`;}
+  if(m){g.style.transform=`translate(${vw/2-g.offsetWidth/2}px,${Math.max(hd+10,R.top-g.offsetHeight-14)+(1-go)*20}px)`;}
   else{g.style.transform=`translate(${Math.max(16,R.left-g.offsetWidth-70+(1-go)*-40)}px,${R.top+R.height*.5-g.offsetHeight/2}px) rotate(-3deg)`;}
   // 06 MINE: 휴대폰
   const ph=$("phone"), po=i===5?ease(seg(t,.05,.25))*(1-ease(seg(t,.9,1))):0; ph.style.opacity=po;
   $("phR").classList.toggle("hide",!(i===5&&t>.5));
-  if(m){ph.style.transform=`translate(${vw-ph.offsetWidth-14}px,${Math.max(72,R.top-ph.offsetHeight+30)+(1-po)*30}px) rotate(4deg)`;}
+  if(m){ph.style.transform=`translate(${vw-ph.offsetWidth-14}px,${Math.max(hd+10,R.top-ph.offsetHeight+30)+(1-po)*30}px) rotate(4deg)`;}
   else{ph.style.transform=`translate(${Math.min(vw-ph.offsetWidth-60,R.right+50)}px,${R.top+R.height*.5-ph.offsetHeight/2+(1-po)*60}px) rotate(5deg)`;}
   // 07 DONE: 결과물
   O.forEach((o,k)=>{let op=0,x=0,y=0,sc=.4;
