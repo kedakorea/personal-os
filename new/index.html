@@ -823,14 +823,15 @@ function layout(vw,vh,m){
   const key=vw+"x"+vh; if(LY.k===key) return LY;
   const c=$("cap"), probe=c.cloneNode(); probe.style.visibility="hidden"; probe.id=""; $("stage").appendChild(probe);
   let capH=0; SC.forEach(s=>{probe.innerHTML=`<div class="k">${s.k}</div><h2>${s.h}</h2><p>${s.p}</p>`; capH=Math.max(capH,probe.offsetHeight);}); probe.remove();
-  const capB=parseFloat(getComputedStyle(c).bottom)||40, capTop=vh-capB-capH;
+  // 휴대폰은 자막 자리를 예전 기준(아래 13%)으로 계산 — 노트북 위치는 그대로 두고 자막만 옮김(2026-12-17 대표님)
+  const capB=m?vh*.13:(parseFloat(getComputedStyle(c).bottom)||40), capTop=vh-capB-capH;
   const top0=m?78:Math.max(92,vh*.11), avail=capTop-top0-(m?18:30);
   const w=Math.max(m?200:300,Math.min(m?vw*.84:vw*.44,640,(avail-36)/.625));
   $("lap").style.width=w+"px";
   const H=w*.625+36, cy=top0+Math.max(H,avail)/2;
   LY={k:key,capTop,top0,H,base:cy/vh*100};
   // 2026-12-17 대표님: 휴대폰은 자막을 노트북 바로 아래로
-  if(m){c.style.top=Math.round(cy+H/2+26)+'px';c.style.bottom='auto'}else{c.style.top='';c.style.bottom=''}
+  if(m){const ct=Math.round(Math.min(capTop,cy+H/2+Math.max(44,vh*.06)));c.style.top=ct+'px';c.style.bottom='auto';LY.capTop=ct-6}else{c.style.top='';c.style.bottom=''}
   $("glow").style.top=LY.base+"%"; $("word").style.top=LY.base+"%"; $("spill").style.top=(cy+H*.55)/vh*100+"%";
   return LY;
 }
@@ -845,7 +846,7 @@ function frame(){
   let ly=Y.base, ls=1;
   // 04 AI 위의 OS: 노트북을 줄여 올리고, 그 아래 두 줄 AI 칩이 자막에 닿지 않게
   const rowG=m?40:58, chipsH=(m?52:58)+rowG+(m?34:44);
-  const ls3=Math.min(.72,Math.max(.42,(Y.capTop-Y.top0-(m?44:58)-chipsH-16)/Y.H));
+  const ls3=Math.min(.72,Math.max(m?.3:.42,(Y.capTop-Y.top0-(m?44:58)-chipsH-16)/Y.H));
   const cy3=Y.top0+(m?44:58)+Y.H*ls3/2;
   if(i===3){const a=ease(seg(t,0,.3))*(1-ease(seg(t,.88,1))); ly=Y.base+(cy3/vh*100-Y.base)*a; ls=1-(1-ls3)*a;}
   if(i===7){ls=1+.08*ease(t);}
