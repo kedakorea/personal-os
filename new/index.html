@@ -559,6 +559,13 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .dc em{font-style:normal;margin-top:auto;padding-top:8px;border-top:1px dashed #ffffff1a;font-size:12px;color:#8f7d75}
 .dc.hl{border-color:#7fefbd55;background:linear-gradient(160deg,#1f2e27,#1a2420)}.dc.hl b{color:var(--mint)}
 @media(max-width:760px){.dg{grid-template-columns:1fr}.dc b{font-size:52px}}
+
+/* 2026-12-17 대표님: A안 40% + C 작은 설명 */
+.ring .r5{stroke-dasharray:0 578;transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1) .3s}
+.ring.on .r5{stroke-dasharray:231 578}
+.ring .rf{display:none}
+.cnote{margin-top:14px;font-size:14px;line-height:1.7;color:#a8978d;padding-left:12px;border-left:2px solid #7fefbd66;max-width:620px}
+.cnote b{color:var(--mint)}.cnote span{display:block;font-size:11.5px;color:#6f625b;margin-top:2px}
 </style>
 </head>
 <body>
@@ -640,10 +647,11 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 <section id="truth" class="pd">
   <div class="in"><div class="k">THE TRUTH · CHATBOT → AGENT</div>
   <div class="tr2"><div><h2>채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
-   <p class="big5">AI를 <mark>겨우 5%</mark>만 쓰고 있는 셈이에요.</p>
-   <p class="lead">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠. 실제로 AI를 도입한 기업 중 성과를 낸 곳은 <b>5%</b>뿐이었어요. 차이는 AI가 <b>대답하는 데서 멈추느냐, 일하는 흐름 안에 들어가느냐</b>(에이전트)였죠.</p></div>
+   <p class="big5">AI에게 <mark>겨우 40%</mark>만 일을 시키고 있는 셈이에요.</p>
+   <p class="lead">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 실제 대화를 보면 <b>절반은 묻고 답 듣기</b>, 일을 시키는 건 <b>40%</b>뿐이에요. 그마저도 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠.</p>
+   <p class="cnote">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 77%</b>를 맡겨요. <span>Anthropic Economic Index 2025</span></p></div>
    <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
-    <div class="rt"><b id="rn">5<small>%</small></b><span id="rl">AI를 도입한 기업 중<br>실제 성과를 낸 곳</span><em class="src">MIT NANDA · 2025</em></div></div></div>
+    <div class="rt"><b id="rn">40<small>%</small></b><span id="rl">채팅창 AI 대화 중<br>일을 '시키는' 대화</span><em class="src">OpenAI·NBER · 2025 · 150만 대화</em></div></div></div>
   <div class="vsx"><div class="vh2"><span class="a">💬 대답하는 AI <em>CHATBOT</em></span><span class="b">🏢 일하는 AI · 퍼스널 OS <em>AGENT</em></span></div>
    <div class="vr"><i>어디서</i><span>브라우저 탭 안</span><b>내 컴퓨터 안 — 내 폴더·내 파일에서</b></div>
    <div class="vr"><i>기억</i><span>대화와 메모 조금</span><b>회사 지침·단가·말투·거래처를 부서별 파일로</b></div>
@@ -651,7 +659,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
    <div class="vr"><i>먼저 움직임</i><span>내가 물어봐야 대답</span><b>정한 시간에 알아서 — 아침 브리핑·마감 알림</b></div>
    <div class="vr"><i>AI 고르기</i><span>그 서비스 하나 안에서</span><b>필요한 AI·도구를 골라 지휘 — 오케스트레이션</b></div>
    <div class="vr"><i>맡기는 범위</i><span>질문 하나, 답 하나</span><b>부서별로 내 업무 전체</b></div></div>
-  <p class="close">그 95%를 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
+  <p class="close">나머지 60%까지 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
 </section>
 
 <!-- 2026-12-17 대표님: "AI를 잘 쓰는 사람들은 이미 이렇게 쓴다" — 터미널에 AI를 연결하는 검증된 방식 -->
