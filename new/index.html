@@ -525,7 +525,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .ring circle{fill:none;stroke-width:16}
 .ring .rb{stroke:#2b2725}
 .ring .rf{stroke:url(#none);stroke:#3a1424;stroke-dasharray:578;stroke-dashoffset:578;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1) .9s,stroke .4s}
-.ring.on .rf{stroke-dashoffset:29}
+.ring.on .rf{stroke-dashoffset:29}.ring .rf{stroke:#2a1f22}
 .ring .r5{stroke:var(--mint);stroke-dasharray:29 578;stroke-linecap:round;filter:drop-shadow(0 0 10px #7fefbd99)}
 .ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .ring .rt b{font-family:Anton;font-size:clamp(84px,9vw,124px);line-height:1;color:var(--mint);text-shadow:0 0 40px #7fefbd55;transition:color .4s}
@@ -546,6 +546,19 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .vsx.on .vr:nth-child(3){transition-delay:.1s}.vsx.on .vr:nth-child(4){transition-delay:.2s}.vsx.on .vr:nth-child(5){transition-delay:.3s}.vsx.on .vr:nth-child(6){transition-delay:.4s}.vsx.on .vr:nth-child(7){transition-delay:.5s}
 @media(max-width:760px){.vh2{display:none}.vr{grid-template-columns:1fr;gap:6px;background:#1a1614;border:1px solid #ffffff12;border-radius:18px;padding:14px}
  .vr i{font-size:12.5px;color:var(--mint)}.vr span{padding:0;background:none;border:0;font-size:14px;text-decoration:line-through;text-decoration-color:#ff8d7666}.vr b{padding:12px 14px;font-size:15px}.vr b:before{display:none}.ring{width:72%}}
+
+/* 2026-12-17 대표님: 5%의 실제 근거 수치 */
+.ring .rt span{line-height:1.45}
+.ring .rt .src{font-style:normal;font:700 11px 'Josefin Sans',Pretendard;letter-spacing:.15em;color:#6f625b;margin-top:8px}
+.data{margin-top:50px}
+.data .dh{font-size:clamp(17px,1.6vw,22px);font-weight:900;color:#fff8e6}.data .dh b{color:var(--berry2)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.dc{background:var(--ch2);border:1px solid #ffffff1a;border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
+.dc b{font-family:Anton;font-size:64px;line-height:1;color:#fff8e6}.dc b small{font-size:.55em}
+.dc span{font-size:15px;line-height:1.65;color:#cbbbad}.dc strong{color:#fff8e6}
+.dc em{font-style:normal;margin-top:auto;padding-top:8px;border-top:1px dashed #ffffff1a;font-size:12px;color:#8f7d75}
+.dc.hl{border-color:#7fefbd55;background:linear-gradient(160deg,#1f2e27,#1a2420)}.dc.hl b{color:var(--mint)}
+@media(max-width:760px){.dg{grid-template-columns:1fr}.dc b{font-size:52px}}
 </style>
 </head>
 <body>
@@ -628,9 +641,13 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
   <div class="in"><div class="k">THE TRUTH · CHATBOT → AGENT</div>
   <div class="tr2"><div><h2>채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
    <p class="big5">AI를 <mark>겨우 5%</mark>만 쓰고 있는 셈이에요.</p>
-   <p class="lead">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠. 나머지 95%는 대답하는 AI가 아니라 <b>일하는 AI(에이전트)</b>의 영역이에요.</p></div>
+   <p class="lead">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠. 실제로 AI를 도입한 기업 중 성과를 낸 곳은 <b>5%</b>뿐이었어요. 차이는 AI가 <b>대답하는 데서 멈추느냐, 일하는 흐름 안에 들어가느냐</b>(에이전트)였죠.</p></div>
    <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
-    <div class="rt"><b id="rn">5<small>%</small></b><span id="rl">채팅창에서 쓰는 만큼</span></div></div></div>
+    <div class="rt"><b id="rn">5<small>%</small></b><span id="rl">AI를 도입한 기업 중<br>실제 성과를 낸 곳</span><em class="src">MIT NANDA · 2025</em></div></div></div>
+  <div class="data"><p class="dh">숫자로 보면 — <b>AI가 대답에 머물면</b> 성과가 안 나요</p>
+   <div class="dg"><div class="dc"><b>95<small>%</small></b><span>생성형 AI를 도입한 기업 중 <strong>손익에 변화가 없었던 곳</strong>. 이유는 AI가 일하는 흐름을 <strong>기억하고 맞춰 가지 못해서</strong>(학습 격차)</span><em>MIT NANDA 〈The GenAI Divide〉 2025</em></div>
+   <div class="dc"><b>49<small>%</small></b><span>ChatGPT 대화의 절반은 <strong>'묻기'</strong>. 일을 대신 <strong>'해 주는'</strong> 대화는 40%, 업무 관련은 약 30%</span><em>OpenAI·NBER 〈How People Use ChatGPT〉 2025 · 150만 대화 분석</em></div>
+   <div class="dc hl"><b>77<small>%</small></b><span>같은 Claude라도 <strong>API·터미널로 연결해 쓰면</strong> 업무의 77%가 '통째로 맡기기(자동화)' — 채팅창에서는 약 50%</span><em>Anthropic Economic Index 2025</em></div></div></div>
   <div class="vsx"><div class="vh2"><span class="a">💬 대답하는 AI <em>CHATBOT</em></span><span class="b">🏢 일하는 AI · 퍼스널 OS <em>AGENT</em></span></div>
    <div class="vr"><i>어디서</i><span>브라우저 탭 안</span><b>내 컴퓨터 안 — 내 폴더·내 파일에서</b></div>
    <div class="vr"><i>기억</i><span>대화와 메모 조금</span><b>회사 지침·단가·말투·거래처를 부서별 파일로</b></div>
@@ -918,7 +935,7 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
 
 /* THE TRUTH — 고리가 5%에서 100%로 차오름, 비교 줄이 차례로 */
 (()=>{const r=document.getElementById('ring'),v=document.querySelector('.vsx');if(!r)return;
- const go=()=>{r.classList.add('on');setTimeout(()=>{r.classList.add('full');document.getElementById('rn').innerHTML='100<small>%</small>';document.getElementById('rl').textContent='퍼스널 OS로 쓰는 만큼'},3000)};
+ const go=()=>{r.classList.add('on')};
  if(!("IntersectionObserver" in window)){go();v.classList.add('on');return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){go();o.disconnect()}}),{threshold:.5}).observe(r);
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){v.classList.add('on');o.disconnect()}}),{threshold:.15}).observe(v)})();
