@@ -221,6 +221,28 @@ header img{filter:brightness(0) invert(1)}
 #hero .btns .a{background:var(--mint);color:#0d0a09;box-shadow:0 0 40px #7fefbd55}#hero .btns .b{border:2px solid #fff8e655;color:var(--cream)}
 #hero .ring{position:absolute;left:50%;top:50%;width:min(120vw,1500px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #7fefbd22;pointer-events:none}
 #hero .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:700 12px 'Josefin Sans';letter-spacing:5px;color:#8f7d75;animation:bob 1.6s infinite}
+
+/* 2026-12-17 대표님: 첫 화면 'AI 위의 OS' — 구름 위 노트북에서 빛줄기가 아래 AI들로 (제미나이 생성 그림) */
+#hero{background:#05080a!important;justify-content:flex-start!important;padding:0!important}
+#hero:before{display:none}
+#hero .hbg{position:absolute;inset:-3%;background:url(img/hero_above.jpg) center 62%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1%)}}
+#hero .hshade{position:absolute;inset:0;background:linear-gradient(#05080af2 0%,#05080a99 22%,transparent 42%,transparent 70%,#05080acc 100%)}
+#hero .htop{position:relative;z-index:3;margin-top:13vh;text-align:center}
+#hero .htop h1{font-family:Pretendard;font-weight:900;font-size:clamp(64px,10.5vw,176px);letter-spacing:-.05em;line-height:1;margin-top:16px;color:#fff8e6;text-shadow:0 0 60px #000,0 0 120px #7fefbd33}
+#hero .htop h1 em{font-style:normal;color:var(--mint);text-shadow:0 0 50px #7fefbdaa}
+#hero .en{font:700 clamp(12px,1.1vw,16px) 'Josefin Sans';letter-spacing:.6em;color:#cfe9dd;margin-top:14px;opacity:.85}
+#hero .hbot{position:absolute;left:0;right:0;bottom:7vh;z-index:3;text-align:center;padding:0 20px}
+#hero .hbot p{font-size:clamp(18px,1.7vw,26px);font-weight:800;text-shadow:0 2px 20px #000}
+#hero .hbot p b{color:var(--mint)}
+#hero .hbot p span{display:block;font-size:.66em;font-weight:600;color:#d8c9ba;margin-top:8px}
+#hero .hbot .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#hero .ring,#hero .scroll{display:none}
+.hchip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:12px;background:#fffdf8e6;color:#2a1f1d;box-shadow:0 10px 30px #000b,0 0 20px #7fefbd33;transform:translate(-50%,-50%);animation:hb 5s ease-in-out infinite}
+.hchip .lg,.hchip img{width:22px;height:22px;object-fit:contain}
+.hchip b{font-size:13px;font-weight:800;white-space:nowrap}
+@keyframes hb{50%{transform:translate(-50%,calc(-50% - 8px))}}
+@media(max-width:760px){.hchip{display:none}.hchip.m{display:flex}#hero .hbg{background-image:url(img/hero_above_m.jpg);background-position:50% 60%}.hchip{padding:5px 9px 5px 6px}.hchip b{font-size:11px}.hchip .lg,.hchip img{width:16px;height:16px}#hero .htop{margin-top:16vh}}
 </style>
 </head>
 <body>
@@ -228,12 +250,17 @@ header img{filter:brightness(0) invert(1)}
 <nav><a href="/os/">퍼스널 OS란?</a><a href="/intro/">소개 자료</a><a href="/setup/">세팅 상품</a><a class="cta" href="/start/?trial=1">무료 설계도</a></nav></header>
 
 <section id="hero">
-  <div class="ring"></div>
-  <div class="k">BRAND!UM · PERSONAL OS</div>
-  <h1><s>37</s> WINDOWS<br>→ <em>ONE</em></h1>
-  <p>창 37개를, 대화창 하나로.<span>AI를 배우는 사람 말고, AI를 부리는 사람으로 — 1분만 스크롤해 보세요.</span></p>
-  <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/start/?trial=1">무료 설계도 받기</a></div>
-  <div class="scroll">SCROLL ↓</div>
+  <div class="hbg"></div><div class="hshade"></div>
+  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:22%;top:80%;animation-delay:-0.7s"><i class="lg" style="--m:url(logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:88%;animation-delay:-1.4s"><i class="lg" style="--m:url(logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:86%;animation-delay:-2.8s"><i class="lg" style="--m:url(logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:78%;top:80%;animation-delay:-3.5s"><i class="lg" style="--m:url(logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(logo/midjourney.svg);--c:#111"></i><b>미드저니</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
+  <div class="htop">
+    <div class="k">BRAND!UM · PERSONAL OS</div>
+    <h1>AI 위의 <em>OS</em></h1>
+    <div class="en">THE OS ABOVE ALL AI</div>
+  </div>
+  <div class="hbot">
+    <p>AI를 하나하나 배우지 마세요. <b>위에서 부리세요.</b><span>새 AI는 아래에서 계속 생겨나고, 퍼스널 OS가 골라서 대신 씁니다.</span></p>
+    <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/start/?trial=1">무료 설계도 받기</a></div>
+  </div>
 </section>
 <div id="track"><div id="stage">
   <div class="stars"></div><div class="floor"></div><div class="glow" id="glow"></div><div class="spill" id="spill"></div>
