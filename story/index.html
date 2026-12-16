@@ -315,6 +315,31 @@ header{padding:22px max(34px,3vw)}
 #end .btns .a{background:var(--berry);color:#fff;box-shadow:0 0 34px #d9036855}
 @media(max-width:760px){#hero .hbg{background-position:52% 0%!important}#hero .htop{margin-top:14vh}}
 @media(min-width:761px) and (max-height:840px){#hero .htop{margin-top:9.5vh}#hero .htop h1{font-size:min(10.5vw,17vh)}#hero .hbg{background-position:center 72%!important}#hero .hbot{bottom:max(40px,6vh)}}
+
+/* 2026-12-17 대표님: 맨 아래 '브랜디움과 캐다' + 사업자 정보 — 베리 × 민트 톤 */
+#end{padding-bottom:9vh}
+#about{position:relative;padding:12vh 24px 9vh;background:linear-gradient(#0d0a09,#120a0e);border-top:1px solid #ffffff12}
+#about .k{max-width:1100px;margin:0 auto;font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#about h2{max-width:1100px;margin:12px auto 0;font-size:clamp(32px,4.4vw,60px);font-weight:900;letter-spacing:-2px;color:#fff8e6}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:40px auto 0}
+.abx{position:relative;border-radius:24px;padding:36px 34px 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.abx h3{font-size:clamp(20px,1.8vw,26px);font-weight:900;line-height:1.35;letter-spacing:-.5px}
+.abx p{font-size:15px;line-height:1.75;font-weight:500}
+.abx .abtn{align-self:flex-start;margin-top:auto;padding:11px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:.2s}
+.abx.abr{background:radial-gradient(120% 90% at 0% 0%,#3a0a22,#1a1214 60%);border:1px solid #d9036855;box-shadow:0 30px 70px #000a,0 0 60px #d9036822;color:#f3e6dc}
+.abx.abr:before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--berry),#e5137e,transparent)}
+.abx.abr .lgw{height:34px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)}
+.abx.abr h3{color:#fff8e6}.abx.abr h3 em{font-style:normal;color:#E5137E;text-shadow:0 0 20px #e5137e88}
+.abx.abr b{color:#7FEFBD}
+.abx.abr .abtn{background:var(--berry);color:#fff;box-shadow:0 0 26px #d9036855}.abx.abr .abtn:hover{filter:brightness(1.12)}
+.abx.akd{background:linear-gradient(160deg,#fde4ef,#f7d2e2);color:#3a2226;border:1px solid #fff}
+.abx.akd .lgk{height:46px;width:auto;align-self:flex-start}
+.abx.akd h3{color:#2a1a1d}.abx.akd .sl{font-size:15.5px;line-height:1.55}
+.abx.akd .ax{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#8a2a55}.abx.akd .ax span{white-space:nowrap}
+.abx.akd .abtn{border:1.5px solid #2a1a1d;color:#2a1a1d}.abx.akd .abtn:hover{background:#2a1a1d;color:#fde4ef}
+footer.sf{padding:34px 24px 46px;text-align:center;font-size:12.5px;line-height:1.9;color:#8f7d82;background:#0a0708;border-top:1px solid #ffffff10}
+footer.sf b{color:#cbbbc0}footer.sf a{color:#cbbbc0;text-decoration:none}footer.sf a:hover{color:#7FEFBD}
+@media(max-width:760px){.ab2{grid-template-columns:1fr}.abx{padding:28px 22px 26px}#about{padding:9vh 18px 7vh}footer.sf{font-size:11.5px;padding-bottom:30px}}
 </style>
 </head>
 <body>
@@ -442,6 +467,31 @@ header{padding:22px max(34px,3vw)}
   <p class="note">각 AI·서비스 로고와 이름은 해당 회사의 상표예요. 퍼스널 OS는 Anthropic의 Claude Code 위에서 동작하며, 로그인·결제·최종 제출은 대표님이 직접 해요.<br>메일은 지메일을 연결했을 때 임시보관함까지, 휴대폰 지시는 컴퓨터가 켜져 있을 때 돼요. 영상·발주 사례는 브랜디움 대표의 퍼스널 OS 실제 기록이에요.</p>
 </section>
 
+
+<!-- 2026-12-17 대표님: 메인처럼 맨 아래에 '브랜디움과 캐다' + 사업자 정보 (베리 × 민트 톤) -->
+<section id="about">
+  <div class="k">ABOUT US</div>
+  <h2>브랜디움과 캐다</h2>
+  <div class="ab2">
+    <div class="abx abr">
+      <img src="/logo_butter.png" alt="BRAND!UM" class="lgw">
+      <h3>From ? to <em>!</em><br>물음표를 느낌표로 바꾸는 브랜디움</h3>
+      <p>브랜디움(BRAND!UM)은 Brand와 Premium, Stadium을 하나로 담은 이름입니다. "이걸 어떻게 하지?"라는 물음표를 "이렇게 되는구나!"라는 느낌표로 바꾸는 일을 합니다. 디자인·콘텐츠 현장에서 직접 써 보고 효과를 본 방식만 골라 서비스로 만듭니다.</p>
+      <p><b>퍼스널 OS는 브랜디움의 첫 번째 서비스입니다.</b></p>
+      <a class="abtn" href="/">브랜디움 홈으로 →</a>
+    </div>
+    <div class="abx akd">
+      <img src="/keda_choco.png" alt="keda" class="lgk">
+      <h3>We Dig Your Brand<br>And Make It Work</h3>
+      <p class="sl"><b>숨은 가치를 캐내는<br>크리에이티브 브랜드 웍스</b></p>
+      <p>브랜드가 보이고, 움직이게 하는 크리에이티브 브랜드 웍스 캐다는 숨은 가치를 캐내 디자인하고, 퍼스널 OS로 일하게 합니다. 공공기관·교육·지역 브랜드와 일하며 쌓은 방식을 브랜디움을 통해 더 많은 대표님께 전합니다.</p>
+      <p class="ax"><span>BRAND DESIGN ·</span> <span>VISUAL CONTENT ·</span> <span>AI WORK SYSTEM</span></p>
+      <p><b>브랜디움은 주식회사 캐다가 운영합니다.</b></p>
+      <a class="abtn" href="https://kedakorea.com/" target="_blank" rel="noopener">캐다 홈페이지 보기 ↗</a>
+    </div>
+  </div>
+</section>
+<footer class="sf"><b>BRANDiUM</b> · 퍼스널 OS<br>운영 <a href="https://kedakorea.com/" target="_blank" rel="noopener">주식회사 캐다</a> · 대표 최유정 · 사업자등록번호 118-86-03525 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1188603525" target="_blank" rel="noopener" style="opacity:.7">[사업자정보확인]</a><br>통신판매업신고 제2026-인천부평-1769호 · 개인정보 보호책임자 최유정 · 호스팅 서비스 GitHub<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="/terms/">이용약관</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/refund/">환불 규정</a><br>Instagram @brandium__official · <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="/start/">고객 전용 시작하기</a> · <a href="/admin/" style="opacity:.5">관리자</a></footer>
 <script>
 const $=id=>document.getElementById(id);
 const L=(s,c)=>s.endsWith(".png")?`<img class="lg lgi" src="logo/${s}" alt="">`:`<i class="lg" style="--m:url(logo/${s}.svg);--c:${c}"></i>`;
