@@ -139,7 +139,8 @@ const STEPS = [
   { id: "review" },
   { id: "done" },
 ];
-const TRIAL = !!new URLSearchParams(location.search).get("trial");   // 무료 설계도 — 결제 전에 업무 질문 → AI 인터뷰 → 설계도까지 (2026-12-03 대표님)
+const TRIAL = !!new URLSearchParams(location.search).get("trial");
+const PREVIEW = !!new URLSearchParams(location.search).get("tut");   // ?tut=1 — STEP 0 공개 보기: 로그인·키 없이 아무 때나 띄워 보기 (2026-12-16 대표님)   // 무료 설계도 — 결제 전에 업무 질문 → AI 인터뷰 → 설계도까지 (2026-12-03 대표님)
 const KEY = TRIAL ? "pos_trial_v1" : "pos_intake_v1";
 let S = JSON.parse(localStorage.getItem(KEY) || "{}");
 S.a = S.a || {}; S.memo = S.memo || {}; S.step = S.step || 0;
@@ -302,6 +303,13 @@ function renderTut() {
     render(); const e = $("keyerr"); if (e) e.textContent = "인터뷰를 마치셨다면 받으신 고객 키를 넣어 주세요 — 하던 단계(제안서·설치)로 바로 이어집니다."; };
   if ($("tprev")) $("tprev").onclick = () => { S.tutPg = i - 1; save(); renderTut(); };
   if ($("tskip")) $("tskip").onclick = (e) => { e.preventDefault(); done(); };
+  if (PREVIEW) {   // 공개 보기 — 인터뷰·설치로 넘어가지 않고 처음으로 / 전체 소개 덱
+    const sk = $("tskip"); if (sk) sk.style.display = "none";
+    if (i === N - 1) { const nx = document.querySelector(".tut .nx"); if (nx) {
+      nx.innerHTML = '<button type="button" class="g" id="tprev">‹ 이전</button><button type="button" class="w" id="tfirst">⟲ 처음으로</button><a href="../intro/" style="text-decoration:none"><button type="button">📺 소개·설치 안내 전체 보기</button></a>';
+      $("tprev").onclick = () => { S.tutPg = i - 1; save(); renderTut(); };
+      $("tfirst").onclick = () => { S.tutPg = 0; save(); renderTut(); }; } }
+  }
 }
 document.addEventListener("click", (e) => { if (e.target && e.target.id === "finGo") { window.__finView = true; S.finPg = 0; save(); render(); } });
 /* ── 마무리 안내 — 퍼스널 OS 에서 COMPLETE! 뒤 브랜디움 사이트에서 (2026-11-16 대표님: 모든 안내를 고객 페이지에서 마치게) ── */
@@ -705,6 +713,7 @@ function renderTrialIntro() {
 // 고객 전용 페이지는 브랜디움 회원 로그인부터 (2026-10-23 대표님 지시) — 로그인·가입 마무리 뒤 이 주소(키 포함)로 돌아온다
 (async () => {
   const sb = supabase.createClient(OS_URL, OS_ANON); window.SBC = sb;
+  if (PREVIEW) return render();   // STEP 0 공개 보기는 로그인 없이
   $("nav").style.display = "none";
   $("main").innerHTML = '<p class="sub">확인하는 중…</p>';
   const { data } = await sb.auth.getSession();
