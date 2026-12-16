@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퍼스널 OS 소개 · 설치 안내 — 브랜디움 BRAND!UM</title>
+<meta name="description" content="퍼스널 OS가 무엇인지, 시작 전에 알아 둘 것, 설치 당일 순서까지 한 번에 보는 안내 자료">
+<meta property="og:title" content="퍼스널 OS 소개 · 설치 안내 — 브랜디움">
+<meta property="og:description" content="AI를 배우는 사람 말고, AI를 부리는 사람으로.">
+<meta property="og:image" content="https://mybrandium.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#432f2e;--paper:#fff8e6;--cream:#feefb8;--sand:#ead9c6;--butter:#ffd84d;--mint:#7FEFBD;--green:#2f9a6a;--red:#c8372d;--mute:#8a7a72}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2a1e1d;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center}
+.s{position:absolute;inset:0;background:var(--paper);padding:60px 96px 70px;display:none;flex-direction:column;justify-content:center;overflow:hidden;border-radius:6px}
+.s.on{display:flex}
+.s.dark{background:var(--ink);color:var(--paper)}
+.lab{font:700 18px 'Josefin Sans',Pretendard;letter-spacing:4px;color:var(--mute);text-transform:uppercase;margin-bottom:18px}
+.lab b{color:var(--ink);background:var(--butter);padding:4px 10px 2px;border-radius:6px;margin-right:12px;letter-spacing:2px}
+.dark .lab{color:#c9b8ad}
+h1{font-size:84px;font-weight:900;letter-spacing:-3px;line-height:1.12}
+h2{font-size:58px;font-weight:900;letter-spacing:-2px;line-height:1.2;margin-bottom:34px}
+h2 em,h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--butter) 62%)}
+.dark h1 em,.dark h2 em{background:none;color:var(--mint)}
+p.lead{font-size:27px;line-height:1.65;color:#5a4744;font-weight:500}
+p.lead b{color:var(--ink);font-weight:800}
+.small{font-size:20px;color:var(--mute);line-height:1.6}
+.grow{flex:1}
+.cards{display:grid;gap:22px}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:34px 32px 32px}
+.card .ic{font-size:54px;line-height:1;margin-bottom:14px}
+.card h3{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.card p{font-size:23px;line-height:1.55;color:#6b5853}
+.box{background:var(--ink);color:var(--paper);border-radius:20px;padding:30px 36px;font-size:28px;font-weight:600;line-height:1.55;margin-top:26px}
+.box b{color:var(--butter)}
+.dark .box{background:var(--paper);color:var(--ink)}.dark .box b{color:var(--red)}
+.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font:700 15px 'Josefin Sans',Pretendard;letter-spacing:2px;color:#b8a79c}
+.dark .foot{color:#8f7d75}
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--sand);border-radius:18px;padding:22px 28px}
+.step .n{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--butter);font:800 25px Pretendard;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.step p{font-size:22px;color:#6b5853;line-height:1.5;margin-top:3px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cmp .col{border-radius:22px;padding:30px 34px}
+.cmp .a{background:#efe5da}.cmp .b{background:#fff;border:3px solid var(--ink)}
+.cmp h3{font-size:30px;font-weight:900;margin-bottom:18px}
+.cmp li{list-style:none;font-size:29px;line-height:1.5;padding:10px 0 10px 40px;position:relative;border-top:1px dashed #d8c7b8}
+.cmp li:first-child{border-top:none}
+.cmp .a li:before{content:'✕';position:absolute;left:4px;color:#b19c90;font-weight:800}
+.cmp .b li:before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:900}
+.shot{border-radius:14px;border:2px solid var(--sand);box-shadow:0 8px 24px rgba(67,47,46,.12);background:#fff;object-fit:contain;max-width:100%}
+.row{display:flex;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:18px;font-weight:800;padding:5px 14px;border-radius:99px;background:var(--mint);color:var(--ink);margin-right:8px}
+.tag.y{background:var(--butter)}.tag.r{background:#ffd9d2;color:var(--red)}
+.layer{border-radius:20px;padding:22px 30px;display:flex;align-items:center;gap:22px;font-size:26px}
+.layer b{font-size:30px;font-weight:900;white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tl .t{background:#fff;border:2px solid var(--sand);border-radius:18px;padding:26px 26px;min-height:200px;position:relative}
+.tl .t .k{font:800 18px Pretendard;color:var(--mute);letter-spacing:1px}
+.tl .t h3{font-size:30px;font-weight:800;margin:6px 0 6px;letter-spacing:-.5px}
+.tl .t p{font-size:21px;color:#6b5853;line-height:1.45}
+.tl .t.hl{background:var(--butter);border-color:var(--butter)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.chk div{font-size:27px;padding:18px 0 18px 50px;position:relative;border-bottom:1px dashed #d8c7b8}
+.chk div:before{content:'';position:absolute;left:0;top:20px;width:28px;height:28px;border:3px solid var(--ink);border-radius:8px}
+.big{font-size:120px;font-weight:900;letter-spacing:-4px;line-height:1}
+/* 컨트롤 */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px;z-index:5;opacity:.25;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{font:700 15px Pretendard;border:0;border-radius:99px;padding:9px 16px;background:#fff8e6;color:var(--ink);cursor:pointer}
+#ui span{color:#fff8e6;font:700 15px Pretendard;align-self:center;min-width:70px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:5px;background:var(--butter);z-index:6;transition:width .2s}
+#toc{position:fixed;inset:0;background:rgba(42,30,29,.92);z-index:9;display:none;overflow:auto;padding:50px}
+#toc .in{max-width:1100px;margin:0 auto;color:#fff8e6}
+#toc h4{font:700 16px 'Josefin Sans';letter-spacing:4px;color:var(--butter);margin:26px 0 10px}
+#toc a{display:block;color:#fff8e6;text-decoration:none;font-size:20px;padding:8px 12px;border-radius:10px}
+#toc a:hover{background:rgba(255,248,230,.1)}
+#toc a i{font-style:normal;color:#b8a79c;margin-right:12px;font-size:16px}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;display:block}#deck{transform:none!important;width:1600px;height:auto}
+  .s{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always;break-after:page;border-radius:0}
+  #ui,#bar,#toc{display:none!important}
+  @page{size:1600px 900px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="deck">
+
+<!-- ───────── 표지 ───────── -->
+<section class="s dark" data-t="표지">
+  <div class="lab">BRAND!UM · PERSONAL OS</div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <h1>AI를 배우는 사람 말고,<br><em>AI를 부리는 사람</em>으로.</h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">퍼스널 OS 소개 · 시작 전에 알아 둘 것 · 설치 안내</p>
+  </div>
+  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>mybrandium.com</span></div>
+</section>
+
+<section class="s" data-t="이 자료의 순서">
+  <div class="lab">CONTENTS</div>
+  <h2>이 순서로 보여 드릴게요</h2>
+  <div class="cards c3 grow" style="align-content:start">
+    <div class="card"><div class="ic">🧠</div><h3>PART 1<br>퍼스널 OS는 무엇인가요</h3><p>AI 위의 OS · 채팅창 AI와 다른 점 · 여기서만 되는 일</p></div>
+    <div class="card"><div class="ic">🌱</div><h3>PART 2<br>시작 전에 알아 두세요</h3><p>일하는 방식 · 처음 몇 주 · 내 기록 · Claude 구독</p></div>
+    <div class="card"><div class="ic">🛠</div><h3>PART 3<br>오늘 설치 안내</h3><p>순서 · 준비물 · 원격 접속 · 설치 · 연결 · 실습 · 마무리</p></div>
+  </div>
+  <div class="foot"><span>←  → 키 / 화면 밀기로 넘겨요</span><span>목차 버튼으로 바로 가기</span></div>
+</section>
+
+<!-- ───────── PART 1 ───────── -->
+<section class="s dark" data-t="PART 1 · 퍼스널 OS는 무엇인가요" data-part="1">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 1</div>
+    <h1>퍼스널 OS는<br><em>무엇인가요</em></h1>
+  </div>
+</section>
+
+<section class="s" data-t="오늘 하루, 몇 개의 창?">
+  <div class="lab"><b>01</b>요즘 일하는 모습</div>
+  <h2>오늘 하루,<br>몇 개의 창을 들락거리셨나요?</h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">📬</div><h3>메일</h3></div>
+    <div class="card"><div class="ic">📅</div><h3>캘린더</h3></div>
+    <div class="card"><div class="ic">💬</div><h3>카톡</h3></div>
+    <div class="card"><div class="ic">📁</div><h3>드라이브·파일</h3></div>
+    <div class="card"><div class="ic">📝</div><h3>노션·메모</h3></div>
+    <div class="card"><div class="ic">📊</div><h3>엑셀·한글</h3></div>
+    <div class="card"><div class="ic">📷</div><h3>인스타·블로그</h3></div>
+    <div class="card"><div class="ic">🤖</div><h3>ChatGPT·AI</h3></div>
+  </div>
+  <div class="foot"><span>PART 1 · 퍼스널 OS는 무엇인가요</span><span></span></div>
+</section>
+
+<section class="s" data-t="AI가 좋아질수록, 배울 것도 늘어나요">
+  <div class="lab"><b>02</b>요즘 AI</div>
+  <h2>AI가 좋아질수록,<br><em>배울 것도 늘어나요</em></h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">📄</div><h3>문서는 Claude</h3></div>
+    <div class="card"><div class="ic">✍️</div><h3>글은 ChatGPT</h3></div>
+    <div class="card"><div class="ic">🎨</div><h3>이미지는 Gemini</h3></div>
+    <div class="card"><div class="ic">📞</div><h3>심부름은 에이전트 앱</h3></div>
+  </div>
+  <p class="lead" style="margin-top:26px">각각 잘하지만 — 가입하고, 익히고, 창마다 따로 써야 해요. 새 AI는 다음 달에도 또 나와요.</p>
+  <div class="box">그래서 <b>어떤 AI를 쓰느냐</b>보다 <b>얼마나 내 일에 맞게 쓰느냐</b>가 차이가 돼요.</div>
+</section>
+
+<section class="s" data-t="퍼스널 OS는 AI 위의 OS">
+  <div class="lab"><b>03</b>퍼스널 OS가 하는 일</div>
+  <div class="row grow">
+    <div style="flex:1">
+      <h2>퍼스널 OS는<br><em>AI 위의 OS</em>예요</h2>
+      <p class="lead">컴퓨터에 OS가 있어서 앱마다 원리를 몰라도 쓰듯, 퍼스널 OS는 여러 AI를 <b>지휘하는 AI(AI 오케스트레이터)</b>예요.<br><br>말은 한 곳에서, 일은 매니저가 각 창을 대신 열어서 하고, 대표님은 결과를 보고 <b>판단</b>만 하시면 돼요.</p>
+    </div>
+    <div style="flex:1.05;display:flex;flex-direction:column;gap:14px">
+      <div class="layer" style="background:var(--butter)"><span style="font-size:44px">🙋</span><div><b>대표님</b><br>"이거 해 줘" 한마디</div></div>
+      <div style="text-align:center;font-size:30px;color:var(--mute)">▼</div>
+      <div class="layer" style="background:var(--ink);color:var(--paper)"><span style="font-size:44px">🏢</span><div><b style="color:var(--mint)">매니저 (퍼스널 OS)</b><br>일을 나누고, 맞는 AI·도구를 골라 시켜요</div></div>
+      <div style="text-align:center;font-size:30px;color:var(--mute)">▼</div>
+      <div class="layer" style="background:#fff;border:2px solid var(--sand);font-size:23px;flex-wrap:wrap;gap:12px 24px">🧠 Claude · 🌐 웹 서비스 · 📁 내 파일 · 📬 메일·캘린더 · 🧩 새로 붙인 도구</div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="새로운 AI가 아닙니다">
+  <div class="lab"><b>04</b>무엇인가요</div>
+  <h2>퍼스널 OS는 <em>새 AI가 아니에요</em></h2>
+  <div class="row" style="gap:22px;align-items:stretch">
+    <div class="card" style="flex:1"><div class="ic">🧠</div><h3>Claude</h3><p>지금 가장 일 잘하는 AI</p></div>
+    <div style="align-self:center;font-size:56px;font-weight:900">+</div>
+    <div class="card" style="flex:1"><div class="ic">💻</div><h3>내 컴퓨터</h3><p>내 파일·내 계정으로 직접</p></div>
+    <div style="align-self:center;font-size:56px;font-weight:900">+</div>
+    <div class="card" style="flex:1"><div class="ic">🏢</div><h3>우리 회사 세팅</h3><p>부서·매니저·지침·맞춤 화면·자동 업무</p></div>
+    <div style="align-self:center;font-size:56px;font-weight:900">=</div>
+    <div class="card" style="flex:1.1;background:var(--ink);border-color:var(--ink);color:var(--paper)"><div class="ic">✨</div><h3 style="color:var(--butter)">퍼스널 OS</h3><p style="color:#e8d9c9">내 컴퓨터에 설치된 우리 회사</p></div>
+  </div>
+  <div class="box">새 앱을 배우는 게 아니라, <b>Claude를 내 컴퓨터에 붙이고 내가 일하기 좋게 세팅해 드리는 설치 서비스</b>예요. 윈도우·맥은 그대로 써요.</div>
+</section>
+
+<section class="s" data-t="새 AI가 나오면, 매니저에게">
+  <div class="lab"><b>05</b>새 AI가 나오면</div>
+  <h2>"이거 또 배워야 해?" 대신<br><em>"매니저, 이것도 써 봐"</em></h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">🔎</div><h3>1 · 알아보기</h3><p>링크·릴스·기사 하나만 주면 무엇을 하는 도구인지 정리</p></div>
+    <div class="card"><div class="ic">🧩</div><h3>2 · 붙일 곳 찾기</h3><p>대표님 일 중 어디에 쓰면 좋을지 제안</p></div>
+    <div class="card"><div class="ic">🛠</div><h3>3 · 설치·시험</h3><p>내 컴퓨터에서 실제로 돌려 보고</p></div>
+    <div class="card"><div class="ic">📋</div><h3>4 · 보고</h3><p>되는 것·안 되는 것을 그대로 알려 드려요</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">컴퓨터 사양에 따라 안 되는 도구가 있고, 유료 가입·키가 필요한 도구는 대표님이 결정해요. 휴대폰 전용 앱은 매니저가 직접 누를 수 없어 쓰는 법·요청 문구를 정리해 드리는 데까지예요.</p>
+  <div class="box">대표님 시간은 <b>진짜 중요한 일</b>에 쓰세요.</div>
+</section>
+
+<section class="s" data-t="같은 부탁, 차이는 그 다음">
+  <div class="lab"><b>06</b>같은 부탁</div>
+  <h2>AI, 이미 잘 쓰고 계시죠.<br><em>차이는 그 다음</em>이에요</h2>
+  <div class="box" style="margin:0 0 26px;font-size:30px;text-align:center">"OO상사, 지난번처럼 견적서 보내 줘"</div>
+  <div class="cmp">
+    <div class="col a"><h3>💬 요즘 AI</h3><ul><li style="list-style:none;padding-left:0;border:0">견적서 엑셀을 만들어 줘요 👍</li></ul><p class="lead" style="margin-top:14px;font-size:24px">남는 일: 내려받기 · 직인 · 메일 첨부 · 답장 챙기기</p></div>
+    <div class="col b"><h3>🏢 퍼스널 OS</h3><p class="lead" style="font-size:25px">지난 단가로 견적서 + 직인 → 메일 <b>임시보관함</b> → 답장 확인 할 일까지 ✅</p><p class="small" style="margin-top:10px">보내기 버튼은 대표님이 눌러요.</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="채팅창 AI와 달라요">
+  <div class="lab"><b>07</b>무엇이 다른가요</div>
+  <h2>그래서 <em>채팅창 AI와 달라요</em></h2>
+  <div class="cmp grow" style="align-content:start">
+    <div class="col a"><h3>채팅창 AI</h3><ul><li>답을 복사해서 내가 붙여 넣기</li><li>매번 처음부터 설명</li><li>파일은 내가 다시 만들기</li></ul></div>
+    <div class="col b"><h3>퍼스널 OS</h3><ul><li>파일을 직접 만들고 저장</li><li>회사·말투·거래처를 기억</li><li>휴대폰으로 시키면 컴퓨터가 처리</li></ul></div>
+  </div>
+</section>
+
+<section class="s" data-t="여기서만 되는 6가지">
+  <div class="lab"><b>08</b>여기서만 되는 일</div>
+  <h2>내 컴퓨터에 '붙어 있어서'<br><em>되는 6가지</em></h2>
+  <div class="cards c3">
+    <div class="card"><div class="ic">📁</div><h3>내 파일</h3><p>컴퓨터 속 파일을 찾고 고치고 만들어요</p></div>
+    <div class="card"><div class="ic">⏰</div><h3>시간 되면 혼자</h3><p>아침 브리핑·밤 백업</p></div>
+    <div class="card"><div class="ic">📱</div><h3>밖에서 한마디</h3><p>휴대폰으로 말하면 컴퓨터가 일해요</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>지침으로 기억</h3><p>새 대화에서도 설명을 다시 안 해요</p></div>
+    <div class="card"><div class="ic">🏢</div><h3>부서와 매니저</h3><p>한 명에게만 말하면 나눠서 처리</p></div>
+    <div class="card"><div class="ic">📬</div><h3>내 계정에 직접</h3><p>메일함·캘린더·노션에 바로 (연결했을 때)</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="쓰던 AI는 그대로">
+  <div class="lab"><b>09</b>쓰던 AI는 그대로</div>
+  <p class="lead" style="margin-bottom:8px">퍼스널 OS는 다른 AI를 <b>버리게 하는 게 아니라, 함께 쓰게</b> 해요.</p>
+  <h2>ChatGPT 잘 쓰고 계세요?<br><em>그대로 가져와요</em></h2>
+  <div class="cards c2">
+    <div class="card"><div class="ic">🧠</div><h3>기억은 한 번에 옮겨요</h3><p>ChatGPT가 아는 대표님 이야기·말투·자주 하는 일을 인터뷰 때 붙여 넣으면, 매니저가 처음부터 알고 시작해요</p></div>
+    <div class="card"><div class="ic">📦</div><h3>맞춤 GPT도 통째로</h3><p>쓰던 GPT·프로젝트 지침과 파일을 넘기면 맞는 부서에 넣어 그대로 일해요 ("GPT 옮겨줘")</p></div>
+    <div class="card"><div class="ic">🤝</div><h3>함께 쓰면 더 좋아요</h3><p>생각·초안은 익숙한 ChatGPT에서, 결과를 넘기면 파일 저장·메일·일정·알림까지</p></div>
+    <div class="card"><div class="ic">⏱</div><h3>가르치는 시간 ↓</h3><p>이미 쌓아 둔 걸 가져오니까 처음 몇 주가 훨씬 짧아져요</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="왜 Claude 위에서 만드나요">
+  <div class="lab"><b>10</b>믿을 수 있는 바탕</div>
+  <h2>AI 회사가 많아질수록,<br><em>어디에 맡기는지</em>가 중요해요</h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">🇺🇸</div><h3>Claude Code 위에서</h3><p>미국 Anthropic이 만든, 전 세계 기업과 개발자가 일에 쓰는 도구</p></div>
+    <div class="card"><div class="ic">📁</div><h3>파일은 내 컴퓨터에</h3><p>결과물·지침·업무일지는 대표님 폴더에, 밤마다 대표님 백업에 보관</p></div>
+    <div class="card"><div class="ic">🔑</div><h3>로그인은 본인이</h3><p>사이트 로그인·인증은 대표님이 직접. 브랜디움이 비밀번호를 받아 두지 않아요</p></div>
+    <div class="card"><div class="ic">✋</div><h3>마지막 단추는 사람이</h3><p>보내기·결제·제출은 늘 대표님이</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">AI가 글을 읽고 답을 만들 때는 Claude(Anthropic)를 거쳐요. 매니저의 '두뇌'가 Claude라서 Claude 구독이 필요해요(PART 2).</p>
+</section>
+
+<!-- ───────── PART 2 ───────── -->
+<section class="s dark" data-t="PART 2 · 시작 전에 알아 두세요" data-part="2">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 2</div>
+    <h1>시작 전에<br><em>알아 두세요</em></h1>
+  </div>
+</section>
+
+<section class="s" data-t="일하는 방식 4가지">
+  <div class="lab"><b>11</b>일하는 방식</div>
+  <h2>이 네 가지만<br><em>기억해 주세요</em></h2>
+  <div class="cards c2">
+    <div class="card"><div class="ic">✋</div><h3>판단만 사람이</h3><p>보내기·결제·제출 같은 마지막 단추는 늘 대표님이</p></div>
+    <div class="card"><div class="ic">📌</div><h3>기억보다 지침</h3><p>'기억해'보다 '지침에 넣어 줘' — 사라지지 않아요</p></div>
+    <div class="card"><div class="ic">🚪</div><h3>창구는 하나</h3><p>무슨 일이든 매니저에게 먼저 말하기</p></div>
+    <div class="card"><div class="ic">🌱</div><h3>처음 2주는 키우는 기간</h3><p>쓸수록 내 일에 꼭 맞게 자라요</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="처음 몇 주는 가르치는 시간 (그래프)">
+  <div class="lab"><b>12</b>처음 몇 주</div>
+  <h2 style="margin-bottom:14px">처음 몇 주는 <em>AI를 가르치는 시간</em>이에요</h2>
+  <div style="flex:1;display:flex;align-items:center;justify-content:center;font-family:Pretendard"><div style="width:1180px"><svg viewBox="0 0 1000 430" width="100%">
+<rect x="70.0" y="30" width="244.75" height="340" fill="#ffd84d" opacity=".28"/>
+<text x="192.375" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#432f2e">가르치는 시간</text>
+<text x="192.375" y="84" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".75">조금 귀찮을 수 있어요</text>
+<line x1="70" y1="370" x2="960" y2="370" stroke="#432f2e" stroke-width="3"/>
+<line x1="70" y1="30" x2="70" y2="370" stroke="#432f2e" stroke-width="3"/>
+<text x="70.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">설치 날</text><text x="181.25" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1주</text><text x="292.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2주</text><text x="403.75" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">3주</text><text x="515.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1달</text><text x="737.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">6주</text><text x="960.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2달</text>
+<path d="M70.0,47.0 L81.1,63.5 L92.2,79.0 L103.4,93.5 L114.5,107.2 L125.6,120.0 L136.8,132.1 L147.9,143.4 L159.0,154.0 L170.1,164.0 L181.2,173.4 L192.4,182.2 L203.5,190.5 L214.6,198.3 L225.8,205.6 L236.9,212.5 L248.0,218.9 L259.1,225.0 L270.2,230.7 L281.4,236.0 L292.5,241.1 L303.6,245.8 L314.8,250.2 L325.9,254.4 L337.0,258.3 L348.1,262.0 L359.2,265.4 L370.4,268.7 L381.5,271.7 L392.6,274.6 L403.8,277.3 L414.9,279.8 L426.0,282.2 L437.1,284.4 L448.2,286.5 L459.4,288.5 L470.5,290.3 L481.6,292.1 L492.8,293.7 L503.9,295.2 L515.0,296.7 L526.1,298.0 L537.2,299.3 L548.4,300.5 L559.5,301.6 L570.6,302.7 L581.8,303.7 L592.9,304.6 L604.0,305.5 L615.1,306.3 L626.2,307.0 L637.4,307.8 L648.5,308.5 L659.6,309.1 L670.8,309.7 L681.9,310.3 L693.0,310.8 L704.1,311.3 L715.2,311.8 L726.4,312.2 L737.5,312.6 L748.6,313.0 L759.8,313.4 L770.9,313.7 L782.0,314.0 L793.1,314.3 L804.2,314.6 L815.4,314.9 L826.5,315.1 L837.6,315.4 L848.8,315.6 L859.9,315.8 L871.0,316.0 L882.1,316.2 L893.2,316.3 L904.4,316.5 L915.5,316.6 L926.6,316.8 L937.8,316.9 L948.9,317.0 L960.0,317.2" fill="none" stroke="#b8a69c" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
+<path d="M70.0,363.8 L81.1,362.8 L92.2,361.7 L103.4,360.4 L114.5,358.9 L125.6,357.1 L136.8,355.2 L147.9,352.9 L159.0,350.3 L170.1,347.3 L181.2,344.0 L192.4,340.2 L203.5,335.9 L214.6,331.0 L225.8,325.6 L236.9,319.6 L248.0,312.9 L259.1,305.6 L270.2,297.6 L281.4,288.9 L292.5,279.6 L303.6,269.6 L314.8,259.2 L325.9,248.2 L337.0,236.9 L348.1,225.3 L359.2,213.6 L370.4,201.9 L381.5,190.3 L392.6,179.0 L403.8,168.0 L414.9,157.6 L426.0,147.6 L437.1,138.3 L448.2,129.6 L459.4,121.6 L470.5,114.3 L481.6,107.6 L492.8,101.6 L503.9,96.2 L515.0,91.3 L526.1,87.0 L537.2,83.2 L548.4,79.9 L559.5,76.9 L570.6,74.3 L581.8,72.0 L592.9,70.1 L604.0,68.3 L615.1,66.8 L626.2,65.5 L637.4,64.4 L648.5,63.4 L659.6,62.6 L670.8,61.8 L681.9,61.2 L693.0,60.6 L704.1,60.2 L715.2,59.8 L726.4,59.4 L737.5,59.1 L748.6,58.8 L759.8,58.6 L770.9,58.4 L782.0,58.2 L793.1,58.1 L804.2,58.0 L815.4,57.9 L826.5,57.8 L837.6,57.7 L848.8,57.6 L859.9,57.6 L871.0,57.5 L882.1,57.5 L893.2,57.4 L904.4,57.4 L915.5,57.4 L926.6,57.3 L937.8,57.3 L948.9,57.3 L960.0,57.3" fill="none" stroke="#432f2e" stroke-width="7" stroke-linecap="round"/>
+<circle cx="403.75" cy="168.03870741257117" r="11" fill="#ffd84d" stroke="#432f2e" stroke-width="4"/>
+<text x="421.75" y="208.03870741257117" font-size="20" font-weight="800" fill="#432f2e">여기서부터 훨씬 편해져요</text>
+<line x1="262" y1="262" x2="309" y2="254" stroke="#432f2e" stroke-width="2" opacity=".55"/>
+<circle cx="321.37" cy="252.69" r="10" fill="#432f2e" stroke="#fff" stroke-width="3"/>
+<text x="168" y="258" text-anchor="middle" font-size="19" font-weight="800" fill="#432f2e">여기서 역전!</text>
+<text x="168" y="282" text-anchor="middle" font-size="15.5" fill="#432f2e" opacity=".8">쓸수록 매니저가 더 많이 해요</text>
+<text x="948.875" y="41.310273835686075" text-anchor="end" font-size="19" font-weight="800" fill="#432f2e">매니저가 알아서 하는 일</text>
+<text x="948.875" y="301.04907802935764" text-anchor="end" font-size="18" fill="#8a7a72">대표님이 설명하는 시간</text>
+</svg></div></div>
+  <div class="box" style="margin-top:10px">처음엔 가르치느라 시간이 더 들어요. 하지만 <b>한 번 알려 준 건 지침으로 남아서</b> 다음부터는 말 한마디로 끝나요.</div>
+</section>
+
+<section class="s" data-t="버티는 요령">
+  <div class="lab"><b>13</b>처음 몇 주 요령</div>
+  <h2>처음 2주, <em>이렇게 해 주세요</em></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>같은 일은 같은 말로</h3><p>"견적서 만들어 줘" — 매번 같은 말이면 더 빨리 익혀요</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>틀리면 고쳐서 말하기</h3><p>"이건 이렇게 해 줘" 한마디가 지침으로 남아요</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>하루 한 번 "브리핑"</h3><p>쓸수록 나를 더 잘 알게 돼요</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>사소한 질문에도 답해 주세요</h3><p>"이것까지 물어보나?" 싶어도, 답해 주시는 만큼 대표님 방식을 정확히 배워요</p></div></div>
+    <div class="step"><div class="n">5</div><div><h3>간단한 일도 맡겨 주세요</h3><p>직접 처리하시면 그만큼 매니저가 배울 기회가 줄어들어요</p></div></div>
+  </div>
+</section>
+
+<section class="s" data-t="내 기록은 이렇게 지켜져요">
+  <div class="lab"><b>14</b>기록</div>
+  <h2>대표님 데이터는 <em>대표님 것</em></h2>
+  <div class="row" style="gap:20px;align-items:stretch">
+    <div class="card" style="flex:1;text-align:center"><div class="ic">💻</div><h3>내 컴퓨터</h3><p>모든 원본<br>(~/퍼스널OS)</p></div>
+    <div style="align-self:center;font-size:48px;color:var(--mute)">→</div>
+    <div class="card" style="flex:1;text-align:center"><div class="ic">📚</div><h3>노션 도서관</h3><p>매일 밤 자동 보관<br>(노션 연결 시)</p></div>
+    <div style="align-self:center;font-size:48px;color:var(--mute)">→</div>
+    <div class="card" style="flex:1;text-align:center"><div class="ic">🗄</div><h3>금고 폴더</h3><p>매일 밤 한 벌 더</p></div>
+  </div>
+  <div class="box">서버에 올리는 서비스가 아니라 <b>대표님 컴퓨터에 있는 회사</b>예요. 기록은 밤마다 대표님 노션에 도서관처럼 쌓여서 — 컴퓨터가 고장 나도 기록은 남아요.</div>
+</section>
+
+<section class="s" data-t="왜 Claude Max로 쓰나요 (구독료 별도)">
+  <div class="lab"><b>15</b>Claude 구독 · 별도</div>
+  <h2>왜 <em>Claude Max</em>로 쓰나요?</h2>
+  <p class="lead" style="margin-bottom:22px">매니저는 Claude가 일하는 거예요. 구독은 <b>대표님 명의로 Claude에 직접</b> 결제하고, 브랜디움 설치비와는 별개예요.</p>
+  <div class="cmp">
+    <div class="col a"><h3>Pro · 월 약 3만 원</h3><p class="lead" style="font-size:24px">대화하며 쓰기엔 충분해요. 하지만 일을 통째로 맡기면 사용 한도가 금방 차서, <b>일하던 중에 몇 시간씩 멈춰요</b></p></div>
+    <div class="col b"><h3>Max · 월 $100 (약 15만 원) ✅</h3><p class="lead" style="font-size:24px">Pro보다 5배 넉넉해서 하루 종일 맡겨도 멈추지 않아요. 파일·메일·캘린더처럼 실제로 일하고, 브리핑·백업처럼 혼자 도는 일도 있어요</p></div>
+  </div>
+  <div class="box">하루 종일 일하는 매니저 한 명의 한 달 비용이에요. <b>결제는 설치 당일 대표님 카드로 직접</b> 해요. (원화 금액은 환율에 따라 조금 달라요)</div>
+</section>
+
+<section class="s" data-t="가끔 멈출 수 있어요 · 완성도">
+  <div class="lab"><b>16</b>꼭 알아 두세요</div>
+  <div class="cmp grow" style="align-content:center">
+    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">가끔 멈출 수 있어요</h3>
+      <ul><li style="padding-left:0">☁️ Claude 장애</li><li style="padding-left:0">💤 컴퓨터 꺼짐·절전</li><li style="padding-left:0">📶 인터넷 문제</li></ul>
+      <p class="lead" style="margin-top:14px">문제가 풀리면 다시 정상이에요. <b>컴퓨터는 켜 두세요.</b></p></div>
+    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">완성도는 쓰는 방법에 따라</h3>
+      <p class="lead">지시하고 고쳐 줄수록 좋아져요. 설치만으로 전문가 수준을 보장하진 않아요.<br><br>그래서 <b>처음 몇 주의 가르침</b>이 중요해요.</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="설치 그 다음">
+  <div class="lab"><b>17</b>설치 그 다음</div>
+  <h2>설치까지는 브랜디움이,<br><em>키우는 건 대표님이</em></h2>
+  <div class="cards c2">
+    <div class="card"><div class="ic">🛠</div><h3>브랜디움이 하는 일</h3><p>대표님 컴퓨터에 Claude Code를 붙이고, 대표님 일에 맞춘 화면·부서·매니저를 세팅해 드리는 설치 서비스</p></div>
+    <div class="card"><div class="ic">🙋</div><h3>설치 후 30일 도움</h3><p>퍼스널 OS가 제대로 작동하지 않는 문제(안 켜짐·오류 등)가 생기면 해결하시도록 답변해 드려요</p></div>
+    <div class="card"><div class="ic">🚀</div><h3>어떻게 활용할지는</h3><p>어떤 일에 맡기고 어디까지 넓힐지는 대표님의 몫. 쓸수록 대표님 일에 맞게 자라요</p></div>
+    <div class="card"><div class="ic">🎓</div><h3>더 잘 쓰고 싶다면</h3><p>활용법·확장 노하우는 AI퍼스널브랜딩연구소의 원데이클래스·자격과정에서</p></div>
+  </div>
+</section>
+
+<!-- ───────── PART 3 ───────── -->
+<section class="s dark" data-t="PART 3 · 오늘 설치 안내" data-part="3">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 3</div>
+    <h1>오늘<br><em>설치 안내</em></h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:26px">로그인·결제·비밀번호는 대표님이 직접 넣어 주세요. 그동안 담당자는 화면을 보지 않아요.</p>
+  </div>
+</section>
+
+<section class="s" data-t="오늘 이렇게 진행해요">
+  <div class="lab"><b>18</b>오늘 순서</div>
+  <h2>오늘 <em>이렇게 진행해요</em></h2>
+  <div class="tl">
+    <div class="t"><div class="k">1 · 10분</div><h3>시작</h3><p>오늘 순서 · 직접 입력 원칙</p></div>
+    <div class="t"><div class="k">2 · 50분</div><h3>인터뷰 · 확정</h3><p>하루 흐름 · 귀찮은 일 3개 → 부서·매니저·화면 확정</p></div>
+    <div class="t"><div class="k">3 · 40분</div><h3>설치</h3><p>Claude Max 결제·로그인 → 설치 한 줄 → 앱이 열려요</p></div>
+    <div class="t hl"><div class="k">4 · 설치하는 동안</div><h3>이해하기</h3><p>이 자료 PART 1·2</p></div>
+    <div class="t"><div class="k">5 · 40분</div><h3>연결</h3><p>메일·캘린더·드라이브·노션 · 휴대폰</p></div>
+    <div class="t"><div class="k">6 · 20분</div><h3>공식 실습 3단계</h3><p>연결 · 나 소개 · 화면 바꾸기</p></div>
+    <div class="t"><div class="k">7</div><h3>🎉 COMPLETE</h3><p>설치 완료 화면이 저절로 떠요</p></div>
+    <div class="t"><div class="k">8 · 15분</div><h3>마무리</h3><p>마무리 안내 · 문의처 · 30일 지원</p></div>
+  </div>
+  <p class="small" style="margin-top:20px">시간은 대략이에요. 막히는 곳이 있으면 그 자리에서 함께 풀고 넘어가요.</p>
+</section>
+
+<section class="s" data-t="준비물 · 시작 전 체크">
+  <div class="lab"><b>19</b>준비물</div>
+  <h2>준비되셨으면 <em>시작할게요</em></h2>
+  <div class="chk">
+    <div>설치할 컴퓨터 + 충전기 (중간에 자리 비우지 않을 시간)</div>
+    <div>컴퓨터 로그인 비밀번호</div>
+    <div>구글 계정 비밀번호</div>
+    <div>Claude Max 결제할 카드 (본인 명의 · 해외 결제 되는 카드)</div>
+    <div>휴대폰 (로그인·결제 인증 · 마지막에 휴대폰 연결)</div>
+    <div>안정된 와이파이 · 마이크 확인(말로 답하면 빨라요)</div>
+    <div>자주 쓰는 양식·로고 파일 (있으면)</div>
+    <div>'이것부터 맡기고 싶다' 한 가지</div>
+    <div>(ChatGPT를 쓰신다면) 붙여 넣을 ChatGPT 기억 정리</div>
+    <div>새로 산 윈도우 PC면 전날 윈도우 업데이트</div>
+  </div>
+</section>
+
+<section class="s" data-t="원격 설치 접속 4단계">
+  <div class="lab"><b>20</b>원격 설치일 때</div>
+  <h2>원격 접속은 <em>4단계</em>면 돼요</h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">🌐</div><h3>1 · 원격 지원 페이지</h3><p>설치할 컴퓨터 크롬에서 remotedesktop.google.com/support (구글 로그인)</p></div>
+    <div class="card"><div class="ic">⬇️</div><h3>2 · '원격 지원 받기' 설치</h3><p>파란 다운로드 → 설치 파일 실행 → 허용 창 모두 [예]·[허용]. 맥은 로그인 비밀번호를 물어요</p></div>
+    <div class="card"><div class="ic">📞</div><h3>3 · 통화 → 코드 생성</h3><p>약속 시간에 보이스톡 → [코드 생성] → 12자리 숫자를 불러 주세요 (5분 지나면 다시 생성)</p></div>
+    <div class="card"><div class="ic">✅</div><h3>4 · [공유] 누르기</h3><p>담당자 접속 확인 창에서 [공유]. 30분마다 묻는 창엔 [계속]</p></div>
+  </div>
+  <div class="box">끝나면 담당자가 연결을 끊어요. 직접 끊으려면 화면 아래 <b>[공유 중지]</b>. 자세한 그림 안내: mybrandium.com/remote</div>
+</section>
+
+<section class="s" data-t="인터뷰 · 제안서 확정">
+  <div class="lab"><b>21</b>인터뷰 · 확정</div>
+  <div class="row grow">
+    <div style="flex:1">
+      <h2>내 일을 말하면,<br><em>내 회사가 설계돼요</em></h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3>업무 인터뷰</h3><p>하루 흐름 · 가장 귀찮은 일 3개 · 맡기는 범위. 🎤 말로 답해도 돼요. 페이지마다 보충 질문 1~3개가 떠요</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>제안서 확인 → "네"</h3><p>부서·매니저 이름·첫 화면을 직접 읽고 확정</p></div></div>
+      </div>
+    </div>
+    <div style="flex:.9;display:flex;gap:18px;justify-content:center;height:640px">
+      <img class="shot" src="../guide/img/07_iv.jpg" style="height:640px" alt="업무 인터뷰 화면">
+      <img class="shot" src="../guide/img/08_prop.jpg" style="height:640px" alt="제안서 화면">
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="첫 화면 6가지">
+  <div class="lab"><b>22</b>첫 화면 고르기</div>
+  <h2>내 회사 첫 화면은 <em>6가지 중에서</em></h2>
+  <div class="cards c3" style="gap:18px">
+    <div><img class="shot" src="../start/screens/hq_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">본사형</p></div>
+    <div><img class="shot" src="../start/screens/village_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">마을형</p></div>
+    <div><img class="shot" src="../start/screens/cyworld_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">미니홈피형</p></div>
+    <div><img class="shot" src="../start/screens/meeting_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">실사 · 회의실</p></div>
+    <div><img class="shot" src="../start/screens/tower_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">실사 · 빌딩</p></div>
+    <div><img class="shot" src="../start/screens/desk_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">실사 · 집무실</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="설치 — 맥">
+  <div class="lab"><b>23</b>설치 · 맥</div>
+  <h2>설치는 <em>한 줄</em>이면 돼요</h2>
+  <div class="cards c3" style="gap:20px">
+    <div><img class="shot" src="../guide/img/mac_01_terminal.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">① ⌘+스페이스 → '터미널'</h3></div>
+    <div><img class="shot" src="../guide/img/mac_02_paste.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">② 설치 한 줄 붙여 넣고 엔터</h3></div>
+    <div><img class="shot" src="../guide/img/mac_04_login.jpg" style="width:100%;height:271px;object-fit:cover;object-position:top"><h3 style="font-size:24px;margin-top:10px">③ Claude 로그인 (본인이 직접)</h3></div>
+  </div>
+  <p class="lead" style="margin-top:20px;font-size:23px">중간에 앱 비밀번호를 정하라고 하면 직접 정해 주세요. 그다음은 <b>저절로 진행</b>돼요 — 기다리기만 하면 돼요.</p>
+</section>
+
+<section class="s" data-t="설치 — 맥 보안 창이 뜨면">
+  <div class="lab"><b>24</b>설치 · 이런 창이 뜨면</div>
+  <h2>맥이 막으면 <em>[그래도 열기]</em></h2>
+  <div class="row" style="gap:30px;align-items:flex-start">
+    <div style="flex:1"><img class="shot" src="../guide/img/mac_gk_01_blocked.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">① [완료] 누르기 (휴지통 아님!)</h3></div>
+    <div style="flex:1"><img class="shot" src="../guide/img/mac_gk_04_openanyway.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">② 시스템 설정 → 개인정보 보호 및 보안 → [그래도 열기]</h3></div>
+  </div>
+  <p class="lead" style="margin-top:22px;font-size:23px">한 번만 허용하면 다음부터는 안 물어요. 윈도우는 설치판 안내 화면을 따라가면 돼요.</p>
+</section>
+
+<section class="s" data-t="설치 완료 — 앱이 열려요">
+  <div class="lab"><b>25</b>설치 끝</div>
+  <div class="row grow">
+    <div style="flex:1"><h2>바탕화면 앱이 열리고<br><em>매니저가 먼저 인사</em>해요</h2>
+      <p class="lead">고른 첫 화면이 보이면 설치 성공이에요. 이제 연결과 실습만 남았어요.</p></div>
+    <div style="flex:1.2"><img class="shot" src="../guide/img/mac_06_done.jpg" style="width:100%"></div>
+  </div>
+</section>
+
+<section class="s" data-t="연결 — 메일·캘린더·드라이브·노션·휴대폰">
+  <div class="lab"><b>26</b>연결</div>
+  <h2>내 계정을 <em>연결</em>해요</h2>
+  <div class="row" style="gap:30px;align-items:flex-start">
+    <div style="flex:1.1"><img class="shot" src="../guide/img/link_01_connectors.jpg" style="width:100%"><h3 style="font-size:23px;margin-top:10px">① claude.ai 설정 → 커넥터: 지메일·캘린더·드라이브·노션 [연결]</h3><p class="small">노션은 꼭 — 매일 밤 기록이 도서관에 보관돼요</p></div>
+    <div style="flex:1"><img class="shot" src="../guide/img/link_02_phone_qr.jpg" style="width:100%;height:330px;object-fit:cover;object-position:top"><h3 style="font-size:23px;margin-top:10px">② 휴대폰 카메라로 QR → 홈 화면에 추가 → 알림 허용</h3><p class="small">③ 컴퓨터 잠자기는 끄기 — 켜져 있어야 일해요</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="공식 실습 3단계 → COMPLETE">
+  <div class="lab"><b>27</b>공식 실습</div>
+  <div class="row grow" style="align-items:flex-start">
+    <div style="flex:1">
+      <h2>채팅창에서 <em>3단계</em>만</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3>연결하기</h3><p>연결 후 채팅에 "연결했어" → 매니저가 하나씩 확인 ✅</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>"내가 누군지 설명해 봐"</h3><p>틀린 곳은 바로 고쳐 주세요 — 기억해요</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>화면 바꿔 보기</h3><p>부서 이름·색·화면 종류를 말하면 바로 고쳐요</p></div></div>
+      </div>
+    </div>
+    <div style="flex:.95;padding-top:20px"><img class="shot" src="../guide/img/done_02_complete.jpg" style="width:100%"><p class="small" style="margin-top:8px">세 가지가 끝나면 COMPLETE 화면이 저절로 떠요 = 공식 설치 완료</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="마무리 — 꼭 알아 둘 것">
+  <div class="lab"><b>28</b>마무리</div>
+  <h2>설치를 마쳤어요!<br><em>이것만 알아 두세요</em></h2>
+  <div class="cards c3">
+    <div class="card"><div class="ic">📬</div><h3>메일은 임시보관함까지</h3><p>매니저가 써 두면, 보내기는 대표님이 직접</p></div>
+    <div class="card"><div class="ic">💡</div><h3>앱은 직접 켜 보기</h3><p>앱을 닫았다 열고 "브리핑"을 쳐 보세요</p></div>
+    <div class="card"><div class="ic">📘</div><h3>마무리 안내</h3><p>브랜디움 사이트 → 내 페이지 '마무리 안내 보기' (로그인 연장·기록·구독·문의처)</p></div>
+  </div>
+  <div class="box">막히면 <b>브랜디움 카카오 채널</b> · 바탕화면 <b>'원격도움' 아이콘</b> · 앱에서 <b>"가이드 보여 줘"</b> — 설치 후 30일 동안 작동 문제는 답해 드려요.</div>
+</section>
+
+<section class="s dark" data-t="궁금한 점 있으세요?">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">THANK YOU</div>
+    <h1>궁금한 점<br><em>있으세요?</em></h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:28px">브랜디움 카카오 채널 · mybrandium.com · 010-8225-6242</p>
+  </div>
+  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>AI를 부리는 사람으로</span></div>
+</section>
+
+</div></div>
+
+<div id="ui"><button id="pv">← 이전</button><span id="pn">1 / 1</span><button id="nx">다음 →</button><button id="tb">☰ 목차</button><button id="fs">⛶ 전체 화면</button></div>
+<div id="toc"><div class="in" id="tocin"></div></div>
+<script>
+const S=[...document.querySelectorAll('.s')], deck=document.getElementById('deck');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1600,(innerHeight-8)/900);deck.style.transform='scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pn').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+addEventListener('keydown',e=>{if(document.getElementById('toc').style.display==='block'){if(e.key==='Escape')toc(false);return}
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='m'||e.key==='M')toc(true);if(e.key==='f'||e.key==='F')full();});
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth*0.3?go(i+1):go(i-1));});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+document.getElementById('fs').onclick=full;
+function toc(on){const t=document.getElementById('toc');t.style.display=on?'block':'none';}
+document.getElementById('tb').onclick=()=>toc(true);document.getElementById('toc').onclick=e=>{if(e.target.id==='toc')toc(false)};
+(function(){let h='',part='시작';S.forEach((s,k)=>{if(s.dataset.part)h+='<h4>'+s.dataset.t+'</h4>';else if(k===0)h+='<h4>시작</h4>';
+  if(!s.dataset.part)h+='<a href="#'+(k+1)+'" data-k="'+k+'"><i>'+(k+1)+'</i>'+s.dataset.t+'</a>';});
+  const tin=document.getElementById('tocin');tin.innerHTML=h;tin.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.k);toc(false);});})();
+</script>
+</body>
+</html>
