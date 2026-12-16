@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>창 37개를 1개로 — 퍼스널 OS · 브랜디움 BRAND!UM</title>
+<meta name="description" content="AI를 배우는 사람 말고, AI를 부리는 사람으로. 퍼스널 OS는 AI 위의 OS예요.">
+<meta property="og:title" content="창 37개를 1개로 — 퍼스널 OS">
+<meta property="og:description" content="AI를 배우는 사람 말고, AI를 부리는 사람으로.">
+<meta property="og:image" content="https://mybrandium.com/og.jpg">
+<link rel="icon" type="image/png" href="/favicon.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0a09;--ink:#432f2e;--mint:#7FEFBD;--butter:#ffd84d;--cream:#fff8e6;--red:#ff6a4d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;overflow-x:hidden}
+header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;background:linear-gradient(#0d0a09cc,#0d0a0900)}
+header img{height:26px}
+header nav{display:flex;gap:22px;align-items:center}
+header nav a{color:#e8d9c9;text-decoration:none;font-size:15px;font-weight:600}
+header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-radius:99px;font-weight:800}
+#track{height:760vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
+/* 빛 */
+.glow{position:absolute;left:50%;top:44%;width:1100px;height:700px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#7fefbd33,#7fefbd0d 55%,transparent);filter:blur(10px);transition:opacity .4s}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(transparent,#0006),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 90px);transform-origin:bottom;transform:perspective(600px) rotateX(58deg);opacity:.7}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 90px;opacity:.25}
+/* 큰 단어 */
+.word{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Anton,Pretendard,sans-serif;font-size:min(30vw,460px);line-height:.85;letter-spacing:2px;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #fff8e633;pointer-events:none;will-change:transform,opacity}
+.word.fill{color:#fff8e6;-webkit-text-stroke:0;text-shadow:0 0 60px #7fefbd55}
+.word.mint{color:var(--mint);-webkit-text-stroke:0;text-shadow:0 0 80px #7fefbd88}
+/* 노트북 */
+.lap{position:absolute;left:50%;top:43%;width:min(40vw,560px);transform:translate(-50%,-50%);will-change:transform;z-index:5}
+.scr{position:relative;aspect-ratio:16/10;border-radius:18px 18px 6px 6px;background:#16120f;border:12px solid #2a2523;box-shadow:0 0 0 1.5px #6b625d inset,0 30px 80px #000c,0 0 120px #7fefbd33;overflow:hidden}
+.scr:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#ffffff14,transparent 40%);pointer-events:none}
+.base{height:16px;margin:0 -7%;background:linear-gradient(#cfc8c3,#7d7571);border-radius:0 0 18px 18px;box-shadow:0 18px 40px #000a}
+.base:before{content:'';display:block;width:18%;height:6px;margin:0 auto;background:#5b5450;border-radius:0 0 8px 8px}
+.view{position:absolute;inset:0;padding:5%;opacity:0;transition:opacity .35s}
+.view.on{opacity:1}
+/* 화면 1: 창 가득 */
+.v-busy{display:grid;grid-template-columns:repeat(6,1fr);gap:4%;padding:5%}
+.v-busy i{display:block;border-radius:6px;background:#2b2522;border-top:6px solid #47403c}
+/* 화면 3: 대화 */
+.v-chat{display:flex;flex-direction:column;gap:10px;justify-content:flex-end;background:linear-gradient(#1b1715,#14110f)}
+.msg{max-width:80%;padding:8px 12px;border-radius:12px;font-size:clamp(9px,.9vw,14px);line-height:1.45}
+.msg.me{align-self:flex-end;background:var(--mint);color:#0d0a09;font-weight:700}
+.msg.ai{align-self:flex-start;background:#2c2623;color:#f3e6d8}
+.v-done{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-content:center}
+.v-done div{background:#241f1c;border-radius:10px;padding:8% 10%;font-size:clamp(10px,1vw,15px);font-weight:700;color:#e9dbcc}
+.v-done div b{color:var(--mint)}
+.v-tobe{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;background:radial-gradient(#1f2a24,#14110f)}
+.v-tobe b{font-size:clamp(14px,1.8vw,26px);color:var(--mint)}
+.v-tobe span{font-size:clamp(10px,1vw,15px);color:#d8c9ba}
+/* 떠다니는 창 */
+.win{position:absolute;left:50%;top:50%;width:150px;border-radius:12px;background:#1f1a18ee;border:1px solid #ffffff1f;box-shadow:0 12px 30px #0009;padding:10px 12px;display:flex;gap:10px;align-items:center;will-change:transform,opacity;z-index:4}
+.win .lg{width:26px;height:26px;flex:none}
+.win b{font-size:13px;font-weight:700;color:#efe2d4;white-space:nowrap}
+.win:before{content:'';position:absolute;left:10px;top:-7px;width:26px;height:4px;border-radius:2px;background:#ffffff30}
+.lg{-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--c,#fff)}
+/* AI 비 */
+.ai{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:#1d1917;border:1px solid #ffffff22;box-shadow:0 10px 30px #000a;will-change:transform,opacity;z-index:6}
+.ai .lg{width:34px;height:34px}
+.ai b{font-size:19px;font-weight:800;color:#fff8e6;white-space:nowrap}
+.ai small{display:block;font-size:12px;color:#b9a99c;font-weight:600}
+.ai.txt .dot{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:800 16px Pretendard;color:#0d0a09}
+/* 결과물 */
+.out{position:absolute;left:50%;top:50%;width:200px;border-radius:14px;background:#fff8e6;color:#2a1f1d;padding:14px 16px;box-shadow:0 20px 50px #000b;will-change:transform,opacity;z-index:6}
+.out .k{font-size:26px}.out b{display:block;font-size:16px;font-weight:800;margin-top:4px}.out p{font-size:13px;color:#6b5853;margin-top:2px}
+/* 층 */
+.lvl{position:absolute;left:50%;transform:translateX(-50%);font:700 15px 'Josefin Sans';letter-spacing:4px;color:#b9a99c;opacity:0;z-index:7;white-space:nowrap}
+.you{position:absolute;left:50%;top:16%;transform:translateX(-50%);padding:14px 26px;border-radius:99px;background:var(--butter);color:#0d0a09;font-weight:900;font-size:20px;opacity:0;z-index:7;white-space:nowrap}
+/* 자막·계기판 */
+.cap{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);text-align:center;width:min(92vw,900px);z-index:9}
+.cap .k{font:700 14px 'Josefin Sans';letter-spacing:5px;color:var(--mint);margin-bottom:10px}
+.cap h2{font-size:clamp(24px,3.2vw,46px);font-weight:900;letter-spacing:-1.5px;line-height:1.25;text-shadow:0 4px 30px #000}
+.cap p{font-size:clamp(15px,1.4vw,20px);color:#d8c9ba;margin-top:10px;line-height:1.6;text-shadow:0 2px 14px #000}
+.cap p b{color:var(--mint)}
+.meter{position:absolute;left:34px;bottom:30px;z-index:9;font:700 13px 'Josefin Sans';letter-spacing:3px;color:#b9a99c}
+.meter b{display:block;font-family:Anton,Pretendard;font-size:54px;letter-spacing:1px;color:var(--cream);line-height:1;margin-top:4px}
+.meter b em{font-style:normal;color:var(--mint)}
+.dots{position:absolute;right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33;transition:.3s}
+.dots i.on{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:700 12px 'Josefin Sans';letter-spacing:4px;color:#8f7d75;z-index:9;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* 끝 */
+#end{position:relative;padding:18vh 24px 14vh;text-align:center;background:radial-gradient(ellipse at top,#1d2a23,#0d0a09 60%)}
+#end .k{font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#end h1{font-size:clamp(34px,5.4vw,78px);font-weight:900;letter-spacing:-2.5px;line-height:1.15;margin-top:16px}
+#end h1 em{font-style:normal;color:var(--mint)}
+#end p{font-size:clamp(16px,1.5vw,21px);color:#d8c9ba;margin-top:22px;line-height:1.7}
+#end .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+#end .btns a{padding:18px 30px;border-radius:99px;font-weight:800;font-size:18px;text-decoration:none}
+#end .btns .a{background:var(--mint);color:#0d0a09}#end .btns .b{border:2px solid #fff8e655;color:var(--cream)}
+#end .note{font-size:12px;color:#6f625b;margin-top:60px}
+@media(max-width:760px){
+  header{padding:14px 18px}header nav a:not(.cta){display:none}
+  .lap{width:80vw}.win{width:118px;padding:8px}.win b{font-size:11px}.win .lg{width:20px;height:20px}
+  .ai{padding:8px 12px 8px 10px}.ai .lg,.ai.txt .dot{width:24px;height:24px}.ai b{font-size:14px}.ai small{display:none}
+  .out{width:140px;padding:10px}.out b{font-size:13px}.out p{display:none}
+  .meter{left:18px;bottom:14px}.meter b{font-size:30px}.cap{bottom:13vh}.dots{right:10px}.ai b{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/logo_butter.png" alt="BRAND!UM"></a>
+<nav><a href="/os/">퍼스널 OS란?</a><a href="/intro/">소개 자료</a><a href="/setup/">세팅 상품</a><a class="cta" href="/start/?trial=1">무료 설계도</a></nav></header>
+
+<div id="track"><div id="stage">
+  <div class="stars"></div><div class="floor"></div><div class="glow" id="glow"></div>
+  <div class="word" id="word">BUSY</div>
+  <div id="wins"></div>
+  <div id="ais"></div>
+  <div id="outs"></div>
+  <div class="you" id="you">🙋 나 — 무엇을, 왜</div>
+  <div class="lvl" id="lvl1" style="top:27%">YOU</div>
+  <div class="lvl" id="lvl3" style="top:84%">AI · TOOLS · NEW EVERY MONTH</div>
+  <div class="lap" id="lap">
+    <div class="scr">
+      <div class="view v-busy on" id="v1"></div>
+      <div class="view v-chat" id="v3">
+        <div class="msg me">이번 주 영상 수정 3건이랑 현수막 발주 처리해 줘</div>
+        <div class="msg ai">네. 영상 3편 고쳐서 다시 뽑고, 현수막 주문서는 결제 직전까지 채워 둘게요. 끝나면 휴대폰으로 알려 드릴게요.</div>
+      </div>
+      <div class="view v-done" id="v5"><div>🎬 영상 <b>3편</b></div><div>🧾 발주 <b>2건</b></div><div>📄 견적서 <b>PDF</b></div><div>📷 게시 <b>예약</b></div></div>
+      <div class="view v-tobe" id="v6"><b>✓ 오늘 맡긴 일 끝</b><span>남은 건 대표님의 '좋아, 보내자'</span></div>
+    </div>
+    <div class="base"></div>
+  </div>
+  <div class="cap" id="cap"><div class="k">01 · BUSY</div><h2>일이 많아서 바쁜 게 아니라,<br>창 사이를 오가느라 바빠요</h2><p>메일 · 카톡 · 엑셀 · 드라이브 · 홈택스 · 인스타… 창을 옮길 때마다 "어디까지 했더라"</p></div>
+  <div class="meter" id="meter">OPEN WINDOWS<b id="mv">37</b></div>
+  <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="hint" id="hint">SCROLL ↓</div>
+</div></div>
+
+<section id="end">
+  <div class="k">PERSONAL OS · BRAND!UM</div>
+  <h1>AI를 배우는 사람 말고,<br><em>AI를 부리는 사람</em>으로.</h1>
+  <p>퍼스널 OS는 대표님 컴퓨터에 설치되는 AI 위의 OS예요.<br>업무 인터뷰로 부서와 매니저를 설계하고, 그대로 세팅해 드려요.</p>
+  <div class="btns"><a class="a" href="/start/?trial=1">무료로 내 설계도 받아 보기 →</a><a class="b" href="/setup/">세팅 상품 보기</a></div>
+  <p class="note">각 AI·서비스 로고와 이름은 해당 회사의 상표예요. 퍼스널 OS는 Anthropic의 Claude Code 위에서 동작하며, 로그인·결제·최종 제출은 대표님이 직접 해요.</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const L=(s,c)=>`<i class="lg" style="--m:url(logo/${s}.svg);--c:${c}"></i>`;
+/* 장면 1: 일하는 창들 */
+const WINS=[["gmail","#EA4335","메일 23통"],["kakaotalk","#FFCD00","카톡 41개"],["microsoftexcel","#21A366","견적서.xlsx"],["googledrive","#4285F4","공유 폴더"],["googlecalendar","#4285F4","일정 7건"],["notion","#fff","회의록"],["instagram","#E4405F","인스타 DM"],["naver","#03C75A","블로그 글쓰기"],["microsoftword","#2B579A","보고서.docx"],["googlesheets","#34A853","정산 시트"],["slack","#E01E5A","팀 채팅"],["zoom","#0B5CFF","화상 회의"],["youtube","#FF0000","영상 업로드"],["canva","#00C4CC","카드뉴스"],["figma","#F24E1E","시안"],["threads","#fff","스레드"],["x","#fff","알림 12"],["gmail","#EA4335","답장 대기"],["kakaotalk","#FFCD00","단톡방 3"],["microsoftexcel","#21A366","입금 확인"],["googledrive","#0F9D58","계약서.pdf"],["notion","#fff","할 일"],["instagram","#E4405F","릴스 편집"],["naver","#03C75A","예약 확인"]];
+const wbox=$("wins"); const W=[];
+WINS.forEach(([s,c,n],k)=>{const d=document.createElement("div");d.className="win";d.innerHTML=L(s,c)+`<b>${n}</b>`;wbox.appendChild(d);
+  const a=k/WINS.length*Math.PI*2+ (k%3)*.4, r=0.30+((k*37)%100)/100*0.22;
+  W.push({el:d,x:Math.cos(a)*r,y:Math.sin(a)*r*0.78,rot:((k*53)%30)-15,dl:(k%8)/8});});
+for(let k=0;k<30;k++){const i=document.createElement("i");i.style.opacity=.5+(k%5)/10;$("v1").appendChild(i);}
+/* 장면 2: AI 비 */
+const AIS=[["openai","#fff","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],[null,"#ffd84d","피클","전화·예약","P"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#7FEFBD","닷츠","오픈AI · 늘 켜진 비서"],[null,"#f0e6da","미드저니","그림","M"],["anthropic","#D4A27F","MCP","도구 연결"],["notion","#fff","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","또 나와요","?"]];
+const abox=$("ais"); const A=[];
+AIS.forEach(([s,c,n,sub,t],k)=>{const d=document.createElement("div");d.className="ai"+(s?"":" txt");
+  d.innerHTML=(s?L(s,c):`<span class="dot" style="background:${c}">${t}</span>`)+`<div><b>${n}</b><small>${sub}</small></div>`;abox.appendChild(d);
+  A.push({el:d,col:k%4,row:Math.floor(k/4),x:[-.36,-.12,.12,.36][k%4]+((k*7)%5-2)/100,sp:.8+((k*13)%7)/10,dl:(k%4)*.08+Math.floor(k/4)*.18});});
+/* 장면 5: 결과물 */
+const OUTS=[["🎬","공공기관 성과영상","4분 48초 · 수정 10번, 말로만"],["🎥","벤처기업 홍보영상 2편","편집 프로그램 0번"],["🧾","현수막 2장 발주","결제만 대표님"],["📑","실비 청구서","PDF · 엑셀"],["📷","인스타 · 블로그","평일 9시 예약 게시"],["💰","입금 확인","받을 돈 장부와 맞춤"]];
+const obox=$("outs"); const O=[];
+OUTS.forEach(([k2,b,p],k)=>{const d=document.createElement("div");d.className="out";d.innerHTML=`<div class="k">${k2}</div><b>${b}</b><p>${p}</p>`;obox.appendChild(d);
+  const a=-Math.PI/2+(k-2.5)*0.62; O.push({el:d,x:Math.cos(a)*.36,y:Math.sin(a)*.30-.02,rot:(k-2.5)*4});});
+
+const SC=[
+ {w:"BUSY",cls:"",k:"01 · BUSY",h:"일이 많아서 바쁜 게 아니라,<br>창 사이를 오가느라 바빠요",p:"메일 · 카톡 · 엑셀 · 드라이브 · 홈택스 · 인스타… 창을 옮길 때마다 \"어디까지 했더라\""},
+ {w:"MORE AI",cls:"",k:"02 · MORE AI",h:"AI는 매달 새로 나오고,<br>배울 것도 매달 늘어요",p:"문서는 Claude, 글은 ChatGPT, 이미지는 Gemini, 전화·예약은 피클… <b>이건 이제 누구나 하는 방식</b>"},
+ {w:"ONE",cls:"fill",k:"03 · ONE",h:"창 37개를,<br>대화창 하나로",p:"말은 한 곳에서. 일은 매니저가 각 창을 대신 열어서 해요"},
+ {w:"OS",cls:"",k:"04 · AI 위의 OS",h:"새 AI가 나와도<br>조급하지 않은 이유",p:"나는 위에서 말하고, 매니저가 아래층 AI를 골라 써요. <b>AI가 늘수록 매니저의 도구가 늘 뿐</b>"},
+ {w:"DONE",cls:"fill",k:"05 · DONE",h:"이번 주 영상 3편 납품,<br>편집 프로그램은 0번",p:"발주도, 청구서도, 게시 예약도 — 말로 맡기고 결과만 확인 <span style='opacity:.6'>(브랜디움 대표의 실제 한 주)</span>"},
+ {w:"TO-BE",cls:"mint",k:"06 · TO-BE",h:"과정은 AI가 잘해요.<br>나는 '무엇을, 왜'만",p:"하고 싶은 것과 이유를 말하면, 매니저가 만들고 정한 일정대로 굴려요. <b>나는 판단만</b>"}
+];
+const N=SC.length; let cur=-1;
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, seg=(t,a,b)=>cl((t-a)/(b-a));
+function setScene(i){ if(i===cur) return; cur=i; const s=SC[i];
+  const w=$("word"); w.textContent=s.w; w.className="word "+s.cls;
+  $("cap").innerHTML=`<div class="k">${s.k}</div><h2>${s.h}</h2><p>${s.p}</p>`;
+  [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  ["v1","v3","v5","v6"].forEach(v=>$(v).classList.remove("on"));
+  $(i<2?"v1":i<4?"v3":i===4?"v5":"v6").classList.add("on");
+}
+function frame(){
+  const tr=$("track"), max=tr.offsetHeight-innerHeight, P=cl(scrollY/max), vw=innerWidth, vh=innerHeight;
+  const f=P*N, i=Math.min(N-1,Math.floor(f)), t=f-i; setScene(i);
+  $("hint").style.opacity=P<.02?1:0;
+  // 큰 단어: 들어올 때 커지며 나타나고, 끝에 사라짐
+  const wo=seg(t,0,.18)*(1-seg(t,.86,1)); $("word").style.opacity=wo; $("word").style.transform=`translate(-50%,-50%) scale(${.86+.14*ease(seg(t,0,.3))+.06*t})`;
+  // 노트북
+  let ly=43, ls=1;
+  if(i===3){const a=ease(seg(t,0,.35)); ly=43-7*a; ls=1-.28*a;}
+  if(i===5){ls=1+.08*ease(t);}
+  $("lap").style.top=ly+"%"; $("lap").style.transform=`translate(-50%,-50%) scale(${ls}) rotateX(${i===0?6*(1-t):0}deg)`;
+  $("glow").style.opacity=i>=2?1:.55;
+  // 장면 1~3: 창들
+  W.forEach(o=>{let x=o.x,y=o.y,op=0,sc=1,rot=o.rot;
+    if(i===0){const a=ease(seg(t,o.dl*.4,o.dl*.4+.35)); op=a; sc=.6+.4*a; x*=1+.15*t; y*=1+.15*t;}
+    else if(i===1){op=.35; x*=1.15; y*=1.15;}
+    else if(i===2){const a=ease(seg(t,.05+o.dl*.3,.55+o.dl*.3)); op=1-a; x*=1.15*(1-a); y=(y*1.15)*(1-a)+.02*a; sc=1-.85*a; rot*=1-a;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(-50%,-50%) translate(${x*vw}px,${y*vh}px) rotate(${rot}deg) scale(${sc})`;});
+  // 미터
+  let n=37; if(i===2) n=Math.round(37-36*ease(seg(t,.1,.85))); if(i>2) n=1;
+  $("mv").innerHTML=i>=4?`<em>✓</em> ${i===4?6:"DONE"}`:n;
+  $("meter").firstChild.textContent=i>=4?"TASKS DONE":"OPEN WINDOWS";
+  // 장면 2: AI 비 / 장면 4: 아래층 줄
+  A.forEach((o,k)=>{let op=0,x=o.x*vw,y=0,sc=1;
+    if(i===1){const a=seg(t,o.dl,o.dl+.5); y=(-.55+1.0*a*o.sp+ .1*o.row)*vh; op=a>0&&a<1?Math.min(1,a*4,(1-a)*4):0; if(t>.6&&o.row<3){y=(-.2+.13*o.row)*vh; op=1;} x=o.x*vw*1.1;}
+    else if(i===3){const a=ease(seg(t,.15+k*.02,.55+k*.02)); const m=vw<760, C=m?4:6, col=k%C,row=Math.floor(k/C); x=m?(-.36+col*.24)*vw:(-.38+col*.152)*Math.min(vw,1400); y=(m?.06+row*.055:.12+row*.075)*vh; op=a; sc=.82;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(${vw/2+x}px,${vh/2+y}px) translate(-50%,-50%) scale(${sc})`;});
+  // 층 이름
+  const lv=i===3?ease(seg(t,.3,.6)):0; $("you").style.opacity=lv; $("lvl3").style.opacity=0; $("lvl1").style.opacity=0;
+  $("you").style.top="7%";
+  // 장면 5: 결과물
+  O.forEach((o,k)=>{let op=0,x=0,y=0,sc=.4;
+    if(i===4){const a=ease(seg(t,.08+k*.07,.45+k*.07)); op=a; x=o.x*vw*a; y=o.y*vh*a; sc=.4+.6*a;}
+    if(i===5){op=.0;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${o.rot}deg) scale(${sc})`;});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
