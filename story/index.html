@@ -187,12 +187,54 @@ header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-ra
   .phone{width:150px;border-radius:22px;padding:7px 6px 8px}.phone .loc{font-size:10px}.phone .nm{font-size:12px}.phone .sc{min-height:0;padding:8px 8px 10px;gap:6px;border-radius:18px}.phone .msg{font-size:11px}
   .rules{grid-template-columns:1fr 1fr}.eq .op{font-size:24px}.eq .c{flex-basis:40%;padding:16px 12px}.eq .c b{font-size:17px}.eq .c span{font-size:12.5px}
 }
+
+/* 2026-12-17 대표님: 흰 화면이라 주변 카드가 묻힘 → 노트북 화면을 차콜로, 안쪽 요소는 밝게 */
+.scr{background:#24201e;color:#f3ece4;box-shadow:0 0 0 1px #000 inset,0 30px 80px #000c,0 0 70px 6px #7fefbd26,0 0 200px 30px #7fefbd1a}
+.scr .lg{background:var(--c,#f3ece4)}
+.scr:after{background:linear-gradient(120deg,#ffffff14,transparent 35%);mix-blend-mode:normal}
+.mbar{background:#1a1715;border-bottom-color:#3a3431;color:#bfb2a6}.mbar i{background:#4a433e}
+.desk{background:linear-gradient(135deg,#2b2836,#22302a 60%,#35301f)}
+.mw{background:#35302c;border-color:#ffffff14;box-shadow:0 6px 18px #0008}.mw .tb{border-bottom-color:#ffffff12;color:#f3ece4}.mw .bd i{background:#4b4540}
+.brow{background:#24201e}.tabs{background:#171412}.tab{background:#2e2a27;color:#d8ccc0}.tab.on{background:#3b3633;color:#fff8e6}.url{background:#1b1816;color:#a3958a}
+.brow .q b{color:#fff8e6}.brow .q span i{background:#3a221d;color:#ff9b85;border-color:#5a2e25}
+.chat{background:#24201e}.chat .hd{border-bottom-color:#3a3431;color:#fff8e6}.msg.ai{background:#38322e;color:#f3ece4}
+.chat .in{border-color:#4a433e;color:#9f9086}
+.ck li{color:#8f8279}.ck li.ok{color:#fff8e6}.ck li:before{border-color:#5a524c}
+.sendbar{background:#3b3633}
+.mine{background:linear-gradient(160deg,#24201e,#1f2a24)}.mine h4{color:#fff8e6}
+.pane{background:#2f2a27;border-color:#ffffff14;box-shadow:none;color:#f3ece4}.pane p{border-top-color:#ffffff14}
+.rule{background:#3a3220;border-color:#5a4a20;color:#f3ece4}.rule b{color:var(--butter)}
+.done{background:#24201e}.done div{background:#312c29;border-color:#ffffff14;color:#fff8e6}
+.tobe{background:radial-gradient(circle at 50% 45%,#1f3a2e,#24201e 70%)}.tobe b{color:#fff8e6}.tobe span{color:#cbbbad}
+header img{filter:brightness(0) invert(1)}
+/* 첫 화면 */
+#hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#163026 0%,#0d0a09 62%)}
+#hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 90px;opacity:.25}
+#hero .k{position:relative;font:700 15px 'Josefin Sans';letter-spacing:7px;color:var(--mint)}
+#hero h1{position:relative;font-family:Anton,Pretendard;font-size:clamp(64px,11vw,190px);line-height:.95;letter-spacing:1px;margin-top:22px;color:#fff8e6;text-shadow:0 0 80px #7fefbd44}
+#hero h1 em{font-style:normal;color:var(--mint)}
+#hero h1 s{text-decoration:none;color:transparent;-webkit-text-stroke:2px #fff8e666}
+#hero p{position:relative;font-size:clamp(18px,1.9vw,28px);font-weight:800;margin-top:26px;letter-spacing:-.5px}
+#hero p span{display:block;font-size:.72em;font-weight:600;color:#cbbbad;margin-top:10px;letter-spacing:0}
+#hero .btns{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+#hero .btns a{padding:16px 28px;border-radius:99px;font-weight:800;font-size:17px;text-decoration:none}
+#hero .btns .a{background:var(--mint);color:#0d0a09;box-shadow:0 0 40px #7fefbd55}#hero .btns .b{border:2px solid #fff8e655;color:var(--cream)}
+#hero .ring{position:absolute;left:50%;top:50%;width:min(120vw,1500px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #7fefbd22;pointer-events:none}
+#hero .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:700 12px 'Josefin Sans';letter-spacing:5px;color:#8f7d75;animation:bob 1.6s infinite}
 </style>
 </head>
 <body>
 <header><a href="/"><img src="/logo_butter.png" alt="BRAND!UM"></a>
 <nav><a href="/os/">퍼스널 OS란?</a><a href="/intro/">소개 자료</a><a href="/setup/">세팅 상품</a><a class="cta" href="/start/?trial=1">무료 설계도</a></nav></header>
 
+<section id="hero">
+  <div class="ring"></div>
+  <div class="k">BRAND!UM · PERSONAL OS</div>
+  <h1><s>37</s> WINDOWS<br>→ <em>ONE</em></h1>
+  <p>창 37개를, 대화창 하나로.<span>AI를 배우는 사람 말고, AI를 부리는 사람으로 — 1분만 스크롤해 보세요.</span></p>
+  <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/start/?trial=1">무료 설계도 받기</a></div>
+  <div class="scroll">SCROLL ↓</div>
+</section>
 <div id="track"><div id="stage">
   <div class="stars"></div><div class="floor"></div><div class="glow" id="glow"></div><div class="spill" id="spill"></div>
   <div class="word" id="word">BUSY</div>
@@ -327,7 +369,7 @@ function setScene(i){ if(i===cur) return; cur=i; const s=SC[i];
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===s.v));
 }
 function frame(){
-  const tr=$("track"), max=tr.offsetHeight-innerHeight, P=cl(scrollY/max), vw=innerWidth, vh=innerHeight, m=vw<760;
+  const tr=$("track"), max=tr.offsetHeight-innerHeight, P=cl((scrollY-tr.offsetTop)/max), vw=innerWidth, vh=innerHeight, m=vw<760;
   const f=P*N, i=Math.min(N-1,Math.floor(f)), t=P>=1?1:f-i; setScene(i);
   $("hint").style.opacity=P<.02?1:0;
   // 큰 단어
