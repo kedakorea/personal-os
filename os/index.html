@@ -658,13 +658,70 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
 .pcbox>p{font-size:16px;line-height:1.7;opacity:.85}
 .pcbox .pcopt div{background:var(--ink);color:#fffaf0}
 @media(max-width:760px){.osv{padding-right:0}.osv .phf{position:relative;right:auto;bottom:auto;width:62%;margin:26px auto 0;transform:rotate(2deg)}.mlist.m3{grid-template-columns:1fr}.pcbox{padding:20px}#mobile .lead br{display:none}}
-</style></head>
+</style><style id="osone">/* 2026-12-17 대표님: PERSONAL OS 한 페이지 — 짧고 쉽게, 메인 톤(블랙·민트·베리) · 내용 칸은 흰 바탕 검은 글자 */
+body[data-pg=os] .wrap{background:#0d0a09}
+.o1{background:#0d0a09;color:#f7f4ef;padding:84px 22px 70px}.o1b{background:#141010}
+.ow{max-width:1100px;margin:0 auto}
+.ok{font:700 12.5px 'Josefin Sans',Pretendard;letter-spacing:.3em;color:#7FEFBD;margin-bottom:14px}
+.o1 h2{font-size:clamp(30px,4.4vw,52px);line-height:1.2;letter-spacing:-.02em;font-weight:900;color:#fff}
+.o1 h2 em{font-style:normal;color:#7FEFBD}
+.ol{margin-top:16px;font-size:18px;color:#cbbbad;line-height:1.7}.ol b{color:#fff}
+.o4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px}
+.o4 div{background:#fff;color:#0d0a09;border-radius:22px;padding:24px 22px}
+.o4 i{font-style:normal;font-size:30px;display:block}
+.o4 b{display:block;font-size:21px;margin-top:12px;font-weight:900}
+.o4 p{font-size:15.5px;color:#5c5552;margin-top:6px;line-height:1.55}
+.on2{margin-top:26px;font-size:16px;color:#b3a49b;line-height:1.75}.on2 b{color:#f7f4ef}
+.oscr{position:relative;margin-top:34px;padding-right:12%}
+.oscr .pc{margin:0;border-radius:18px;overflow:hidden;border:1px solid #ffffff22;box-shadow:0 30px 80px #0009}
+.oscr .pc img{display:block;width:100%}
+.oscr .ph{position:absolute;right:0;bottom:-30px;width:22%;margin:0;border-radius:26px;overflow:hidden;border:6px solid #1f1a18;box-shadow:0 20px 50px #000a}
+.oscr .ph img{display:block;width:100%}
+.onote{margin-top:46px;font-size:13.5px;color:#8f817a}
+.otabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.otabs button{border:1px solid #3a322f;background:#1c1715;color:#cbbbad;border-radius:99px;padding:9px 16px;font:700 14.5px Pretendard;cursor:pointer}
+.otabs button.on{background:#fff;color:#0d0a09;border-color:#fff}
+.oswipe{position:relative;margin-top:18px}
+.otrack{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;scrollbar-width:none}
+.otrack::-webkit-scrollbar{display:none}
+.oc{scroll-snap-align:start;background:#fff;color:#0d0a09;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.oc .ask{font-size:17px;font-weight:900;line-height:1.45}
+.oc .row{border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6}
+.oc .row.ai{background:#f3efe8;color:#5c5552}.oc .row.ai s{color:#8f817a}
+.oc .row.os{background:#0d0a09;color:#f7f4ef}.oc .row.os b{color:#7FEFBD}
+.oc .lab{display:block;font:800 11.5px Pretendard;letter-spacing:.04em;margin-bottom:4px;opacity:.75}
+.oc ul{list-style:none;margin:0;padding:0}.oc li{padding:1px 0}
+.oc .row.os li::before{content:"✓ ";color:#7FEFBD;font-weight:900}
+.oc .left{font-size:14px;font-weight:800}.oc .left span{color:#D90368}
+.otrack.small{grid-auto-columns:min(320px,80%)}
+.or{scroll-snap-align:start;background:#1c1715;border:1px solid #2e2725;border-radius:18px;padding:18px;font-size:14px;line-height:1.6;color:#cbbbad}
+.or .t{display:block;font-size:12px;color:#7FEFBD;font-weight:700;margin-bottom:6px}
+.or b{display:block;color:#fff;font-size:16px;margin-bottom:8px}
+.or .h{display:block;margin-top:8px;color:#f7f4ef;font-weight:700}
+.onav{position:absolute;top:42%;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d0a09;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px #0008}
+.onav.l{left:-16px}.onav.r{right:-16px}
+.ohint{text-align:center;font-size:13px;color:#8f817a;margin-top:4px}
+.oh3{margin-top:44px;font-size:20px;color:#fff}
+.osteps{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:x}
+.osteps li{background:#fff;color:#0d0a09;border-radius:20px;padding:22px 20px}
+.osteps i{font:900 26px Anton,Pretendard;font-style:normal;color:#D90368}
+.osteps b{display:block;font-size:18px;margin-top:8px}.osteps p{font-size:14.5px;color:#5c5552;margin-top:6px;line-height:1.55}
+.octa{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.octa a{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 26px;border-radius:99px;font-weight:800;font-size:16px;text-decoration:none}
+.octa .b1{background:#D90368;color:#fff}.octa .b2{border:1.5px solid #4a423f;color:#f7f4ef}
+body[data-pg=os] .osfaq{background:#0d0a09!important;color:#f7f4ef}
+body[data-pg=os] .osfaq h2,body[data-pg=os] .osfaq .label{color:#fff}
+body[data-pg=os] .osfaq .label{color:#7FEFBD}
+body[data-pg=os] .osfaq details{background:#fff!important;color:#0d0a09!important;border-color:#fff!important}
+@media(max-width:860px){.o4,.osteps{grid-template-columns:1fr 1fr}.oscr{padding-right:0}.oscr .ph{width:30%;bottom:-24px;right:-6px}.onav{display:none}.o1{padding:64px 20px 56px}}
+@media(max-width:520px){.o4{gap:10px}.o4 div{padding:18px 16px}.o4 b{font-size:18px}.osteps{grid-template-columns:1fr}}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "컴퓨터가 따로 필요한가요?", "acceptedAnswer": {"@type": "Answer", "text": "새로 사실 필요는 없어요. 쓰시던 컴퓨터에 설치하고, 그 컴퓨터가 켜져 있는 동안 일합니다. 늘 켜 두는 데스크톱이 가장 좋고, 노트북은 켜 두면 일하고 덮으면 쉬어요. 늘 켜 둘 컴퓨터가 없으시면 작은 맥 미니(애플 공식몰 약 119만 원~, 실비·별도 구매)를 같이 준비해 드릴 수 있습니다."}}, {"@type": "Question", "name": "매달 드는 비용이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "AI 구독료 월 $100(Claude Max 기준, 한화 약 15~16만 원)를 대표님 카드로 Claude에 직접 결제하십니다. 세팅 비용은 한 번만 내시면 됩니다. 설치 후 30일 무상 A/S가 끝난 뒤의 유지관리는 필요하실 때만 선택하시면 됩니다."}}, {"@type": "Question", "name": "정해진 방식대로만 써야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 처음엔 가장 안전한 기본값(확인 후 진행)으로 세팅하고, 써 보시면서 \"이건 그냥 알아서 보내 줘\", \"이 부서는 하나 더 만들어 줘\"처럼 말씀하시면 그대로 바꿉니다. ✓ 부서 추가·이름·말투·자동으로 할 일의 범위까지 전부 대표님 마음대로"}}, {"@type": "Question", "name": "진짜 운영체제인가요? 윈도우나 맥이 바뀌나요?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 윈도우·맥은 그대로 쓰십니다. 'OS'는 대표님 일이 알아서 돌아가게 하는 바탕 이라는 뜻이에요. 그 위에 매니저와 부서를 세워 드립니다. 매니저가 일을 받아 맞는 부서에 맡기고, 기억하고, 정해진 시간에 챙깁니다."}}, {"@type": "Question", "name": "비밀번호나 개인정보가 걱정돼요.", "acceptedAnswer": {"@type": "Answer", "text": "비밀번호·인증서는 받지 않습니다. 로그인은 대표님이 직접 하시고, 자료는 대표님 컴퓨터에만 둡니다."}}, {"@type": "Question", "name": "AI가 마음대로 메일을 보내거나 결제하면 어떡하죠?", "acceptedAnswer": {"@type": "Answer", "text": "메일 발송·결제처럼 중요한 일은 언제나 대표님 확인 후에 진행되도록 세팅합니다. 메일은 임시보관함까지만 써 둡니다. ✓ 원하시면 전송까지 맡기실 수도 있어요. 기본 세팅은 안전하게, 범위는 대표님 필요에 맞게 바꿉니다."}}, {"@type": "Question", "name": "매니저 설치는 어디로 가면 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "쓰시는 노트북을 들고 브랜디움 라운지 로 오시면 됩니다. 경기 부천시 원미구 신흥로 140, 7호선 신중동역에서 걸어서 10분 거리입니다. 정확한 장소와 시간은 예약하신 분께 개별 연락으로 안내드립니다. 데스크톱이라 들고 오기 어려우시면 원격 진행 옵션(880,000원)으로 하시면 됩니다."}}, {"@type": "Question", "name": "컴퓨터를 잘 못 다뤄도 괜찮을까요?", "acceptedAnswer": {"@type": "Answer", "text": "괜찮습니다. 대표님은 말로 지시만 하시면 됩니다. 매니저 설치는 브랜디움 라운지에서 처음부터 끝까지 옆에서 세팅하고, 설치 후 30일 동안 무상 A/S를 해 드립니다."}}]}</script></head>
 <body data-pg="os">
 <nav><a class="logo" href="#top"><img src="logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
-<div class="links"><div class="dd"><a href="os/" class="ddt on">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="os/" class="cur">퍼스널 OS란</a><a href="use/">활용 사례</a><a href="dict/">활용 사전</a><a href="how/">진행 방식</a><a href="how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" id="navAcc" href="account/" title="회원가입·로그인">로그인</a></div><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script></nav>
+<div class="links"><a href="os/" class="on">PERSONAL OS</a><div class="dd"><a href="chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="setup/">SETUP</a><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" id="navAcc" href="account/" title="회원가입·로그인">로그인</a></div><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script></nav>
 <div class="wrap">
 
-<section class="pghead" data-pg="os"><span class="label">WHAT IS PERSONAL OS</span><h1>퍼스널 OS는<br>이렇게 일합니다</h1><p>대표님 컴퓨터에 AI 매니저와 부서들이 생깁니다. 대표님은 컴퓨터나 휴대폰으로 말 한마디만 하시면 됩니다.</p></section>
+<section class="pghead" data-pg="os"><span class="label">PERSONAL OS</span><h1>말로 시키면,<br>끝까지 해 주는 AI 회사</h1><p>대표님 컴퓨터에 AI 매니저와 부서를 세팅해 드려요. 대표님은 대화창이나 휴대폰으로 한마디만.</p></section>
 <section data-pg="home" class="hero" id="top">
  <div class="stage"><svg id="art" viewBox="0 0 1400 700" role="img" aria-label="퍼스널 OS가 만드는 결과물 — 견적서, 보고서, 일정 브리핑, 계약서 날인, 안내 문자"></svg></div>
  <h1 class="sr">퍼스널 OS — Your work, Your OS.</h1>
@@ -733,7 +790,43 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
   <p class="lead">프롬프트를 외우는 게 아니라, 내 일하는 방식이 컴퓨터 안에 '회사'로 자리 잡습니다. 한 번 만들어 두면 매일 그 위에서 일합니다.</p></div>
 </section>
 
-<section data-pg="os" class="pad light" id="what">
+
+<section data-pg="os" class="o1" id="what"><div class="ow">
+ <p class="ok">WHAT IT IS</p><h2>내 컴퓨터에 사는<br><em>AI 매니저와 부서들</em></h2>
+ <div class="o4">
+  <div><i>💬</i><b>말로 시키면</b><p>파일·메일·할 일까지 끝내요</p></div>
+  <div><i>💻</i><b>내 컴퓨터에서</b><p>내 파일을 찾고, 만들고, 고쳐요</p></div>
+  <div><i>🧠</i><b>한 번 알려 주면</b><p>단가·말투·거래처를 기억해요</p></div>
+  <div><i>⏰</i><b>먼저 챙겨요</b><p>아침 브리핑·마감 알림을 먼저 보내요</p></div>
+ </div>
+ <p class="on2">엔진은 Anthropic의 <b>Claude</b>(대표님 명의 구독). 브랜디움은 그 엔진으로 <b>대표님 회사를 차려 드려요</b> — 부서·지침·자동 업무까지.</p>
+</div></section>
+<section data-pg="os" class="o1 o1b" id="screen"><div class="ow">
+ <p class="ok">YOUR SCREEN</p><h2>화면은 <em>이거 하나</em></h2>
+ <p class="ol">왼쪽 <b>할 일</b> · 가운데 <b>오늘 한눈에</b> · 오른쪽 <b>매니저와 대화</b>. 휴대폰에서도 같은 화면이에요.</p>
+ <div class="oscr"><figure class="pc"><img src="../img/os_page_pc.jpg" alt="퍼스널 OS 실제 화면 — 컴퓨터" loading="lazy"></figure><figure class="ph"><img src="../img/os_page_phone.jpg" alt="퍼스널 OS 실제 화면 — 휴대폰" loading="lazy"></figure></div>
+ <p class="onote">실제 화면(예시 데이터)이에요. 회사 이름·부서·얼굴은 대표님 것으로 바뀌어요. 휴대폰 지시는 컴퓨터가 켜져 있을 때 처리돼요.</p>
+</div></section>
+<section data-pg="os" class="o1" id="cases"><div class="ow">
+ <p class="ok">SAME ASK, DIFFERENT RESULT</p><h2>같은 부탁,<br><em>남는 일</em>이 달라요</h2>
+ <div class="otabs" id="otabs"><button class="on" data-c="all">전체</button><button data-c="biz">💼 업무</button><button data-c="mob">📱 외출 중</button><button data-c="me">🙋 개인</button><button data-c="ev">💍 큰일</button></div>
+ <div class="oswipe"><button class="onav l" aria-label="이전">‹</button><div class="otrack" id="otrack"></div><button class="onav r" aria-label="다음">›</button></div>
+ <p class="ohint">← 옆으로 넘겨 보세요 →</p>
+ <h3 class="oh3">실제로 이렇게 썼어요</h3>
+ <div class="oswipe"><div class="otrack small" id="oreal"></div></div>
+</div></section>
+<section data-pg="os" class="o1 o1b" id="how"><div class="ow">
+ <p class="ok">HOW IT WORKS</p><h2>진행은 <em>4단계</em>면 끝</h2>
+ <ol class="osteps">
+  <li><i>01</i><b>구매 · 날짜 고르기</b><p>대면(만나서) 또는 원격 중 골라 결제</p></li>
+  <li><i>02</i><b>사전 설문 10분</b><p>하시는 일과 쓰는 채널을 미리 적기</p></li>
+  <li><i>03</i><b>설치 당일 약 3시간</b><p>업무 인터뷰 → 맞춤 설치 → 그 자리에서 써 보기</p></li>
+  <li><i>04</i><b>그날부터 사용</b><p>설치 후 30일 무상 A/S</p></li>
+ </ol>
+ <p class="on2">따로 듣는 수업도, 브랜디움에 내는 정기 결제도 없어요. 매달 드는 건 <b>Claude 구독료(월 $100)</b>뿐이에요.</p>
+ <div class="octa"><a class="b1" href="../mini/">30초 미니 설계도 →</a><a class="b2" href="../setup/">세팅 상품 보기</a></div>
+</div></section>
+<section data-pg="old" class="pad light" id="what-old">
  <div class="reveal"><span class="label">NOT A TOOL, A TEAM</span>
  <h2>AI 도구가 아니라<br>대신 일하는 작은 회사</h2>
  <div class="dict"><p class="w">OS <small>[오에스] · Operating System · 운영체제</small></p>
@@ -748,7 +841,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  </div>
 </section>
 
-<section data-pg="os" class="pad ink" id="system" hidden><!-- 2026-12-17 아래 NOT A CLASS 와 겹쳐 숨김 -->
+<section data-pg="old" class="pad ink" id="system-old" hidden><!-- 2026-12-17 아래 NOT A CLASS 와 겹쳐 숨김 -->
  <div class="reveal"><span class="label">BEYOND SKILLS</span><h2>AI는 배울 만큼 배우셨습니다.<br>이제 시스템을 만드세요.</h2>
  <p class="lead">강의를 듣고, 프롬프트를 모으고, 새 도구를 깔아도 — 그걸 <b>내 일에 어떻게 붙일지는 늘 대표님 몫</b>으로 남습니다. 그래서 저장해 둔 프롬프트는 늘어나는데 일은 그대로죠.</p>
  <div class="stair">
@@ -763,7 +856,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  <p class="scroll-hint">scroll<i></i></p>
 </div></section>
 
-<section data-pg="os" class="pad ink easy">
+<section data-pg="old" class="pad ink easy">
  <div class="reveal"><span class="label">TOO HARD? NO.</span>
  <h2>어렵게 느껴지셨나요?<br>걱정 마세요.</h2>
  <p class="lead">세팅은 저희가, 일은 매니저가 합니다.<br>대표님이 하실 말은 딱 하나.</p>
@@ -771,7 +864,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  <p class="lead">공부도, 설정도 필요 없어요.<br>직원에게 말하듯 편하게 말씀하세요.</p></div>
 </section>
 
-<section data-pg="os" class="pad lilac" id="day" hidden>
+<section data-pg="old" class="pad lilac" id="day-old" hidden>
  <div class="reveal"><span class="label">A DAY WITH OS</span><h2>이런 하루가 됩니다</h2>
  <div class="day">
   <div><h4>BEFORE</h4><ol><li><b>08:30</b>메일함 확인</li><li><b>09:10</b>캘린더 확인</li><li><b>09:40</b>견적서 답장 확인</li><li><b>10:20</b>세금계산서 발행</li><li><b>11:00</b>단톡방 정리</li><li><b>12:00</b>점심. 본업은 오후부터</li></ol></div>
@@ -780,7 +873,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  <p class="note">메일은 대표님이 확인하고 보낼 수 있게 임시보관함까지만. 중요한 결정은 언제나 대표님이 합니다.<span class="can">✓ 기본 세팅이 그렇다는 것 — 원하시면 메일 전송까지 맡기는 등, 대표님 방식대로 모두 바꿀 수 있어요.</span></p></div>
 </section>
 
-<section data-pg="os" class="pad light" id="mobile">
+<section data-pg="old" class="pad light" id="mobile-old">
  <div class="reveal"><span class="label">ONE SCREEN, ANYWHERE</span><h2>컴퓨터에서도, 휴대폰에서도<br>같은 화면 하나로</h2>
   <p class="lead">퍼스널 OS는 대표님 컴퓨터에 설치됩니다. 밖에서는 휴대폰으로 말만 하세요. <br>켜 둔 컴퓨터가 일하고, 결과를 휴대폰으로 보내 드려요.</p>
   <div class="osv"><figure class="pcf"><div class="bar"><i></i><i></i><i></i><span>컴퓨터</span></div><img src="img/os_page_pc.jpg" alt="퍼스널 OS 컴퓨터 화면 — 할 일, 매니저, 우리 팀, 대화창"></figure>
@@ -800,14 +893,14 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
   </div></div>
 </section>
 
-<section data-pg="os" class="pad light" id="cases" hidden>
+<section data-pg="old" class="pad light" id="cases-old" hidden>
  <div class="reveal"><span class="label">REAL REQUESTS</span><h2>이런 것까지<br>말 한마디면 됩니다</h2>
  <p class="lead">실제 업무에서 매일 나오는 요청들입니다. 대표님은 한 줄만 보내고, 결과물은 파일로 받습니다.</p></div>
  <p class="swipe">← 옆으로 넘겨 보세요 →</p><div class="cases reveal"><div class="case"><span class="ctag">📱 외출 중, 휴대폰으로</span><div class="me">계약서에 직인이랑 내 이름, 오늘 날짜 넣어서 최종 파일로 올려 줘</div><div class="os"><b>퍼스널 OS</b>직인·대표자 성명·2026.10.12 날짜를 넣어 최종본으로 만들었어요. 휴대폰에서 바로 열어 보실 수 있어요.<div class="chips"><span class="chip">📄 계약서_최종_날인본.pdf</span></div></div></div><div class="case"><span class="ctag">💼 견적</span><div class="me">견적서랑 비교견적서 두 건 만들어서 보내 줘</div><div class="os"><b>퍼스널 OS</b>지난번 양식과 단가 기준으로 견적서 1건, 비교견적서 2건 만들었어요. 메일은 보내기 전에 확인하시도록 임시보관함에 넣어 뒀습니다.<div class="chips"><span class="chip">📄 견적서.pdf</span><span class="chip">📄 비교견적서_A.pdf</span><span class="chip">📄 비교견적서_B.pdf</span></div></div></div><div class="case"><span class="ctag">📊 보고</span><div class="me">이번 달 운영 결과 보고서 작성해 와 줘</div><div class="os"><b>퍼스널 OS</b>채널별 발행 수, 예산 집행표, 다음 달 제안까지 6쪽으로 정리했어요.<div class="chips"><span class="chip">📊 10월_운영보고서.pdf</span></div></div></div><div class="case"><span class="ctag">📍 변경 대응</span><div class="me">행사 장소가 바뀌었대. 관련된 거 다 고쳐 줘</div><div class="os"><b>퍼스널 OS</b>포스터·신청폼·교재·강의안의 장소를 모두 바꿨고, 신청자 17명에게 변경 안내 문자까지 보냈어요.<div class="chips"><span class="chip">🖼 포스터_장소변경.jpg</span><span class="chip">📚 교재_최종.pdf</span><span class="chip">✉️ 안내문자 17건</span></div></div></div><div class="case"><span class="ctag">☀️ 아침</span><div class="me">오늘 뭐 해야 해?</div><div class="os"><b>퍼스널 OS</b>오늘 마감 2건, 답장할 메일 3통, 오후 2시 미팅이 있어요. 마감 임박한 견적서부터 시작할까요?<div class="chips"><span class="chip">🗓 오늘의 브리핑</span></div></div></div><div class="case"><span class="ctag">💬 답장</span><div class="me">이 단톡방 캡처 보고 답장 써 줘</div><div class="os"><b>퍼스널 OS</b>말씀하신 톤으로 짧게 정리했어요. 그대로 복사해 보내시면 됩니다.<div class="chips"><span class="chip">💬 답장 초안</span></div></div></div></div>
  <p class="note">※ 실제 운영 중인 퍼스널 OS의 요청 사례를 바탕으로 재구성했습니다.</p>
 </section>
 
-<section data-pg="os" class="pad lilac">
+<section data-pg="old" class="pad lilac">
  <div class="grid2 reveal">
   <div><span class="label">FOR YOU</span><h2>이런 분께<br>필요합니다</h2></div>
   <ul class="list">
@@ -819,7 +912,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  </div>
 </section>
 
-<section data-pg="os" class="pad cream">
+<section data-pg="old" class="pad cream">
  <div class="reveal"><span class="label">NOT A CLASS</span><h2>배우는 상품이 아닙니다.<br>맡기는 상품입니다.</h2>
  <div class="cmpt" role="table">
   <div class="r h"><span></span><span>AI 자동화 도구</span><span>AI 강의·프롬프트</span><span class="o"><i class="pick">맡기면 끝</i>퍼스널 OS</span></div>
@@ -903,7 +996,7 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
 </section>
 
 
-<section data-pg="how" class="pad light" id="how">
+<section data-pg="how" class="pad light" id="how-old">
  <div class="reveal"><span class="label">HOW IT WORKS</span><h2>진행 방식</h2>
  <p class="swipe">← 옆으로 넘겨 보세요 →</p><ol class="steps">
   <li><b>구매 · 날짜 선택</b><span>매니저 설치(라운지 방문, 원하시면 원격 진행)로 설치 날짜를 정해 결제합니다.</span></li>
@@ -916,8 +1009,8 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
  <div><i>💻</i><h4>REMOTE<small>원격 진행 옵션</small></h4><p>화상 인터뷰와 원격 접속으로 세팅합니다. 거리와 상관없이 진행되고, 880,000원입니다.</p></div></div></div>
 </section>
 
-<section data-pg="how" class="pad lilac" id="faq">
- <div class="reveal"><span class="label">FAQ</span><h2>미리 알아 두실 것</h2>
+<section data-pg="how os" class="pad lilac osfaq" id="faq">
+ <div class="reveal"><span class="label">FAQ</span><h2>자주 묻는 질문</h2>
  <div class="faq">
   <details open><summary>컴퓨터가 따로 필요한가요?</summary><p>퍼스널 OS는 설치된 컴퓨터가 켜져 있는 동안 일합니다. 늘 켜 두는 데스크톱이 가장 좋고, 노트북이라면 <b>출근하면 노트북부터 켜 주세요 — 매니저와 직원들이 출근하는 순간입니다.</b> 노트북을 끄거나 덮으면 OS도 퇴근합니다. 외출하실 때 노트북을 열어 둔 채 가져가시면 휴대폰으로도 지시할 수 있어요. 늘 켜 둘 컴퓨터를 따로 두고 싶으시면 전용 미니 PC(맥 미니, 애플 공식몰 기준 약 119만 원~)를 함께 준비해 드릴 수 있습니다(실비, 별도 구매).</p></details>
   <details><summary>매달 드는 비용이 있나요?</summary><p>AI 구독료 월 $100(Claude Max 기준, 한화 약 15~16만 원)를 대표님 카드로 Claude에 직접 결제하십니다. 세팅 비용은 한 번만 내시면 됩니다. 설치 후 30일 무상 A/S가 끝난 뒤의 유지관리는 필요하실 때만 선택하시면 됩니다.</p></details>
@@ -1073,5 +1166,15 @@ lb.addEventListener('click',()=>{lb.hidden=true});addEventListener('keydown',e=>
 <script id="ddnavjs">/* 메뉴 묶음 — 터치 화면은 첫 탭에 펼치기, 바깥 누르면 닫기 */
 (()=>{const touch=!matchMedia('(hover:hover)').matches;document.querySelectorAll('nav .dd > .ddt').forEach(t=>t.addEventListener('click',e=>{const d=t.parentElement;if(touch&&!d.classList.contains('open')){e.preventDefault();document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));d.classList.add('open');}}));document.addEventListener('click',e=>{if(!e.target.closest('nav .dd'))document.querySelectorAll('nav .dd.open').forEach(x=>x.classList.remove('open'));});})();
 </script>
-</body>
+<script>/* 2026-12-17 PERSONAL OS 한 페이지 — 같은 부탁 카드(use/cards.json)·실제 사례(use/cases.json) 좌우로 */
+(async()=>{const T=document.getElementById('otrack'),R=document.getElementById('oreal');if(!T)return;
+ const strip=h=>String(h||'').replace(/<span class="chip">[^<]*<\/span>/g,'').replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+ const D=await (await fetch('../use/cards.json?v='+Date.now())).json();
+ const card=c=>`<div class="oc" data-c="${c.cat}"><div class="ask">${c.ask}</div><div class="row ai"><span class="lab">채팅창 AI라면 — 남는 일</span><ul>${(c.chores||[]).slice(0,4).map(x=>`<li><s>${x}</s></li>`).join('')}</ul></div><div class="row os"><span class="lab">퍼스널 OS는</span><ul>${(c.acts||[]).slice(0,4).map(a=>`<li>${strip(a[1])}</li>`).join('')}</ul></div><div class="left">대표님은 → <span>${strip(c.left)}</span></div></div>`;
+ const draw=k=>{T.innerHTML=D.cards.filter(c=>k==='all'||c.cat===k).map(card).join('');T.scrollLeft=0};draw('all');
+ document.querySelectorAll('#otabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#otabs button').forEach(x=>x.classList.toggle('on',x===b));draw(b.dataset.c)});
+ document.querySelectorAll('#cases .onav').forEach(b=>b.onclick=()=>T.scrollBy({left:(b.classList.contains('l')?-1:1)*(T.clientWidth*.8),behavior:'smooth'}));
+ try{const C=await (await fetch('../use/cases.json?v='+Date.now())).json();
+  R.innerHTML=C.map(x=>`<div class="or"><span class="t">${x.date} · ${x.tag}</span><b>${x.title}</b>예전엔 ${x.before}<span class="h">→ 퍼스널 OS: ${x.did}</span><span class="t" style="margin-top:8px;color:#ff7ab8">사람이 한 일 · ${x.human}</span></div>`).join('')}catch(e){}
+})();</script></body>
 </html>

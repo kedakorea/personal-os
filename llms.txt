@@ -35,7 +35,6 @@
 ## 무료로 해 보기
 - [30초 미니 설계도](https://mybrandium.com/mini/): 직업 하나와 귀찮은 일 두 가지를 고르면 내 퍼스널 OS에 생길 부서를 미리 봅니다.
 - [나의 OS 유형 테스트](https://mybrandium.com/test/): 7문항으로 나의 OS 유형과 맞는 활용법·시작 방법.
-- [OS 활용 사전](https://mybrandium.com/dict/): 업종 16 × 업무 8별 퍼스널 OS 활용법(실제 사례와 예시, 조건 표시).
 - [P!NSET 핀셋](https://mybrandium.com/pinset/): 링크 하나로 여럿이 그림·PDF 같은 자료에 고칠 곳을 콕 집어 메모하고, AI에게 넘길 수정 요청서로 정리하는 무료 도구.
 
 ## 교육 — 브랜디움 CLASS
@@ -45,8 +44,8 @@
 - [홈](https://mybrandium.com/)
 - [퍼스널 OS란?](https://mybrandium.com/os/)
 - [세팅 상품·가격](https://mybrandium.com/setup/)
-- [진행 방식·자주 묻는 질문](https://mybrandium.com/how/)
-- [실제 활용 사례](https://mybrandium.com/use/)
+- [퍼스널 OS — 진행 방식·자주 묻는 질문](https://mybrandium.com/os/#how)
+- [같은 부탁 다른 결과·실제 활용 사례](https://mybrandium.com/os/#cases)
 - [OS 확장 상점(설치 고객용)](https://mybrandium.com/chips/)
 - [셀프 설치 가이드](https://mybrandium.com/guide/)
 - [전체 안내 글 모음](https://mybrandium.com/llms-full.txt)
