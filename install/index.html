@@ -9,9 +9,9 @@
 <script src="../os.js"></script>
 <style>
 /* 설치 전용 페이지 (2026-11-08) — 설치하면서 바로 체크. 한 번에 한 단계만, 꼭 할 것만, 전체 진행률은 늘 위에. 1인 / 2인 이상(사람별 체크) */
-:root{--ink:#432f2e;--cream:#feefb8;--paper:#fff8e6;--sand:#ead9c6;--butter:#ffd84d;--green:#2f9a6a;--red:#c8372d}
+:root{--ink:#0d0a09;--cream:#f7f4ef;--paper:#fff8e6;--sand:#e7e1da;--butter:#7FEFBD;--green:#2f9a6a;--red:#c8372d}
 *{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden}
-body{background:#f6efe2;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+body{background:#f3efe8;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;-webkit-tap-highlight-color:transparent}
 header{display:flex;align-items:center;gap:12px;padding:12px 18px;background:var(--ink);color:var(--cream)}
 header img{height:18px}header span{flex:1;opacity:.8;font-size:14px}
 header a,header button{color:var(--cream);font:600 13px Pretendard;border:1px solid var(--cream);border-radius:99px;padding:6px 12px;background:none;text-decoration:none;cursor:pointer}
@@ -28,7 +28,7 @@ label{display:block;font-weight:800;font-size:14px;margin-top:14px}
 .mini{flex:0 0 120px;height:8px;background:var(--sand);border-radius:9px;overflow:hidden}.mini i{display:block;height:100%;background:var(--green)}
 .seg{display:flex;gap:8px;margin-top:6px}.seg button{flex:1;font:800 15px Pretendard;padding:14px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}.seg button.on{background:var(--ink);color:var(--cream)}
 /* 위쪽 고정: 전체 진행 */
-.sticky{position:sticky;top:0;z-index:5;background:#f6efe2;padding:12px 0 10px;margin:-6px 0 14px}
+.sticky{position:sticky;top:0;z-index:5;background:#f3efe8;padding:12px 0 10px;margin:-6px 0 14px}
 .big{display:flex;align-items:center;gap:12px}.big b{font-size:34px;min-width:84px}
 .track{flex:1;height:16px;background:#fff;border:2px solid var(--ink);border-radius:99px;overflow:hidden}.track i{display:block;height:100%;background:var(--green);transition:width .3s}
 .stages{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
@@ -47,7 +47,7 @@ label{display:block;font-weight:800;font-size:14px;margin-top:14px}
 .who button{font:800 14px Pretendard;padding:9px 14px;border-radius:99px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .who button.on{background:var(--green);border-color:var(--green);color:#fff}
 .item.multi{cursor:default}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#f6efe2;border-top:2px solid var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:6}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#f3efe8;border-top:2px solid var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center;z-index:6}
 .nav .btn{flex:1;max-width:400px}
 .warn{color:var(--red);font-weight:800;font-size:14px;text-align:center;margin-top:8px}
 .done-banner{background:var(--green);color:#fff;border-radius:18px;padding:22px;text-align:center;margin-bottom:14px}.done-banner b{font-size:24px;display:block;margin-bottom:6px}
@@ -195,21 +195,21 @@ const MORE = {
 
 /* ── 이해하기 = PPT처럼 한 장씩 (2026-11-08 대표님: 열고 닫지 않게, 한 장에 한 내용) ── */
 const CURVE = `<svg viewBox="0 0 1000 430" width="100%">
-<rect x="70.0" y="30" width="244.75" height="340" fill="#ffd84d" opacity=".28"/>
-<text x="192.375" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#432f2e">가르치는 시간</text>
-<text x="192.375" y="84" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".75">조금 귀찮을 수 있어요</text>
-<line x1="70" y1="370" x2="960" y2="370" stroke="#432f2e" stroke-width="3"/>
-<line x1="70" y1="30" x2="70" y2="370" stroke="#432f2e" stroke-width="3"/>
-<text x="70.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">설치 날</text><text x="181.25" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1주</text><text x="292.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2주</text><text x="403.75" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">3주</text><text x="515.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1달</text><text x="737.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">6주</text><text x="960.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2달</text>
+<rect x="70.0" y="30" width="244.75" height="340" fill="#7FEFBD" opacity=".28"/>
+<text x="192.375" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#0d0a09">가르치는 시간</text>
+<text x="192.375" y="84" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".75">조금 귀찮을 수 있어요</text>
+<line x1="70" y1="370" x2="960" y2="370" stroke="#0d0a09" stroke-width="3"/>
+<line x1="70" y1="30" x2="70" y2="370" stroke="#0d0a09" stroke-width="3"/>
+<text x="70.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">설치 날</text><text x="181.25" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">1주</text><text x="292.5" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">2주</text><text x="403.75" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">3주</text><text x="515.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">1달</text><text x="737.5" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">6주</text><text x="960.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">2달</text>
 <path d="M70.0,47.0 L81.1,63.5 L92.2,79.0 L103.4,93.5 L114.5,107.2 L125.6,120.0 L136.8,132.1 L147.9,143.4 L159.0,154.0 L170.1,164.0 L181.2,173.4 L192.4,182.2 L203.5,190.5 L214.6,198.3 L225.8,205.6 L236.9,212.5 L248.0,218.9 L259.1,225.0 L270.2,230.7 L281.4,236.0 L292.5,241.1 L303.6,245.8 L314.8,250.2 L325.9,254.4 L337.0,258.3 L348.1,262.0 L359.2,265.4 L370.4,268.7 L381.5,271.7 L392.6,274.6 L403.8,277.3 L414.9,279.8 L426.0,282.2 L437.1,284.4 L448.2,286.5 L459.4,288.5 L470.5,290.3 L481.6,292.1 L492.8,293.7 L503.9,295.2 L515.0,296.7 L526.1,298.0 L537.2,299.3 L548.4,300.5 L559.5,301.6 L570.6,302.7 L581.8,303.7 L592.9,304.6 L604.0,305.5 L615.1,306.3 L626.2,307.0 L637.4,307.8 L648.5,308.5 L659.6,309.1 L670.8,309.7 L681.9,310.3 L693.0,310.8 L704.1,311.3 L715.2,311.8 L726.4,312.2 L737.5,312.6 L748.6,313.0 L759.8,313.4 L770.9,313.7 L782.0,314.0 L793.1,314.3 L804.2,314.6 L815.4,314.9 L826.5,315.1 L837.6,315.4 L848.8,315.6 L859.9,315.8 L871.0,316.0 L882.1,316.2 L893.2,316.3 L904.4,316.5 L915.5,316.6 L926.6,316.8 L937.8,316.9 L948.9,317.0 L960.0,317.2" fill="none" stroke="#b8a69c" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
-<path d="M70.0,363.8 L81.1,362.8 L92.2,361.7 L103.4,360.4 L114.5,358.9 L125.6,357.1 L136.8,355.2 L147.9,352.9 L159.0,350.3 L170.1,347.3 L181.2,344.0 L192.4,340.2 L203.5,335.9 L214.6,331.0 L225.8,325.6 L236.9,319.6 L248.0,312.9 L259.1,305.6 L270.2,297.6 L281.4,288.9 L292.5,279.6 L303.6,269.6 L314.8,259.2 L325.9,248.2 L337.0,236.9 L348.1,225.3 L359.2,213.6 L370.4,201.9 L381.5,190.3 L392.6,179.0 L403.8,168.0 L414.9,157.6 L426.0,147.6 L437.1,138.3 L448.2,129.6 L459.4,121.6 L470.5,114.3 L481.6,107.6 L492.8,101.6 L503.9,96.2 L515.0,91.3 L526.1,87.0 L537.2,83.2 L548.4,79.9 L559.5,76.9 L570.6,74.3 L581.8,72.0 L592.9,70.1 L604.0,68.3 L615.1,66.8 L626.2,65.5 L637.4,64.4 L648.5,63.4 L659.6,62.6 L670.8,61.8 L681.9,61.2 L693.0,60.6 L704.1,60.2 L715.2,59.8 L726.4,59.4 L737.5,59.1 L748.6,58.8 L759.8,58.6 L770.9,58.4 L782.0,58.2 L793.1,58.1 L804.2,58.0 L815.4,57.9 L826.5,57.8 L837.6,57.7 L848.8,57.6 L859.9,57.6 L871.0,57.5 L882.1,57.5 L893.2,57.4 L904.4,57.4 L915.5,57.4 L926.6,57.3 L937.8,57.3 L948.9,57.3 L960.0,57.3" fill="none" stroke="#432f2e" stroke-width="7" stroke-linecap="round"/>
-<circle cx="403.75" cy="168.03870741257117" r="11" fill="#ffd84d" stroke="#432f2e" stroke-width="4"/>
-<text x="421.75" y="208.03870741257117" font-size="20" font-weight="800" fill="#432f2e">여기서부터 훨씬 편해져요</text>
-<line x1="262" y1="262" x2="309" y2="254" stroke="#432f2e" stroke-width="2" opacity=".55"/>
-<circle cx="321.37" cy="252.69" r="10" fill="#432f2e" stroke="#fff" stroke-width="3"/>
-<text x="168" y="258" text-anchor="middle" font-size="19" font-weight="800" fill="#432f2e">여기서 역전!</text>
-<text x="168" y="282" text-anchor="middle" font-size="15.5" fill="#432f2e" opacity=".8">쓸수록 매니저가 더 많이 해요</text>
-<text x="948.875" y="41.310273835686075" text-anchor="end" font-size="19" font-weight="800" fill="#432f2e">매니저가 알아서 하는 일</text>
+<path d="M70.0,363.8 L81.1,362.8 L92.2,361.7 L103.4,360.4 L114.5,358.9 L125.6,357.1 L136.8,355.2 L147.9,352.9 L159.0,350.3 L170.1,347.3 L181.2,344.0 L192.4,340.2 L203.5,335.9 L214.6,331.0 L225.8,325.6 L236.9,319.6 L248.0,312.9 L259.1,305.6 L270.2,297.6 L281.4,288.9 L292.5,279.6 L303.6,269.6 L314.8,259.2 L325.9,248.2 L337.0,236.9 L348.1,225.3 L359.2,213.6 L370.4,201.9 L381.5,190.3 L392.6,179.0 L403.8,168.0 L414.9,157.6 L426.0,147.6 L437.1,138.3 L448.2,129.6 L459.4,121.6 L470.5,114.3 L481.6,107.6 L492.8,101.6 L503.9,96.2 L515.0,91.3 L526.1,87.0 L537.2,83.2 L548.4,79.9 L559.5,76.9 L570.6,74.3 L581.8,72.0 L592.9,70.1 L604.0,68.3 L615.1,66.8 L626.2,65.5 L637.4,64.4 L648.5,63.4 L659.6,62.6 L670.8,61.8 L681.9,61.2 L693.0,60.6 L704.1,60.2 L715.2,59.8 L726.4,59.4 L737.5,59.1 L748.6,58.8 L759.8,58.6 L770.9,58.4 L782.0,58.2 L793.1,58.1 L804.2,58.0 L815.4,57.9 L826.5,57.8 L837.6,57.7 L848.8,57.6 L859.9,57.6 L871.0,57.5 L882.1,57.5 L893.2,57.4 L904.4,57.4 L915.5,57.4 L926.6,57.3 L937.8,57.3 L948.9,57.3 L960.0,57.3" fill="none" stroke="#0d0a09" stroke-width="7" stroke-linecap="round"/>
+<circle cx="403.75" cy="168.03870741257117" r="11" fill="#7FEFBD" stroke="#0d0a09" stroke-width="4"/>
+<text x="421.75" y="208.03870741257117" font-size="20" font-weight="800" fill="#0d0a09">여기서부터 훨씬 편해져요</text>
+<line x1="262" y1="262" x2="309" y2="254" stroke="#0d0a09" stroke-width="2" opacity=".55"/>
+<circle cx="321.37" cy="252.69" r="10" fill="#0d0a09" stroke="#fff" stroke-width="3"/>
+<text x="168" y="258" text-anchor="middle" font-size="19" font-weight="800" fill="#0d0a09">여기서 역전!</text>
+<text x="168" y="282" text-anchor="middle" font-size="15.5" fill="#0d0a09" opacity=".8">쓸수록 매니저가 더 많이 해요</text>
+<text x="948.875" y="41.310273835686075" text-anchor="end" font-size="19" font-weight="800" fill="#0d0a09">매니저가 알아서 하는 일</text>
 <text x="948.875" y="301.04907802935764" text-anchor="end" font-size="18" fill="#8a7a72">대표님이 설명하는 시간</text>
 </svg>`;
 const DECK = [
@@ -247,7 +247,7 @@ const SLIDES = {
  order: [`<h2>오늘 이렇게 진행해요</h2><ol class="tl">${["시작 — 오늘 순서", "인터뷰 — 하루·귀찮은 일", "확정 — 부서·매니저·화면", "설치 — 내 컴퓨터에", "이해하기 — 퍼스널 OS란", "연결 — 캘린더·메일·드라이브·노션·휴대폰", "공식 실습 3단계 — 연결·나 소개·화면 바꾸기", "🎉 설치 완료"].map((x) => `<li>${x}</li>`).join("")}</ol>`],
  what: [`<h2>퍼스널 OS는 새 AI가 아니에요</h2><div class="eq"><div><b>🧠 클로드</b><small>지금 가장 일 잘하는 AI</small></div><span>+</span><div><b>💻 내 컴퓨터</b><small>내 파일·내 계정으로 직접</small></div><span>+</span><div><b>🏢 우리 회사 세팅</b><small>부서·매니저·맞춤 화면</small></div><span>=</span><div class="r"><b>퍼스널 OS</b><small>내 컴퓨터에 설치된 우리 회사</small></div></div><p class="big2">새 앱을 배우는 게 아니라, <b>클로드를 내 컴퓨터에 붙이고 내가 일하기 좋게 세팅해 드리는 설치 서비스</b>예요.</p>`,
         `<h2>그래서 이런 게 달라요</h2><div class="cols"><div><b>채팅창 AI</b><ul><li>답을 복사해서 내가 붙여 넣기</li><li>매번 처음부터 설명</li><li>파일은 내가 다시 만들기</li></ul></div><div class="hl"><b>퍼스널 OS</b><ul><li>파일을 직접 만들고 저장</li><li>회사·말투·거래처를 기억</li><li>휴대폰으로 시키면 컴퓨터가 처리</li></ul></div></div>`],
- curve: [`<h2>처음 2주만 버티면 됩니다</h2><svg viewBox="0 0 640 340" class="chart"><rect x="70" y="20" width="150" height="270" fill="#feefb8"/><text x="145" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#432f2e">버티는 구간</text><line x1="70" y1="290" x2="620" y2="290" stroke="#432f2e" stroke-width="3"/><line x1="70" y1="20" x2="70" y2="290" stroke="#432f2e" stroke-width="3"/><text x="20" y="160" font-size="13" fill="#432f2e" transform="rotate(-90 20 160)" text-anchor="middle">한 가지 일에 드는 시간</text>${["1주", "2주", "3주", "4주", "2달"].map((w, i) => `<text x="${110 + i * 120}" y="314" text-anchor="middle" font-size="14" fill="#432f2e">${w}</text>`).join("")}<line x1="70" y1="150" x2="620" y2="150" stroke="#9a8f8a" stroke-width="4" stroke-dasharray="10 8"/><text x="615" y="140" text-anchor="end" font-size="14" fill="#6b625e">내가 직접 할 때</text><path d="M70 70 C 160 60, 200 120, 260 170 S 420 255, 620 265" fill="none" stroke="#2f9a6a" stroke-width="6"/><text x="610" y="252" text-anchor="end" font-size="16" font-weight="800" fill="#2f9a6a">퍼스널 OS</text><circle cx="236" cy="150" r="9" fill="#c8372d"/><text x="250" y="132" font-size="14" font-weight="800" fill="#c8372d">여기서 역전</text></svg><p class="big2">처음엔 가르치느라 시간이 더 들어요. 하지만 한 번 알려 준 건 <b>지침으로 남아서</b> 다음부터는 말 한마디로 끝나요.</p>`],
+ curve: [`<h2>처음 2주만 버티면 됩니다</h2><svg viewBox="0 0 640 340" class="chart"><rect x="70" y="20" width="150" height="270" fill="#f7f4ef"/><text x="145" y="44" text-anchor="middle" font-size="15" font-weight="800" fill="#0d0a09">버티는 구간</text><line x1="70" y1="290" x2="620" y2="290" stroke="#0d0a09" stroke-width="3"/><line x1="70" y1="20" x2="70" y2="290" stroke="#0d0a09" stroke-width="3"/><text x="20" y="160" font-size="13" fill="#0d0a09" transform="rotate(-90 20 160)" text-anchor="middle">한 가지 일에 드는 시간</text>${["1주", "2주", "3주", "4주", "2달"].map((w, i) => `<text x="${110 + i * 120}" y="314" text-anchor="middle" font-size="14" fill="#0d0a09">${w}</text>`).join("")}<line x1="70" y1="150" x2="620" y2="150" stroke="#9a8f8a" stroke-width="4" stroke-dasharray="10 8"/><text x="615" y="140" text-anchor="end" font-size="14" fill="#6b625e">내가 직접 할 때</text><path d="M70 70 C 160 60, 200 120, 260 170 S 420 255, 620 265" fill="none" stroke="#2f9a6a" stroke-width="6"/><text x="610" y="252" text-anchor="end" font-size="16" font-weight="800" fill="#2f9a6a">퍼스널 OS</text><circle cx="236" cy="150" r="9" fill="#c8372d"/><text x="250" y="132" font-size="14" font-weight="800" fill="#c8372d">여기서 역전</text></svg><p class="big2">처음엔 가르치느라 시간이 더 들어요. 하지만 한 번 알려 준 건 <b>지침으로 남아서</b> 다음부터는 말 한마디로 끝나요.</p>`],
  tips: [`<h2>버티는 요령 3가지</h2><div class="tips"><div><b>1</b>같은 일은 같은 말로 시키기<small>"견적서 만들어 줘" — 매번 같은 말이면 더 빨리 익혀요</small></div><div><b>2</b>틀리면 고쳐서 말하기<small>"이건 이렇게 해 줘" 한마디가 지침으로 남아요</small></div><div><b>3</b>하루 한 번 "브리핑"<small>쓸수록 나를 더 잘 알게 돼요</small></div></div>`],
  data: [`<h2>내 기록은 이렇게 지켜져요</h2><div class="eq"><div><b>💻 내 컴퓨터</b><small>모든 원본 (~/퍼스널OS)</small></div><span>→</span><div><b>📚 노션 도서관</b><small>매일 밤 22:30 자동 보관</small></div><span>→</span><div><b>🗄 금고 폴더</b><small>매일 밤 23:40 한 번 더</small></div></div><p class="big2">서버에 올리는 서비스가 아니라 <b>대표님 컴퓨터에 있는 회사</b>예요. 그래서 기록은 매일 밤 대표님 노션에 도서관처럼 쌓아 둡니다 — 컴퓨터가 고장 나도 기록은 남아요.</p>`]
 };

@@ -12,9 +12,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#432f2e;--paper:#fff8e6;--cream:#feefb8;--sand:#ead9c6;--butter:#ffd84d;--mint:#7FEFBD;--green:#2f9a6a;--red:#c8372d;--mute:#8a7a72}
+:root{--ink:#0d0a09;--paper:#fff8e6;--cream:#f7f4ef;--sand:#e7e1da;--butter:#7FEFBD;--mint:#7FEFBD;--green:#2f9a6a;--red:#c8372d;--mute:#8a7a72}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#2a1e1d;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
+html,body{height:100%;background:#0d0a09;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
 #stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
 #deck{width:1600px;height:900px;position:relative;transform-origin:center center}
 .s{position:absolute;inset:0;background:var(--paper);padding:60px 96px 70px;display:none;flex-direction:column;justify-content:center;overflow:hidden;border-radius:6px}
@@ -36,7 +36,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .card{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:34px 32px 32px}
 .card .ic{font-size:54px;line-height:1;margin-bottom:14px}
 .card h3{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
-.card p{font-size:23px;line-height:1.55;color:#6b5853}
+.card p{font-size:23px;line-height:1.55;color:#5c5552}
 .box{background:var(--ink);color:var(--paper);border-radius:20px;padding:30px 36px;font-size:28px;font-weight:600;line-height:1.55;margin-top:26px}
 .box b{color:var(--butter)}
 .dark .box{background:var(--paper);color:var(--ink)}.dark .box b{color:var(--red)}
@@ -46,7 +46,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .step{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--sand);border-radius:18px;padding:22px 28px}
 .step .n{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--butter);font:800 25px Pretendard;display:flex;align-items:center;justify-content:center}
 .step h3{font-size:30px;font-weight:800;letter-spacing:-.6px}
-.step p{font-size:22px;color:#6b5853;line-height:1.5;margin-top:3px}
+.step p{font-size:22px;color:#5c5552;line-height:1.5;margin-top:3px}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
 .cmp .col{border-radius:22px;padding:30px 34px}
 .cmp .a{background:#efe5da}.cmp .b{background:#fff;border:3px solid var(--ink)}
@@ -55,7 +55,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .cmp li:first-child{border-top:none}
 .cmp .a li:before{content:'✕';position:absolute;left:4px;color:#b19c90;font-weight:800}
 .cmp .b li:before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:900}
-.shot{border-radius:14px;border:2px solid var(--sand);box-shadow:0 8px 24px rgba(67,47,46,.12);background:#fff;object-fit:contain;max-width:100%}
+.shot{border-radius:14px;border:2px solid var(--sand);box-shadow:0 8px 24px rgba(13,10,9,.12);background:#fff;object-fit:contain;max-width:100%}
 .row{display:flex;gap:40px;align-items:center}
 .tag{display:inline-block;font-size:18px;font-weight:800;padding:5px 14px;border-radius:99px;background:var(--mint);color:var(--ink);margin-right:8px}
 .tag.y{background:var(--butter)}.tag.r{background:#ffd9d2;color:var(--red)}
@@ -65,7 +65,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .tl .t{background:#fff;border:2px solid var(--sand);border-radius:18px;padding:26px 26px;min-height:200px;position:relative}
 .tl .t .k{font:800 18px Pretendard;color:var(--mute);letter-spacing:1px}
 .tl .t h3{font-size:30px;font-weight:800;margin:6px 0 6px;letter-spacing:-.5px}
-.tl .t p{font-size:21px;color:#6b5853;line-height:1.45}
+.tl .t p{font-size:21px;color:#5c5552;line-height:1.45}
 .tl .t.hl{background:var(--butter);border-color:var(--butter)}
 .chk{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
 .chk div{font-size:27px;padding:18px 0 18px 50px;position:relative;border-bottom:1px dashed #d8c7b8}
@@ -136,7 +136,7 @@ p.lead b{color:var(--ink);font-weight:800}
 .trust .trL{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:28px 30px}
 .trust .tq{font-weight:800;color:var(--mute);font-size:20px}
 .dbt{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.dbt span{align-self:flex-start;background:#f3ece4;border-radius:18px 18px 18px 6px;padding:12px 18px;font-size:22px;font-weight:700;color:#6b5853}
+.dbt span{align-self:flex-start;background:#f3ece4;border-radius:18px 18px 18px 6px;padding:12px 18px;font-size:22px;font-weight:700;color:#5c5552}
 .dbt span:nth-child(2){align-self:center}.dbt span:nth-child(3){align-self:flex-end;border-radius:18px 18px 6px 18px}
 .tres{margin-top:18px;font-size:21px;line-height:1.5}.tres b{color:var(--red)}.tres small{font-size:15px;color:var(--mute)}
 .rule1{height:100%;background:var(--ink);color:var(--paper);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
@@ -445,21 +445,21 @@ p.lead b{color:var(--ink);font-weight:800}
   <div class="lab"><b>20</b>처음 몇 주</div>
   <h2 style="margin-bottom:14px">처음 몇 주는 <em>AI를 가르치는 시간</em>이에요</h2>
   <div style="flex:1;display:flex;align-items:center;justify-content:center;font-family:Pretendard"><div style="width:1180px"><svg viewBox="0 0 1000 430" width="100%">
-<rect x="70.0" y="30" width="244.75" height="340" fill="#ffd84d" opacity=".28"/>
-<text x="192.375" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#432f2e">가르치는 시간</text>
-<text x="192.375" y="84" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".75">조금 귀찮을 수 있어요</text>
-<line x1="70" y1="370" x2="960" y2="370" stroke="#432f2e" stroke-width="3"/>
-<line x1="70" y1="30" x2="70" y2="370" stroke="#432f2e" stroke-width="3"/>
-<text x="70.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">설치 날</text><text x="181.25" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1주</text><text x="292.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2주</text><text x="403.75" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">3주</text><text x="515.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">1달</text><text x="737.5" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">6주</text><text x="960.0" y="400" text-anchor="middle" font-size="17" fill="#432f2e" opacity=".7">2달</text>
+<rect x="70.0" y="30" width="244.75" height="340" fill="#7FEFBD" opacity=".28"/>
+<text x="192.375" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#0d0a09">가르치는 시간</text>
+<text x="192.375" y="84" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".75">조금 귀찮을 수 있어요</text>
+<line x1="70" y1="370" x2="960" y2="370" stroke="#0d0a09" stroke-width="3"/>
+<line x1="70" y1="30" x2="70" y2="370" stroke="#0d0a09" stroke-width="3"/>
+<text x="70.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">설치 날</text><text x="181.25" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">1주</text><text x="292.5" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">2주</text><text x="403.75" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">3주</text><text x="515.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">1달</text><text x="737.5" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">6주</text><text x="960.0" y="400" text-anchor="middle" font-size="17" fill="#0d0a09" opacity=".7">2달</text>
 <path d="M70.0,47.0 L81.1,63.5 L92.2,79.0 L103.4,93.5 L114.5,107.2 L125.6,120.0 L136.8,132.1 L147.9,143.4 L159.0,154.0 L170.1,164.0 L181.2,173.4 L192.4,182.2 L203.5,190.5 L214.6,198.3 L225.8,205.6 L236.9,212.5 L248.0,218.9 L259.1,225.0 L270.2,230.7 L281.4,236.0 L292.5,241.1 L303.6,245.8 L314.8,250.2 L325.9,254.4 L337.0,258.3 L348.1,262.0 L359.2,265.4 L370.4,268.7 L381.5,271.7 L392.6,274.6 L403.8,277.3 L414.9,279.8 L426.0,282.2 L437.1,284.4 L448.2,286.5 L459.4,288.5 L470.5,290.3 L481.6,292.1 L492.8,293.7 L503.9,295.2 L515.0,296.7 L526.1,298.0 L537.2,299.3 L548.4,300.5 L559.5,301.6 L570.6,302.7 L581.8,303.7 L592.9,304.6 L604.0,305.5 L615.1,306.3 L626.2,307.0 L637.4,307.8 L648.5,308.5 L659.6,309.1 L670.8,309.7 L681.9,310.3 L693.0,310.8 L704.1,311.3 L715.2,311.8 L726.4,312.2 L737.5,312.6 L748.6,313.0 L759.8,313.4 L770.9,313.7 L782.0,314.0 L793.1,314.3 L804.2,314.6 L815.4,314.9 L826.5,315.1 L837.6,315.4 L848.8,315.6 L859.9,315.8 L871.0,316.0 L882.1,316.2 L893.2,316.3 L904.4,316.5 L915.5,316.6 L926.6,316.8 L937.8,316.9 L948.9,317.0 L960.0,317.2" fill="none" stroke="#b8a69c" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 12"/>
-<path d="M70.0,363.8 L81.1,362.8 L92.2,361.7 L103.4,360.4 L114.5,358.9 L125.6,357.1 L136.8,355.2 L147.9,352.9 L159.0,350.3 L170.1,347.3 L181.2,344.0 L192.4,340.2 L203.5,335.9 L214.6,331.0 L225.8,325.6 L236.9,319.6 L248.0,312.9 L259.1,305.6 L270.2,297.6 L281.4,288.9 L292.5,279.6 L303.6,269.6 L314.8,259.2 L325.9,248.2 L337.0,236.9 L348.1,225.3 L359.2,213.6 L370.4,201.9 L381.5,190.3 L392.6,179.0 L403.8,168.0 L414.9,157.6 L426.0,147.6 L437.1,138.3 L448.2,129.6 L459.4,121.6 L470.5,114.3 L481.6,107.6 L492.8,101.6 L503.9,96.2 L515.0,91.3 L526.1,87.0 L537.2,83.2 L548.4,79.9 L559.5,76.9 L570.6,74.3 L581.8,72.0 L592.9,70.1 L604.0,68.3 L615.1,66.8 L626.2,65.5 L637.4,64.4 L648.5,63.4 L659.6,62.6 L670.8,61.8 L681.9,61.2 L693.0,60.6 L704.1,60.2 L715.2,59.8 L726.4,59.4 L737.5,59.1 L748.6,58.8 L759.8,58.6 L770.9,58.4 L782.0,58.2 L793.1,58.1 L804.2,58.0 L815.4,57.9 L826.5,57.8 L837.6,57.7 L848.8,57.6 L859.9,57.6 L871.0,57.5 L882.1,57.5 L893.2,57.4 L904.4,57.4 L915.5,57.4 L926.6,57.3 L937.8,57.3 L948.9,57.3 L960.0,57.3" fill="none" stroke="#432f2e" stroke-width="7" stroke-linecap="round"/>
-<circle cx="403.75" cy="168.03870741257117" r="11" fill="#ffd84d" stroke="#432f2e" stroke-width="4"/>
-<text x="421.75" y="208.03870741257117" font-size="20" font-weight="800" fill="#432f2e">여기서부터 훨씬 편해져요</text>
-<line x1="262" y1="262" x2="309" y2="254" stroke="#432f2e" stroke-width="2" opacity=".55"/>
-<circle cx="321.37" cy="252.69" r="10" fill="#432f2e" stroke="#fff" stroke-width="3"/>
-<text x="168" y="258" text-anchor="middle" font-size="19" font-weight="800" fill="#432f2e">여기서 역전!</text>
-<text x="168" y="282" text-anchor="middle" font-size="15.5" fill="#432f2e" opacity=".8">쓸수록 매니저가 더 많이 해요</text>
-<text x="948.875" y="41.310273835686075" text-anchor="end" font-size="19" font-weight="800" fill="#432f2e">매니저가 알아서 하는 일</text>
+<path d="M70.0,363.8 L81.1,362.8 L92.2,361.7 L103.4,360.4 L114.5,358.9 L125.6,357.1 L136.8,355.2 L147.9,352.9 L159.0,350.3 L170.1,347.3 L181.2,344.0 L192.4,340.2 L203.5,335.9 L214.6,331.0 L225.8,325.6 L236.9,319.6 L248.0,312.9 L259.1,305.6 L270.2,297.6 L281.4,288.9 L292.5,279.6 L303.6,269.6 L314.8,259.2 L325.9,248.2 L337.0,236.9 L348.1,225.3 L359.2,213.6 L370.4,201.9 L381.5,190.3 L392.6,179.0 L403.8,168.0 L414.9,157.6 L426.0,147.6 L437.1,138.3 L448.2,129.6 L459.4,121.6 L470.5,114.3 L481.6,107.6 L492.8,101.6 L503.9,96.2 L515.0,91.3 L526.1,87.0 L537.2,83.2 L548.4,79.9 L559.5,76.9 L570.6,74.3 L581.8,72.0 L592.9,70.1 L604.0,68.3 L615.1,66.8 L626.2,65.5 L637.4,64.4 L648.5,63.4 L659.6,62.6 L670.8,61.8 L681.9,61.2 L693.0,60.6 L704.1,60.2 L715.2,59.8 L726.4,59.4 L737.5,59.1 L748.6,58.8 L759.8,58.6 L770.9,58.4 L782.0,58.2 L793.1,58.1 L804.2,58.0 L815.4,57.9 L826.5,57.8 L837.6,57.7 L848.8,57.6 L859.9,57.6 L871.0,57.5 L882.1,57.5 L893.2,57.4 L904.4,57.4 L915.5,57.4 L926.6,57.3 L937.8,57.3 L948.9,57.3 L960.0,57.3" fill="none" stroke="#0d0a09" stroke-width="7" stroke-linecap="round"/>
+<circle cx="403.75" cy="168.03870741257117" r="11" fill="#7FEFBD" stroke="#0d0a09" stroke-width="4"/>
+<text x="421.75" y="208.03870741257117" font-size="20" font-weight="800" fill="#0d0a09">여기서부터 훨씬 편해져요</text>
+<line x1="262" y1="262" x2="309" y2="254" stroke="#0d0a09" stroke-width="2" opacity=".55"/>
+<circle cx="321.37" cy="252.69" r="10" fill="#0d0a09" stroke="#fff" stroke-width="3"/>
+<text x="168" y="258" text-anchor="middle" font-size="19" font-weight="800" fill="#0d0a09">여기서 역전!</text>
+<text x="168" y="282" text-anchor="middle" font-size="15.5" fill="#0d0a09" opacity=".8">쓸수록 매니저가 더 많이 해요</text>
+<text x="948.875" y="41.310273835686075" text-anchor="end" font-size="19" font-weight="800" fill="#0d0a09">매니저가 알아서 하는 일</text>
 <text x="948.875" y="301.04907802935764" text-anchor="end" font-size="18" fill="#8a7a72">대표님이 설명하는 시간</text>
 </svg></div></div>
   <div class="box" style="margin-top:10px">처음엔 가르치느라 시간이 더 들어요. 하지만 <b>한 번 알려 준 건 지침으로 남아서</b> 다음부터는 말 한마디로 끝나요.</div>
