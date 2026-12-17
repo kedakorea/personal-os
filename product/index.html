@@ -164,7 +164,68 @@ footer{border-top:1px solid #2e2725;color:#8f7d75;font-size:12px;line-height:1.8
  .cost2{grid-template-columns:1fr}.cost2 .pl{text-align:center}
  .glance b{font-size:15px}.glance div{flex-direction:column;align-items:flex-start;gap:6px;padding:14px}.glance i{font-size:24px}
 }
-@media(prefers-reduced-motion:reduce){.js .fx{opacity:1!important;transform:none!important}}
+
+/* 2026-12-18 대표님: 배경색 바꾼 칸 전부 블랙으로(사이트 톤) */
+section.cr,section.ch{background:var(--ink);color:#f7f4ef}
+section.s{border-top:1px solid #1e1918}
+.s.cr .en{color:var(--mint)}.s.cr h2 em{color:var(--mint)}.s.cr .sub{color:#b3a49b}
+.gl li{background:#1a1514;border:1px solid #2e2725}.gl i{background:#2a2321}.gl b{color:#fff}.gl span{color:#b3a49b}
+.get .shot{border-color:#2e2725;box-shadow:0 30px 70px #0008}
+.more{color:#b3a49b}.more a{color:var(--mint)}
+.cost2>div{background:#1a1514;border:1px solid #2e2725}.cost2 .one{background:#fff;color:var(--ink);border-color:#fff}.cost2 .t{color:#b3a49b}.cost2 .one .t{color:#6b625e}
+.bring span{background:#1a1514;border:1px solid #2e2725;color:#f7f4ef}
+.rest{background:#1a1514}
+.bk .plus{color:#ff5ca8}.pick2 li.add:before{content:"＋ ";color:#ff5ca8}.pick2 li.add b{color:#ff5ca8}.pick2 a.on li.add b,.pick2 a.on li.add:before{color:var(--berry)}
+/* 2026-12-18 대표님: '이게 생겨요' 앞에 상품 소개 — 공식 그림 + POINT 3 + 이런 분께 */
+.fm{display:grid;grid-template-columns:1fr auto 1fr auto 1fr auto 1.15fr;gap:12px;align-items:stretch;margin-top:40px}
+.fm .t{background:#1a1514;border:1px solid #2e2725;border-radius:22px;padding:24px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fm .t i{font-style:normal;font-size:36px;line-height:1}
+.fm .t b{display:block;font-size:17px;margin-top:12px;color:#fff;line-height:1.3}
+.fm .t span{display:block;font-size:13px;color:#8f817a;margin-top:4px}
+.fm .op{align-self:center;font:900 28px Pretendard;color:var(--mint)}
+.fm .t.res{background:#fff;border-color:#fff;box-shadow:0 0 0 6px #7FEFBD2e,0 20px 50px #7FEFBD22}
+.fm .t.res b{color:var(--ink);font-size:19px}.fm .t.res span{color:#6b625e}
+.fm .t.res em{font-style:normal;font:800 11px Pretendard;background:var(--mint);color:var(--ink);border-radius:99px;padding:3px 9px;margin-bottom:10px}
+.pt{display:grid;grid-template-columns:1fr 1.05fr;gap:52px;align-items:center;margin-top:84px}
+.pt.rv .tx{order:2}
+.pt .no{font:700 14px 'Josefin Sans',Pretendard;letter-spacing:.18em;color:var(--mint)}
+.pt h3{font-size:clamp(25px,3.2vw,34px);font-weight:900;line-height:1.25;margin-top:10px;letter-spacing:-.03em}
+.pt h3 em{font-style:normal;color:var(--mint)}
+.pt p.d{font-size:16.5px;color:#b3a49b;margin-top:14px;line-height:1.75}
+.pt .if{display:inline-block;margin-top:14px;font-size:12.5px;color:#8f817a;border:1px solid #3a322f;border-radius:99px;padding:5px 12px}
+.pt .vis{background:#1a1514;border:1px solid #2e2725;border-radius:28px;padding:30px;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:hidden}
+.bub{max-width:86%;border-radius:18px;padding:13px 16px;font-size:15px;line-height:1.5}
+.bub.me{align-self:flex-end;background:var(--berry);color:#fff;border-bottom-right-radius:6px}
+.bub.mg{align-self:flex-start;background:#fff;color:var(--ink);border-bottom-left-radius:6px}.bub.mg small{display:block;font-size:12px;font-weight:800;color:#8f817a;margin-bottom:3px}
+.fl{display:flex;flex-wrap:wrap;gap:8px}.fl span{font-size:13.5px;font-weight:700;background:#0d0a09;border:1.5px solid var(--mint);color:#f7f4ef;border-radius:12px;padding:8px 12px}
+.last{margin-top:4px;text-align:center;font-size:14.5px;color:#cbbbad}.last b{color:var(--mint)}
+.mem .hd{font-size:13px;font-weight:800;color:#8f817a}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chips span{background:#0d0a09;border:1px solid #3a322f;border-radius:14px;padding:14px 8px;text-align:center;font-size:14.5px;font-weight:700}
+.chips span i{display:block;font-style:normal;font-size:24px;margin-bottom:4px}
+.gauge{margin-top:6px}.gauge p{display:flex;justify-content:space-between;font-size:13px;color:#8f817a}.gauge p b{color:var(--mint)}
+.gauge .bar2{height:10px;border-radius:99px;background:#2a2321;margin-top:6px;overflow:hidden}.gauge .bar2 i{display:block;height:100%;width:8%;border-radius:99px;background:linear-gradient(90deg,var(--mint),var(--berry));transition:width 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.gauge.in .bar2 i,html:not(.js) .gauge .bar2 i{width:92%}
+.ph{flex-direction:row!important;align-items:center;gap:18px!important}
+.ph img{width:44%;max-width:230px;border-radius:22px;border:6px solid #2a2321;display:block;flex:none}
+.ph .nts{display:grid;gap:10px;flex:1}
+.nt{background:#fff;color:var(--ink);border-radius:16px;padding:12px 14px;box-shadow:0 10px 30px #0006}
+.nt small{display:block;font-size:11.5px;font-weight:800;color:#8f817a}.nt b{display:block;font-size:14.5px;line-height:1.4;margin-top:2px}
+.fit{margin-top:84px;text-align:center}
+.fit h3{font-size:clamp(22px,2.6vw,28px);font-weight:900;letter-spacing:-.02em}.fit h3 em{font-style:normal;color:var(--mint)}
+.fit .cl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px auto 0;max-width:860px;text-align:left}
+.fit .cl span{background:#1a1514;border:1px solid #2e2725;border-radius:16px;padding:16px 18px;font-size:15.5px;font-weight:700;display:flex;gap:12px;align-items:center}
+.fit .cl span:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--mint);color:var(--ink);display:grid;place-items:center;font-weight:900;font-size:14px}
+@media(max-width:860px){
+ .fm{grid-template-columns:repeat(3,1fr);gap:8px}.fm .op{display:none}.fm .op.eq{display:block;grid-column:1/-1;text-align:center;line-height:1}.fm .t.res{grid-column:1/-1}
+ .fm .t{padding:16px 8px}.fm .t i{font-size:28px}.fm .t b{font-size:14.5px}.fm .t span{font-size:11.5px}
+ .pt{grid-template-columns:1fr;gap:24px;margin-top:60px}.pt.rv .tx{order:0}
+ .pt .vis{padding:20px;min-height:0}
+ .chips span{font-size:13px;padding:12px 4px}
+ .ph img{width:42%}.nt b{font-size:13px}
+ .fit{margin-top:60px}.fit .cl{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.js .fx{opacity:1!important;transform:none!important}.gauge .bar2 i{width:92%!important;transition:none}}
 </style>
 <!--seo-->
 <link rel="canonical" href="https://mybrandium.com/product/">
@@ -232,6 +293,28 @@ $("#m").innerHTML = `
  </div>
 </section></div>
 
+<section class="s ab"><div class="w">
+ <span class="en">About this product</span><h2>내 컴퓨터에 <em>AI 매니저</em>를<br>${SELF ? "직접 들여요" : "들여 드려요"}</h2>
+ <p class="sub">퍼스널 OS는 Claude 위에 대표님 회사를 차리는 세팅이에요. 부서·지침·자동 업무를 갖춘 매니저가, 내 컴퓨터에서 일을 받아 끝까지 해요.</p>
+ <div class="fm">
+  <div class="t fx"><i>⚙️</i><b>Claude</b><span>AI 엔진 · 월 구독</span></div><span class="op">+</span>
+  <div class="t fx" style="transition-delay:.12s"><i>🏢</i><b>대표님 회사 세팅</b><span>부서 · 지침 · 자동 업무</span></div><span class="op">+</span>
+  <div class="t fx" style="transition-delay:.24s"><i>${SELF ? "🧰" : "🙋"}</i><b>${SELF ? "내 전용 키트" : "설치 담당자"}</b><span>${SELF ? "가이드 보며 직접 설치" : "인터뷰부터 설치까지"}</span></div><span class="op eq">=</span>
+  <div class="t res fx" style="transition-delay:.4s"><em>PERSONAL OS</em><i>🧑‍💼</i><b>내 일을 아는<br>AI 매니저</b><span>말로 시키면 끝까지</span></div>
+ </div>
+
+ <div class="pt"><div class="tx fx"><span class="no">POINT 01</span><h3>말로 시키면,<br><em>파일까지</em> 만들어 둬요</h3><p class="d">채팅창 AI는 답을 주고 끝나요. 퍼스널 OS 매니저는 견적서·보고서를 파일로 만들고, 메일은 임시보관함까지 넣어 둬요.</p><span class="if">메일은 지메일을 연결했을 때 · 보내기는 대표님이</span></div>
+  <div class="vis"><div class="bub me fx">지난번 양식으로 견적서 두 건 만들어 줘</div><div class="bub mg fx" style="transition-delay:.25s"><small>🧑‍💼 매니저</small>두 건 만들어 두었어요. 메일은 임시보관함에 넣었습니다.</div><div class="fl fx" style="transition-delay:.5s"><span>📄 견적서_OO상사.pdf</span><span>📄 견적서_△△.pdf</span><span>📨 임시보관함 1</span></div><p class="last fx" style="transition-delay:.7s">대표님은 확인하고 <b>보내기만</b></p></div></div>
+
+ <div class="pt rv"><div class="tx fx"><span class="no">POINT 02</span><h3>한 번 알려 주면,<br><em>계속 기억</em>해요</h3><p class="d">회사 정보·단가·말투·거래처를 지침으로 남겨 둬요. 새 대화를 열어도 처음부터 다시 설명하지 않아요. 쓸수록 대표님 일을 더 잘 알게 돼요.</p></div>
+  <div class="vis mem"><p class="hd fx">새 대화를 열어도, 매니저는 이미 알고 있어요</p><div class="chips">${[["🏢","회사 정보"],["💰","단가표"],["🗣","말투"],["🤝","거래처"],["🗂","양식"],["📒","지난 일"]].map(([i,b],n)=>`<span class="fx" style="transition-delay:${(n*.08).toFixed(2)}s"><i>${i}</i>${b}</span>`).join("")}</div><div class="gauge fx"><p>나를 아는 정도<b>쓸수록 ↑</b></p><div class="bar2"><i></i></div></div></div></div>
+
+ <div class="pt"><div class="tx fx"><span class="no">POINT 03</span><h3>시키기 전에 <em>먼저 챙기고</em>,<br>휴대폰으로 알려요</h3><p class="d">아침마다 오늘 할 일을 브리핑하고, 마감이 다가오면 먼저 알려요. 밖에서 휴대폰으로 한마디 하면 컴퓨터가 처리하고, 끝나면 알림이 와요.</p><span class="if">휴대폰 지시는 컴퓨터가 켜져 있을 때</span></div>
+  <div class="vis ph"><img class="fx" src="${I("os_page_phone")}" alt="휴대폰 앱 화면"><div class="nts"><div class="nt fx" style="transition-delay:.2s"><small>☀️ 아침 브리핑</small><b>오늘 할 일 3건, 일정 1건이에요</b></div><div class="nt fx" style="transition-delay:.4s"><small>⏰ 마감 알림</small><b>내일까지 견적서 회신이 있어요</b></div><div class="nt fx" style="transition-delay:.6s"><small>✅ 끝났어요</small><b>카드뉴스 시안 5장 만들어 두었어요</b></div></div></div></div>
+
+ <div class="fit"><h3 class="fx">이런 분께 <em>잘 맞아요</em></h3><div class="cl">${["하고 싶은 일은 많은데 손이 모자란 대표님","AI에게 매번 처음부터 설명하느라 지친 분","AI 도구가 너무 많아 뭘 써야 할지 모르는 분","견적·콘텐츠·일정을 혼자 챙기는 1인 기업·부업"].map((t,n)=>`<span class="fx" style="transition-delay:${(n*.1).toFixed(1)}s">${t}</span>`).join("")}</div></div>
+</div></section>
+
 <section class="s cr"><div class="w">
  <span class="en">What you get</span><h2>설치가 끝나면,<br>대표님 컴퓨터에 <em>이게 생겨요</em></h2>
  <div class="get"><div class="shot fx"><img src="${I("os_page_pc")}" alt="퍼스널 OS 업무 대시보드"></div>
@@ -243,7 +326,7 @@ $("#m").innerHTML = `
  <span class="en">How it goes</span><h2>${SELF ? "설치는" : "설치 당일,"} <em>딱 3단계</em></h2>
  <div class="bk"><span>${SELF ? "🛒 구매 · 결제 확인되면 시작 키가 나와요" : "🛒 구매 · 날짜 고르기 → 📝 사전 설문 10분"}</span></div>
  <div class="st3">${STEPS.map(([img, b, p, w, who], i) => `<article class="fx"><a class="pic" href="${img}" data-z style="background-image:url(${img})"></a><div class="bd"><span class="n">STEP ${i + 1}</span><b>${b}</b><p>${p}</p><span class="who ${w}">${who}</span></div></article>`).join("")}</div>
- <div class="bk"><span>${SELF ? "🙋 막히면 화면을 보내 물어보기 · 그래도 안 되면 원격 도움(330,000원)" : "🛟 그다음 30일 동안 무상 A/S"}</span></div>
+ <div class="bk"><span>${SELF ? "🙋 막히면 화면을 보내 물어보기 · 그래도 안 되면 <b class='plus'>+ 원격 도움 330,000원</b> (추가)" : "🛟 그다음 30일 동안 무상 A/S"}</span></div>
 </div></section>
 
 <section class="s ch"><div class="w">
@@ -262,7 +345,7 @@ $("#m").innerHTML = `
  <span class="en">Choose</span><h2>나에게 맞는 <em>설치</em>는?</h2>
  <div class="pick2">
   <a href="?p=visit" class="${SELF ? "" : "on"}">${SELF ? "" : '<span class="now">지금 보는 상품</span>'}<p class="nm">🙋 담당자 설치</p><p class="pr">990,000원</p><ul><li>설치 담당자가 처음부터 끝까지</li><li>하루 3시간 · 만나서 또는 원격</li><li>30일 무상 A/S</li></ul><p class="for">컴퓨터가 낯설거나, 시간을 아끼고 싶다면</p></a>
-  <a href="?p=self" class="${SELF ? "on" : ""}">${SELF ? '<span class="now">지금 보는 상품</span>' : ""}<p class="nm">🧰 셀프형</p><p class="pr">330,000원</p><ul><li>가이드 보며 직접 설치</li><li>원하는 때, 내 속도로</li><li>막히면 물어보기 · 원격 도움 330,000원</li></ul><p class="for">화면 따라 하기가 편하다면</p></a>
+  <a href="?p=self" class="${SELF ? "on" : ""}">${SELF ? '<span class="now">지금 보는 상품</span>' : ""}<p class="nm">🧰 셀프형</p><p class="pr">330,000원</p><ul><li>가이드 보며 직접 설치</li><li>원하는 때, 내 속도로</li><li>막히면 물어보기</li><li class="add">필요할 때만 원격 도움 <b>+330,000원</b> 추가</li></ul><p class="for">화면 따라 하기가 편하다면</p></a>
  </div>
 </div></section>
 
