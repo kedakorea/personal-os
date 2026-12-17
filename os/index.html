@@ -752,6 +752,35 @@ body[data-pg=os] .osfaq details{background:#fff!important;color:#0d0a09!importan
 .pghead .hc span:nth-child(2){background:#fff;color:#0d0a09}.pghead .hc span:nth-child(3){background:#D90368}
 @media(max-width:1000px){.pghead .hc{position:relative;right:auto;top:auto;transform:none;align-items:flex-start;margin-top:22px;flex-direction:row;flex-wrap:wrap;gap:8px}.pghead .hc span{font-size:14px;padding:9px 14px}}
 section.final{background:#fff!important;color:#0d0a09!important}section.final h2,section.final .label{color:#0d0a09!important}section.final p{color:#3a3433!important}
+</style><style id="osmore">/* 12/17 대표님: 소개 페이지 보강 — 공감 3컷·일 하나의 과정·부서로 나누는 이유·숫자와 후기 */
+.pn3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+.pn3 div{background:#1a1514;border:1px solid #2e2725;border-radius:22px;padding:26px 24px}
+.pn3 b{display:block;font:900 30px Pretendard;color:#fff;letter-spacing:-.02em}
+.pn3 p{margin-top:10px;font-size:15.5px;line-height:1.7;color:#b3a49b}.pn3 u{text-decoration:none;color:#ff7ab8;font-weight:800}
+.fl{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-direction:column;gap:10px;position:relative}
+.fl:before{content:"";position:absolute;left:47px;top:16px;bottom:16px;width:2px;background:#2e2725}
+.fl li{position:relative;display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:14px;background:#fff;color:#0d0a09;border-radius:16px;padding:14px 18px}
+.fl li i{font-style:normal;justify-self:start;background:#0d0a09;color:#7FEFBD;font-size:12.5px;font-weight:800;border-radius:99px;padding:5px 12px;white-space:nowrap}
+.fl li.me{background:#D90368;color:#fff}.fl li.me i{background:#fff;color:#D90368}.fl li.me span{color:#ffe1ee}
+.fl li b{font-size:16px;line-height:1.45}.fl li span{font-size:13px;color:#8f817a;white-space:nowrap}
+.tm2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.tm2>div{border-radius:22px;padding:24px}.tm2 .tg{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:4px 12px}
+.tm2 ul{list-style:none;margin:14px 0 0;padding:0}.tm2 li{font-size:15.5px;line-height:1.6;padding:6px 0 6px 26px;position:relative}
+.tm2 .bad{background:#1a1514;border:1px solid #2e2725;color:#b3a49b}.tm2 .bad .tg{background:#2e2725;color:#cbbbad}.tm2 .bad li:before{content:"✕";position:absolute;left:2px;color:#ff7ab8;font-weight:900}.tm2 .bad b{color:#fff}
+.tm2 .good{background:#fff;color:#0d0a09}.tm2 .good .tg{background:#0d0a09;color:#7FEFBD}.tm2 .good li:before{content:"✓";position:absolute;left:2px;color:#1a9d6a;font-weight:900}
+.org2{display:flex;align-items:center;gap:12px;margin-top:26px;flex-wrap:wrap}
+.org2 .n{border-radius:16px;padding:14px 18px;font-weight:900;font-size:17px;white-space:nowrap}.org2 .me{background:#D90368;color:#fff}.org2 .mg{background:#7FEFBD;color:#0d0a09}
+.org2>i{font-style:normal;font:900 24px Anton,Pretendard;color:#5a4f4a}
+.org2 .deps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;min-width:280px}
+.org2 .deps span{background:#1a1514;border:1px solid #3a322f;border-radius:14px;padding:10px 14px;font-weight:800;color:#fff;font-size:15px}
+.org2 .deps small{display:block;font-size:12px;font-weight:600;color:#7FEFBD;margin-top:2px}
+.pf3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.pf3 div{background:#fff;color:#0d0a09;border-radius:22px;padding:26px 24px}
+.pf3 b{display:block;font:700 64px/1 'Josefin Sans',Pretendard;color:#D90368;letter-spacing:-.02em}
+.pf3 p{margin-top:12px;font-size:16px;font-weight:800;line-height:1.5}.pf3 small{display:block;margin-top:8px;font-size:13px;color:#8f817a}
+.vo2{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:22px;align-items:baseline}
+.vo2 q{font-size:17px;font-weight:800;color:#fff;quotes:"“" "”"}.vo2 small{font-size:13px;color:#8f817a}
+@media(max-width:860px){.pn3,.tm2,.pf3{grid-template-columns:1fr}.fl li{grid-template-columns:1fr;gap:6px}.fl:before{display:none}.fl li span{white-space:normal}.org2{flex-direction:column;align-items:stretch}.org2>i{transform:rotate(90deg);align-self:center}.vo2{grid-template-columns:1fr}}
 </style></head>
 <body data-pg="os">
 <nav><a class="logo" href="#top"><img src="logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
@@ -828,7 +857,15 @@ section.final{background:#fff!important;color:#0d0a09!important}section.final h2
 </section>
 
 
-<section data-pg="os" class="o1" id="what"><div class="ow">
+<section data-pg="os" class="o1" id="pain"><div class="ow">
+ <p class="ok">SOUND FAMILIAR?</p><h2>이런 장면,<br><em>익숙하시죠?</em></h2>
+ <div class="pn3">
+  <div><b>창 37개</b><p>메일·카톡·엑셀·드라이브·AI 탭… 일보다 <u>창 사이를 오가느라</u> 하루가 가요.</p></div>
+  <div><b>복사 → 붙여넣기</b><p>AI가 답은 잘해 줘요. 그런데 <u>옮기고, 저장하고, 보내는 건</u> 결국 내 몫이에요.</p></div>
+  <div><b>"어디까지 했더라"</b><p>지난번 단가, 그 담당자, 보내기로 한 파일… <u>매번 처음부터 다시 설명</u>해요.</p></div>
+ </div>
+</div></section>
+<section data-pg="os" class="o1 o1b" id="what"><div class="ow">
  <p class="ok">WHAT IT IS</p><h2>내 컴퓨터에 사는<br><em>AI 매니저와 부서들</em></h2>
  <div class="o4">
   <div><i>💬</i><b>말로 시키면</b><p>파일·메일·할 일까지 끝내요</p></div>
@@ -838,13 +875,37 @@ section.final{background:#fff!important;color:#0d0a09!important}section.final h2
  </div>
  <p class="on2">엔진은 Anthropic의 <b>Claude</b>(대표님 명의 구독). 브랜디움은 그 엔진으로 <b>대표님 회사를 차려 드려요</b> — 부서·지침·자동 업무까지.</p>
 </div></section>
-<section data-pg="os" class="o1 o1b" id="screen"><div class="ow">
+<section data-pg="os" class="o1 o1b" id="flow"><div class="ow">
+ <p class="ok">ONE TASK, START TO FINISH</p><h2>견적 하나가 끝나기까지,<br><em>대표님 손은 딱 두 번</em></h2>
+ <p class="ol">밤 9시에 온 견적 요청 카톡. 휴대폰으로 한마디 하면, 그다음은 이렇게 흘러가요.</p>
+ <ol class="fl">
+  <li class="me"><i>대표님</i><b>카톡 캡처 한 장 + "지난번이랑 똑같이, 수량만 50개로"</b><span>휴대폰에서</span></li>
+  <li><i>매니저</i><b>"견적 건이네요" → 총무팀에 넘겨요</b><span>누구에게 맡길지 알아서</span></li>
+  <li><i>총무팀</i><b>거래처 기록에서 지난 단가·담당자를 찾아요</b><span>다시 설명할 필요 없이</span></li>
+  <li><i>총무팀</i><b>견적서·비교견적서를 만들고 직인을 얹어 PDF로</b><span>회사 양식 그대로</span></li>
+  <li><i>총무팀</i><b>담당자 메일에 첨부까지 넣어 임시보관함에 + '답장 확인' 할 일</b><span>지메일 연결 시</span></li>
+  <li><i>매니저</i><b>휴대폰으로 "끝났어요" 알림</b><span>컴퓨터는 사무실에서 일하는 중</span></li>
+  <li class="me"><i>대표님</i><b>메일 열어 보내기 한 번</b><span>밖으로 나가는 버튼만</span></li>
+ </ol>
+ <p class="on2">중간에 프로그램을 열거나, 파일을 찾거나, 옮겨 붙일 일이 없어요. <small>(휴대폰 지시는 컴퓨터가 켜져 있을 때 처리돼요)</small></p>
+</div></section>
+<section data-pg="os" class="o1" id="screen"><div class="ow">
  <p class="ok">YOUR SCREEN</p><h2>화면은 <em>이거 하나</em></h2>
  <p class="ol">왼쪽 <b>할 일</b> · 가운데 <b>오늘 한눈에</b> · 오른쪽 <b>매니저와 대화</b>. 휴대폰에서도 같은 화면이에요.</p>
  <div class="oscr"><figure class="pc"><img src="../img/os_page_pc.jpg" alt="퍼스널 OS 실제 화면 — 컴퓨터" loading="lazy"></figure><figure class="ph"><img src="../img/os_page_phone.jpg" alt="퍼스널 OS 실제 화면 — 휴대폰" loading="lazy"></figure></div>
  <p class="onote">실제 화면(예시 데이터)이에요. 회사 이름·부서·얼굴은 대표님 것으로 바뀌어요. 휴대폰 지시는 컴퓨터가 켜져 있을 때 처리돼요.</p>
 </div></section>
-<section data-pg="os" class="o1" id="cases"><div class="ow">
+<section data-pg="os" class="o1" id="team"><div class="ow">
+ <p class="ok">WHY DEPARTMENTS?</p><h2>말은 한 사람에게,<br><em>일은 부서가</em> 나눠서</h2>
+ <p class="ol">제일 편한 건 이 일은 이 창, 저 일은 저 창… 나눌 필요 없이 <b>한 사람에게 다 말하는 것</b>이에요. 그런데 그 한 사람이 모든 지침과 자료를 다 들고 있으면 무거워져요.</p>
+ <div class="tm2">
+  <div class="bad"><span class="tg">한 사람이 다 들고 있으면</span><ul><li>지침·거래처·양식·말투가 한곳에 수백 줄</li><li>매번 전부 읽느라 <b>느려지고</b>, 토큰(사용량)도 <b>많이</b> 써요</li><li>기준이 섞여 엉뚱한 답이 나오기도 해요</li></ul></div>
+  <div class="good"><span class="tg">퍼스널 OS는</span><ul><li>대표님은 <b>매니저 한 명</b>에게만 말해요</li><li>매니저가 일에 맞는 <b>부서로 넘겨요</b></li><li>부서는 <b>자기 일의 지침·자료만</b> 들고 일해요 → 가볍고 빠르게</li></ul></div>
+ </div>
+ <div class="org2"><div class="n me">🙋 대표님</div><i>→</i><div class="n mg">💬 매니저</div><i>→</i><div class="deps"><span>🎨 디자인실<small>디자인 지침만</small></span><span>🧾 총무팀<small>견적·계약 지침만</small></span><span>📅 일정관리팀<small>일정·마감만</small></span><span>📣 채널운영팀<small>SNS·블로그만</small></span></div></div>
+ <p class="onote">부서 이름과 개수는 인터뷰로 대표님 일에 맞춰 정해요. 위는 예시예요.</p>
+</div></section>
+<section data-pg="os" class="o1 o1b" id="cases"><div class="ow">
  <p class="ok">SAME ASK, DIFFERENT RESULT</p><h2>같은 부탁,<br><em>어디까지</em> 해 주나요?</h2>
  <div class="otabs" id="otabs"><button class="on" data-c="all">전체</button><button data-c="biz">💼 업무</button><button data-c="mob">📱 외출 중</button><button data-c="me">🙋 개인</button><button data-c="ev">💍 큰일</button></div>
  <div class="oswipe"><button class="onav l" aria-label="이전">‹</button><div class="otrack" id="otrack"></div><button class="onav r" aria-label="다음">›</button></div>
@@ -852,7 +913,16 @@ section.final{background:#fff!important;color:#0d0a09!important}section.final h2
  <h3 class="oh3">실제로 이렇게 썼어요</h3>
  <div class="oswipe"><div class="otrack small" id="oreal"></div></div>
 </div></section>
-<section data-pg="os" class="o1 o1b" id="how"><div class="ow">
+<section data-pg="os" class="o1 o1b" id="proof"><div class="ow">
+ <p class="ok">REAL RESULTS</p><h2>실제로 <em>이렇게</em> 바뀌었어요</h2>
+ <div class="pf3">
+  <div><b>0번</b><p>영상 3편을 납품하는 동안 편집 프로그램을 연 횟수</p><small>브랜디움 대표의 실제 한 주</small></div>
+  <div><b>7:30</b><p>"그래서 오늘은 7시 30분에 퇴근 시켰어요"</p><small>교육 사단법인 이사장님 · 설치 6일째</small></div>
+  <div><b>2번</b><p>견적 하나가 끝날 때까지 대표님 손이 닿는 횟수</p><small>위 과정 그대로</small></div>
+ </div>
+ <div class="vo2"><q>마케팅 홍보 자동화 하는 건 일도 아니겠어요</q><small>촬영 업체 대표님</small><q>제 꺼보단 훨 나음ㅋㅋ</q><small>행사 영상 수정을 맡겨 본 대표님</small></div>
+</div></section>
+<section data-pg="os" class="o1" id="how"><div class="ow">
  <p class="ok">HOW IT WORKS</p><h2>진행은 <em>4단계</em>면 끝</h2>
  <ol class="osteps">
   <li><i>01</i><b>구매 · 날짜 고르기</b><p>대면(만나서) 또는 원격 중 골라 결제</p></li>
