@@ -738,7 +738,7 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
  #hero .hbot{bottom:max(26px,4vh)!important}}
 @media(min-width:761px) and (max-height:840px){#hero .htop{margin-top:max(8vh,78px)}#hero .hbg{top:calc(-3% - 2vh)!important;bottom:calc(-3% + 2vh)!important}}
 @media(max-width:760px){#hero .hbot{bottom:max(34px,5vh)!important}}
-</style></head>
+</style><style id="show1217">/* 12/17 대표님: 그림이 위 글(대표님은 →)을 가림 → 글과 그림을 위아래로 쌓아 겹치지 않게 */@media(min-width:761px){.lay{justify-content:center!important}.lay .dcap{position:static!important}.lay svg{margin-top:26px!important;width:min(24vw,290px)!important}.lay .dcap .you{margin-top:14px}}@media(min-width:761px) and (max-height:760px){.lay svg{width:min(19vw,220px)!important;margin-top:18px!important}}</style></head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><a href="/os/">PERSONAL OS</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="/setup/">SETUP</a><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
@@ -1079,13 +1079,13 @@ const EM=[
 function em(i,cls){const e=EM[i];return `<g class="${cls||''}"><g class="roof">${e.draw(e.roof)}</g><rect class="blk" x="0" y="0" width="220" height="150" fill="${e.blk}"/><g class="lab"><text x="6" y="68" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[0]}</text><text x="6" y="142" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[1]}</text><path d="M60 148H160" stroke="${C}" stroke-width="5"/></g></g>`}
 
 const em2=i=>{const g=em(i);return EM[i].blk===B2?g.replace('<g class="lab">','<g class="lab onb">'):g};
-const CAP=[['견적서','"견적서랑 비교견적서 두 건 만들어 줘"','지난 양식과 단가 그대로, 3건이 파일로 나옵니다.'],
-['보고서','"이번 달 운영 결과 보고서 써 줘"','발행 수·예산 집행표·다음 달 제안까지 6쪽으로.'],
-['일정 브리핑','"오늘 뭐 해야 해?"','일정·답할 메일·마감 임박을 아침마다 한 장으로.'],
-['계약서 날인','"직인이랑 내 이름, 오늘 날짜 넣어 줘"','최종본 PDF로 만들어 휴대폰에서 바로 확인.'],
-['안내 문자','"신청자분들께 장소 변경 문자 보내 줘"','명단의 연락처로 17명에게 같은 안내를.'],
+const CAP=[['밤 9시, 견적 요청 카톡','"지난번이랑 똑같이, 수량만 50개로 바꿔서"','단가표를 찾아 견적서·비교견적서를 PDF로. 첨부한 메일은 임시보관함에 넣어 둬요.'],
+['월말, 결과 보고 앞두고','"이번 달 한 일, 보고서로 정리해 줘"','업무일지에 쌓인 기록으로 발행 수·예산 집행표·다음 달 제안까지 6쪽.'],
+['출근길 지하철 안','"오늘 뭐부터 해야 해?"','마감 임박·답할 메일·잊고 있던 할 일을 휴대폰 한 장으로. (메일·일정은 연결해 두면)'],
+['외출 중, 계약서 마감','"직인이랑 내 이름, 오늘 날짜 넣어서 최종본으로"','컴퓨터에 있는 직인을 얹어 최종 PDF로. 휴대폰에서 바로 열어 봐요.'],
+['행사 장소가 바뀐 날','"신청자분들께 장소 변경 안내 써 줘"','명단을 읽어 한 분씩 이름을 넣은 안내 문구로. 보내는 건 대표님이.'],
 ['대표님 몫','"좋아, 보내자"','어떤 프로그램을 어떤 순서로 쓸지는 매니저가. 대표님은 무엇을·왜만 말하고, 메일 보내기·결제처럼 밖으로 나가는 마지막 버튼만 눌러요.']];
-const YOU=['보내기만 누르기','읽고 "좋아" 한마디','아침에 읽기만','최종본 확인만','"보내도 돼" 한마디',''];
+const YOU=['보내기만 누르기','읽고 "좋아" 한마디','지하철에서 읽기만','최종본 확인만','"보내도 돼" 한마디',''];
 const BG=['#120d0b','#0f1a15','#1a0c13','#120f0d','#0f1a15','#1a0c13'];
 const pin=document.querySelector('.pin'),show=document.querySelector('.show');
 const lays=EM.map((e,i)=>{const d=document.createElement('div');d.className='lay';
