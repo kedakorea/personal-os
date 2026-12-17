@@ -1088,6 +1088,20 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
   <li><span class="tm"><i>📒</i></span><div class="bx"><span class="when">일 하나 끝날 때마다</span><b>업무일지</b><p>무엇을 어디까지 했는지 적어 둬요. 다음 날에도 "어디까지 했더라"가 없어요.</p></div></li>
   <li><span class="tm"><i>🗄️</i></span><div class="bx"><span class="when">하루 한 번</span><b>기록 백업</b><p>대화와 기록을 내 컴퓨터 금고에 정리하고, 비공개 저장소에도 한 벌 더 올려요.</p><small>저장소는 설치 날 가입(5분) · 노션은 연결 시</small></div></li>
  </ol>
+ <div class="dplus" data-fx>
+  <div class="dpl">
+   <span class="tg">이건 기본 세팅이에요</span>
+   <h3>여기에 원하는 건<br><em>말 한마디로 더하고 빼요</em></h3>
+   <p>시간·횟수·내용 전부 대표님 일에 맞게. 매니저에게 말하면 자동 업무가 그대로 바뀌어요.</p>
+   <div class="dchips"><span class="ad">＋ 매주 월요일 지난주 매출 정리</span><span class="ad">＋ 매달 10일 세금계산서 알림</span><span class="ad">＋ 금요일 오후 다음 주 일정 미리 보기</span><span class="ed">🕗 브리핑은 8시로</span><span class="rm">－ 주말엔 브리핑 빼기</span></div>
+  </div>
+  <div class="dpr">
+   <p class="u">매주 월요일 아침 브리핑에 지난주 매출도 같이 넣어 줘</p>
+   <p class="m">✅ 자동 업무에 더했어요. 다음 주 월요일 아침부터 같이 보내 드려요</p>
+   <p class="u">주말엔 브리핑 안 보내도 돼</p>
+   <p class="m">✅ 토·일은 쉬도록 바꿨어요</p>
+  </div>
+ </div>
  <p class="onote">정해 둔 알림·자동 업무 말고는 대표님이 시키실 때 일해요. 모두 컴퓨터가 켜져 있는 동안 돌아가요 — 늘 켜 두는 데스크톱이 가장 좋아요.</p>
 </div></section>
 <section data-pg="os" class="o1 o1b" id="screen"><div class="ow">
@@ -2188,5 +2202,21 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{root:T,threshold:.55});T.querySelectorAll('.lf').forEach(c=>io.observe(c));
  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){T.querySelectorAll('.lf').forEach(c=>{const r=c.getBoundingClientRect(),t=T.getBoundingClientRect();if(r.left<t.right-40)c.classList.add('in')});io2.disconnect()}}),{threshold:.3});io2.observe(T);
 })();</script>
+<style id="dplus1218">/* 2026-12-18 대표님: 매니저의 하루는 기본 세팅 — 원하는 건 더하고 빼요 */
+.dplus{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;background:linear-gradient(120deg,#13201b,#16110f 60%);border:1px solid #23463a;border-radius:24px;padding:24px}
+.dpl .tg{display:inline-block;font-size:12.5px;font-weight:900;color:#0d0a09;background:#7FEFBD;border-radius:99px;padding:4px 12px}
+.dpl h3{font-size:clamp(22px,2.4vw,30px);line-height:1.3;color:#fff;margin:12px 0 8px;letter-spacing:-.02em}.dpl h3 em{font-style:normal;color:#7FEFBD}
+.dpl p{font-size:15px;color:#cbbbad;line-height:1.7;margin:0}
+.dchips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.dchips span{font-size:13.5px;font-weight:800;border-radius:99px;padding:7px 12px;border:1px solid #3a322f;background:#1f1a18;color:#e9dfd6}
+.dchips .ad{border-color:#23463a;color:#7FEFBD}.dchips .rm{border-color:#5a1a36;color:#ff7ab8}.dchips .ed{color:#ffd9a0}
+.dpr{background:#fff;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.dpr p{margin:0;max-width:90%;font-size:14px;line-height:1.5;border-radius:14px;padding:8px 12px;transition:opacity .4s ease,transform .45s ease}
+.dpr .u{align-self:flex-end;background:#0a84ff;color:#fff;font-weight:700;border-radius:14px 14px 4px 14px}
+.dpr .m{align-self:flex-start;background:#e9fbf2;color:#0d6b47;font-weight:800;border-radius:14px 14px 14px 4px}
+.fxon .dplus:not(.in) .dpr p{opacity:0;transform:translateY(8px)}
+.dplus.in .dpr p:nth-child(2){transition-delay:.45s}.dplus.in .dpr p:nth-child(3){transition-delay:.9s}.dplus.in .dpr p:nth-child(4){transition-delay:1.35s}
+@media(max-width:860px){.dplus{grid-template-columns:1fr;padding:18px}}
+</style>
 </body>
 </html>
