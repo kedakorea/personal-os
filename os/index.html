@@ -812,7 +812,7 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 .mday li .tm{position:absolute;top:0;left:0;display:flex;align-items:center;gap:8px}
 .mday li .tm i{font-style:normal;width:54px;height:54px;border-radius:50%;background:#0d0a09;border:2px solid #7FEFBD;display:grid;place-items:center;font-size:24px}
 .mday li:nth-child(4) .tm i,.mday li:nth-child(5) .tm i{border-color:#D90368}
-.mday li .when{display:block;font-size:13px;font-weight:800;color:#7FEFBD;letter-spacing:.02em}
+.mday li .when{display:inline-block;font-size:12.5px;font-weight:800;color:#7FEFBD;background:#0d0a09;border-radius:99px;padding:3px 10px 2px;margin-bottom:8px;letter-spacing:.02em}
 .mday li .bx{background:#fff;color:#0d0a09;border-radius:18px;padding:18px 16px;height:100%}
 .mday li b{display:block;font-size:17px;font-weight:900}
 .mday li p{margin-top:6px;font-size:14px;line-height:1.6;color:#4a4140}
@@ -857,6 +857,75 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 .vs3,.rs3,.tips,.try{grid-template-columns:1fr}.vs3 .posc{order:-1}
 .mday{grid-template-columns:1fr;gap:12px}.mday:before{left:26px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,#7FEFBD,#D90368)}.mday li{padding:0 0 0 70px}.mday li .tm{position:absolute;left:0;top:6px}.mday li .when{margin-bottom:6px}
 .try .rs{position:static;min-height:0}.try .rs .em{min-height:160px}.qt q{font-size:17px}}
+
+/* 2026-12-18 대표님 "읽지 않아도 쓱 보이게" — 계단 그림 · 비교 표 · 나눠 들기 그림 */
+.q2lad{display:flex;align-items:flex-end;gap:8px;margin-top:64px}
+.q2lad .q2s{position:relative;flex:1;border-radius:18px 18px 6px 6px;padding:18px 14px 14px;display:flex;flex-direction:column;gap:2px;overflow:visible}
+.q2lad .q2s1{height:130px;background:#1f1a18;border:1px solid #2e2725}.q2lad .q2s2{height:165px;background:#2a2321;border:1px solid #352d2a}.q2lad .q2s3{height:200px;background:#352d2a;border:1px solid #423835}.q2lad .q2s4{height:235px;background:#433936;border:1px solid #514541}
+.q2lad .q2s5{height:285px;background:#fff;border:2px solid #7FEFBD;box-shadow:0 0 0 6px rgba(127,239,189,.14),0 18px 40px rgba(127,239,189,.12)}
+.q2lad .q2s i{font-style:normal;font-size:28px;line-height:1}
+.q2lad .q2s b{margin-top:8px;font-size:18px;font-weight:900;color:#fff;line-height:1.25;letter-spacing:-.01em}
+.q2lad .q2s small{font-size:13px;color:#b3a49b;font-weight:600}
+.q2lad .q2s em{position:absolute;top:16px;right:16px;font:700 34px/1 'Josefin Sans',Pretendard;font-style:normal;color:rgba(255,255,255,.22)}
+.q2lad .q2s5 b{color:#0d0a09;font-size:19px}.q2lad .q2s5 small{color:#D90368;font-weight:800}.q2lad .q2s5 em{color:#D90368}
+.q2lad .q2pin{position:absolute;bottom:calc(100% + 10px);left:0;white-space:nowrap;font-size:13px;font-weight:800;border-radius:99px;padding:6px 12px}
+.q2lad .q2s1 .q2pin{background:#2e2725;color:#e8ded6}.q2lad .q2s5 .q2pin{left:auto;right:0;background:#D90368;color:#fff}
+.q2lad .q2pin:after{content:"";position:absolute;top:100%;left:18px;border:6px solid transparent;border-top-color:inherit}
+.q2lad .q2s1 .q2pin:after{border-top-color:#2e2725}.q2lad .q2s5 .q2pin:after{left:auto;right:18px;border-top-color:#D90368}
+.q2jump{display:flex;align-items:center;gap:14px;margin-top:22px;flex-wrap:wrap}
+.q2jump>span{border-radius:16px;padding:14px 20px;font-size:13.5px;font-weight:700;line-height:1.4}
+.q2jump>span b{display:block;font-size:19px;font-weight:900}
+.q2jump .q2ja{background:#1a1514;border:1px solid #2e2725;color:#8f817a}.q2jump .q2ja b{color:#b3a49b;text-decoration:line-through;text-decoration-color:#D90368;text-decoration-thickness:2px}
+.q2jump .q2jv{font:700 18px 'Josefin Sans';color:#5a4f4a;padding:0}
+.q2jump .q2jb{background:#7FEFBD;color:#0d0a09}.q2jump .q2jb b{color:#0d0a09}
+.q2cmp{margin-top:20px;border-radius:22px;overflow:hidden;border:1px solid #2e2725}
+.q2cmp .q2r{display:grid;grid-template-columns:190px 1fr 1fr 1.15fr;border-top:1px solid #2e2725}
+.q2cmp .q2r:first-child{border-top:0}
+.q2cmp .q2r>span{padding:16px 18px;font-size:16px;font-weight:800;color:#e8ded6;line-height:1.4;background:#1a1514;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.q2cmp .q2r>span small{font-size:12.5px;font-weight:600;color:#8f817a}
+.q2cmp .q2r>.q2rh{background:#141010;color:#cbbbad;font-size:14.5px}
+.q2cmp .q2h>span{font-size:16px;font-weight:900;color:#fff;flex-direction:row;align-items:center;gap:8px;justify-content:flex-start;background:#141010}
+.q2cmp .q2h>span i{font-style:normal;font-size:22px}
+.q2cmp .q2r>.q2p{background:#fff;color:#0d0a09;border-left:3px solid #7FEFBD}
+.q2cmp .q2r>.q2p small{color:#6d625d}.q2cmp .q2h>.q2p{background:#7FEFBD;color:#0d0a09;font-size:17px}
+.q2cmp u{text-decoration:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:900;margin-bottom:4px}
+.q2cmp u.q2x{background:#3a2028;color:#ff7ab8}.q2cmp u.q2m{background:#2e2725;color:#b3a49b}.q2cmp u.q2o{background:#0d0a09;color:#7FEFBD}
+.vs3n small{display:block;margin-top:4px;font-size:12.5px;color:#6d625d}
+.q2dp{display:grid;grid-template-columns:1fr 1.2fr;gap:14px;margin-top:28px;align-items:stretch}
+.q2dp>div{border-radius:22px;padding:24px;display:flex;flex-direction:column}
+.q2dp .q2tg{align-self:flex-start;font-size:13.5px;font-weight:800;border-radius:99px;padding:5px 13px}
+.q2bad{background:#1a1514;border:1px solid #2e2725}.q2bad .q2tg{background:#3a2028;color:#ff9fcb}
+.q2good{background:#fff;color:#0d0a09}.q2good .q2tg{background:#0d0a09;color:#7FEFBD}
+.q2pile{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin:26px 0 22px;flex:1}
+.q2pile .q2who{text-align:center;font-size:13px;font-weight:800;color:#b3a49b}.q2pile .q2who i{display:block;font-style:normal;font-size:46px;line-height:1.1;filter:grayscale(.3)}
+.q2pile .q2stack{display:flex;flex-direction:column-reverse;align-items:center}
+.q2pile .q2stack span{display:block;width:150px;text-align:center;background:#f7f4ef;color:#3d3230;font-size:12.5px;font-weight:800;border-radius:6px;padding:6px 8px;margin-top:-3px;box-shadow:0 2px 0 #c9bfb6}
+.q2pile .q2stack span:nth-child(odd){transform:rotate(-3deg) translateX(-6px)}.q2pile .q2stack span:nth-child(even){transform:rotate(2.5deg) translateX(5px)}
+.q2pile .q2stack span:last-child{background:#D90368;color:#fff;box-shadow:none}
+.q2fx{display:flex;flex-wrap:wrap;gap:6px}.q2fx span{font-size:14px;font-weight:800;border-radius:12px;padding:8px 12px}
+.q2bad .q2fx span{background:#2a2321;color:#e8ded6}.q2good .q2fx span{background:#e9fbf2;color:#0d0a09}
+.q2tree{display:flex;flex-direction:column;align-items:center;margin:22px 0;flex:1}
+.q2tree .q2n{border-radius:14px;padding:10px 20px;font-weight:900;font-size:16px}.q2tree .q2me{background:#D90368;color:#fff}.q2tree .q2mg{background:#0d0a09;color:#7FEFBD}
+.q2tree>i{font-style:normal;font-size:12.5px;font-weight:800;color:#8f817a;margin:6px 0}
+.q2tree .q2deps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}
+.q2tree .q2deps span{background:#f5f1ec;border-radius:12px;padding:10px 6px;text-align:center;font-size:14px;font-weight:900;line-height:1.3}
+.q2tree .q2deps small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#6d625d}
+@media(max-width:860px){
+.q2lad{flex-direction:column-reverse;align-items:stretch;gap:8px;margin-top:30px}
+.q2lad .q2s{height:auto!important;flex-direction:row;align-items:center;gap:10px;padding:13px 16px;border-radius:14px}
+.q2lad .q2s1{width:64%}.q2lad .q2s2{width:73%}.q2lad .q2s3{width:82%}.q2lad .q2s4{width:91%}.q2lad .q2s5{width:100%;margin-top:30px}
+.q2lad .q2s1{margin-bottom:32px}
+.q2lad .q2s i{font-size:22px}.q2lad .q2s b{margin-top:0;font-size:16px}.q2lad .q2s small{font-size:12px;margin-left:auto;text-align:right}
+.q2lad .q2s em{position:static;order:-1;margin:0;font-size:22px;width:18px;color:rgba(255,255,255,.4)}
+.q2lad .q2pin{bottom:auto;top:calc(100% + 6px);left:0;font-size:12px;padding:5px 10px}.q2lad .q2pin:after{top:auto;bottom:100%;border-top-color:transparent!important}
+.q2lad .q2s1 .q2pin:after{border-bottom-color:#2e2725}
+.q2lad .q2s5 .q2pin{top:auto;bottom:calc(100% + 6px);left:0;right:auto}.q2lad .q2s5 .q2pin:after{top:100%;bottom:auto;left:18px;right:auto;border-top-color:#D90368!important}
+.q2jump>span{flex:1;padding:12px 14px}.q2jump>span b{font-size:16px}.q2jump .q2jv{flex:0}
+.q2cmp .q2r{grid-template-columns:1fr 1fr 1.15fr}.q2cmp .q2r>.q2rh{grid-column:1/-1;padding:10px 14px 8px}.q2cmp .q2h>.q2rh{display:none}
+.q2cmp .q2r>span{padding:12px 10px;font-size:13.5px}.q2cmp .q2r>span small{font-size:11px}
+.q2cmp .q2h>span{flex-direction:column;align-items:flex-start;gap:2px;font-size:13px}.q2cmp .q2h>.q2p{font-size:14px}.q2cmp .q2h>span i{font-size:18px}
+.q2dp{grid-template-columns:1fr}.q2tree .q2deps{grid-template-columns:1fr 1fr}
+}
 </style><!--seo-->
 <link rel="canonical" href="https://mybrandium.com/os/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -959,38 +1028,25 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 </div></section>
 <section data-pg="os" class="o1" id="why"><div class="ow">
  <p class="ok">WHY PERSONAL OS</p><h2>AI는 이미 많은데,<br>왜 <em>퍼스널 OS</em>여야 할까요?</h2>
- <p class="ol">AI가 모자라서 바쁜 게 아니에요. 대부분 AI를 <b>첫 계단</b>에서만 쓰고 있어서예요.</p>
- <ol class="lad">
-  <li class="s1"><span class="tg">대부분 여기서 멈춰요</span><i>1</i><b>채팅창</b><p>묻고, 답을 받아, 옮겨 쓰는 건 내가</p></li>
-  <li class="s2"><i>2</i><b>주제별 지침</b><p>일마다 규칙을 적어 둬서 다시 설명하지 않아요</p></li>
-  <li class="s3"><i>3</i><b>내 컴퓨터로</b><p>내 파일을 직접 찾고, 만들고, 고쳐요</p></li>
-  <li class="s4"><i>4</i><b>정해진 시간에</b><p>브리핑·알림·백업이 매일 그 시간에 돌아가요</p></li>
-  <li class="s5"><span class="tg">퍼스널 OS는 여기서 시작</span><i>5</i><b>매니저와 부서</b><p>한 명에게 말하면, 맞는 부서가 맡아서 끝내요</p></li>
- </ol>
- <p class="ladn">혼자 오르면 강의를 듣고 몇 달을 써 봐야 닿는 계단이에요. 브랜디움 대표도 그렇게 올랐고요. <b>퍼스널 OS는 그 다섯 계단을 설치하는 날 한 번에 세팅해요.</b></p>
-
- <h3 class="wh3">채팅창 AI · 심부름꾼 앱 · 퍼스널 OS, 무엇이 다른가요?</h3>
- <div class="vs3">
-  <div><h4>채팅창 AI<small>묻고 답하는 AI</small></h4><dl>
-   <dt>결과</dt><dd>답(글·파일)까지. 저장하고 옮기고 보내는 건 내가</dd>
-   <dt>나를 아는 정도</dt><dd>그 대화에 알려 준 만큼</dd>
-   <dt>먼저 챙기는 것</dt><dd>없어요. 물어봐야 답해요</dd>
-   <dt>일하는 곳</dt><dd>AI 회사 화면 안</dd>
-   <dt>잘하는 일</dt><dd>질문·아이디어·초안</dd></dl></div>
-  <div><h4>AI 심부름꾼 앱<small>휴대폰 속 무료 에이전트</small></h4><dl>
-   <dt>결과</dt><dd>"예약됐어요" 같은 한 줄 보고</dd>
-   <dt>나를 아는 정도</dt><dd>대화와 연결한 계정 정도</dd>
-   <dt>먼저 챙기는 것</dt><dd>시킨 심부름을 처리해요</dd>
-   <dt>일하는 곳</dt><dd>앱 회사 서버 · 휴대폰</dd>
-   <dt>잘하는 일</dt><dd>예약·주문·전화 같은 생활 심부름</dd></dl></div>
-  <div class="posc"><h4>퍼스널 OS<small>내 컴퓨터에 사는 AI 매니저와 부서</small></h4><dl>
-   <dt>결과</dt><dd><b>파일이 내 폴더에</b> 남고, 메일은 임시보관함·할 일까지 <small>(메일은 지메일 연결 시)</small></dd>
-   <dt>나를 아는 정도</dt><dd>단가·말투·거래처를 부서 지침에, 하루 일은 업무일지에 — <b>쓸수록 쌓여요</b></dd>
-   <dt>먼저 챙기는 것</dt><dd>아침 브리핑·마감 알림·끝나면 알림·기록 백업</dd>
-   <dt>일하는 곳</dt><dd>대표님 컴퓨터 (휴대폰으로도 지시 — 컴퓨터가 켜져 있을 때)</dd>
-   <dt>잘하는 일</dt><dd>견적서·보고서·계약서·콘텐츠처럼 <b>일의 결과물</b></dd></dl></div>
+ <p class="ol">AI 쓰는 데도 <b>계단</b>이 있어요. 대부분은 아직 <b>1층</b>이에요.</p>
+ <div class="q2lad">
+  <div class="q2s q2s1"><span class="q2pin">🙋 대부분 여기</span><i>💬</i><b>채팅창</b><small>묻고 답만</small><em>1</em></div>
+  <div class="q2s q2s2"><i>📝</i><b>지침</b><small>규칙을 기억</small><em>2</em></div>
+  <div class="q2s q2s3"><i>💻</i><b>내 컴퓨터</b><small>파일을 직접</small><em>3</em></div>
+  <div class="q2s q2s4"><i>⏰</i><b>자동</b><small>매일 그 시간에</small><em>4</em></div>
+  <div class="q2s q2s5"><span class="q2pin">🚩 퍼스널 OS는 여기서 시작</span><i>🏢</i><b>매니저·부서</b><small>한마디면 끝까지</small><em>5</em></div>
  </div>
- <p class="vs3n">경쟁이 아니라 쓰임이 달라요. 생활 심부름은 심부름꾼 앱이, 일의 결과물은 퍼스널 OS가 — 같이 쓰셔도 돼요.</p>
+ <div class="q2jump"><span class="q2ja">혼자 오르면<b>강의 듣고 몇 달</b></span><span class="q2jv">VS</span><span class="q2jb">퍼스널 OS<b>설치 날 하루에 5층</b></span></div>
+
+ <h3 class="wh3">한눈에 비교해 보세요</h3>
+ <div class="q2cmp">
+  <div class="q2r q2h"><span class="q2rh"></span><span><i>💬</i>채팅창 AI</span><span><i>📱</i>AI 심부름꾼 앱</span><span class="q2p"><i>🏢</i>퍼스널 OS</span></div>
+  <div class="q2r"><span class="q2rh">📦 어디까지 해 주나요?</span><span><u class="q2x">✕</u>답까지<small>옮기는 건 내가</small></span><span><u class="q2m">△</u>"예약됐어요"<small>한 줄 보고</small></span><span class="q2p"><u class="q2o">✓</u>파일·메일까지<small>내 폴더에 저장 · 메일은 임시보관함*</small></span></div>
+  <div class="q2r"><span class="q2rh">🧠 나를 기억하나요?</span><span><u class="q2x">✕</u>그 대화에서만</span><span><u class="q2m">△</u>연결한 계정 정도</span><span class="q2p"><u class="q2o">✓</u>쓸수록 쌓여요<small>지침·업무일지로</small></span></div>
+  <div class="q2r"><span class="q2rh">⏰ 먼저 챙기나요?</span><span><u class="q2x">✕</u>물어봐야 답해요</span><span><u class="q2m">△</u>시킨 심부름만</span><span class="q2p"><u class="q2o">✓</u>브리핑·알림·백업</span></div>
+  <div class="q2r"><span class="q2rh">🎯 잘하는 일</span><span>질문·아이디어</span><span>예약·주문 같은 생활 심부름</span><span class="q2p"><b>견적서·보고서 같은 일의 결과물</b></span></div>
+ </div>
+ <p class="vs3n">경쟁이 아니라 쓰임이 달라요 — 같이 쓰셔도 돼요. <small>* 메일은 지메일 연결 시 · 휴대폰 지시는 컴퓨터가 켜져 있을 때</small></p>
 
  <h3 class="wh3">그래서, 퍼스널 OS여야 하는 이유</h3>
  <div class="rs3">
@@ -1034,12 +1090,18 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 </div></section>
 <section data-pg="os" class="o1" id="team"><div class="ow">
  <p class="ok">WHY DEPARTMENTS?</p><h2>말은 한 사람에게,<br><em>일은 부서가</em> 나눠서</h2>
- <p class="ol">제일 편한 건 이 일은 이 창, 저 일은 저 창… 나눌 필요 없이 <b>한 사람에게 다 말하는 것</b>이에요. 그런데 그 한 사람이 모든 지침과 자료를 다 들고 있으면 무거워져요.</p>
- <div class="tm2">
-  <div class="bad"><span class="tg">한 사람이 다 들고 있으면</span><ul><li>지침·거래처·양식·말투가 한곳에 수백 줄</li><li>매번 전부 읽느라 <b>느려지고</b>, 토큰(사용량)도 <b>많이</b> 써요</li><li>기준이 섞여 엉뚱한 답이 나오기도 해요</li></ul></div>
-  <div class="good"><span class="tg">퍼스널 OS는</span><ul><li>대표님은 <b>매니저 한 명</b>에게만 말해요</li><li>매니저가 일에 맞는 <b>부서로 넘겨요</b></li><li>부서는 <b>자기 일의 지침·자료만</b> 들고 일해요 → 가볍고 빠르게</li></ul></div>
+ <p class="ol">한 사람에게 다 말하는 게 제일 편하죠. 대신 <b>그 한 사람이 전부 들고 있으면 무거워요.</b></p>
+ <div class="q2dp">
+  <div class="q2bad"><span class="q2tg">✕ 한 명이 다 들고 있으면</span>
+   <div class="q2pile"><div class="q2who"><i>🤖</i>AI 한 명</div><div class="q2stack"><span>디자인 지침</span><span>견적 단가</span><span>거래처 목록</span><span>일정·마감</span><span>말투</span><span>문서 양식</span><span>SNS 규칙</span><span>… 수백 줄</span></div></div>
+   <div class="q2fx"><span>🐢 느려요</span><span>💸 사용량 많이</span><span>🌀 기준이 섞여요</span></div>
+  </div>
+  <div class="q2good"><span class="q2tg">✓ 퍼스널 OS는 나눠 들어요</span>
+   <div class="q2tree"><div class="q2n q2me">🙋 대표님</div><i>↓ 한마디만</i><div class="q2n q2mg">💬 매니저</div><i>↓ 맞는 부서로</i>
+    <div class="q2deps"><span>🎨 디자인실<small>📄 디자인 지침만</small></span><span>🧾 총무팀<small>📄 견적·계약만</small></span><span>📅 일정관리팀<small>📄 일정·마감만</small></span><span>📣 채널운영팀<small>📄 SNS·블로그만</small></span></div></div>
+   <div class="q2fx"><span>⚡ 가볍고 빨라요</span><span>💰 사용량 아껴요</span><span>🎯 기준이 안 섞여요</span></div>
+  </div>
  </div>
- <div class="org2"><div class="n me">🙋 대표님</div><i>→</i><div class="n mg">💬 매니저</div><i>→</i><div class="deps"><span>🎨 디자인실<small>디자인 지침만</small></span><span>🧾 총무팀<small>견적·계약 지침만</small></span><span>📅 일정관리팀<small>일정·마감만</small></span><span>📣 채널운영팀<small>SNS·블로그만</small></span></div></div>
  <p class="onote">부서 이름과 개수는 인터뷰로 대표님 일에 맞춰 정해요. 위는 예시예요.</p>
 </div></section>
 <section data-pg="os" class="o1 o1b" id="cases"><div class="ow">
