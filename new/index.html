@@ -588,6 +588,23 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 body.v14 #heroWrap{height:150vh;position:relative}
 body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 40%}
 .v14 #hero{transition:border-radius .1s}
+
+/* 12/17 다시: ① 차분한 로고 + ⑤ 노트북 화면 속으로 */
+#intro .lg2{position:relative;display:flex;flex-direction:column;align-items:center;transition:opacity .4s,transform .4s}
+#intro .lg2.out{opacity:0;transform:scale(.94)}
+#intro .lg2 .ln{display:block;width:0;height:2px;background:linear-gradient(90deg,transparent,#7FEFBD,transparent);box-shadow:0 0 18px #7fefbd99;transition:width .5s cubic-bezier(.2,.8,.2,1);order:2;margin-top:12px}
+#intro .lg2.s1 .ln{width:min(46vw,340px)}
+#intro .lg2 .lmask{overflow:hidden;order:1}
+#intro .lg2 .lmask img{display:block;width:min(46vw,320px);filter:brightness(0) invert(1);transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#intro .lg2.s2 .lmask img{transform:none}
+#intro .lg2 .sub0{position:static;order:3;margin-top:14px}
+#intro .dev{position:absolute;left:50%;top:50%;width:var(--sw);transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#intro .dev.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#intro .dev .scr2{position:relative;width:var(--sw);height:var(--sh);overflow:hidden;border-radius:10px 10px 4px 4px;outline:7px solid #0b0b0c;box-shadow:0 0 0 8px #2a2a2c,0 30px 80px #000,0 0 120px #7fefbd2e}
+#intro .dev.ph .scr2{border-radius:18px;outline-width:6px;box-shadow:0 0 0 7px #2a2a2c,0 30px 80px #000,0 0 120px #7fefbd2e}
+#intro .dev .inner{position:absolute;left:0;top:0;transform-origin:0 0}
+#intro .dev .glare{position:absolute;inset:0;background:linear-gradient(125deg,#ffffff22,transparent 40%);pointer-events:none}
+#intro .dev .base2{height:12px;margin:8px -9% 0;border-radius:0 0 14px 14px;background:linear-gradient(#cfcfd2,#7d7d82);box-shadow:0 14px 30px #000}
 </style>
 </head>
 <body>
@@ -979,21 +996,28 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
  let done=false;const finish=()=>{if(done)return;done=true;document.documentElement.style.overflow='';h1.classList.add('pop');hero.classList.remove('cl');setTimeout(()=>I.remove(),1000)};
  I.addEventListener('click',()=>{I.classList.add('fade');hero.classList.remove('cl');finish()});
  const W=ms=>new Promise(r=>setTimeout(r,ms));
- const logo=async()=>{ // ① 로고 글자가 하나씩 맞춰짐
-  const word='BRAND!UM',pool='ABCDEFGHIJKLMNOPRSTUVWXYZ!?#*';I.innerHTML='<div class="lw">'+[...word].map(()=>'<span class="sc">&nbsp;</span>').join('')+'</div><div class="sub0">PERSONAL OS</div>';
-  const sp=[...I.querySelectorAll('.lw span')];let t0=performance.now();
-  await new Promise(res=>{const tick=()=>{const el=performance.now()-t0;let all=true;sp.forEach((e,k)=>{const lock=260+k*95;if(el>=lock){if(!e.dataset.l){e.dataset.l=1;e.textContent=word[k];e.className=word[k]==='!'?'ex':'ok';e.animate([{transform:'translateY(-.18em)'},{transform:'none'}],{duration:220})}}else{all=false;e.textContent=pool[(Math.random()*pool.length)|0]}});if(!all)requestAnimationFrame(tick);else res()};tick()});
-  I.querySelector('.sub0').style.opacity=1;await W(520)};
+ const logo=async()=>{ // ① (12/17 다시) 어지러운 글자 바뀜 없이 — 가는 민트 선이 그어지고, 로고가 그 선 위로 차분히 떠오름
+  I.innerHTML='<div class="lg2"><i class="ln"></i><div class="lmask"><img src="/logo_butter.png" alt=""></div><div class="sub0">PERSONAL OS</div></div>';
+  const L=I.querySelector('.lg2');await W(60);L.classList.add('s1');await W(520);L.classList.add('s2');await W(700);I.querySelector('.sub0').style.opacity=1;await W(560)};
  (async()=>{
   if(v==='2'){ // ② 미니멀 — 작은 로고만 잠깐, 바로 첫 화면(사진은 살짝 다가오며)
    hero.classList.add('zi');I.innerHTML='<img class="mini" src="/logo_butter.png" alt="" style="filter:brightness(0) invert(1)">';await W(80);I.querySelector('.mini').classList.add('on');await W(1000);
    I.classList.add('fade');hero.classList.add('zo');await W(250);finish();
   }else if(v==='14'){ // ① 로고 → 막이 위로 걷힘, 스크롤하면 첫 화면이 줄어듦(④)
    document.body.classList.add('v14');await logo();I.classList.add('up');await W(350);h1.classList.add('pop');await W(150);finish();
-  }else if(v==='15'){ // ① 로고 → 노트북 화면 빛 한 점 → 커지며 첫 화면이 열림(⑤)
-   hero.classList.add('cl');await logo();I.querySelector('.lw').animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:380,fill:'forwards'});I.querySelector('.sub0').style.opacity=0;
-   const d=document.createElement('div');d.className='dot';I.appendChild(d);await W(330);d.classList.add('on');await W(560);
-   I.style.background='transparent';d.style.opacity=0;hero.classList.add('op');await W(30);hero.classList.remove('cl');await W(380);h1.classList.add('pop');await W(520);finish();
+  }else if(v==='15'){ // ① 로고 → 작은 노트북 등장 → 화면 속으로 빨려 들어가며 첫 화면(⑤, 12/17 다시)
+   await logo();I.querySelector('.lg2').classList.add('out');await W(420);
+   const vw=innerWidth,vh=innerHeight,m=vw<760,sw=m?vw*.42:vw*.26,S=vw/sw,sh=vh/S;
+   const dv=document.createElement('div');dv.className='dev'+(m?' ph':'');dv.style.setProperty('--sw',sw+'px');dv.style.setProperty('--sh',sh+'px');
+   const bg=getComputedStyle(hero.querySelector('.hbg'));
+   dv.innerHTML='<div class="scr2"><div class="inner"></div><i class="glare"></i></div>'+(m?'':'<div class="base2"></div>');
+   const inn=dv.querySelector('.inner');Object.assign(inn.style,{width:vw+'px',height:vh+'px',backgroundImage:bg.backgroundImage,backgroundSize:'cover',backgroundPosition:bg.backgroundPosition,transform:'scale('+(1/S)+')'});
+   I.appendChild(dv);await W(40);dv.classList.add('in');await W(900);
+   const r=dv.querySelector('.scr2').getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+   dv.style.transformOrigin=(cx-dv.getBoundingClientRect().left)+'px '+(cy-dv.getBoundingClientRect().top)+'px';
+   dv.style.transition='transform 1.35s cubic-bezier(.65,0,.25,1)';dv.style.transform='translate('+(vw/2-cx)+'px,'+(vh/2-cy)+'px) scale('+(S*1.005)+')';
+   await W(1380);
+   I.classList.add('fade');h1.classList.add('pop');await W(200);finish();
   }else finish();
  })();
  // ④ 줄어드는 첫 화면 — 스크롤하면 사진이 작아지며 다음 장면으로
