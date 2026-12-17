@@ -335,6 +335,8 @@ html:not(.js) .tw .bd>p{opacity:1;transform:none}
 .tbody .rs,.tw .rs{font-size:12.5px;color:#8f817a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}.tbody .rs b,.tw .rs b{color:#7FEFBD}
 .tbody .df u,.tw .df u{text-decoration:none;color:#5fd38d}.tbody .df s,.tw .df s{text-decoration:none;color:#ff6b6b}
 .tbody p{margin:2px 0}
+</style><style id="thumbedge1218">/* 2026-12-18 대표님: 상세 큰 사진도 사방에 은은한 테두리 */
+.gal{box-shadow:0 0 0 1px rgba(255,255,255,.14),0 20px 60px rgba(0,0,0,.5)}.gal .main{position:relative}.gal .main:after{content:"";position:absolute;inset:0;box-shadow:inset 0 -1px 0 rgba(255,255,255,.08);pointer-events:none}
 </style></head><body>
 <nav><a class="logo" href="/"><img src="/logo_butter.png" alt="BRANDiUM"><small>PERSONAL OS</small></a>
 <div class="links"><a href="/os/">PERSONAL OS</a><a href="/setup/" class="on">SETUP</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="/./#apply">APPLY</a></div><div class="navr"><a class="kd" id="navAcc" href="/account/" title="회원가입·로그인">로그인</a></div><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script></nav>
@@ -366,7 +368,7 @@ const SELF = K === "self", RM = K === "remote";
 document.title = P.name + " — 브랜디움 BRAND!UM";
 $("#barp").innerHTML = `${E(P.tag)}<b>${won(P.price)}</b>`;
 const G = (f) => `../guide/img/${f}.jpg`, I = (f) => `../img/${f}.jpg`;
-const SHOTS = SELF ? ["../img/thumb_self.jpg?v=1217b", I("os_page_pc"), G("07_iv"), G("mac_06_done"), I("os_page_phone")] : [`../img/thumb_${K === "trial" ? "visit" : K}.jpg?v=1217b`, I("os_page_pc"), I("os_chat"), I("os_page_phone"), I("os_mobile")];
+const SHOTS = SELF ? ["../img/thumb_self.jpg?v=1218e", I("os_page_pc"), G("07_iv"), G("mac_06_done"), I("os_page_phone")] : [`../img/thumb_${K === "trial" ? "visit" : K}.jpg?v=1218e`, I("os_page_pc"), I("os_chat"), I("os_page_phone"), I("os_mobile")];
 const ONE = SELF ? "가이드를 보며 내 컴퓨터에 직접 설치하는 퍼스널 OS예요." : RM ? "화상으로 만나, 원격 접속으로 처음부터 끝까지 설치해 드려요." : "마주 앉아, 처음부터 끝까지 옆에서 설치해 드려요.";
 const GLANCE = SELF
  ? [["🧭", "내 속도로", "원하는 때 · 쉬었다 이어서"], ["🤖", "AI 인터뷰", "내 일을 물어보고 정리"], ["📦", "내 전용 키트", "설계도대로 만들어져요"], ["🙋", "막히면 물어보기", "화면 보내면 바로 답"]]

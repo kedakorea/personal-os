@@ -1288,7 +1288,7 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 <section class="pad light" data-pg="shop" id="svc">
  <div class="reveal"><span class="label">PRODUCTS</span><h2>두 가지 중에 고르세요</h2>
  <div class="svc one">
-   <a class="sv one" href="product/?p=visit"><div class="im" style="background-image:url(img/thumb_visit.jpg?v=1217s)"><span>LAUNCHING EVENT</span></div><div class="tx"><em>🙋 STAFF SETUP · 담당자 설치</em><b>퍼스널 OS 담당자 설치</b><p>노트북 들고 브랜디움 라운지로. 마주 앉아 업무 인터뷰부터 설치·휴대폰 연결까지 처음부터 끝까지 옆에서 세팅해 드려요.<br><span class="guide">💡 사전 AI 셀프 인터뷰로 업무를 미리 정리해 오시면, 현장에서는 퍼스널 OS를 직접 써 보는 실습에 시간을 더 드려요.</span></p><div class="opt"><i>💻</i><span><strong>옵션 · 원격으로도 진행할 수 있어요 (같은 가격)</strong><br>화상 인터뷰 + 원격 접속으로 전국 어디서나 · 구매 화면에서 고르세요</span></div><div class="pr"><s>2,500,000원</s><strong>990,000원</strong><small>VAT 포함</small></div><span class="go">구매하기 →</span></div></a>
+   <a class="sv one" href="product/?p=visit"><div class="im" style="background-image:url(img/thumb_visit.jpg?v=1218e)"><span>LAUNCHING EVENT</span></div><div class="tx"><em>🙋 STAFF SETUP · 담당자 설치</em><b>퍼스널 OS 담당자 설치</b><p>노트북 들고 브랜디움 라운지로. 마주 앉아 업무 인터뷰부터 설치·휴대폰 연결까지 처음부터 끝까지 옆에서 세팅해 드려요.<br><span class="guide">💡 사전 AI 셀프 인터뷰로 업무를 미리 정리해 오시면, 현장에서는 퍼스널 OS를 직접 써 보는 실습에 시간을 더 드려요.</span></p><div class="opt"><i>💻</i><span><strong>옵션 · 원격으로도 진행할 수 있어요 (같은 가격)</strong><br>화상 인터뷰 + 원격 접속으로 전국 어디서나 · 구매 화면에서 고르세요</span></div><div class="pr"><s>2,500,000원</s><strong>990,000원</strong><small>VAT 포함</small></div><span class="go">구매하기 →</span></div></a>
   </div>
  <p class="chiprule">두 상품 모두 업무 인터뷰 · 맞춤 설치 · 휴대폰 앱 연결 · 설치 후 30일 무상 A/S 포함 · 1회 결제(정기결제 없음) · Claude 구독료(월 $100)는 고객님이 Claude에 직접 결제</p>
  <p class="chiprule">구매 → 날짜 선택 → 설치 완료. 설치 시작 전이면 전액 환불됩니다. <a href="refund/">환불 규정</a></p>
@@ -1932,5 +1932,15 @@ W0.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;work
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick();
 })();</script>
 
+<style id="tryfix1218">/* 2026-12-18 대표님: 휴대폰에서 30초 미리 보기 칸이 오른쪽으로 넘침 → 칸이 화면 폭을 넘지 않게 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#try .ow,#try .bonus,#try .bin{max-width:100%;min-width:0;box-sizing:border-box}
+.try{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+.try>*,.try .pk,.try .pane,.try .rs,.try .chips,.try .works{min-width:0;max-width:100%;box-sizing:border-box}
+.try .chips button{max-width:100%;white-space:normal;text-align:left}
+.try .works{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}.try .works button{min-width:0;word-break:keep-all}
+@media(max-width:860px){.try{grid-template-columns:minmax(0,1fr)!important}#try .bonus{margin-left:0;margin-right:0}}
+@media(max-width:400px){.try .works{grid-template-columns:minmax(0,1fr)!important}.try .chips button{font-size:13px;padding:7px 11px}}
+</style>
 </body>
 </html>
