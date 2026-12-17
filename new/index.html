@@ -605,6 +605,23 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
 #intro .dev .inner{position:absolute;left:0;top:0;transform-origin:0 0}
 #intro .dev .glare{position:absolute;inset:0;background:linear-gradient(125deg,#ffffff22,transparent 40%);pointer-events:none}
 #intro .dev .base2{height:12px;margin:8px -9% 0;border-radius:0 0 14px 14px;background:linear-gradient(#cfcfd2,#7d7d82);box-shadow:0 14px 30px #000}
+
+/* 2026-12-17 대표님: 칸 순서 바꿈 + 3·4·5번 이후도 '멈춰서 움직이는' 고정 칸 */
+.pinwrap{position:relative}
+.pinwrap>.pinin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pinwrap>.pinin>.pc{width:100%;transform-origin:50% 50%}
+.pinned [data-at]{opacity:0!important;transform:translateY(26px)!important;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)!important}
+.pinned [data-at].on{opacity:1!important;transform:none!important}
+.pinned#engine .ec,.pinned#engine .org>div{transition-delay:0s!important}
+.pinned#engine .arr i{opacity:1}
+#proven.pinned .pvA,#proven.pinned .pvB{transition:opacity .6s ease,transform .6s ease}
+#proven.pinned .pvB{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);opacity:0;pointer-events:none}
+#proven.pinned.stepB .pvA{opacity:0;transform:translateY(-30px)}
+#proven.pinned.stepB .pvB{opacity:1;transform:translateY(-50%);pointer-events:auto}
+#proven.pinned .pc>.in{position:relative}
+.pinned{padding-top:0!important;padding-bottom:0!important}
+.pinned .pc{padding:0 24px}
+.rules .e{border:0!important;padding:0!important;background:none!important;border-radius:0!important}
 </style>
 </head>
 <body>
@@ -625,6 +642,7 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
 </section></div>
 
 
+<section id="outputs" class="say-it"><div class="say-in"><div class="k">SAY IT · IT'S DONE</div><p class="big"><span>say it.</span><span>it&rsquo;s done.</span></p><p class="ko2">말 한마디면, 결과물이 됩니다.</p></div></section>
 <div id="track"><div id="stage">
   <div class="stars"></div><div class="floor"></div><div class="glow" id="glow"></div><div class="spill" id="spill"></div>
   <div class="word" id="word">BUSY</div>
@@ -683,21 +701,26 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
 </div></div>
 
 
-<section id="truth" class="pd">
+
+
+
+
+
+<section class="show" id="show"><div class="pin"><p class="scroll-hint">SCROLL<i></i></p></div></section>
+<section id="truth" class="pd pinsec" data-h="300">
   <div class="in"><div class="k">THE TRUTH · CHATBOT → AGENT</div>
-  <div class="tr2"><div><h2>채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
-   <p class="big5">AI에게 <mark>겨우 40%</mark>만 일을 시키고 있는 셈이에요.</p>
-   <p class="lead">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 실제 대화를 보면 <b>절반은 묻고 답 듣기</b>, 일을 시키는 건 <b>40%</b>뿐이에요. 그마저도 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠.</p>
-   <p class="cnote">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 77%</b>를 맡겨요. <span>Anthropic Economic Index 2025</span></p></div>
+  <div class="tr2"><div><h2 data-at="0">채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
+   <p class="big5" data-at=".12">AI에게 <mark>겨우 40%</mark>만 일을 시키고 있는 셈이에요.</p>
+   <p class="lead" data-at=".22">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 실제 대화를 보면 <b>절반은 묻고 답 듣기</b>, 일을 시키는 건 <b>40%</b>뿐이에요. 그마저도 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠.</p>
+   <p class="cnote" data-at=".62">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 77%</b>를 맡겨요. <span>Anthropic Economic Index 2025</span></p></div>
    <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
     <div class="rt"><b id="rn">40<small>%</small></b><span id="rl">채팅창 AI 대화 중<br>일을 '시키는' 대화</span><em class="src">OpenAI·NBER · 2025 · 150만 대화</em></div></div></div>
-  <p class="close">나머지 60%까지 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
+  <p class="close" data-at=".78">나머지 60%까지 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
 </section>
-
 <!-- 2026-12-17 대표님: "AI를 잘 쓰는 사람들은 이미 이렇게 쓴다" — 터미널에 AI를 연결하는 검증된 방식 -->
-<section id="proven" class="pd">
+<section id="proven" class="pd pinsec" data-h="360">
   <div class="in"><div class="k">ALREADY PROVEN · AI IN THE TERMINAL</div>
-  <div class="pv2"><div>
+  <div class="pvA"><div class="pv2"><div>
    <h2>AI를 잘 쓰는 사람들은<br>이미 <em>이렇게</em> 쓰고 있어요</h2>
    <p class="lead">채팅창에 묻는 대신, 컴퓨터의 <b>'터미널'</b>에 AI를 연결해 파일을 읽고, 만들고, 고치고, 프로그램까지 직접 돌리게 하는 방식. 개발자들 사이에서 먼저 자리 잡은 <i class="term">에이전틱 워크플로(Agentic Workflow)</i>예요.</p>
    <p class="lead">대답만 하는 AI가 아니라 <b>내 컴퓨터에서 손을 움직이는 AI</b> — 퍼스널 OS가 이 방식 위에서 일합니다.</p>
@@ -707,59 +730,57 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
    <p class="tu">› OO상사 견적서, 지난번 단가로 만들어서 PDF로 저장해 줘</p>
    <p class="lg1">● 단가표.xlsx 읽는 중 <em>…</em></p><p class="lg1">● 견적서_OO상사.xlsx 만들기 <b>✓</b></p><p class="lg1">● 직인 얹어 견적서_OO상사.pdf 저장 <b>✓</b></p><p class="lg1">● 메일 써서 임시보관함에 넣기 <b>✓</b></p>
    <p class="tfin">완료 — 보내기만 눌러 주세요<span class="cur"></span></p></div></div></div>
-  <div class="vend"><p class="vh">AI를 만드는 회사들이 <b>직접 내놓은 공식 도구</b>예요</p>
-   <div class="vg"><div class="vc"><i class="lgx" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude Code</b><span>Anthropic</span></div>
-   <div class="vc"><i class="lgx" style="--m:url(/story/logo/openai.svg);--c:#fff8e6"></i><b>Codex CLI</b><span>OpenAI</span></div>
-   <div class="vc"><i class="lgx" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini CLI</b><span>Google</span></div></div>
-   <p class="vs">AI 회사 세 곳이 모두 '터미널에서 일하는 AI'를 내놨다는 건, <b>이게 AI의 다음 쓰임새</b>라는 뜻이에요.</p></div>
-  <div class="ladder"><div class="st"><em>채팅창 AI</em><b>묻고 → 복사해서 → 내가 옮김</b><span>대부분의 사람</span></div><i>→</i>
-   <div class="st"><em>터미널 AI</em><b>말하면 → AI가 파일까지 완성</b><span>잘 쓰는 사람 · 개발자 <small>(검은 화면·명령어를 다룰 줄 알아야 함)</small></span></div><i>→</i>
-   <div class="st hl"><em>퍼스널 OS</em><b>같은 방식을, 터미널 몰라도</b><span>검은 화면은 매니저가 맡고, 대표님은 <b>대화창·휴대폰에서 말로만</b></span></div></div>
-  <p class="pvn">퍼스널 OS는 Anthropic의 <b>Claude Code</b>를 엔진으로, 대표님 업무에 맞춘 부서·지침·자동 업무를 세팅해 드려요. 이미 검증된 방식을, 대표님이 바로 쓸 수 있게.</p></div>
+  </div><div class="pvB"><div class="vend"><p class="vh" data-at=".56">AI를 만드는 회사들이 <b>직접 내놓은 공식 도구</b>예요</p>
+   <div class="vg"><div class="vc" data-at=".6"><i class="lgx" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude Code</b><span>Anthropic</span></div>
+   <div class="vc" data-at=".64"><i class="lgx" style="--m:url(/story/logo/openai.svg);--c:#fff8e6"></i><b>Codex CLI</b><span>OpenAI</span></div>
+   <div class="vc" data-at=".68"><i class="lgx" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini CLI</b><span>Google</span></div></div>
+   <p class="vs" data-at=".72">AI 회사 세 곳이 모두 '터미널에서 일하는 AI'를 내놨다는 건, <b>이게 AI의 다음 쓰임새</b>라는 뜻이에요.</p></div>
+  <div class="ladder"><div class="st" data-at=".78"><em>채팅창 AI</em><b>묻고 → 복사해서 → 내가 옮김</b><span>대부분의 사람</span></div><i>→</i>
+   <div class="st" data-at=".84"><em>터미널 AI</em><b>말하면 → AI가 파일까지 완성</b><span>잘 쓰는 사람 · 개발자 <small>(검은 화면·명령어를 다룰 줄 알아야 함)</small></span></div><i>→</i>
+   <div class="st hl" data-at=".9"><em>퍼스널 OS</em><b>같은 방식을, 터미널 몰라도</b><span>검은 화면은 매니저가 맡고, 대표님은 <b>대화창·휴대폰에서 말로만</b></span></div></div>
+  <p class="pvn" data-at=".94">퍼스널 OS는 Anthropic의 <b>Claude Code</b>를 엔진으로, 대표님 업무에 맞춘 부서·지침·자동 업무를 세팅해 드려요. 이미 검증된 방식을, 대표님이 바로 쓸 수 있게.</p></div></div>
 </section>
-<section id="outputs" class="say-it"><div class="say-in"><div class="k">SAY IT · IT'S DONE</div><p class="big"><span>say it.</span><span>it&rsquo;s done.</span></p><p class="ko2">말 한마디면, 결과물이 됩니다.</p></div></section>
-<section class="show" id="show"><div class="pin"><p class="scroll-hint">SCROLL<i></i></p></div></section>
-<section id="engine">
+<section id="engine" class="pinsec" data-h="280">
   <div class="k">ENGINE → COMPANY</div>
   <h2>Claude(LLM)는 <em>엔진</em>이고,<br>퍼스널 OS 설치는 그 엔진으로<br><em>대표님 회사를 차려 드리는 일</em>이에요</h2>
   <div class="eg">
-    <div class="ec en">
+    <div class="ec en" data-at=".12">
       <div class="gear"><i class="ring"></i><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i></div>
       <b>엔진</b><span class="tag">= 매니저 월급</span>
       <p>Claude 구독 · 대표님 명의<br>똑똑하지만, 혼자서는 <u>우리 회사 일을 몰라요</u></p>
     </div>
-    <div class="arr"><i></i><span>퍼스널 OS 설치</span></div>
-    <div class="ec co">
+    <div class="arr" data-at=".3"><i></i><span>퍼스널 OS 설치</span></div>
+    <div class="ec co" data-at=".4">
       <div class="org">
-        <div class="o1">🙋 대표님 <small>무엇을 · 왜</small></div>
-        <div class="o2">💬 매니저 <small>골라서 대신</small></div>
-        <div class="o3"><span>🎨 디자인</span><span>🧾 총무</span><span>📅 일정</span><span>📣 채널</span></div>
-        <div class="o4"><em>📌 지침</em><em>⏰ 자동 업무</em><em>🗂 기록</em></div>
+        <div class="o1" data-at=".5">🙋 대표님 <small>무엇을 · 왜</small></div>
+        <div class="o2" data-at=".58">💬 매니저 <small>골라서 대신</small></div>
+        <div class="o3" data-at=".66"><span>🎨 디자인</span><span>🧾 총무</span><span>📅 일정</span><span>📣 채널</span></div>
+        <div class="o4" data-at=".74"><em>📌 지침</em><em>⏰ 자동 업무</em><em>🗂 기록</em></div>
       </div>
       <b>대표님 회사</b><span class="tag">= 차려 드리는 것</span>
       <p>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</p>
     </div>
   </div>
-  <p class="sub">엔진만 있으면 <b>채팅창 AI</b>, 그 엔진으로 회사를 차리면 <em>퍼스널 OS</em>.</p>
+  <p class="sub" data-at=".84">엔진만 있으면 <b>채팅창 AI</b>, 그 엔진으로 회사를 차리면 <em>퍼스널 OS</em>.</p>
 </section>
 
-<section id="sum">
+<section id="sum" class="pinsec" data-h="300">
   <div class="k">IN ONE PAGE</div>
   <h2>퍼스널 OS는 새 AI가 아니라,<br><em>내 컴퓨터에 설치된 우리 회사</em>예요</h2>
   <div class="eq">
-    <div class="c"><div class="e">🧠</div><b>Claude</b><span>엔진 · 매니저 월급<br>(대표님 명의 구독)</span></div>
-    <div class="op">+</div>
-    <div class="c"><div class="e">💻</div><b>내 컴퓨터</b><span>내 파일 · 내 계정으로<br>직접 일해요</span></div>
-    <div class="op">+</div>
-    <div class="c"><div class="e">🏢</div><b>우리 회사 세팅</b><span>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</span></div>
-    <div class="op eqs">=</div>
-    <div class="c r"><div class="e">✨</div><b>퍼스널 OS</b><span>말은 한 곳에서,<br>일은 매니저가</span></div>
+    <div class="c" data-at=".1"><div class="e">🧠</div><b>Claude</b><span>엔진 · 매니저 월급<br>(대표님 명의 구독)</span></div>
+    <div class="op" data-at=".15">+</div>
+    <div class="c" data-at=".2"><div class="e">💻</div><b>내 컴퓨터</b><span>내 파일 · 내 계정으로<br>직접 일해요</span></div>
+    <div class="op" data-at=".15">+</div>
+    <div class="c" data-at=".3"><div class="e">🏢</div><b>우리 회사 세팅</b><span>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</span></div>
+    <div class="op eqs" data-at=".15">=</div>
+    <div class="c r" data-at=".42"><div class="e">✨</div><b>퍼스널 OS</b><span>말은 한 곳에서,<br>일은 매니저가</span></div>
   </div>
   <div class="rules">
-    <div><div class="e">✋</div><b>마지막 단추는 사람이</b><span>보내기 · 결제 · 제출, 로그인은 늘 대표님이 직접 해요</span></div>
-    <div><div class="e">🗂</div><b>기록은 내 컴퓨터에</b><span>결과물 · 지침 · 업무일지는 대표님 폴더에, 하루 한 번 백업</span></div>
-    <div><div class="e">🌱</div><b>처음 2주는 키우는 기간</b><span>가르친 건 지침으로 남아서, 다음부터는 말 한마디로 끝나요</span></div>
-    <div><div class="e">🔗</div><b>새 AI는 링크 하나로</b><span>릴스 링크를 주면 매니저가 알아보고 설치·연결·시험해요</span><small>컴퓨터 사양에 따라 안 되는 도구도 있고, 유료 가입은 대표님이 정해요</small></div>
+    <div data-at=".55"><div class="e">✋</div><b>마지막 단추는 사람이</b><span>보내기 · 결제 · 제출, 로그인은 늘 대표님이 직접 해요</span></div>
+    <div data-at=".63"><div class="e">🗂</div><b>기록은 내 컴퓨터에</b><span>결과물 · 지침 · 업무일지는 대표님 폴더에, 하루 한 번 백업</span></div>
+    <div data-at=".71"><div class="e">🌱</div><b>처음 2주는 키우는 기간</b><span>가르친 건 지침으로 남아서, 다음부터는 말 한마디로 끝나요</span></div>
+    <div data-at=".79"><div class="e">🔗</div><b>새 AI는 링크 하나로</b><span>릴스 링크를 주면 매니저가 알아보고 설치·연결·시험해요</span><small>컴퓨터 사양에 따라 안 되는 도구도 있고, 유료 가입은 대표님이 정해요</small></div>
   </div>
 </section>
 
@@ -967,17 +988,17 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
 })();
 
 /* 터미널 — 화면에 들어오면 한 줄씩 */
-(()=>{const w=document.getElementById('termW');if(!w)return;const ps=[...w.querySelectorAll('.tbody p')];
+(()=>{const w=document.getElementById('termW');if(!w||(innerWidth>=900&&innerHeight>=600))return;const ps=[...w.querySelectorAll('.tbody p')];
  const run=()=>{ps.forEach((p,k)=>setTimeout(()=>p.classList.add('on'),300+k*650))};
  if(!("IntersectionObserver" in window)){run();return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){run();o.disconnect()}}),{threshold:.35}).observe(w)})();
 
 /* THE TRUTH — 고리가 5%에서 100%로 차오름, 비교 줄이 차례로 */
-(()=>{const r=document.getElementById('ring'),v=document.querySelector('.vsx');if(!r)return;
+(()=>{const r=document.getElementById('ring'),v=document.querySelector('.vsx');if(!r||(innerWidth>=900&&innerHeight>=600))return;
  const go=()=>{r.classList.add('on')};
- if(!("IntersectionObserver" in window)){go();v.classList.add('on');return}
+ if(!("IntersectionObserver" in window)){go();return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){go();o.disconnect()}}),{threshold:.5}).observe(r);
- new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){v.classList.add('on');o.disconnect()}}),{threshold:.15}).observe(v)})();
+ if(v)new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){v.classList.add('on');o.disconnect()}}),{threshold:.15}).observe(v)})();
 /* 엔진 → 회사: 화면에 들어오면 차례로 켜짐 */
 (()=>{const e=$("engine");if(!("IntersectionObserver" in window)){e.classList.add("on");return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){e.classList.add("on");o.disconnect()}}),{threshold:.25}).observe(e)})();
@@ -1024,6 +1045,29 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
  if(v==='14'){const wrap=document.getElementById('heroWrap');const sc=()=>{const r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));
    hero.style.transform=`scale(${1-.3*p})`;hero.style.borderRadius=(36*p)+'px';hero.style.overflow='hidden';
    const hb=hero.querySelector('.hbot');if(hb)hb.style.opacity=String(1-p*1.6)};addEventListener('scroll',sc,{passive:true});sc()}
+})();
+</script>
+
+<script>
+/* 2026-12-17 대표님: 고정 칸 — 스크롤하면 화면이 멈춘 채 안의 요소만 차례로 움직임(넓은 화면). 휴대폰은 보통 스크롤 + 보이면 차례로 */
+(()=>{const big=()=>innerWidth>=900&&innerHeight>=600;
+ const secs=[...document.querySelectorAll('section.pinsec')];
+ if(!big()){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-at]').forEach(x=>x.classList.add('on'));e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});secs.forEach(x=>io.observe(x));return}
+ document.body.classList.add('pinon');
+ const P=secs.map(sec=>{const w=document.createElement('div');w.className='pinwrap';w.style.height=(+sec.dataset.h||300)+'vh';
+  const pin=document.createElement('div');pin.className='pinin';const pc=document.createElement('div');pc.className='pc';
+  while(sec.firstChild)pc.appendChild(sec.firstChild);pin.appendChild(pc);w.appendChild(pin);sec.appendChild(w);sec.classList.add('pinned','on');
+  return {sec,w,pc,items:[...sec.querySelectorAll('[data-at]')]}});
+ const hd=()=>(document.querySelector('header')||{offsetHeight:70}).offsetHeight;
+ const fit=()=>P.forEach(o=>{o.pc.style.transform='';const avail=innerHeight-hd()-30,h=o.pc.scrollHeight;const k=h>avail?avail/h:1;o.pc.style.transform=`translateY(${hd()/2}px) scale(${k})`});
+ const ring=document.getElementById('ring'),r5=ring&&ring.querySelector('.r5'),rn=document.getElementById('rn');
+ const term=[...document.querySelectorAll('#termW .tbody p')];
+ const tick=()=>{P.forEach(o=>{const r=o.w.getBoundingClientRect(),span=o.w.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));
+   o.items.forEach(x=>x.classList.toggle('on',p>=+x.dataset.at));
+   if(o.sec.id==='truth'&&r5){const q=Math.max(0,Math.min(1,(p-.3)/.28));r5.style.transition='none';r5.style.strokeDasharray=(231*q)+' 578';rn.innerHTML=Math.round(40*q)+'<small>%</small>'}
+   if(o.sec.id==='proven'){term.forEach((t,k)=>t.classList.toggle('on',p>=.06+k*.055));o.sec.classList.toggle('stepB',p>=.5)}
+ })};
+ fit();addEventListener('resize',()=>{fit();tick()});addEventListener('scroll',tick,{passive:true});tick();
 })();
 </script>
 </body>
