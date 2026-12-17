@@ -566,12 +566,34 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .ring .rf{display:none}
 .cnote{margin-top:14px;font-size:14px;line-height:1.7;color:#a8978d;padding-left:12px;border-left:2px solid #7fefbd66;max-width:620px}
 .cnote b{color:var(--mint)}.cnote span{display:block;font-size:11.5px;color:#6f625b;margin-top:2px}
+
+/* 2026-12-17 대표님: 첫 화면 오프닝 시안 3가지 — ?v=2 미니멀 / ?v=14 로고 맞춰짐+줄어드는 첫 화면 / ?v=15 로고 맞춰짐+커지며 열리는 첫 화면 */
+#intro{position:fixed;inset:0;z-index:200;background:#05080a;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#intro .lw{display:flex;gap:.02em;font:800 clamp(46px,8vw,120px)/1 'Josefin Sans',Pretendard,sans-serif;color:#fff8e6;letter-spacing:.04em}
+#intro .lw span{display:inline-block;min-width:.55em;text-align:center;transition:color .2s,transform .25s}
+#intro .lw span.ok{color:#fff8e6}#intro .lw span.ex{color:var(--berry2,#E5137E);text-shadow:0 0 30px #e5137e88}
+#intro .lw span.sc{color:#7fefbd99}
+#intro .sub0{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font:700 12px 'Josefin Sans';letter-spacing:.5em;color:#8f7d75;opacity:0;transition:opacity .4s}
+#intro.up{transform:translateY(-100%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro.fade{opacity:0;transition:opacity .6s ease}
+#intro .mini{width:min(46vw,300px);opacity:0;transform:scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro .mini.on{opacity:1;transform:none}
+#intro .dot{position:absolute;left:50%;top:50%;width:9vw;height:5.6vw;min-width:70px;min-height:44px;transform:translate(-50%,-50%) scale(.2);border-radius:10px;background:radial-gradient(#d9fff0,#7FEFBD 60%,#1f9d6a);box-shadow:0 0 60px #7fefbdaa,0 0 140px #7fefbd55;opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#intro .dot.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#hero.cl{clip-path:inset(46% 45.5% 46% 45.5% round 14px)}
+#hero.op{clip-path:inset(0 0 0 0 round 0);transition:clip-path 1.25s cubic-bezier(.77,0,.18,1)}
+#hero.zi .hbg{animation:none;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}#hero.zi.zo .hbg{transform:scale(1)}
+#hero .htop h1 .ch{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#hero .htop h1.pop .ch{opacity:1;transform:none}
+body.v14 #heroWrap{height:150vh;position:relative}
+body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 40%}
+.v14 #hero{transition:border-radius .1s}
 </style>
 </head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><div class="dd"><a href="/os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="/os/">퍼스널 OS란</a><a href="/use/">활용 사례</a><a href="/dict/">활용 사전</a><a href="/how/">진행 방식</a><a href="/how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="/test/">TEST</a><a href="/setup/">SETUP</a><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
-<section id="hero"><a id="top"></a>
+<div id="heroWrap"><section id="hero"><a id="top"></a>
   <div class="hbg"></div><div class="hshade"></div>
   <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:22%;top:80%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:78%;top:80%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/midjourney.svg);--c:#111"></i><b>미드저니</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
   <div class="htop">
@@ -583,7 +605,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
     <p>AI를 하나하나 배우지 마세요. <b>위에서 부리세요.</b><span>여러 AI를 골라 지휘하는 <i class="term">AI 오케스트레이션</i> — 새 AI는 아래에서 계속 생겨나고, 퍼스널 OS가 골라서 대신 씁니다.</span></p>
     <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/start/?trial=1">무료 설계도 받기</a></div>
   </div>
-</section>
+</section></div>
 
 
 <div id="track"><div id="stage">
@@ -942,6 +964,43 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
 /* 엔진 → 회사: 화면에 들어오면 차례로 켜짐 */
 (()=>{const e=$("engine");if(!("IntersectionObserver" in window)){e.classList.add("on");return}
  new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){e.classList.add("on");o.disconnect()}}),{threshold:.25}).observe(e)})();
+</script>
+
+<script>
+/* 2026-12-17 첫 화면 오프닝 시안 — 주소 끝 ?v=2 / ?v=14 / ?v=15 (화면을 누르면 건너뜀) */
+(()=>{const v=new URLSearchParams(location.search).get('v');if(!v)return;
+ const hero=document.getElementById('hero'),h1=hero.querySelector('.htop h1');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ scrollTo(0,0);document.documentElement.style.overflow='hidden';
+ // 제목 글자 하나씩
+ const split=()=>{const em=h1.querySelector('em');const t1=h1.firstChild.textContent;h1.firstChild.replaceWith(...[...t1].map(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?'\u00a0':c;return sp}));const t2=em.textContent;em.innerHTML=[...t2].map(c=>'<span class="ch">'+(c===' '?'&nbsp;':c)+'</span>').join('');[...h1.querySelectorAll('.ch')].forEach((c,k)=>c.style.transitionDelay=(k*70)+'ms')};
+ split();
+ const I=document.createElement('div');I.id='intro';document.body.appendChild(I);
+ let done=false;const finish=()=>{if(done)return;done=true;document.documentElement.style.overflow='';h1.classList.add('pop');hero.classList.remove('cl');setTimeout(()=>I.remove(),1000)};
+ I.addEventListener('click',()=>{I.classList.add('fade');hero.classList.remove('cl');finish()});
+ const W=ms=>new Promise(r=>setTimeout(r,ms));
+ const logo=async()=>{ // ① 로고 글자가 하나씩 맞춰짐
+  const word='BRAND!UM',pool='ABCDEFGHIJKLMNOPRSTUVWXYZ!?#*';I.innerHTML='<div class="lw">'+[...word].map(()=>'<span class="sc">&nbsp;</span>').join('')+'</div><div class="sub0">PERSONAL OS</div>';
+  const sp=[...I.querySelectorAll('.lw span')];let t0=performance.now();
+  await new Promise(res=>{const tick=()=>{const el=performance.now()-t0;let all=true;sp.forEach((e,k)=>{const lock=260+k*95;if(el>=lock){if(!e.dataset.l){e.dataset.l=1;e.textContent=word[k];e.className=word[k]==='!'?'ex':'ok';e.animate([{transform:'translateY(-.18em)'},{transform:'none'}],{duration:220})}}else{all=false;e.textContent=pool[(Math.random()*pool.length)|0]}});if(!all)requestAnimationFrame(tick);else res()};tick()});
+  I.querySelector('.sub0').style.opacity=1;await W(520)};
+ (async()=>{
+  if(v==='2'){ // ② 미니멀 — 작은 로고만 잠깐, 바로 첫 화면(사진은 살짝 다가오며)
+   hero.classList.add('zi');I.innerHTML='<img class="mini" src="/logo_butter.png" alt="" style="filter:brightness(0) invert(1)">';await W(80);I.querySelector('.mini').classList.add('on');await W(1000);
+   I.classList.add('fade');hero.classList.add('zo');await W(250);finish();
+  }else if(v==='14'){ // ① 로고 → 막이 위로 걷힘, 스크롤하면 첫 화면이 줄어듦(④)
+   document.body.classList.add('v14');await logo();I.classList.add('up');await W(350);h1.classList.add('pop');await W(150);finish();
+  }else if(v==='15'){ // ① 로고 → 노트북 화면 빛 한 점 → 커지며 첫 화면이 열림(⑤)
+   hero.classList.add('cl');await logo();I.querySelector('.lw').animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6)'}],{duration:380,fill:'forwards'});I.querySelector('.sub0').style.opacity=0;
+   const d=document.createElement('div');d.className='dot';I.appendChild(d);await W(330);d.classList.add('on');await W(560);
+   I.style.background='transparent';d.style.opacity=0;hero.classList.add('op');await W(30);hero.classList.remove('cl');await W(380);h1.classList.add('pop');await W(520);finish();
+  }else finish();
+ })();
+ // ④ 줄어드는 첫 화면 — 스크롤하면 사진이 작아지며 다음 장면으로
+ if(v==='14'){const wrap=document.getElementById('heroWrap');const sc=()=>{const r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));
+   hero.style.transform=`scale(${1-.3*p})`;hero.style.borderRadius=(36*p)+'px';hero.style.overflow='hidden';
+   const hb=hero.querySelector('.hbot');if(hb)hb.style.opacity=String(1-p*1.6)};addEventListener('scroll',sc,{passive:true});sc()}
+})();
 </script>
 </body>
 </html>
