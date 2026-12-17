@@ -1,3 +1,41 @@
+# mybrandium.com - search engines and AI search are welcome
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Yeti
+User-agent: Daum
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: anthropic-ai
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: CCBot
+User-agent: Meta-ExternalAgent
+User-agent: Amazonbot
+User-agent: YandexBot
+Allow: /
+Disallow: /_
+Disallow: /admin/
+Disallow: /start/
+Disallow: /tools/
+Disallow: /g/
+Disallow: /1107/
+Disallow: /paytest/
+Disallow: /check/
+Disallow: /account/
+Disallow: /install/
+Disallow: /survey/
+Disallow: /u/
+Disallow: /class/room/
+Disallow: /andong/
+
 User-agent: *
 Allow: /
 Disallow: /_
@@ -8,5 +46,11 @@ Disallow: /g/
 Disallow: /1107/
 Disallow: /paytest/
 Disallow: /check/
+Disallow: /account/
+Disallow: /install/
+Disallow: /survey/
+Disallow: /u/
+Disallow: /class/room/
+Disallow: /andong/
 
 Sitemap: https://mybrandium.com/sitemap.xml
