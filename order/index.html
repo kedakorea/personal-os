@@ -9,6 +9,7 @@
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="icon" href="../favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../os.js"></script>
 <style>
@@ -72,6 +73,99 @@ textarea{min-height:76px;resize:vertical}
 .times .t button small{display:block;font-size:11.5px;font-weight:600;opacity:.6;margin-top:2px}.times .t button.sel{background:var(--ink);color:#fffaf0}.times .t button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
 .pick{margin-top:12px;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px}
 .reqt{display:block;width:100%;margin:12px 0 4px;padding:13px 14px;border:2px dashed var(--ink);border-radius:14px;background:transparent;font:800 15px Pretendard;color:var(--ink);cursor:pointer;text-align:left}
+</style><style>/* 2026-12-17 대표님: 주문서를 브랜디움 메인 톤으로 · 결제 화면 더 전문적으로 */
+:root{--bk:#0d0a09;--lime:#C6FF4D;--hot:#FF2E93;--hotd:#d81e7a;--ln:#e6dfd6;--mu:#8f7d75;--paper:#f7f4ef}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--bk);overflow-x:hidden}
+nav{background:var(--bk);border-bottom:1px solid #2a2523;padding:16px 22px}
+nav a[href="../account/"]{border:1px solid #4a423f;border-radius:99px;padding:6px 14px;opacity:1!important;font-weight:700}
+footer{background:var(--bk)}
+main{padding-top:0;counter-reset:sec}
+main>.sub:first-child{margin-top:40px}
+.hero{margin:0 calc(50% - 50vw) 10px;padding:46px calc(50vw - 50%) 38px;color:#fff;background:radial-gradient(120% 100% at 100% 0%,rgba(255,46,147,.30),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(198,255,77,.13),transparent 60%),var(--bk)}
+.hero .en{font-family:'Josefin Sans',Pretendard,sans-serif;color:var(--lime);opacity:1;letter-spacing:.32em;font-size:12px;display:flex;align-items:center;gap:10px}
+.hero .en::before{content:"";width:22px;height:1.5px;background:var(--lime)}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:10px 0 10px;color:#fff}
+.hero .sub{color:#cbbbad;opacity:1;font-size:14.5px;line-height:1.75;margin:0}
+.hero .sub b{color:#fff}
+h3{counter-increment:sec;display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;margin:38px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--ln)}
+h3::before{content:counter(sec,decimal-leading-zero);font:700 11.5px 'Josefin Sans',Pretendard;letter-spacing:.08em;background:var(--bk);color:var(--lime);border-radius:99px;padding:5px 9px 3px;line-height:1}
+label.f{font-size:13.5px;color:#4a3f3c;margin:16px 0 7px}
+input[type=text],input[type=tel],input[type=date],select,textarea{border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--bk);transition:border-color .15s,box-shadow .15s}
+input[type=date]{height:50px;padding:0 12px;font:15px Pretendard;width:100%}
+select{height:50px;padding:0 12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bk);box-shadow:0 0 0 3px rgba(255,46,147,.13)}
+.small{color:#5d514e;opacity:1}
+.prod{border:1.5px solid var(--ln);border-radius:16px;padding:18px 18px}
+.prod.on{border-color:var(--bk);box-shadow:0 0 0 1px var(--bk) inset,0 8px 24px rgba(13,10,9,.06)}
+.badge{background:var(--bk);color:var(--lime);font-size:10.5px;letter-spacing:.02em}
+.pay{border:1.5px solid var(--ln);border-radius:14px}
+#refbox{background:#fff;border:1.5px dashed #cfc4b8}
+#rcb{background:var(--bk);color:#fff;height:50px;border-radius:12px}
+.rcok{margin-top:10px;background:#fff0f6;border:1.5px solid #ff9fca;border-radius:16px;padding:14px 16px;color:var(--bk)}
+.rcok .t{font-weight:800;font-size:14px;color:var(--hotd);margin-bottom:8px}
+.rcok .r{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.rcok .r s{opacity:.5}
+.rcok .r.d b{color:var(--hotd)}
+.rcok .tot{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px dashed #ff9fca;margin-top:8px;padding-top:10px;font-weight:800;font-size:14.5px}
+.rcok .tot em{font-style:normal;font-size:26px;color:var(--hotd);letter-spacing:-.02em}
+/* 세팅 일정 — 두 갈래 탭 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#ebe5dd;border-radius:16px;padding:5px;margin-bottom:12px}
+.seg button{border:0;border-radius:12px;background:transparent;padding:11px 8px 10px;font:800 15px Pretendard;color:#6d5f5b;cursor:pointer;line-height:1.3}
+.seg button small{display:block;font-size:11.5px;font-weight:600;opacity:.75;margin-top:2px}
+.seg button.on{background:var(--bk);color:#fff;box-shadow:0 4px 14px rgba(13,10,9,.18)}
+.seg button.on small{color:var(--lime);opacity:1}
+.bk2{border:1.5px solid var(--ln);border-radius:18px;padding:18px}
+.cal .hd button{border:1.5px solid var(--ln)}
+.cal .g button.ok{background:#eef9d6}.cal .g button.ok:hover{background:var(--lime)}.cal .g button.sel{background:var(--bk);color:var(--lime)}
+.times .t button{border:1.5px solid var(--ln)}.times .t button:not(:disabled):hover{border-color:var(--bk)}.times .t button.sel{background:var(--bk);color:#fff;border-color:var(--bk)}.times .t button.sel small{color:var(--lime);opacity:1}
+.pick{background:#eef9d6;border:1.5px solid #b8e85a}
+.reql{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:13px 14px;border-radius:12px;background:#fff0f6;border:0;width:100%;cursor:pointer;font:700 14px Pretendard;color:var(--bk);text-align:left}
+.reql b{color:var(--hotd);white-space:nowrap}
+#reqf{background:#fff;border:1.5px solid var(--bk);border-radius:18px;padding:6px 18px 20px}
+.reqi{margin:12px 0 2px;font-size:13.5px;line-height:1.7;color:#5d514e}
+.reqi b{color:var(--bk)}
+/* 결제 방법 */
+.pay.pm{display:block;cursor:pointer;background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:16px 16px;transition:border-color .15s,box-shadow .15s}
+.pay.pm:has(input:checked){border-color:var(--bk);background:#fff;box-shadow:0 0 0 1px var(--bk) inset,0 8px 24px rgba(13,10,9,.06)}
+.pm .pmh{display:flex;align-items:center;gap:12px;flex-wrap:nowrap}
+.pay.pm input[type=radio]{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border:1.5px solid #bdb2a7;border-radius:50%;margin:0;background:#fff;transition:border .15s}
+.pay.pm input[type=radio]:checked{border:6px solid var(--bk)}
+.pm .pmi{flex:none;width:40px;height:40px;border-radius:11px;background:#f3eee8;display:grid;place-items:center}
+.pm .pmi svg{width:22px;height:22px}
+.pay.pm:has(input:checked) .pmi{background:var(--bk)}
+.pay.pm:has(input:checked) .pmi svg{stroke:var(--lime)}
+.pm .pmb{flex:1 1 auto;min-width:0;line-height:1.35}
+.pm .pmb b{display:block;font-size:15.5px}
+.pm .pmb small{display:block;font-size:12.5px;color:var(--mu);margin-top:2px}
+.pm .tossb{margin-left:auto;flex:none;background:#fff;border:1px solid #d6e4ff;color:#0064ff;border-radius:99px;padding:4px 10px;font:800 11px -apple-system,BlinkMacSystemFont,Pretendard,sans-serif;letter-spacing:-.1px;white-space:nowrap}
+.pm .pmd{display:none;margin:14px 0 0;padding-top:12px;border-top:1px solid #efe9e2;font-size:13px;line-height:1.75;color:#4a3f3c}
+.pay.pm:has(input:checked) .pmd{display:block}
+.pm .pmd .ln{display:flex;gap:8px;align-items:flex-start}.pm .pmd .ln+.ln{margin-top:4px}
+.pm .pmd .ln svg{flex:none;width:15px;height:15px;margin-top:3px;stroke:#1a7f5a}
+.pm .bkx{margin:14px 0 0;padding:14px;border-radius:12px;background:#f7f4ef;font-size:14px;line-height:1.85}
+.pm .bkx .ac{font-size:18px;font-weight:800;letter-spacing:.01em}
+@media(max-width:420px){.pm .tossb{display:none}}
+#cardtax p{background:#fff!important;border:1px solid var(--ln);color:#5d514e}
+.agree{border:1.5px solid var(--ln);border-radius:16px;margin-top:26px}
+.agree input{accent-color:var(--bk)}
+/* 결제 금액 요약 */
+.sum{display:block;border:0;margin-top:22px;padding:18px 20px;background:var(--bk);color:#fff;border-radius:18px;font-weight:600}
+.sum .sr{display:flex;justify-content:space-between;font-size:14px;color:#cbbbad;padding:2px 0}
+.sum .sr.dc span:last-child{color:#ff7ab8;font-weight:800}
+.sum .st{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:1px solid #2f2927;font-weight:800}
+.sum .st small{font-weight:600;color:#8f7d75;font-size:12px}
+.sum em{font-style:normal;font-size:28px;color:var(--lime);letter-spacing:-.02em}
+.sum .sr+.st{margin-top:10px}
+#go{background:var(--hot);color:#fff;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(255,46,147,.32);margin-top:16px}
+#go:disabled{opacity:.6}
+.btn.dark{background:var(--bk)}
+#pmw,#agw{background:#fff;border-radius:16px;overflow:hidden}
+#agw{margin-top:10px}
+#payb{background:var(--hot)!important;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(255,46,147,.32)}
+.err{font-weight:700}
+main a{color:var(--bk);text-underline-offset:3px}
+.prod+.small a{display:inline-block;margin-top:2px;font-weight:700;font-size:13px}
 </style></head><body>
 <nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a href="../account/" style="font-size:13px;opacity:.75">마이페이지</a></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
@@ -79,6 +173,8 @@ textarea{min-height:76px;resize:vertical}
 <script>
 const sb = supabase.createClient(OS_URL, OS_ANON);
 const $ = (s) => document.querySelector(s), M = $("#m");
+// 2026-12-17 대표님: 메인 톤 — 화면 머리(ORDER·제목·설명)를 검은 띠로
+new MutationObserver(() => { const f = M.firstElementChild; if (!f || !f.classList.contains("en")) return; const h = document.createElement("header"); h.className = "hero"; M.insertBefore(h, f); let n = f, sub = false; while (n && (n.matches(".en,h1") || (n.matches(".sub") && !sub))) { const nx = n.nextElementSibling; if (n.matches(".sub")) sub = true; h.appendChild(n); n = nx; } }).observe(M, { childList: true });
 const P = [
   { k: "remote", name: "원격형", label: "매니저 설치 · 원격 진행", price: 880000, list: 2200000, inc: "화상 인터뷰 · 원격으로 설치 완료 · 설치 후 30일 무상 A/S" },
   { k: "visit", name: "방문형", label: "매니저 설치 · 라운지 방문", price: 990000, list: 2500000, inc: "브랜디움 라운지(부천 신중동역) 대면 인터뷰 · 그 자리에서 설치 완료 · 설치 후 30일 무상 A/S" },
@@ -154,31 +250,32 @@ function form(u, m) {
   <label class="f">휴대폰</label><input type="tel" id="ph" value="${osEsc(m.phone || "")}">
   <label class="f">이메일 (진행 안내용)</label><input type="text" id="em" value="${osEsc(m.email || "")}" placeholder="name@example.com">
   ${CH || NS ? "" : PICK ? `<h3>세팅 일정</h3>
-  <div class="bk2"><div class="cal"><div class="hd"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="g" id="cg"></div>
-   <p class="legend">노란 날짜를 고를 수 있어요 · 평일 10·14·18시 · 주말 10·14시 · 약 3~4시간</p></div>
-   <div class="times"><h4 id="th">날짜를 고르면 시간이 나와요</h4><div class="t" id="tt"></div><div class="pick" id="pk" hidden></div></div></div>
-  <button type="button" class="reqt" id="reqt">📝 원하는 일정이 없어요 — 희망 날짜·시간 적기</button>
-  <div id="reqf" hidden><div class="pay" style="line-height:1.7">희망 날짜와 시간을 적어 주시면 확인 후 카카오톡으로 일정을 확정해 드려요.</div>
+  <div class="seg"><button type="button" class="on" id="calt">바로 예약<small>열린 날짜에서 고르기</small></button><button type="button" id="reqt">희망 일정 요청<small>원하는 날이 없을 때</small></button></div>
+  <div class="bk2" id="calbox"><div class="cal"><div class="hd"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="g" id="cg"></div>
+   <p class="legend">연두색 날짜를 고를 수 있어요 · 평일 10·14·18시 · 주말 10·14시 · 약 3~4시간</p></div>
+   <div class="times"><h4 id="th">날짜를 고르면 시간이 나와요</h4><div class="t" id="tt"></div><div class="pick" id="pk" hidden></div></div>
+   <button type="button" class="reql" id="reql"><span>원하는 날짜가 없으신가요?</span><b>희망 일정 요청 →</b></button></div>
+  <div id="reqf" hidden><p class="reqi">원하시는 날짜·시간을 남겨 주시면 <b>확인 후 카카오톡으로 일정을 확정</b>해 드려요. 설치 시작 전에는 언제든 전액 환불돼요.</p>
   <label class="f">희망 일정 1순위</label><div style="display:flex;gap:8px"><input type="date" id="wd1" style="flex:1 1 auto;min-width:0;margin:0"><select id="wt1" style="flex:0 0 auto;width:auto;margin:0">${WANT_T}</select></div>
   <label class="f">희망 일정 2순위 (선택)</label><div style="display:flex;gap:8px"><input type="date" id="wd2" style="flex:1 1 auto;min-width:0;margin:0"><select id="wt2" style="flex:0 0 auto;width:auto;margin:0">${WANT_T}</select></div>
   <label class="f">그 밖에 가능한 날·시간 (선택)</label><input type="text" id="wdx" placeholder="예: 1월 둘째 주 평일 오후는 다 괜찮아요"></div>` : `<h3>세팅 일정</h3><div class="pay">📅 <b>${slotTxt}</b> · 약 3~4시간 <a href="../product/?p=${pick}#book" style="float:right;font-size:13px">바꾸기</a></div>`}
   <div ${CH ? "hidden" : ""}><input type="hidden" id="wd" value="">
   <label class="f">요청 사항 (선택)</label><textarea id="mo" placeholder="${pick === "selfhelp" ? "어느 단계에서 막혔는지, 쓰시는 컴퓨터(맥/윈도우)" : "쓰시는 컴퓨터(맥/윈도우), 궁금한 점 등"}"></textarea></div>
   <h3>결제 방법</h3>
-  ${CH ? "" : `<label class="pay pm"><span class="pmh"><input type="radio" name="pm" value="card" checked>💳 <b>카드 · 간편결제</b><span class="tossb"><i>toss</i> payments</span></span><div class="pmd"><span class="safe">🔒 토스페이먼츠 안전결제</span> — 주문하기를 누르면 토스페이먼츠 결제창이 열려요. 카드 번호는 토스페이먼츠가 직접 처리해 브랜디움에 저장되지 않아요.<div class="chips"><span>신용·체크카드</span><span>간편결제</span><span>결제 즉시 예약 확정</span></div></div></label>`}
-  <label class="pay pm" style="margin-top:8px"><input type="radio" name="pm" value="bank" ${CH ? "checked" : ""}> 🏦 <b>계좌입금</b><div id="bankbox" style="margin-top:8px;line-height:1.8;${CH ? "" : "display:none"}">기업은행 <b style="font-size:16px">114-193627-04-019</b><br>예금주 (주)캐다<br><span class="small">주문하기를 누른 뒤 <b>12시간 안에</b> 입금해 주세요. 주문번호와 입금 안내가 다음 화면에 나옵니다.</span></div></label>
+  ${CH ? "" : `<label class="pay pm"><span class="pmh"><input type="radio" name="pm" value="card" checked><span class="pmi"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a09" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg></span><span class="pmb"><b>카드 · 간편결제</b><small>신용·체크카드 · 간편결제 · 결제 즉시 예약 확정</small></span><span class="tossb">toss payments</span></span><div class="pmd"><div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>토스페이먼츠 안전결제</b> — 주문하기를 누르면 결제창이 열려요.</span></div><div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>카드 정보는 토스페이먼츠가 처리하고 브랜디움에 저장되지 않아요.</span></div></div></label>`}
+  <label class="pay pm" style="margin-top:10px"><span class="pmh"><input type="radio" name="pm" value="bank" ${CH ? "checked" : ""}><span class="pmi"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a09" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20h18"/></svg></span><span class="pmb"><b>계좌입금</b><small>기업은행 · 주문 후 12시간 안에 입금 · 세금계산서 가능</small></span></span><div id="bankbox" class="bkx" style="${CH ? "" : "display:none"}">기업은행 <span class="ac">114-193627-04-019</span><br>예금주 (주)캐다<br><span class="small">주문하기를 누른 뒤 <b>12시간 안에</b> 입금해 주세요. 주문번호와 입금 안내가 다음 화면에 나옵니다.</span></div></label>
   <div id="bankonly" ${CH ? "" : 'style="display:none"'}>
   <label class="f">입금자명</label><input type="text" id="dp" value="${osEsc(m.name || "")}">
   <label class="f">증빙</label><select id="rt"><option value="">필요 없음</option><option>현금영수증(개인 소득공제)</option><option>현금영수증(지출증빙)</option><option>세금계산서</option></select>
   <input type="text" id="rn" placeholder="휴대폰 번호 또는 사업자등록번호" style="margin-top:8px;display:none">
   </div>
-  ${CH ? "" : `<div id="cardtax" style="margin-top:10px"><p class="small" style="margin:0;padding:10px 12px;background:#f6f1e7;border-radius:10px;line-height:1.7">🧾 카드로 결제하시면 <b>카드 매출전표가 세금계산서를 대신하는 증빙</b>이 됩니다. 사업자 카드로 결제하시면 이 전표로 부가세 공제를 받으실 수 있어요. 세금계산서로 받으셔야 하면 <b>계좌입금</b>을 골라 주세요.</p></div>`}
+  ${CH ? "" : `<div id="cardtax" style="margin-top:10px"><p class="small" style="margin:0;padding:10px 12px;background:#f6f1e7;border-radius:10px;line-height:1.7">카드로 결제하시면 <b>카드 매출전표가 세금계산서를 대신하는 증빙</b>이 됩니다. 사업자 카드로 결제하시면 이 전표로 부가세 공제를 받으실 수 있어요. 세금계산서로 받으셔야 하면 <b>계좌입금</b>을 골라 주세요.</p></div>`}
   <div id="taxbox" style="display:none"><p class="small" id="taxmsg" style="margin:10px 0 4px"><b>사업자등록번호를 적거나 사업자등록증을 올려 주세요.</b> 둘 중 하나만 있어도 따로 여쭙지 않고 발행해 드려요.</p>
   <label class="f">사업자등록번호</label><input type="text" id="tbn" placeholder="123-45-67890">
   <label class="f">또는 사업자등록증 (사진 또는 PDF)</label><input type="file" id="bc" accept="image/*,application/pdf" style="padding:10px;background:#fff">
   <label class="f">세금계산서 받을 이메일</label><input type="text" id="te" placeholder="tax@example.com"></div>
   <div class="agree">${pick === "trial" ? '<label><input type="checkbox" id="agt"><span>[필수] 체험단 조건(사용 후기·불편 제보·세팅 사례 소개)에 동의합니다</span></label>' : pick === "selfplus" ? '<label><input type="checkbox" id="ags"><span>[필수] 셀프 플러스는 <b>튜토리얼·AI 인터뷰·제안서 확정을 제가 직접</b> 하고, <b>설치만 매니저가 원격으로</b> 해 주는 방식임을 이해했습니다</span></label>' : pick === "self" ? '<label><input type="checkbox" id="ags"><span>[필수] 셀프형은 <b>제 컴퓨터에 직접(터미널·보안 허용 포함) 설치</b>하는 방식이라 컴퓨터에 익숙하지 않으면 어려울 수 있음을 이해했고, 셀프 설치 가이드를 보며 직접 진행하겠습니다</span></label>' : ""}<label><input type="checkbox" id="ag"><span>[필수] ${pick === "self" ? "셀프형은 <b>튜토리얼(0단계) 시작 전 100% · 설치 키트를 받기 전 70% 환불</b>, <b>키트를 받은 뒤에는 환불되지 않음</b>을 확인했고, " : pick === "selfplus" ? "셀프 플러스는 <b>튜토리얼(0단계) 시작 전 100% · 원격 설치를 시작하기 전 70% 환불</b>, <b>원격 설치를 시작한 뒤에는 환불되지 않음</b>을 확인했고, " : ""}주문 내용과 <a href="../refund/" target="_blank" style="margin:0;font-size:14px;opacity:1;text-decoration:underline">환불 규정</a>·<a href="../terms/" target="_blank" style="margin:0;font-size:14px;opacity:1;text-decoration:underline">이용약관</a>을 확인했고 구매에 동의합니다${CH || NS ? "" : " (설치를 시작한 뒤에는 맞춤 작업이라 환불되지 않는다는 점을 확인했습니다)"}</span></label></div>
-  <input type="hidden" id="ch" value="${CH ? 1 : 0}"><div class="sum"><span>결제 금액 <small style="font-weight:600;opacity:.6">(VAT 포함)</small></span><em id="tot"></em></div>
+  <input type="hidden" id="ch" value="${CH ? 1 : 0}"><div class="sum"><div class="sr"><span>상품 금액</span><span id="s_p"></span></div><div class="sr dc" id="s_dr" hidden><span>코드 할인</span><span id="s_d"></span></div><div class="st"><span>결제하실 금액 <small>VAT 포함</small></span><em id="tot"></em></div></div>
   <button class="btn dark" id="go" style="margin-top:16px">주문하기</button><p class="err"></p>`;
   const CHP = new URLSearchParams(location.search).get("p")?.startsWith("chip");
   let REF = null;   // { code, partner, price } — 추천인 코드 적용 시 (2026-11-04)
@@ -186,7 +283,7 @@ function form(u, m) {
   const sel = (k) => { M.querySelectorAll(".prod").forEach((l) => { const on = l.dataset.k === k; l.classList.toggle("on", on); l.querySelector("input").checked = on;
       // 2026-12-17 대표님: 코드가 적용되면 상품 칸 가격도 할인가로 (99만으로 보여 헷갈림)
       const pp = P.find((x) => x.k === l.dataset.k), pr = l.querySelector(".pr"), hit = REF && REF.k === l.dataset.k && REF.price < pp.price;
-      if (pr && !CHP) pr.innerHTML = hit ? `<s>${won(pp.price)}</s><span style="color:#d81e7a">${won(REF.price)}</span> <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small><br><span style="display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#d81e7a;color:#fff;font-size:11.5px;font-weight:800">🎟️ ${won(pp.price - REF.price)} 할인 적용</span>` : `${pp.list ? `<s>${won(pp.list)}</s>` : ""}${won(pp.price)} <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small>`; }); $("#tot").innerHTML = REF && REF.k === k && REF.price < P.find((p) => p.k === k).price ? `<s style="opacity:.45;font-size:.8em;margin-right:6px">${won(P.find((p) => p.k === k).price)}</s>${won(priceOf(k))}` : won(priceOf(k)); };
+      if (pr && !CHP) pr.innerHTML = hit ? `<s>${won(pp.price)}</s><span style="color:#d81e7a">${won(REF.price)}</span> <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small><br><span style="display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#d81e7a;color:#fff;font-size:11.5px;font-weight:800">🎟️ ${won(pp.price - REF.price)} 할인 적용</span>` : `${pp.list ? `<s>${won(pp.list)}</s>` : ""}${won(pp.price)} <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small>`; }); { const base = P.find((p) => p.k === k).price, fin = priceOf(k), off = base - fin; $("#s_p").textContent = won(base); $("#s_dr").hidden = !(off > 0); $("#s_d").textContent = "− " + won(off); $("#tot").textContent = won(fin); $("#go").textContent = won(fin) + " 주문하기"; } };
   M.querySelectorAll(".prod").forEach((l) => l.onclick = () => sel(l.dataset.k));
   if (PICK) (async function () {   // 2026-12-17 주문서 안 달력 (상품 화면 달력과 같은 규칙)
     window._pickSlot = null;
@@ -219,8 +316,9 @@ function form(u, m) {
     };
     $("#pv").onclick = () => { const [y, m] = cur.split("-").map(Number); cur = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`; draw(); };
     $("#nx").onclick = () => { const [y, m] = cur.split("-").map(Number); cur = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`; draw(); };
-    $("#reqt").onclick = () => { const f = $("#reqf"); f.hidden = !f.hidden; if (!f.hidden) { selT = null; window._pickSlot = null; if (selD) times(); $("#wd1").focus(); } };
-    if (REQ) $("#reqf").hidden = false;
+    const mode = (r) => { $("#calt").classList.toggle("on", !r); $("#reqt").classList.toggle("on", r); $("#calbox").hidden = r; $("#reqf").hidden = !r; if (r) { selT = null; window._pickSlot = null; if (selD) times(); } };   // 2026-12-17 바로 예약 / 희망 일정 요청 탭
+    $("#calt").onclick = () => mode(false); $("#reqt").onclick = $("#reql").onclick = () => { mode(true); $("#reqf").scrollIntoView({ behavior: "smooth", block: "start" }); };
+    if (REQ) mode(true);
     draw();
   })();
   sel(PL.some((p) => p.k === pick) ? pick : PL[0].k);
@@ -231,7 +329,7 @@ function form(u, m) {
     const k = M.querySelector(".prod.on").dataset.k, pn = P.find((x) => x.k === k).name;
     const { data, error } = await sb.rpc("check_code", { c, p: pn });
     if (error || !data || !data.length) { REF = null; if (window._refAuto) { $("#rc").value = ""; msg.textContent = ""; } else { msg.style.color = "#c0392b"; msg.textContent = "코드를 확인해 주세요. (이 상품에 쓸 수 없는 코드일 수도 있어요)"; } }
-    else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = "#1a7f5a"; msg.textContent = `✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + data[0].partner + ")" : ""} — ${won(data[0].price)}${off > 0 ? " · " + won(off) + " 할인" : ""}`; }
+    else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = ""; msg.innerHTML = off > 0 ? `<div class="rcok"><div class="t">✓ ${data[0].partner ? "추천인 " + osEsc(data[0].partner) + " 님 코드가 적용되었어요" : "할인 코드가 적용되었어요"}</div><div class="r"><span>상품 가격</span><s>${won(P.find((x) => x.k === k).price)}</s></div><div class="r d"><span>🎟️ 코드 할인</span><b>− ${won(off)}</b></div><div class="tot"><span>결제하실 금액</span><em>${won(data[0].price)}</em></div></div>` : `<span style="color:#1a7f5a;font-weight:700">✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + osEsc(data[0].partner) + ")" : ""}</span>`; }
     window._refAuto = false;
     sel(M.querySelector(".prod.on").dataset.k);
   };
@@ -259,7 +357,8 @@ function form(u, m) {
     if (TAX && !/^\S+@\S+\.\S+$/.test(v("te"))) return err("세금계산서 받을 이메일을 적어 주세요.");
     if (TAX && BF && BF.size > 10 * 1024 * 1024) return err("사업자등록증 파일은 10MB 이하로 올려 주세요.");
     if (PICK && !window._pickSlot) {   // 달력에서 안 골랐으면 희망 일정이 있어야 함
-      if (!$("#wd1") || !v("wd1")) { if ($("#reqf")) $("#reqf").hidden = false; return err("설치 날짜·시간을 고르시거나, '원하는 일정이 없어요'를 눌러 희망 일정을 적어 주세요."); }
+      if (!$("#reqf") || $("#reqf").hidden) return err("달력에서 설치 날짜와 시간을 골라 주세요. 원하는 날이 없으면 '희망 일정 요청'을 눌러 주세요.");
+      if (!v("wd1")) return err("희망 일정 1순위 날짜를 골라 주세요.");
       const fmt = (d, t) => { if (!d) return ""; const x = new Date(d + "T12:00:00+09:00"); return `${x.getMonth() + 1}/${x.getDate()}(${"일월화수목금토"[x.getDay()]}) ${t}`; };
       $("#wd").value = ["1순위 " + fmt(v("wd1"), $("#wt1").value), v("wd2") ? "2순위 " + fmt(v("wd2"), $("#wt2").value) : "", v("wdx") ? "그 밖에: " + v("wdx") : ""].filter(Boolean).join(" · ");
     } else if (PICK) $("#wd").value = "";
