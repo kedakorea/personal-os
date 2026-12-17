@@ -1071,8 +1071,8 @@ function stripes(){let o='';for(const y of [-112,-90,-68,-46,-24]){const x=122+9
 const EM=[
  {w:['QUOTE','DONE'],roof:B2,blk:BL,draw:f=>`<path d="M24 0V-130H164L200-94V0Z" fill="${f}" ${st}/><path d="M164-130V-94H200" ${ln}/><path d="M48-104H134M48-82H170M48-60H150M48-38H110" ${ln}/><circle cx="166" cy="-34" r="24" fill="${C}"/><circle cx="166" cy="-34" r="14" fill="none" stroke="${f}" stroke-width="5"/>`},
  {w:['REPORT','DONE'],roof:DB,blk:LT,draw:f=>`<path d="M122 0V-130A98 130 0 0 1 220 0Z" fill="${f}" ${st}/>${stripes()}<path d="M10 0V-42H48V-78H86V-114H122V0Z" fill="${f}" ${st}/><path d="M48 0V-42M86 0V-78" ${ln}/><path d="M20-30h18v18H20zM58-64h18v18H58zM58-34h18v18H58zM96-100h16v26H96zM96-62h16v26H96z" ${ln} stroke-width="5"/>`},
- {w:['BRIEF','DONE'],roof:BL,blk:B2,draw:f=>`<path d="M0 0L110-146L220 0Z" fill="${f}" ${st}/><path d="M74-88h72v66H74zM74-70h72M98-70V-22M122-70V-22M74-46h72M90-98v16M130-98v16" ${ln} stroke-width="6"/><path d="M34-10H186" ${ln}/>`},
- {w:['SEAL','DONE'],roof:MC,blk:BL,draw:f=>`<path d="M92-102V-136a18 14 0 0 1 36 0V-102" fill="${f}" ${st}/><path d="M10 0A100 100 0 0 1 210 0Z" fill="${f}" ${st}/><path d="M38 0A72 72 0 0 1 182 0" ${ln}/><path d="M110-62V-12M84-38H136M88-58l10 10M132-58l-10 10" ${ln} stroke-width="6"/><path d="M40-66l-22-18M180-66l22-18" ${ln} stroke-width="6"/>`},
+ {w:['FIX','DONE'],roof:BL,blk:B2,draw:f=>`<path d="M30 0V-132H140L176-96V0Z" fill="${f}" ${st}/><path d="M140-132V-96H176" ${ln}/><path d="M52-104H120M52-80H150M52-56H110" ${ln}/><path d="M118-14L186-112L204-99L136-1Z" fill="${WH}" ${st} stroke-width="6"/><path d="M118-14L112 6L136-1" fill="${C}"/><path d="M178-100L196-87" ${ln} stroke-width="5"/>`},
+ {w:['VIDEO','DONE'],roof:MC,blk:BL,draw:f=>`<path d="M8-138H212V-14H8Z" fill="${f}" ${st}/><path d="M8-118H212M8-34H212" ${ln} stroke-width="5"/><path d="M24-132h14v8H24zM58-132h14v8H58zM92-132h14v8H92zM126-132h14v8h-14zM160-132h14v8h-14zM24-28h14v8H24zM58-28h14v8H58zM92-28h14v8H92zM126-28h14v8h-14zM160-28h14v8h-14z" fill="${C}"/><circle cx="110" cy="-76" r="30" fill="${WH}" ${st} stroke-width="6"/><path d="M100-92L126-76L100-60Z" fill="${C}"/>`},
  {w:['TEXT','DONE'],roof:B2,blk:DB,draw:f=>`<path d="M40-132H180Q206-132 206-106V-58Q206-32 180-32H88L46 0 58-32H40Q14-32 14-58V-106Q14-132 40-132Z" fill="${f}" ${st}/><circle cx="70" cy="-82" r="11" fill="${C}"/><circle cx="110" cy="-82" r="11" fill="${C}"/><circle cx="150" cy="-82" r="11" fill="${C}"/>`},
  {w:['YOUR','CALL'],roof:BL,blk:LT,draw:f=>`<rect x="18" y="-118" width="184" height="78" rx="39" fill="${f}" ${st}/><path d="M96-96L132-79L96-62Z" fill="${C}"/><path d="M152-58V-6L164-18L174 4L186-1L176-23H194Z" fill="${WH}" ${st} stroke-width="5"/>`}
 ];
@@ -1081,11 +1081,11 @@ function em(i,cls){const e=EM[i];return `<g class="${cls||''}"><g class="roof">$
 const em2=i=>{const g=em(i);return EM[i].blk===B2?g.replace('<g class="lab">','<g class="lab onb">'):g};
 const CAP=[['밤 9시, 견적 요청 카톡','"지난번이랑 똑같이, 수량만 50개로 바꿔서"','단가표를 찾아 견적서·비교견적서를 PDF로. 첨부한 메일은 임시보관함에 넣어 둬요.'],
 ['월말, 결과 보고 앞두고','"이번 달 한 일, 보고서로 정리해 줘"','업무일지에 쌓인 기록으로 발행 수·예산 집행표·다음 달 제안까지 6쪽.'],
-['출근길 지하철 안','"오늘 뭐부터 해야 해?"','마감 임박·답할 메일·잊고 있던 할 일을 휴대폰 한 장으로. (메일·일정은 연결해 두면)'],
-['외출 중, 계약서 마감','"직인이랑 내 이름, 오늘 날짜 넣어서 최종본으로"','컴퓨터에 있는 직인을 얹어 최종 PDF로. 휴대폰에서 바로 열어 봐요.'],
+['퇴근 후, 최종 수정 요청 연락','"여기 두 군데만 고쳐서 다시 보내 줘"','파일을 고쳐 최종본으로 저장하고, 고친 파일을 첨부한 답장 메일까지 써 둬요.'],
+['"자료가 이것뿐인데, 영상 되나요?"','"이 사진 몇 장이랑 글로 홍보 영상 만들어 줘"','편집 프로그램 한 번 안 켜고, 자막·음악까지 넣은 영상 파일로 받아요.'],
 ['행사 장소가 바뀐 날','"신청자분들께 장소 변경 안내 써 줘"','명단을 읽어 한 분씩 이름을 넣은 안내 문구로. 보내는 건 대표님이.'],
 ['대표님 몫','"좋아, 보내자"','어떤 프로그램을 어떤 순서로 쓸지는 매니저가. 대표님은 무엇을·왜만 말하고, 메일 보내기·결제처럼 밖으로 나가는 마지막 버튼만 눌러요.']];
-const YOU=['보내기만 누르기','읽고 "좋아" 한마디','지하철에서 읽기만','최종본 확인만','"보내도 돼" 한마디',''];
+const YOU=['보내기만 누르기','읽고 "좋아" 한마디','휴대폰으로 보고 보내기','완성본 보고 "좋아"','"보내도 돼" 한마디',''];
 const BG=['#120d0b','#0f1a15','#1a0c13','#120f0d','#0f1a15','#1a0c13'];
 const pin=document.querySelector('.pin'),show=document.querySelector('.show');
 const lays=EM.map((e,i)=>{const d=document.createElement('div');d.className='lay';
