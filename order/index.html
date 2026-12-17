@@ -269,6 +269,73 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 .selfwarn{color:#2a1f1d}.selfwarn a{color:#2a1f1d!important}
 div[style*="FEE500"]{color:#191600}div[style*="FEE500"] a{color:#FEE500!important}
 #pmw,#agw{background:#fff;color:#191600}
+</style><style>/* 2026-12-17 대표님: 위계에 따라 흰 박스/검은 박스
+   흰 바탕+검은 글자 = 고객이 고른 것·적는 곳·최종 금액(고른 상품, 입력칸, 고른 일정·시간, 고른 결제 방법, 결제 금액)
+   검은 박스(테두리) = 아직 안 고른 선택지·보조 안내 / 색 상자 = 상태 알림(할인 적용·선택한 일정) */
+:root{--wt:#ffffff;--wl:#e7e1da;--wtx:#0d0a09;--wmu:#6d625d}
+h3{margin:34px 0 12px}
+/* 입력칸 = 흰 칸 */
+input[type=text],input[type=tel],input[type=date],select,textarea,input[type=file]{background:var(--wt)!important;color:var(--wtx);border-color:var(--wt)}
+input::placeholder,textarea::placeholder{color:#9a8f89}
+input[type=text],input[type=tel],input[type=date],select,textarea,input[type=file]{color-scheme:light}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(127,239,189,.35)}
+/* 상품: 안 고른 것 검정 / 고른 것 흰색 */
+.prod{padding:18px 18px 16px}
+.prod.on{background:var(--wt);border-color:var(--wt);color:var(--wtx)}
+.prod.on>b{color:var(--wtx)}
+.prod>b{font-size:18px}
+.prod p.inc{display:block;margin:6px 0 0;font-size:13.5px;line-height:1.6;color:var(--tx2);opacity:1;clear:none}
+.prod.on p.inc{color:var(--wmu)}
+.prod.on .badge{background:var(--wtx);color:var(--lime)}
+.prod .opt{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:14px 0 0;padding:4px;background:#f1ece6;border-radius:12px}
+.prod .opt a{display:flex;justify-content:center;align-items:baseline;gap:6px;flex-wrap:wrap;background:transparent;border:0;border-radius:9px;padding:9px 6px;color:var(--wmu);font-weight:800;font-size:14.5px;text-decoration:none;text-align:center}
+.prod .opt a small{font-size:12px;font-weight:600;margin:0}
+.prod .opt a.on{background:var(--wtx);color:#fff}
+.prod .opt a.on small{color:var(--lime)}
+.prod .pr{margin-top:12px;padding-top:12px;border-top-color:var(--ln2)}
+.prod.on .pr{border-top-color:var(--wl)}
+.prod.on .pr .pl{color:var(--wmu)}
+.prod.on .pr s{color:#a89c95}
+.prod.on .pr em{color:var(--wtx)}
+.prod.on .pr em.dc{color:var(--hot)}
+.prod .pr em{font-size:22px}
+.prod+.small,.prod~.small{margin-top:2px}
+/* 할인 코드 — 보조(테두리 없는 한 줄) */
+#refbox{margin-top:12px;padding:0;border:0;background:transparent}
+#refbox input{height:46px}
+#rcb{height:46px;background:var(--sf2);color:var(--tx);border:1.5px solid var(--ln2)}
+#rcm{margin:8px 0 0!important}
+.rcok{display:inline-block;margin:0;padding:8px 14px;border-radius:99px;background:rgba(217,3,104,.16);border:1px solid rgba(255,92,168,.5);color:#ffb3d6;font-size:13.5px;font-weight:700}
+.rcok b{color:#fff}
+/* 일정: 탭은 고른 쪽 흰색, 달력은 고른 날짜·시간 흰색 */
+.seg button.on{background:var(--wt);color:var(--wtx)}
+.seg button.on small{color:var(--wmu);opacity:1}
+.cal .g button.sel{background:var(--wt);color:var(--wtx)}
+.times .t button.sel{background:var(--wt);color:var(--wtx);border-color:var(--wt)}.times .t button.sel small{color:var(--wmu)}
+#reqf{background:var(--wt);border-color:var(--wt);color:var(--wtx)}
+#reqf label.f{color:var(--wtx)}
+#reqf .reqi{color:var(--wmu)}#reqf .reqi b{color:var(--wtx)}
+#reqf input,#reqf select{background:#f5f1ec!important;border-color:#f5f1ec}
+#reqf input:focus,#reqf select:focus{border-color:var(--wtx)}
+/* 결제 방법: 고른 것 흰색 */
+.pay.pm:has(input:checked){background:var(--wt);border-color:var(--wt);color:var(--wtx)}
+.pay.pm:has(input:checked) .pmb small{color:var(--wmu)}
+.pay.pm:has(input:checked) input[type=radio]{border-color:var(--wtx)}
+.pay.pm:has(input:checked) .pmi{background:var(--wtx)}
+.pay.pm:has(input:checked) .pmi svg{stroke:var(--lime)}
+.pay.pm:has(input:checked) .tossb{border-color:#d6e4ff;color:#0064ff}
+.pay.pm:has(input:checked) .pmd{border-top-color:var(--wl);color:#4a3f3c}
+.pay.pm:has(input:checked) .pmd b{color:var(--wtx)}
+.pay.pm:has(input:checked) .pmd .ln svg{stroke:#1a9d6a}
+.pay.pm:has(input:checked) .bkx{background:#f5f1ec;color:var(--wtx)}
+.pay.pm:has(input:checked) .bkx .small{color:var(--wmu)}
+/* 최종 금액 = 흰 박스 */
+.sum{background:var(--wt);border-color:var(--wt);color:var(--wtx)}
+.sum .sr{color:var(--wmu)}
+.sum .sr.dc span:last-child{color:var(--hot)}
+.sum .st{border-top-color:var(--wl)}
+.sum .st small{color:#a89c95}
+.sum em{color:var(--wtx)}
 </style></head><body>
 <nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a href="../account/" style="font-size:13px;opacity:.75">마이페이지</a></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
@@ -279,8 +346,8 @@ const $ = (s) => document.querySelector(s), M = $("#m");
 // 2026-12-17 대표님: 메인 톤 — 화면 머리(ORDER·제목·설명)를 검은 띠로
 new MutationObserver(() => { const f = M.firstElementChild; if (!f || !f.classList.contains("en")) return; const h = document.createElement("header"); h.className = "hero"; M.insertBefore(h, f); let n = f, sub = false; while (n && (n.matches(".en,h1") || (n.matches(".sub") && !sub))) { const nx = n.nextElementSibling; if (n.matches(".sub")) sub = true; h.appendChild(n); n = nx; } }).observe(M, { childList: true });
 const P = [
-  { k: "remote", name: "원격형", label: "매니저 설치 · 원격 진행", price: 880000, list: 2200000, inc: "화상 인터뷰 · 원격으로 설치 완료 · 설치 후 30일 무상 A/S" },
-  { k: "visit", name: "방문형", label: "매니저 설치 · 라운지 방문", price: 990000, list: 2500000, inc: "브랜디움 라운지(부천 신중동역) 대면 인터뷰 · 그 자리에서 설치 완료 · 설치 후 30일 무상 A/S" },
+  { k: "remote", name: "원격형", label: "매니저 설치 · 원격 진행", price: 880000, list: 2200000, inc: "화상 인터뷰 → 원격으로 설치 → 30일 무상 A/S" },
+  { k: "visit", name: "방문형", label: "매니저 설치 · 대면 진행", price: 990000, list: 2500000, inc: "대면 인터뷰 → 그 자리에서 설치 → 30일 무상 A/S" },
   { k: "trial", name: "체험단(방문형)", price: 550000, list: 990000, inc: "방문형 세팅을 체험단 가격으로 · 사용 후기·불편 제보·세팅 사례 소개 동의 · 선착순 5명" },
   { k: "self", name: "셀프형", price: 275000, ns: 1, inc: "처음부터 끝까지 100% 혼자 — 튜토리얼 · AI 인터뷰 · 제안서 확정 · 설치 키트 받아 직접 설치 · 문의는 카카오톡(영업일 기준 순서대로 답변)" },
   { k: "selfplus", name: "셀프 플러스", price: 450000, ns: 1, inc: "인터뷰·제안서 확정까지는 직접 — 설치는 브랜디움 매니저가 원격으로 접속해 끝까지 해 드려요 (원격 일정은 카카오톡으로 잡아요)" },
@@ -342,10 +409,9 @@ function form(u, m) {
   const slotTxt = SLD ? SLD.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
   M.innerHTML = `<p class="en">ORDER</p><h1>${CH ? "칩 충전하기" : pick === "self" ? "셀프형 주문서" : pick === "selfplus" ? "셀프 플러스 주문서" : "주문서"}</h1><p class="sub">${CH ? "충전할 묶음을 고르고 주문하시면, 입금이 확인되는 대로 칩이 들어옵니다." : pick === "self" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>되고, 그 키로 튜토리얼 → 인터뷰 → 설치 키트 받기까지 혼자 진행하실 수 있어요." : pick === "selfplus" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>돼요. 튜토리얼 → AI 인터뷰 → 제안서 확정까지 직접 하시면, <b>설치는 브랜디움 매니저가 원격으로 접속해</b> 끝까지 해 드려요." : pick === "selfhelp" ? "셀프형으로 진행하다 막힌 설치를 원격으로 도와 드려요. 결제가 확인되면 카카오톡 채널로 일정을 잡아 드립니다." : (PICK ? "아래에서 설치 날짜를 고르고 주문해 주세요. 원하시는 일정이 없으면 희망 날짜를 적어 주셔도 돼요. 결제가 확인되면 일정을 확정하고 사전 설문 안내를 보내 드립니다." : (FOR ? `${osEsc(FOR)} 대표님을 위해 준비된 일정이에요. ` : "고르신 일정으로 ") + "주문서를 확인해 주세요. 입금이 확인되면 예약이 확정되고, 사전 설문 안내를 보내 드립니다.")}</p>
   <h3>상품 선택</h3>
-  ${PL.filter((p) => CH || p.k === pick).map((p) => `<label class="prod" data-k="${p.k}"><input type="radio" name="p" value="${p.k}"><b>${p.k === "visit" || p.k === "remote" ? "퍼스널 OS 매니저 설치" : p.label || p.name}</b>${p.chip ? '<span class="badge">🪙 칩</span>' : p.k === "trial" ? '<span class="badge">체험단</span>' : p.ns ? '<span class="badge">셀프</span>' : '<span class="badge">런칭 이벤트</span>'}<ul class="inc">${p.inc.split(" · ").map((x) => `<li>${x}</li>`).join("")}</ul><div class="pr"></div></label>`).join("")}
-  <p class="small">${CH ? "부가세 포함 · 충전한 칩 5년·보너스 칩 1년 유효 · 7일 안 미사용 시 전액 환불" : "✓ 부가세 포함 · 한 번만 결제해요 (정기결제 없음)<br>✓ Claude 구독료(월 $100)는 따로 — 고객님 명의로 Claude에 직접 결제해요"}${pick === "selfplus" ? '<br>🖥️ 설치는 매니저가 원격으로 해 드려요. 원격 날 필요한 건 켜 둔 컴퓨터와 휴대폰(로그인 인증)뿐이에요.' : ""}${pick === "self" ? '<br>📘 시작 전에 <a href="../guide/" target="_blank">셀프 설치 가이드</a>를 한 번 훑어보세요. 맥·윈도우 화면을 한 장씩 보여 드려요.' : ""}</p>
-  ${CH ? "" : `<div class="pay" id="refbox" style="margin-top:10px">🎟️ <b>할인 코드 · 추천인 코드</b> <span class="small">(있으신 분만)</span>
-   <div style="display:flex;gap:8px;margin-top:8px"><input type="text" id="rc" placeholder="예: BRD-XXXX-XXXX" style="flex:1 1 auto;width:auto;min-width:0;text-transform:uppercase;margin:0"><button type="button" class="btn" id="rcb" style="flex:0 0 auto;width:auto;margin:0;padding:0 22px;white-space:nowrap">적용</button></div>
+  ${PL.filter((p) => CH || p.k === pick).map((p) => `<label class="prod" data-k="${p.k}"><input type="radio" name="p" value="${p.k}"><b>${p.k === "visit" || p.k === "remote" ? "퍼스널 OS 매니저 설치" : p.label || p.name}</b>${p.chip ? '<span class="badge">🪙 칩</span>' : p.k === "trial" ? '<span class="badge">체험단</span>' : p.ns ? '<span class="badge">셀프</span>' : '<span class="badge">런칭 이벤트</span>'}<p class="inc">${p.inc}</p><div class="pr"></div></label>`).join("")}
+  <p class="small">${CH ? "부가세 포함 · 충전한 칩 5년·보너스 칩 1년 유효 · 7일 안 미사용 시 전액 환불" : "부가세 포함 · 한 번만 결제 · Claude 구독료(월 $100)는 별도로 직접 결제"}${pick === "selfplus" ? '<br>🖥️ 설치는 매니저가 원격으로 해 드려요. 원격 날 필요한 건 켜 둔 컴퓨터와 휴대폰(로그인 인증)뿐이에요.' : ""}${pick === "self" ? '<br>📘 시작 전에 <a href="../guide/" target="_blank">셀프 설치 가이드</a>를 한 번 훑어보세요. 맥·윈도우 화면을 한 장씩 보여 드려요.' : ""}</p>
+  ${CH ? "" : `<div id="refbox"><div style="display:flex;gap:8px"><input type="text" id="rc" placeholder="할인·추천인 코드 (있으신 분만)" style="flex:1 1 auto;width:auto;min-width:0;text-transform:uppercase;margin:0"><button type="button" class="btn" id="rcb" style="flex:0 0 auto;width:auto;margin:0;padding:0 22px;white-space:nowrap">적용</button></div>
    <p class="small" id="rcm" style="margin:6px 0 0"></p></div>`}
   ${pick === "self" ? `<div class="selfwarn" style="margin:14px 0 4px;padding:16px 18px;border:2px solid #e8a33d;background:#fff7e6;border-radius:14px;line-height:1.75;font-size:14px"><b style="font-size:15.5px">⚠️ 셀프형은 내 컴퓨터에 직접 설치해요</b><br>설치 키트를 받은 뒤 <b>대표님 컴퓨터의 터미널(명령 창)</b>에 한 줄을 붙여 넣고, 맥이라면 <b>시스템 설정 › 개인정보 보호 및 보안</b>에서 직접 허용하는 단계가 있어요. 컴퓨터에 익숙하지 않은 분께는 <b>어려울 수 있어요.</b><br>대신 브랜디움이 <b>화면마다 캡처로 따라 하는 셀프 설치 가이드</b>를 드려요. 먼저 <a href="../guide/" target="_blank" style="font-weight:800">가이드</a>를 훑어보시고, 자신 없으시면 인터뷰는 직접 하고 설치만 매니저가 원격으로 해 드리는 <a href="./?p=selfplus" style="font-weight:800">셀프 플러스</a>를 권해요.</div>` : ""}
   <h3>주문자</h3>
@@ -426,14 +492,14 @@ function form(u, m) {
   })();
   sel(PL.some((p) => p.k === pick) ? pick : PL[0].k);
   if (pick === "visit" || pick === "remote") { const qv = (k) => { const q = new URLSearchParams(location.search); q.set("p", k); q.delete("slot"); return "./?" + q.toString(); };   // 2026-12-17 대표님: 더 쉽게 — 진행 방식 두 칸
-    M.querySelector(".prod").insertAdjacentHTML("beforebegin", `<div class="opt"><a href="${qv("visit")}" class="${pick === "visit" ? "on" : ""}"><b>☕ 라운지 방문</b><small>부천 신중동역 · 990,000원</small></a><a href="${qv("remote")}" class="${pick === "remote" ? "on" : ""}"><b>💻 원격 진행</b><small>집·사무실에서 · 880,000원</small></a></div>`); }
+    M.querySelector(".prod .pr").insertAdjacentHTML("beforebegin", `<div class="opt"><a href="${qv("visit")}" class="${pick === "visit" ? "on" : ""}">🤝 대면 진행<small>990,000원</small></a><a href="${qv("remote")}" class="${pick === "remote" ? "on" : ""}">💻 원격 진행<small>880,000원</small></a></div>`); }
   if ($("#rcb")) $("#rcb").onclick = async () => {
     const c = $("#rc").value.trim().toUpperCase(), msg = $("#rcm");
     if (!c) { REF = null; msg.textContent = ""; sel(M.querySelector(".prod.on").dataset.k); return; }
     const k = M.querySelector(".prod.on").dataset.k, pn = P.find((x) => x.k === k).name;
     const { data, error } = await sb.rpc("check_code", { c, p: pn });
     if (error || !data || !data.length) { REF = null; if (window._refAuto) { $("#rc").value = ""; msg.textContent = ""; } else { msg.style.color = "#c0392b"; msg.textContent = "코드를 확인해 주세요. (이 상품에 쓸 수 없는 코드일 수도 있어요)"; } }
-    else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = ""; msg.innerHTML = off > 0 ? `<div class="rcok"><div class="t">✓ ${data[0].partner ? "추천인 " + osEsc(data[0].partner) + " 님 코드가 적용되었어요" : "할인 코드가 적용되었어요"}</div><div class="eq"><div><small>원래 가격</small><s>${won(P.find((x) => x.k === k).price)}</s></div><i>−</i><div><small>코드 할인</small><b>${won(off)}</b></div><i>=</i><div class="fin"><small>결제 금액</small><em>${won(data[0].price)}</em></div></div></div>` : `<span style="color:#1a7f5a;font-weight:700">✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + osEsc(data[0].partner) + ")" : ""}</span>`; }
+    else { REF = { k, code: c, partner: data[0].partner || "", price: data[0].price }; const off = P.find((x) => x.k === k).price - data[0].price; msg.style.color = ""; msg.innerHTML = off > 0 ? `<div class="rcok">✓ ${data[0].partner ? "추천인 " + osEsc(data[0].partner) + " 님 코드" : "할인 코드"} 적용 · <b>${won(off)} 할인</b></div>` : `<span style="color:#1a7f5a;font-weight:700">✓ 코드가 적용되었어요${data[0].partner ? " (추천인 " + osEsc(data[0].partner) + ")" : ""}</span>`; }
     window._refAuto = false;
     sel(M.querySelector(".prod.on").dataset.k);
   };
