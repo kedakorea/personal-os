@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>브랜디움 BRAND!UM — 퍼스널 OS · AI 위의 OS</title>
-<script>if(!/[?&]v=0/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre")</script>
+<script>/* 12/17 대표님: 오프닝은 링크로 처음 들어왔을 때만 — 사이트 안에서 로고 등으로 첫 화면에 돌아오면(같은 사이트에서 온 경우·이번 창에서 이미 본 경우) 건너뜀 */
+window.__skipIntro=(()=>{try{if(sessionStorage.getItem("brdIntro"))return true}catch(e){}try{return !!document.referrer&&new URL(document.referrer).host===location.host}catch(e){return false}})();
+if(!window.__skipIntro&&!/[?&]v=0/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre")</script>
 <style>html.pre,html.pre body{background:#05080a}html.pre header,html.pre #hero{visibility:hidden}#hero .hchip,#hero .hbot,#hero .htop .k,#hero .en,header.mn{transition:opacity .8s ease}
 #hero.quiet .hchip,#hero.quiet .hbot,#hero.quiet .htop .k,#hero.quiet .en,html.quiet header.mn{opacity:0!important}
 </style>
@@ -1129,7 +1131,7 @@ window.HSCR=(()=>{const hero=document.getElementById('hero'),hbg=hero.querySelec
 </script>
 <script>
 /* 2026-12-17 첫 화면 오프닝 시안 — 주소 끝 ?v=2 / ?v=14 / ?v=15 (화면을 누르면 건너뜀) */
-(()=>{const v=new URLSearchParams(location.search).get('v')||'15';if(v==='0')return;   // 12/17 대표님: 오프닝 ⑤를 기본으로 (?v=0 이면 건너뜀)
+(()=>{const v=new URLSearchParams(location.search).get('v')||'15';if(v==='0'||window.__skipIntro)return;try{sessionStorage.setItem('brdIntro','1')}catch(e){}   // 12/17 대표님: 오프닝 ⑤를 기본으로 (?v=0 이면 건너뜀)
  const hero=document.getElementById('hero'),h1=hero.querySelector('.htop h1');
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.remove('pre');return}
  scrollTo(0,0);document.documentElement.style.overflow='hidden';
