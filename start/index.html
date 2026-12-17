@@ -521,8 +521,8 @@ async function renderAI() {
       <div class="trcta"><h2>이 설계도 그대로 설치할까요?</h2>
         <p>결제 뒤 받으시는 <b>고객 키</b>를 <b>지금 이 계정으로 로그인한 채</b> 넣으시면, 인터뷰를 다시 하지 않고 이 설계도에서 바로 이어집니다.</p>
         <a class="bigb" href="../order/?p=self">🧰 이대로 설치하기 — 셀프 330,000원<small>설치 키트를 받아 내 컴퓨터에 직접 설치</small></a>
-        <a class="bigb b2" href="../setup/#mgr">🙋 매니저가 깔아 주기<small>990,000원 · 원격 진행 시 880,000원 — 브랜디움 매니저가 끝까지</small></a>
-        <p class="note">설치까지 맡기시려면 <a href="../setup/">매니저 설치(990,000원)</a>도 있어요 · <a href="../setup/#self">설치 방법 비교하기</a></p></div>
+        <a class="bigb b2" href="../setup/#mgr">🙋 담당자가 깔아 주기<small>990,000원 · 대면 또는 원격 — 브랜디움 설치 담당자가 끝까지</small></a>
+        <p class="note">설치까지 맡기시려면 <a href="../setup/">담당자 설치(990,000원)</a>도 있어요 · <a href="../setup/#self">설치 방법 비교하기</a></p></div>
       <p class="note" style="margin-top:14px">이 설계도는 계정에 저장돼요. 언제든 이 페이지에서 다시 보실 수 있어요. 부서 이름·문장 고치기와 확정은 결제 뒤에 할 수 있어요.</p><div style="height:40px"></div>`;
     window.scrollTo(0, 0);
   } else if (v === "prop") {
@@ -590,7 +590,7 @@ async function renderAI() {
     const ik = c.intake || {}, kitOk = !!ik.kit, selfM = !!ik.self, fin = c.stage === "완료";
     const ST5 = [["📝", "업무 인터뷰", "done"], ["✅", "설계도 확정", "done"],
       [selfM ? "📦" : "🔎", selfM ? "설치 키트 만들기" : "관리자 승인 · 설치 키트 제작", kitOk ? "done" : "now"],
-      ["🖥️", selfM ? "내 컴퓨터에 설치" : "매니저와 함께 설치", fin ? "done" : kitOk ? "now" : "todo"]];
+      ["🖥️", selfM ? "내 컴퓨터에 설치" : "설치 담당자와 함께 설치", fin ? "done" : kitOk ? "now" : "todo"]];
     const lead = kitOk ? "설치 키트까지 준비됐어요. 아래에서 설치를 이어가세요." : selfM ? "이제 아래에서 내 설치 키트를 만들면 돼요." : "지금 더 하실 일은 없어요. 이 창은 닫으셔도 괜찮아요.";
     const doneHero = `<style>.cpl{margin-top:16px;background:var(--ink);color:var(--cream);border-radius:22px;padding:26px 24px 22px;text-align:center;animation:cplIn .5s ease-out}
       @keyframes cplIn{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
@@ -621,17 +621,17 @@ async function renderAI() {
         <li>⌘ + 스페이스 → <b>터미널</b> 입력 → 엔터</li>
         <li>아래 한 줄을 붙여 넣고 엔터 <button type="button" class="cpy" id="kitcp">복사</button><code>curl -fsSL https://mybrandium.com/tools/install.sh | bash</code></li>
         <li>안내대로 — 컴퓨터 비밀번호 → Claude 로그인 → 자동 설치. 끝나면 바탕화면에 <b>퍼스널 OS</b> 앱이 생겨요</li></ol></div>`}`
-      : (c.intake || {}).plus ? `<div class="kitbox"><div class="lab" style="margin:0 0 6px">STEP 5 · 원격 설치 (셀프 플러스)</div><h2>🖥️ 이제 설치는 매니저가 해 드려요</h2>
-        <p>제안서 확정까지 끝내셨어요! 이제 <b>브랜디움 매니저가 원격으로 접속해</b> ${osEsc(c.name)} 님 컴퓨터에 설치를 끝까지 해 드려요. 아래 버튼으로 카카오톡 채널에 <b>"제안서 확정했어요"</b>라고 남겨 주시면 원격 설치 일정을 잡아 드립니다.</p>
+      : (c.intake || {}).plus ? `<div class="kitbox"><div class="lab" style="margin:0 0 6px">STEP 5 · 원격 설치 (셀프 플러스)</div><h2>🖥️ 이제 설치는 담당자가 해 드려요</h2>
+        <p>제안서 확정까지 끝내셨어요! 이제 <b>브랜디움 설치 담당자가 원격으로 접속해</b> ${osEsc(c.name)} 님 컴퓨터에 설치를 끝까지 해 드려요. 아래 버튼으로 카카오톡 채널에 <b>"제안서 확정했어요"</b>라고 남겨 주시면 원격 설치 일정을 잡아 드립니다.</p>
         <a class="bigb" href="https://pf.kakao.com/_gMxogd/chat" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;background:#FEE500;color:#0d0a09;margin-top:12px">💬 카카오톡으로 원격 설치 일정 잡기</a>
         <p class="note" style="margin-top:10px">원격 날에는 <b>켜 둔 컴퓨터 · 휴대폰(로그인 인증) · 컴퓨터 로그인 비밀번호</b>만 준비해 주세요. 로고·양식 같은 회사 자료도 그날 함께 넣어 드려요.<br>⚠️ 원격 설치를 시작한 뒤에는 환불되지 않아요. (<a href="../refund/" target="_blank">환불 규정</a>)</p>
-        <button class="bigb" id="kitdl" type="button" style="background:var(--ink);color:var(--cream);margin-top:14px;opacity:.85">⬇️ 설치 키트 받기 (원격 설치 때 매니저와 함께)</button></div>`
+        <button class="bigb" id="kitdl" type="button" style="background:var(--ink);color:var(--cream);margin-top:14px;opacity:.85">⬇️ 설치 키트 받기 (원격 설치 때 설치 담당자와 함께)</button></div>`
       : (c.intake || {}).self ? `<div class="kitbox"><div class="lab" style="margin:0 0 6px">STEP 5 · 설치 (셀프형)</div><h2>📦 내 설치 키트를 만들 차례예요</h2>
         <p>확정한 제안서로 <b>${osEsc(c.name)} 님 전용</b> 키트를 바로 만들어 드려요. 로고·양식 같은 회사 자료는 설치 뒤에 매니저에게 직접 보내 주시면 돼요.</p>
         <p class="note" style="margin-top:8px">⚠️ 셀프형은 <b>설치 키트를 받은 뒤에는 환불되지 않아요.</b> (<a href="../refund/" target="_blank">환불 규정</a>)</p>
         <button class="bigb" id="kitdl" data-self="1" type="button" style="background:var(--ink);color:var(--cream);margin-top:12px">⬇️ 내 설치 키트 만들고 받기</button>
         <p class="note" style="margin-top:10px">받은 다음엔 이 페이지가 설치 순서를 보여 드려요. 막히면 <a href="../guide/" target="_blank">📘 셀프 설치 가이드</a> · 카카오톡 채널에 남겨 주세요(영업일 기준 순서대로 답변).</p></div>`
-      : `<div class="kitbox wait"><div class="lab" style="margin:0 0 6px">NEXT · 다음 단계</div><b style="font-size:17px">🔎 관리자가 설계도를 확인하고 ${osEsc(c.name)} 님 전용 설치 키트를 만들고 있어요</b><br>다 되면 <b>이 페이지에 '설치 키트 받기' 버튼</b>이 생기고, 약속한 <b>원격 설치 날 매니저가 함께 설치</b>해 드려요.<br>나중에 같은 링크로 들어오시면 언제든 이 화면을 다시 볼 수 있어요.</div>`}${(c.intake || {}).kit ? `<div class="kitbox" style="box-shadow:5px 5px 0 #7FEFBD"><div class="lab" style="margin:0 0 6px">FINISH · 설치를 마쳤다면</div><h2>🎉 퍼스널 OS 화면에 COMPLETE!가 떴나요?</h2><p class="sub" style="margin:4px 0 12px">마지막으로 매일 쓰면서 알아 둘 것(로그인 연장·기록 보관·구독·문의처)을 확인해 주세요.</p><button type="button" class="btn" id="finGo" style="width:100%">마무리 안내 보기 ›</button></div>` : ""}
+      : `<div class="kitbox wait"><div class="lab" style="margin:0 0 6px">NEXT · 다음 단계</div><b style="font-size:17px">🔎 관리자가 설계도를 확인하고 ${osEsc(c.name)} 님 전용 설치 키트를 만들고 있어요</b><br>다 되면 <b>이 페이지에 '설치 키트 받기' 버튼</b>이 생기고, 약속한 <b>원격 설치 날 설치 담당자가 함께 설치</b>해 드려요.<br>나중에 같은 링크로 들어오시면 언제든 이 화면을 다시 볼 수 있어요.</div>`}${(c.intake || {}).kit ? `<div class="kitbox" style="box-shadow:5px 5px 0 #7FEFBD"><div class="lab" style="margin:0 0 6px">FINISH · 설치를 마쳤다면</div><h2>🎉 퍼스널 OS 화면에 COMPLETE!가 떴나요?</h2><p class="sub" style="margin:4px 0 12px">마지막으로 매일 쓰면서 알아 둘 것(로그인 연장·기록 보관·구독·문의처)을 확인해 주세요.</p><button type="button" class="btn" id="finGo" style="width:100%">마무리 안내 보기 ›</button></div>` : ""}
       <h3 style="margin-top:30px">확정한 제안서</h3><p class="note" style="margin-top:4px">✏️ 고칠 곳이 있으면 점선 글자를 눌러 바로 고치세요. 저절로 저장됩니다. <span id="esv2"></span></p><div style="margin-top:10px" id="pv2">${osProposal(c.design, c.chief, c.stage === "컨펌" ? { edit: true } : { done: true })}</div>`;
     if (c.stage === "컨펌") { const pv2 = $("pv2"); osEditBind(pv2, async () => { const nd = osCollect(pv2, AI.customer.design); $("esv2").textContent = "저장 중…"; const r = await osCall({ action: "edit", token: S.token, design: nd }); if (r.ok) { AI.customer.design = nd; $("esv2").textContent = "저장됨 ✓"; } else $("esv2").textContent = "저장 못 함 — " + (r.error || ""); }); }
     document.querySelectorAll("[data-kind]").forEach((inp) => inp.onchange = async (e) => {
@@ -695,7 +695,7 @@ function renderTrialIntro() {
   $("main").innerHTML = `<style>.trs{list-style:none;padding:0;margin:20px 0 6px}.trs li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:16px;padding:14px 16px;margin:8px 0;font-size:16px;line-height:1.55}.trs li b.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--butter);display:flex;align-items:center;justify-content:center;font-weight:900}.trs small{display:block;opacity:.65;font-size:13.5px}</style>
     <div class="lab">PERSONAL OS · 무료 설계도</div><h1>결제 전에 무료로<br>내 퍼스널 OS 설계도부터<br>받아 보세요</h1>
     <p class="sub">하시는 일을 <b>10분</b>만 들려주시면, 대표님 대신 일할 <b>매니저와 부서</b>, 매일 <b>아침 브리핑</b>, <b>알아서 돌아갈 일</b>까지 담은 설계도를 바로 보여 드려요.</p>
-    <ol class="trs"><li><b class="n">1</b><span>업무 질문에 답하기<small>고르거나 말하듯 적기 · 약 5분</small></span></li><li><b class="n">2</b><span>AI 인터뷰어와 짧은 대화<small>빈 곳만 몇 가지 더 · 약 3~5분</small></span></li><li><b class="n">3</b><span>내 설계도 확인<small>마음에 들면 그대로 설치 — 셀프 또는 매니저 설치</small></span></li></ol>
+    <ol class="trs"><li><b class="n">1</b><span>업무 질문에 답하기<small>고르거나 말하듯 적기 · 약 5분</small></span></li><li><b class="n">2</b><span>AI 인터뷰어와 짧은 대화<small>빈 곳만 몇 가지 더 · 약 3~5분</small></span></li><li><b class="n">3</b><span>내 설계도 확인<small>마음에 들면 그대로 설치 — 셀프 또는 담당자 설치</small></span></li></ol>
     <div class="mode"><button type="button" id="trgo" ${can ? "" : "disabled"}><b>📐 무료 설계 시작하기</b>약 10분 · 중간에 닫아도 이 계정에 저장돼요</button></div>
     <p class="note" id="trerr" style="color:#c0392b;font-weight:700">${can ? "" : (I.total >= (I.lim || {}).total ? "무료 설계도는 한 분당 3번까지 받으실 수 있어요." : "무료 설계도는 하루에 한 번 새로 받으실 수 있어요. 내일 다시 와 주세요 🙏")}</p>
     <p class="note">무료 설계도는 하루 1번, 한 분당 3번까지 받으실 수 있어요. 결제하신 뒤에는 같은 계정으로 이 설계도에서 바로 이어 설치합니다. · <a href="../setup/">설치 상품 보기</a></p>`;
