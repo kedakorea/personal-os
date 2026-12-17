@@ -74,7 +74,7 @@ textarea{min-height:76px;resize:vertical}
 .pick{margin-top:12px;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px}
 .reqt{display:block;width:100%;margin:12px 0 4px;padding:13px 14px;border:2px dashed var(--ink);border-radius:14px;background:transparent;font:800 15px Pretendard;color:var(--ink);cursor:pointer;text-align:left}
 </style><style>/* 2026-12-17 대표님: 주문서를 브랜디움 메인 톤으로 · 결제 화면 더 전문적으로 */
-:root{--bk:#0d0a09;--lime:#C6FF4D;--hot:#FF2E93;--hotd:#d81e7a;--ln:#e6dfd6;--mu:#8f7d75;--paper:#f7f4ef}
+:root{--bk:#0d0a09;--lime:#7FEFBD;--hot:#D90368;--hotd:#D90368;--ln:#e6dfd6;--mu:#8f7d75;--paper:#f7f4ef}
 [hidden]{display:none!important}
 body{background:var(--paper);color:var(--bk);overflow-x:hidden}
 nav{background:var(--bk);border-bottom:1px solid #2a2523;padding:16px 22px}
@@ -82,7 +82,7 @@ nav a[href="../account/"]{border:1px solid #4a423f;border-radius:99px;padding:6p
 footer{background:var(--bk)}
 main{padding-top:0;counter-reset:sec}
 main>.sub:first-child{margin-top:40px}
-.hero{margin:0 calc(50% - 50vw) 10px;padding:46px calc(50vw - 50%) 38px;color:#fff;background:radial-gradient(120% 100% at 100% 0%,rgba(255,46,147,.30),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(198,255,77,.13),transparent 60%),var(--bk)}
+.hero{margin:0 calc(50% - 50vw) 10px;padding:46px calc(50vw - 50%) 38px;color:#fff;background:radial-gradient(120% 100% at 100% 0%,rgba(217,3,104,.32),transparent 55%),radial-gradient(90% 90% at 0% 100%,rgba(127,239,189,.14),transparent 60%),var(--bk)}
 .hero .en{font-family:'Josefin Sans',Pretendard,sans-serif;color:var(--lime);opacity:1;letter-spacing:.32em;font-size:12px;display:flex;align-items:center;gap:10px}
 .hero .en::before{content:"";width:22px;height:1.5px;background:var(--lime)}
 .hero h1{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:10px 0 10px;color:#fff}
@@ -94,7 +94,7 @@ label.f{font-size:13.5px;color:#4a3f3c;margin:16px 0 7px}
 input[type=text],input[type=tel],input[type=date],select,textarea{border:1.5px solid var(--ln);border-radius:12px;background:#fff;color:var(--bk);transition:border-color .15s,box-shadow .15s}
 input[type=date]{height:50px;padding:0 12px;font:15px Pretendard;width:100%}
 select{height:50px;padding:0 12px}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bk);box-shadow:0 0 0 3px rgba(255,46,147,.13)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bk);box-shadow:0 0 0 3px rgba(217,3,104,.12)}
 .small{color:#5d514e;opacity:1}
 .prod{border:1.5px solid var(--ln);border-radius:16px;padding:18px 18px}
 .prod.on{border-color:var(--bk);box-shadow:0 0 0 1px var(--bk) inset,0 8px 24px rgba(13,10,9,.06)}
@@ -117,9 +117,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bk);box-
 .seg button.on small{color:var(--lime);opacity:1}
 .bk2{border:1.5px solid var(--ln);border-radius:18px;padding:18px}
 .cal .hd button{border:1.5px solid var(--ln)}
-.cal .g button.ok{background:#eef9d6}.cal .g button.ok:hover{background:var(--lime)}.cal .g button.sel{background:var(--bk);color:var(--lime)}
+.cal .g button.ok{background:#dcfaec}.cal .g button.ok:hover{background:var(--lime)}.cal .g button.sel{background:var(--bk);color:var(--lime)}
 .times .t button{border:1.5px solid var(--ln)}.times .t button:not(:disabled):hover{border-color:var(--bk)}.times .t button.sel{background:var(--bk);color:#fff;border-color:var(--bk)}.times .t button.sel small{color:var(--lime);opacity:1}
-.pick{background:#eef9d6;border:1.5px solid #b8e85a}
+.pick{background:#dcfaec;border:1.5px solid #7FEFBD}
 .reql{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;padding:13px 14px;border-radius:12px;background:#fff0f6;border:0;width:100%;cursor:pointer;font:700 14px Pretendard;color:var(--bk);text-align:left}
 .reql b{color:var(--hotd);white-space:nowrap}
 #reqf{background:#fff;border:1.5px solid var(--bk);border-radius:18px;padding:6px 18px 20px}
@@ -152,17 +152,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--bk);box-
 /* 결제 금액 요약 */
 .sum{display:block;border:0;margin-top:22px;padding:18px 20px;background:var(--bk);color:#fff;border-radius:18px;font-weight:600}
 .sum .sr{display:flex;justify-content:space-between;font-size:14px;color:#cbbbad;padding:2px 0}
-.sum .sr.dc span:last-child{color:#ff7ab8;font-weight:800}
+.sum .sr.dc span:last-child{color:#ff6fae;font-weight:800}
 .sum .st{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:12px;border-top:1px solid #2f2927;font-weight:800}
 .sum .st small{font-weight:600;color:#8f7d75;font-size:12px}
 .sum em{font-style:normal;font-size:28px;color:var(--lime);letter-spacing:-.02em}
 .sum .sr+.st{margin-top:10px}
-#go{background:var(--hot);color:#fff;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(255,46,147,.32);margin-top:16px}
+#go{background:var(--hot);color:#fff;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(217,3,104,.30);margin-top:16px}
 #go:disabled{opacity:.6}
 .btn.dark{background:var(--bk)}
 #pmw,#agw{background:#fff;border-radius:16px;overflow:hidden}
 #agw{margin-top:10px}
-#payb{background:var(--hot)!important;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(255,46,147,.32)}
+#payb{background:var(--hot)!important;height:58px;border-radius:16px;font-size:17px;box-shadow:0 10px 26px rgba(217,3,104,.30)}
 .err{font-weight:700}
 main a{color:var(--bk);text-underline-offset:3px}
 .prod+.small a{display:inline-block;margin-top:2px;font-weight:700;font-size:13px}
