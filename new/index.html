@@ -629,13 +629,67 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
 #hero.hold .hbg{animation:none!important;transform:none!important}
 #intro .dev .scr2{background:#05080a}
 </style>
+<style id="lux">
+/* 2026-12-17 대표님 "고급져 보이게" — 고화질 첫 화면 사진(나노바나나 4K) · 유리 칩 · 필름 결 · 절제된 빛과 글자 무게 · 스크롤하면 유리 머리줄 */
+:root{--hair:rgba(255,248,230,.1);--glass:rgba(16,12,14,.42)}
+::selection{background:#E5137E;color:#fff}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* 필름 결 — 화면 전체에 아주 옅은 입자 */
+body:after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 첫 화면 */
+#hero .hbg{background-image:url(/story/img/hero_lux.jpg)!important}
+#hero .hshade{background:linear-gradient(#07040bf0 0%,#07040b8c 22%,transparent 44%,transparent 64%,#07040be6 93%)!important}
+#hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 115% 95% at 50% 42%,transparent 58%,#000000b3 100%)}
+#hero .htop .k{font-size:12px!important;letter-spacing:.55em!important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px}
+#hero .htop .k:before,#hero .htop .k:after{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.7}
+#hero .htop .k:after{background:linear-gradient(90deg,currentColor,transparent)}
+#hero .htop h1{font-weight:800;letter-spacing:-.045em;color:#fbf4e8;text-shadow:0 12px 50px #000000cc!important}
+#hero .htop h1 em{text-shadow:0 0 26px #e5137e59!important}
+#hero .en{letter-spacing:.7em;font-size:clamp(11px,.95vw,14px);opacity:.7}
+#hero .hbot p{font-weight:700;letter-spacing:-.02em}
+#hero .hbot p span{font-weight:500;color:#cdbfb3;letter-spacing:0}
+.hchip{background:var(--glass)!important;color:#f6eee3!important;border:1px solid rgba(255,248,230,.16);border-radius:999px!important;padding:8px 16px 8px 11px;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.hchip .lg{background:#efe4d6!important}
+.hchip img{filter:grayscale(1) brightness(1.9) contrast(.85);opacity:.9}
+.hchip b{font-weight:600;letter-spacing:.01em}
+/* 버튼 */
+#hero .btns a,#end .btns a{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,background .4s,border-color .4s;letter-spacing:-.01em}
+#hero .btns .a,#end .btns .a{background:linear-gradient(180deg,#ee1d86,#c8035f)!important;color:#fff!important;box-shadow:0 14px 34px -10px rgba(229,19,126,.75),inset 0 1px 0 rgba(255,255,255,.28)!important}
+#hero .btns .b,#end .btns .b{border:1px solid rgba(255,248,230,.3)!important;background:rgba(255,248,230,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#hero .btns a:hover,#end .btns a:hover{transform:translateY(-2px)}
+#hero .btns .b:hover,#end .btns .b:hover{border-color:rgba(255,248,230,.6)!important;background:rgba(255,248,230,.1)}
+/* 머리줄 — 내리면 유리처럼 */
+header.mn{transition:opacity .8s ease,background .45s ease,border-color .45s ease;border-bottom:1px solid transparent}
+header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:var(--hair)}
+@media(min-width:761px){header.mn .links{font-size:13.5px;letter-spacing:.14em}}
+/* 제목 글자 — 굵기 한 단계 낮추고 자간 정리 */
+.cap h2,#sum h2,#engine h2,#end h1,#about h2,.pd h2,.abx h3{font-weight:800!important;letter-spacing:-.035em!important}
+.cap .k,.pd .k,.say-it .k,#sum .k,#engine .k,#end .k,#about .k{letter-spacing:.5em!important;font-size:12.5px!important}
+.cap p,#end p,.pd p{letter-spacing:-.01em}
+/* 카드 — 얇은 테두리·위쪽 빛 한 줄·깊은 그림자 */
+.rules div,.ec:not(.co),.dc:not(.hl),.abx.abr{background:linear-gradient(180deg,rgba(255,248,230,.055),rgba(255,248,230,.015)),#15110f!important;border:1px solid rgba(255,248,230,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -40px rgba(0,0,0,.9)!important}
+.ec.co,.dc.hl{box-shadow:inset 0 1px 0 rgba(127,239,189,.18),0 40px 80px -40px rgba(0,0,0,.9),0 0 80px rgba(127,239,189,.1)!important}
+.eq .c{background:linear-gradient(180deg,#fffaf1,#efe5d7)!important;border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 30px 60px -24px rgba(0,0,0,.85)!important}
+.eq .c.r{background:linear-gradient(180deg,#9ff5cf,#6fe2b0)!important}
+/* 장면 속 AI 칩도 같은 유리 */
+.aic{background:var(--glass)!important;border:1px solid rgba(255,248,230,.16)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.aic b{color:#f6eee3!important;font-weight:700}.aic small{color:#a99a8f!important}
+.aic .lg:not(.lgi){background:#efe4d6!important}
+.aic img.lgi{filter:grayscale(1) brightness(1.9) contrast(.85)}
+.win{box-shadow:0 22px 44px -14px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.5) inset!important}
+/* 구역 사이 경계 — 가는 빛 한 줄 */
+#truth:before,#about:before,#end:before{content:'';position:absolute;left:50%;top:0;width:min(70vw,900px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,248,230,.16),transparent);pointer-events:none}
+#truth{position:relative}
+@media(max-width:760px){.cap .k,.pd .k,.say-it .k,#sum .k,#engine .k,#end .k,#about .k{letter-spacing:.28em!important;font-size:11.5px!important}.hchip{padding:5px 11px 5px 7px}#hero .htop .k{gap:10px;letter-spacing:.4em!important}#hero .htop .k:before,#hero .htop .k:after{width:20px}}
+@media(prefers-reduced-transparency:reduce){.hchip,.aic{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1a1517!important}}
+</style>
 </head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><div class="dd"><a href="/os/" class="ddt">PERSONAL OS <i>▾</i></a><div class="ddm"><a href="/os/">퍼스널 OS란</a><a href="/use/">활용 사례</a><a href="/dict/">활용 사전</a><a href="/how/">진행 방식</a><a href="/how/#faq">자주 묻는 질문</a></div></div><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><a href="/test/">TEST</a><a href="/setup/">SETUP</a><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
 <div id="heroWrap"><section id="hero"><a id="top"></a>
   <div class="hbg"></div><div class="hshade"></div>
-  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:22%;top:80%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:78%;top:80%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/midjourney.svg);--c:#111"></i><b>미드저니</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
+  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:15%;top:74%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:85%;top:77%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/midjourney.svg);--c:#111"></i><b>미드저니</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
   <div class="htop">
     <div class="k">BRAND!UM · PERSONAL OS</div>
     <h1>AI 위의 <em>OS</em></h1>
@@ -1035,9 +1089,9 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
   }else if(v==='15'){ // ① 로고 → 그 검은 화면이 쑥 작아지며 메인 사진 속 노트북 화면에 정확히 끼워짐 → 화면 속으로 들어간 듯 이어짐 (12/17 대표님)
    hero.classList.add('hold','quiet');document.documentElement.classList.add('quiet');await logo();
    const vw=innerWidth,vh=innerHeight,hbg=hero.querySelector('.hbg'),hb=hbg.getBoundingClientRect(),cs=getComputedStyle(hbg);
-   const IW=2688,IH=1672,sc=Math.max(hb.width/IW,hb.height/IH),pos=cs.backgroundPosition.split(' ').map(x=>parseFloat(x)/100);
+   const IW=2880,IH=1777,sc=Math.max(hb.width/IW,hb.height/IH),pos=cs.backgroundPosition.split(' ').map(x=>parseFloat(x)/100);
    const ox=hb.left+(hb.width-IW*sc)*pos[0],oy=hb.top+(hb.height-IH*sc)*pos[1];
-   const Q=[[1113,738],[1457,757],[1497,995],[1140,1002]].map(([x,y])=>[ox+x*sc,oy+y*sc]);   // 사진 속 노트북 화면 네 모서리
+   const Q=[[1210,864],[1567,862],[1602,1107],[1239,1131]].map(([x,y])=>[ox+x*sc,oy+y*sc]);   // 사진 속 노트북 화면 네 모서리
    const F=[[0,0],[vw,0],[vw,vh],[0,vh]];
    const mat=(P)=>{const[[x0,y0],[x1,y1],[x2,y2],[x3,y3]]=P;const dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3;
      const den=dx1*dy2-dx2*dy1,g=den?(dx3*dy2-dx2*dy3)/den:0,h=den?(dx1*dy3-dx3*dy1)/den:0;
@@ -1081,5 +1135,6 @@ document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('c
  fit();addEventListener('resize',()=>{fit();tick()});addEventListener('scroll',tick,{passive:true});tick();
 })();
 </script>
+<script>(function(){var h=document.querySelector("header.mn");if(!h)return;var f=function(){h.classList.toggle("sc",scrollY>40)};addEventListener("scroll",f,{passive:true});f()})()</script>
 </body>
 </html>
