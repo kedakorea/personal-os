@@ -87,6 +87,17 @@ p.lead b{color:var(--ink);font-weight:800}
 .ai-line .yr b{align-self:flex-start;background:var(--ink);color:var(--butter);font:800 20px Pretendard;border-radius:99px;padding:12px 18px;margin-bottom:6px}
 .ai-line .yr span{background:#fff;border:2px solid var(--sand);border-radius:12px;padding:12px 14px;font-size:22px;font-weight:700}
 .ai-line .next b{background:var(--red)}.ai-line .next span{border-style:dashed;color:var(--mute)}
+.feel{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:stretch;margin-top:6px}
+.feel .news{display:inline-flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;font-size:22px;font-weight:800;margin-bottom:18px}
+.feel .news i{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 10px;font-size:17px;letter-spacing:.06em}
+.feel .rx{border-radius:20px;padding:20px 26px;margin-bottom:14px}
+.feel .rx small{display:block;font-size:18px;font-weight:800;letter-spacing:.04em;opacity:.7;margin-bottom:6px}
+.feel .rx p{font-size:27px;font-weight:700;line-height:1.45}
+.feel .rx.a{background:#efe7dc;color:#6f5d58}.feel .rx.a p{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#b9a89f}
+.feel .rx.b{background:var(--ink);color:var(--paper)}.feel .rx.b p b{color:var(--mint)}
+.feel .qt{background:var(--butter);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;gap:16px}
+.feel .qt p{font-size:26px;font-weight:700;line-height:1.5}.feel .qt p:before{content:'“';font-size:40px;line-height:0;vertical-align:-12px;margin-right:4px;opacity:.5}
+.feel .qt span{font-size:18px;font-weight:700;opacity:.65;margin-top:auto}
 .stack{display:flex;flex-direction:column;gap:8px}
 .stack .lv{display:flex;gap:22px;align-items:center;border-radius:20px;padding:20px 30px}
 .stack .lv .ic{font-size:46px}.stack .lv b{font-size:30px;font-weight:900}.stack .lv p{font-size:22px;margin-top:4px}
@@ -156,7 +167,7 @@ p.lead b{color:var(--ink);font-weight:800}
   <div class="lab">CONTENTS</div>
   <h2>이 순서로 보여 드릴게요</h2>
   <div class="cards c3 grow" style="align-content:start">
-    <div class="card"><div class="ic">🧠</div><h3>PART 1<br>퍼스널 OS는 무엇인가요</h3><p>왜 바쁜가 · AI 위의 OS · TO-BE · 실제 사례 · 시작 이야기</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>PART 1<br>퍼스널 OS는 무엇인가요</h3><p>왜 바쁜가 · 먼저 써 본 사람들 · AI 위의 OS · TO-BE · 실제 사례 · 시작 이야기</p></div>
     <div class="card"><div class="ic">🌱</div><h3>PART 2<br>시작 전에 알아 두세요</h3><p>일하는 방식 · 믿고 맡기기 · 처음 몇 주 · 내 기록 · Claude 구독</p></div>
     <div class="card"><div class="ic">🛠</div><h3>PART 3<br>오늘 설치 안내</h3><p>순서 · 준비물 · 원격 접속 · 설치 · 연결 · 실습 · 마무리</p></div>
   </div>
@@ -230,8 +241,27 @@ p.lead b{color:var(--ink);font-weight:800}
   <p class="lead" style="margin-top:18px">아래층 AI가 늘어날수록 내가 바빠지는 게 아니라, <b>매니저가 쓸 수 있는 도구가 늘어날 뿐</b>이에요.</p>
 </section>
 
+<section class="s" data-t="이렇게 쓰는 사람들은 이렇게 느껴요">
+  <div class="lab"><b>5</b>먼저 써 본 사람들</div>
+  <h2 style="margin-bottom:18px">이렇게 일하는 사람들은,<br><em>새 AI 소식에도 불안하지 않아요</em></h2>
+  <div class="feel">
+    <div>
+      <div class="news"><i>NEW</i>"새 AI 출시! 이것도 써 봐야 할까?"</div>
+      <div class="rx a"><small>보통의 반응</small><p>"또 나왔어? 이것도 배워야 하나…"</p></div>
+      <div class="rx b"><small>AI 팀으로 일하는 사람의 반응</small><p>"오, 이거 <b>우리 팀에 붙이면</b> 뭐가 좋아지지?"<br>→ <b>"역시 내 방식이 맞구나"</b></p></div>
+    </div>
+    <div class="qt">
+      <p style="font-size:34px;font-weight:900">만세만세 만만세!</p>
+      <p>다른 거 다 써 봐도, 나에게 맞춘 나만의 AI 팀보다 강력한 건 없네요.</p>
+      <p>처음엔 용어도 어리둥절했는데, 시키는 대로 하다 보니 이제 새 도구도 제 팀에 붙여서 써요.</p>
+      <span>— 에이전틱 워크플로로 일하는 분의 실제 후기 (요약)</span>
+    </div>
+  </div>
+  <div class="box">새 AI를 무시하는 게 아니에요. <b>새 AI를 지휘하는 자리</b>에 있으니까, 불안하지 않은 거예요.</div>
+</section>
+
 <section class="s" data-t="퍼스널 OS는 AI 위의 OS">
-  <div class="lab"><b>5</b>퍼스널 OS가 하는 일</div>
+  <div class="lab"><b>6</b>퍼스널 OS가 하는 일</div>
   <div class="row grow">
     <div style="flex:1">
       <h2>퍼스널 OS는<br><em>AI 위의 OS</em>예요</h2>
@@ -245,7 +275,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="새로운 AI가 아닙니다">
-  <div class="lab"><b>6</b>무엇인가요</div>
+  <div class="lab"><b>7</b>무엇인가요</div>
   <h2>퍼스널 OS는 <em>새 AI가 아니에요</em></h2>
   <div class="row" style="gap:22px;align-items:stretch">
     <div class="card" style="flex:1"><div class="ic">🧠</div><h3>Claude</h3><p>지금 가장 일 잘하는 AI</p></div>
@@ -260,7 +290,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="릴스 따라 하기 대신, 링크 하나">
-  <div class="lab"><b>7</b>새 AI가 나오면</div>
+  <div class="lab"><b>8</b>새 AI가 나오면</div>
   <h2>"이거 아직도 모르세요?"<br><em>댓글 대신, 매니저에게 링크 하나</em></h2>
   <div class="cmp">
     <div class="col a"><h3>지금까지</h3>
@@ -272,7 +302,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="과정이 아니라 TO-BE">
-  <div class="lab"><b>8</b>이제는 TO-BE</div>
+  <div class="lab"><b>9</b>이제는 TO-BE</div>
   <h2>과정은 AI가 잘해요.<br><em>나는 '무엇을, 왜'만 정하면 돼요</em></h2>
   <div class="cmp">
     <div class="col a"><h3>예전</h3>
@@ -284,7 +314,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="실제 사례 — 이번 주 영상 납품">
-  <div class="lab"><b>9</b>실제로, 이번 주</div>
+  <div class="lab"><b>10</b>실제로, 이번 주</div>
   <h2>영상을 여러 편 납품했는데,<br><em>편집 프로그램은 한 번도 안 열었어요</em></h2>
   <div class="cards c3">
     <div class="card"><div class="ic">🎬</div><h3>공공기관 1년 성과영상</h3><p>4분 48초 · 사진 고르기·자막·내레이션·음악. 수정 요청 10번 넘게 — 전부 말로</p></div>
@@ -296,7 +326,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="실제 사례 — 발주·서류·자동 업무">
-  <div class="lab"><b>10</b>실제로, 이번 주</div>
+  <div class="lab"><b>11</b>실제로, 이번 주</div>
   <h2>발주도, 서류도,<br><em>매니저에게 말로 맡겼어요</em></h2>
   <div class="cards c3">
     <div class="card"><div class="ic">🧾</div><h3>현수막 2장 인쇄 발주</h3><p>인쇄소 사이트 주문서·옵션·파일 업로드까지 매니저. <b>결제만 대표님</b></p></div>
@@ -309,7 +339,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="같은 부탁, 차이는 그 다음">
-  <div class="lab"><b>11</b>같은 부탁</div>
+  <div class="lab"><b>12</b>같은 부탁</div>
   <h2>AI, 이미 잘 쓰고 계시죠.<br><em>차이는 그 다음</em>이에요</h2>
   <div class="box" style="margin:0 0 26px;font-size:30px;text-align:center">"OO상사, 지난번처럼 견적서 보내 줘"</div>
   <div class="cmp">
@@ -319,7 +349,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="채팅창 AI와 달라요">
-  <div class="lab"><b>12</b>무엇이 다른가요</div>
+  <div class="lab"><b>13</b>무엇이 다른가요</div>
   <h2>그래서 <em>채팅창 AI와 달라요</em></h2>
   <div class="cmp grow" style="align-content:start">
     <div class="col a"><h3>채팅창 AI</h3><ul><li>답을 복사해서 내가 붙여 넣기</li><li>매번 처음부터 설명</li><li>파일은 내가 다시 만들기</li></ul></div>
@@ -328,7 +358,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="여기서만 되는 6가지">
-  <div class="lab"><b>13</b>여기서만 되는 일</div>
+  <div class="lab"><b>14</b>여기서만 되는 일</div>
   <h2>내 컴퓨터에 '붙어 있어서'<br><em>되는 6가지</em></h2>
   <div class="cards c3">
     <div class="card"><div class="ic">📁</div><h3>내 파일</h3><p>컴퓨터 속 파일을 찾고 고치고 만들어요</p></div>
@@ -341,7 +371,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="쓰던 AI는 그대로">
-  <div class="lab"><b>14</b>쓰던 AI는 그대로</div>
+  <div class="lab"><b>15</b>쓰던 AI는 그대로</div>
   <p class="lead" style="margin-bottom:8px">퍼스널 OS는 다른 AI를 <b>버리게 하는 게 아니라, 함께 쓰게</b> 해요.</p>
   <h2>ChatGPT 잘 쓰고 계세요?<br><em>그대로 가져와요</em></h2>
   <div class="cards c2">
@@ -353,7 +383,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="왜 Claude 위에서 만드나요">
-  <div class="lab"><b>15</b>믿을 수 있는 바탕</div>
+  <div class="lab"><b>16</b>믿을 수 있는 바탕</div>
   <h2>AI 회사가 많아질수록,<br><em>어디에 맡기는지</em>가 중요해요</h2>
   <div class="cards c4">
     <div class="card"><div class="ic">🇺🇸</div><h3>Claude Code 위에서</h3><p>미국 Anthropic이 만든, 전 세계 기업과 개발자가 일에 쓰는 도구</p></div>
@@ -365,7 +395,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="퍼스널 OS는 이렇게 시작됐어요">
-  <div class="lab"><b>16</b>시작 이야기</div>
+  <div class="lab"><b>17</b>시작 이야기</div>
   <h2>퍼스널 OS는<br><em>이렇게 시작됐어요</em></h2>
   <div class="steps" style="margin-bottom:22px">
     <div class="step"><div class="n">1</div><div><h3>Claude 강의로 공부하다가</h3><p>채팅창에서 멈추지 않고, 터미널 + Claude Code로 내 일을 맡겨야 한다는 걸 알게 됐어요</p></div></div>
@@ -384,7 +414,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="일하는 방식 4가지">
-  <div class="lab"><b>17</b>일하는 방식</div>
+  <div class="lab"><b>18</b>일하는 방식</div>
   <h2>이 네 가지만<br><em>기억해 주세요</em></h2>
   <div class="cards c2">
     <div class="card"><div class="ic">✋</div><h3>판단만 사람이</h3><p>보내기·결제·제출 같은 마지막 단추는 늘 대표님이</p></div>
@@ -394,7 +424,7 @@ p.lead b{color:var(--ink);font-weight:800}
   </div>
 </section>
 <section class="s" data-t="믿고 다 맡기기">
-  <div class="lab"><b>18</b>믿고 맡기기</div>
+  <div class="lab"><b>19</b>믿고 맡기기</div>
   <h2>의심하지 말고,<br><em>일단 다 시켜 보세요</em></h2>
   <div class="trust">
     <div class="trL">
@@ -412,7 +442,7 @@ p.lead b{color:var(--ink);font-weight:800}
 
 
 <section class="s" data-t="처음 몇 주는 가르치는 시간 (그래프)">
-  <div class="lab"><b>19</b>처음 몇 주</div>
+  <div class="lab"><b>20</b>처음 몇 주</div>
   <h2 style="margin-bottom:14px">처음 몇 주는 <em>AI를 가르치는 시간</em>이에요</h2>
   <div style="flex:1;display:flex;align-items:center;justify-content:center;font-family:Pretendard"><div style="width:1180px"><svg viewBox="0 0 1000 430" width="100%">
 <rect x="70.0" y="30" width="244.75" height="340" fill="#ffd84d" opacity=".28"/>
@@ -436,7 +466,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="버티는 요령">
-  <div class="lab"><b>20</b>처음 몇 주 요령</div>
+  <div class="lab"><b>21</b>처음 몇 주 요령</div>
   <h2>처음 2주, <em>이렇게 해 주세요</em></h2>
   <div class="steps">
     <div class="step"><div class="n">1</div><div><h3>같은 일은 같은 말로</h3><p>"견적서 만들어 줘" — 매번 같은 말이면 더 빨리 익혀요</p></div></div>
@@ -448,7 +478,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="내 기록은 이렇게 지켜져요">
-  <div class="lab"><b>21</b>기록</div>
+  <div class="lab"><b>22</b>기록</div>
   <h2>대표님 데이터는 <em>대표님 것</em></h2>
   <div class="row" style="gap:20px;align-items:stretch">
     <div class="card" style="flex:1;text-align:center"><div class="ic">💻</div><h3>내 컴퓨터</h3><p>모든 원본<br>(~/퍼스널OS)</p></div>
@@ -461,7 +491,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="왜 Claude Max로 쓰나요 (구독료 별도)">
-  <div class="lab"><b>22</b>Claude 구독 · 별도</div>
+  <div class="lab"><b>23</b>Claude 구독 · 별도</div>
   <h2>왜 <em>Claude Max</em>로 쓰나요?</h2>
   <p class="lead" style="margin-bottom:22px">매니저는 Claude가 일하는 거예요. 구독은 <b>대표님 명의로 Claude에 직접</b> 결제하고, 브랜디움 설치비와는 별개예요.</p>
   <div class="cmp">
@@ -472,7 +502,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="가끔 멈출 수 있어요 · 완성도">
-  <div class="lab"><b>23</b>꼭 알아 두세요</div>
+  <div class="lab"><b>24</b>꼭 알아 두세요</div>
   <div class="cmp grow" style="align-content:center">
     <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">가끔 멈출 수 있어요</h3>
       <ul><li style="padding-left:0">☁️ Claude 장애</li><li style="padding-left:0">💤 컴퓨터 꺼짐·절전</li><li style="padding-left:0">📶 인터넷 문제</li></ul>
@@ -483,7 +513,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="설치 그 다음">
-  <div class="lab"><b>24</b>설치 그 다음</div>
+  <div class="lab"><b>25</b>설치 그 다음</div>
   <h2>설치까지는 브랜디움이,<br><em>키우는 건 대표님이</em></h2>
   <div class="cards c2">
     <div class="card"><div class="ic">🛠</div><h3>브랜디움이 하는 일</h3><p>대표님 컴퓨터에 Claude Code를 붙이고, 대표님 일에 맞춘 화면·부서·매니저를 세팅해 드리는 설치 서비스</p></div>
@@ -502,7 +532,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="오늘 이렇게 진행해요">
-  <div class="lab"><b>25</b>오늘 순서</div>
+  <div class="lab"><b>26</b>오늘 순서</div>
   <h2>오늘 <em>이렇게 진행해요</em></h2>
   <div class="trL">
     <div class="t"><div class="k">1 · 10분</div><h3>시작</h3><p>오늘 순서 · 직접 입력 원칙</p></div>
@@ -518,7 +548,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="준비물 · 시작 전 체크">
-  <div class="lab"><b>26</b>준비물</div>
+  <div class="lab"><b>27</b>준비물</div>
   <h2>준비되셨으면 <em>시작할게요</em></h2>
   <div class="chk">
     <div>설치할 컴퓨터 + 충전기 (중간에 자리 비우지 않을 시간)</div>
@@ -535,7 +565,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="원격 설치 접속 4단계">
-  <div class="lab"><b>27</b>원격 설치일 때</div>
+  <div class="lab"><b>28</b>원격 설치일 때</div>
   <h2>원격 접속은 <em>4단계</em>면 돼요</h2>
   <div class="cards c4">
     <div class="card"><div class="ic">🌐</div><h3>1 · 원격 지원 페이지</h3><p>설치할 컴퓨터 크롬에서 remotedesktop.google.com/support (구글 로그인)</p></div>
@@ -547,7 +577,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="인터뷰 · 제안서 확정">
-  <div class="lab"><b>28</b>인터뷰 · 확정</div>
+  <div class="lab"><b>29</b>인터뷰 · 확정</div>
   <div class="row grow">
     <div style="flex:1">
       <h2>내 일을 말하면,<br><em>내 회사가 설계돼요</em></h2>
@@ -564,7 +594,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="첫 화면 6가지">
-  <div class="lab"><b>29</b>첫 화면 고르기</div>
+  <div class="lab"><b>30</b>첫 화면 고르기</div>
   <h2>내 회사 첫 화면은 <em>6가지 중에서</em></h2>
   <div class="cards c3" style="gap:18px">
     <div><img class="shot" src="../start/screens/hq_big.jpg" style="width:100%;height:225px;object-fit:cover"><p class="small" style="margin-top:6px">본사형</p></div>
@@ -577,7 +607,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="설치 — 맥">
-  <div class="lab"><b>30</b>설치 · 맥</div>
+  <div class="lab"><b>31</b>설치 · 맥</div>
   <h2>설치는 <em>한 줄</em>이면 돼요</h2>
   <div class="cards c3" style="gap:20px">
     <div><img class="shot" src="../guide/img/mac_01_terminal.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">① ⌘+스페이스 → '터미널'</h3></div>
@@ -588,7 +618,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="설치 — 맥 보안 창이 뜨면">
-  <div class="lab"><b>31</b>설치 · 이런 창이 뜨면</div>
+  <div class="lab"><b>32</b>설치 · 이런 창이 뜨면</div>
   <h2>맥이 막으면 <em>[그래도 열기]</em></h2>
   <div class="row" style="gap:30px;align-items:flex-start">
     <div style="flex:1"><img class="shot" src="../guide/img/mac_gk_01_blocked.jpg" style="width:100%"><h3 style="font-size:24px;margin-top:10px">① [완료] 누르기 (휴지통 아님!)</h3></div>
@@ -598,7 +628,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="설치 완료 — 앱이 열려요">
-  <div class="lab"><b>32</b>설치 끝</div>
+  <div class="lab"><b>33</b>설치 끝</div>
   <div class="row grow">
     <div style="flex:1"><h2>바탕화면 앱이 열리고<br><em>매니저가 먼저 인사</em>해요</h2>
       <p class="lead">고른 첫 화면이 보이면 설치 성공이에요. 이제 연결과 실습만 남았어요.</p></div>
@@ -607,7 +637,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="연결 — 메일·캘린더·드라이브·노션·휴대폰">
-  <div class="lab"><b>33</b>연결</div>
+  <div class="lab"><b>34</b>연결</div>
   <h2>내 계정을 <em>연결</em>해요</h2>
   <div class="row" style="gap:30px;align-items:flex-start">
     <div style="flex:1.1"><img class="shot" src="../guide/img/link_01_connectors.jpg" style="width:100%"><h3 style="font-size:23px;margin-top:10px">① claude.ai 설정 → 커넥터: 지메일·캘린더·드라이브·노션 [연결]</h3><p class="small">노션은 꼭 — 매일 밤 기록이 도서관에 보관돼요</p></div>
@@ -616,7 +646,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="공식 실습 3단계 → COMPLETE">
-  <div class="lab"><b>34</b>공식 실습</div>
+  <div class="lab"><b>35</b>공식 실습</div>
   <div class="row grow" style="align-items:flex-start">
     <div style="flex:1">
       <h2>채팅창에서 <em>3단계</em>만</h2>
@@ -631,7 +661,7 @@ p.lead b{color:var(--ink);font-weight:800}
 </section>
 
 <section class="s" data-t="마무리 — 꼭 알아 둘 것">
-  <div class="lab"><b>35</b>마무리</div>
+  <div class="lab"><b>36</b>마무리</div>
   <h2>설치를 마쳤어요!<br><em>이것만 알아 두세요</em></h2>
   <div class="cards c3">
     <div class="card"><div class="ic">📬</div><h3>메일은 임시보관함까지</h3><p>매니저가 써 두면, 보내기는 대표님이 직접</p></div>
