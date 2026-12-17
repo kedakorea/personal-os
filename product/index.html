@@ -404,7 +404,7 @@ $("#m").innerHTML = `
  <div class="pt"><div class="tx fx"><span class="no">POINT 03</span><h3>시키기 전에 <em>먼저 챙기고</em>,<br>휴대폰으로 알려요</h3><p class="d">아침마다 오늘 할 일을 브리핑하고, 마감이 다가오면 먼저 알려요. 밖에서 휴대폰으로 한마디 하면 컴퓨터가 처리하고, 끝나면 알림이 와요.</p><span class="if">휴대폰 지시는 컴퓨터가 켜져 있을 때</span></div>
   <div class="vis ph"><img class="fx" src="${I("os_page_phone")}" alt="휴대폰 앱 화면"><div class="nts"><div class="nt fx" style="transition-delay:.2s"><small>☀️ 아침 브리핑</small><b>오늘 할 일 3건, 일정 1건이에요</b></div><div class="nt fx" style="transition-delay:.4s"><small>⏰ 마감 알림</small><b>내일까지 견적서 회신이 있어요</b></div><div class="nt fx" style="transition-delay:.6s"><small>✅ 끝났어요</small><b>카드뉴스 시안 5장 만들어 두었어요</b></div></div></div></div>
 
- <div class="fit"><h3 class="fx">이런 분께 <em>잘 맞아요</em></h3><div class="cl">${["하고 싶은 일은 많은데 손이 모자란 대표님","AI에게 매번 처음부터 설명하느라 지친 분","AI 도구가 너무 많아 뭘 써야 할지 모르는 분","견적·콘텐츠·일정을 혼자 챙기는 1인 기업·부업"].map((t,n)=>`<span class="fx" style="transition-delay:${(n*.1).toFixed(1)}s">${t}</span>`).join("")}</div></div>
+ <div class="fit"><h3 class="fx">이런 분께 <em>잘 맞아요</em></h3><div class="cl">${["하고 싶은 일은 많은데 손이 모자란 대표님","AI에게 매번 처음부터 설명하느라 지친 분","AI 도구가 너무 많아 뭘 써야 할지 모르는 분","견적·콘텐츠·일정을 혼자 챙기는 1인 기업·부업","퇴근하고도 견적서·메일 답장에 붙잡혀 있는 분","창 수십 개를 오가며 복사·붙여넣기로 하루가 가는 분","SNS·블로그는 꾸준히 올려야 하는데 시간이 없는 분","직원을 뽑기엔 이르지만 일손이 꼭 필요한 분","서류·신청서 준비가 늘 뒤로 밀리는 분","AI 강의는 들었는데 내 일엔 못 쓰고 있는 분"].map((t,n)=>`<span class="fx" style="transition-delay:${(n*.1).toFixed(1)}s">${t}</span>`).join("")}</div></div>
 </div></section>
 
 <section class="s"><div class="w">
@@ -452,7 +452,7 @@ $("#m").innerHTML = `
   <article class="fx"><div class="vz v1"><div class="pv1"><s>📄 견적서</s>→<s>📨 메일</s></div><span class="btn">보내기</span></div><b class="h">마지막 단추는<br>대표님이</b><p>보내기·결제·제출·로그인은 대표님이 직접 눌러요. 매니저는 그 직전까지 준비해 둬요.</p></article>
   <article class="fx" style="transition-delay:.1s"><div class="vz v2"><span class="fd">📁 내 컴퓨터 / 우리회사<small>결과물 · 지침 · 업무일지</small></span><span class="bk2">☁ 하루 한 번 백업</span></div><b class="h">기록은<br>대표님 컴퓨터에</b><p>만든 파일과 가르친 내용은 대표님 폴더에 쌓이고, 하루 한 번 백업돼요.</p></article>
   <article class="fx" style="transition-delay:.2s"><div class="vz v3" id="v3"><div class="bars">${Array.from({length:14},()=>"<i></i>").join("")}</div><div class="lb3"><span>1일</span><span>14일</span></div></div><b class="h">처음 2주는<br>키우는 기간</b><p>가르친 건 지침으로 남아서, 다음부터는 말 한마디로 끝나요.${SELF ? "" : " 그동안 불편한 점은 30일 무상 A/S로 고쳐 드려요."}</p></article>
-  <article class="fx" style="transition-delay:.3s"><div class="vz v4"><div class="fl4"><span class="n">✨ 새 AI</span><i>→</i><span>🔍 알아보기</span></div><div class="fl4"><span>📝 정리</span><i>→</i><span class="ok">🔌 설치·시험</span></div></div><b class="h">새 AI가 나와도,<br>이름만 알려 주세요</b><p>매니저가 무엇인지 알아보고 우리 일에 쓸 점을 정리해요. 쓰기로 하면 설치·연결·시험까지 해요.</p><p class="if">컴퓨터 사양에 따라 안 되는 도구도 있고, 유료 가입은 대표님이 정해요</p></article>
+  <article class="fx" style="transition-delay:.3s"><div class="vz v4"><div class="fl4"><span class="n">✨ 새 AI</span><i>→</i><span>🔍 알아보기</span></div><div class="fl4"><span>📝 정리</span><i>→</i><span class="ok">🔌 설치·시험</span></div></div><b class="h">새 AI가 나와도,<br>내 매니저에게 물어보세요</b><p>대표님 컴퓨터 속 <b>내 매니저</b>가 무엇인지 알아보고, 대표님 일에 어떻게 쓰면 좋을지 정리해 알려 드려요. 쓰기로 하면 설치·연결·시험까지 해요.</p><p class="if">컴퓨터 사양에 따라 안 되는 도구도 있고, 유료 가입은 대표님이 정해요</p></article>
  </div>
 </div></section>
 
@@ -461,7 +461,7 @@ $("#m").innerHTML = `
  <div class="egc">
   <div class="c fx"><div class="gearw"><i class="rg"></i><i class="lgm" style="--m:url(../story/logo/claude.svg);--c:#D97757"></i></div><span class="lb">ENGINE</span><h3>Claude 구독</h3><span class="tag">= 매니저 월급 · 월 $100</span><p>대표님 명의로 Claude에 직접 결제해요.<br>똑똑하지만, 혼자서는 <u>우리 회사 일을 몰라요</u></p></div>
   <div class="ar fx" style="transition-delay:.2s"><span>${SELF ? "내 전용 키트로<br>직접 차려요" : "설치 담당자가<br>차려 드려요"}</span><i></i></div>
-  <div class="c co fx" style="transition-delay:.35s"><div class="org"><div class="o1">🙋 대표님<small>무엇을 · 왜</small></div><div class="o2">💬 매니저<small>골라서 대신</small></div><div class="o3"><span>🎨 디자인</span><span>🧾 총무</span><span>📅 일정</span><span>📣 채널</span></div><div class="o4"><span>📌 지침</span><span>⏰ 자동 업무</span><span>🗂 기록</span></div></div><span class="lb">COMPANY · 이 상품</span><h3>대표님 회사</h3><span class="tag">= ${SELF ? "셀프형" : "세팅비"} ${P.price.toLocaleString("ko-KR")}원 · 한 번만</span><p>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</p></div>
+  <div class="c co fx" style="transition-delay:.35s"><div class="org"><div class="o1">🙋 대표님<small>무엇을 · 왜</small></div><div class="o2">💬 매니저<small>골라서 대신</small></div><div class="o3"><span>🎨 디자인</span><span>🧾 총무</span><span>📅 일정</span><span>📣 채널</span></div><div class="o4"><span>📌 지침</span><span>⏰ 자동 업무</span><span>🗂 기록</span></div></div><span class="lb">COMPANY · 이 상품</span><h3>대표님 회사</h3><span class="tag">= ${SELF ? "셀프형" : "세팅비"} · 한 번만</span><p>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</p></div>
  </div>
  <p class="egs">엔진만 있으면 <b>채팅창 AI</b>, 그 엔진으로 회사를 차리면 <em>퍼스널 OS</em>.<small>그래서 비용도 딱 두 가지예요 ↓</small></p>
 </div></section>
