@@ -776,7 +776,7 @@ function picks(top,job){const sc=x=>{let v=0;top.forEach((w,i)=>{if(x.works.incl
  return D.items.map(x=>[sc(x),x]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
 function res(r){tb.style.width='100%';const a=r||A;const [t,top]=r?[r.t,r.top]:typeOf(a);const T=TYPES[t];const job=a.job;const J=(D.jobs.find(x=>x[0]===job)||[])[1]||'';
  const its=picks(top,job);const hrs=+a.hrs||0;
- let prod;if(!a.ai)prod=['퍼스널 OS 시작하기','275,000원부터','매니저 설치 · 셀프 플러스 · 셀프형 중에서 나에게 맞는 방법을 고를 수 있어요.','setup/'];else if(a.ai==='none')prod=['매니저 설치','원격형 880,000원 · 방문형 990,000원','인터뷰부터 설치·휴대폰 연결·30일 A/S까지 매니저가 다 해 드려요. 컴퓨터가 낯설어도 괜찮아요.','setup/#mgr'];
+ let prod;if(!a.ai)prod=['퍼스널 OS 시작하기','275,000원부터','매니저 설치 · 셀프 플러스 · 셀프형 중에서 나에게 맞는 방법을 고를 수 있어요.','setup/'];else if(a.ai==='none')prod=['매니저 설치','990,000원 · 원격 진행 시 880,000원','인터뷰부터 설치·휴대폰 연결·30일 A/S까지 매니저가 다 해 드려요. 컴퓨터가 낯설어도 괜찮아요.','setup/#mgr'];
  else if(a.ai==='chat')prod=['셀프 플러스','450,000원','AI 인터뷰는 직접, 설치는 브랜디움 매니저가 원격으로 끝까지 해 드려요.','setup/#self'];
  else prod=['셀프형','275,000원','인터뷰부터 설치까지 직접. 화면마다 따라 하는 셀프 설치 가이드를 드려요.','setup/#self'];
  const cond=[];const pc=[].concat(a.pc||[]);const hasD=pc.some(x=>/-d$/.test(x)),hasN=pc.some(x=>/-n$/.test(x));
