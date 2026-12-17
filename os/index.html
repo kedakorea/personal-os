@@ -1108,7 +1108,7 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
  <p class="ok">YOUR DASHBOARD</p><h2>대시보드는 <em>내 업무에 맞게</em><br>직접 키워요</h2>
  <p class="ol">처음엔 기본 화면으로 드려요(왼쪽 할 일 · 가운데 오늘 한눈에 · 오른쪽 매니저와 대화). 쓰다가 <b>"이것도 화면에 붙여 줘"</b> 한마디면, 필요한 칸이 하나씩 늘어나 <b>나만의 업무 대시보드</b>가 돼요. 컴퓨터·휴대폰 같은 화면.</p>
  <div class="oscr"><figure class="pc"><img src="../img/os_page_pc.jpg" alt="퍼스널 OS 실제 화면 — 컴퓨터" loading="lazy"></figure><figure class="ph"><img src="../img/os_page_phone.jpg" alt="퍼스널 OS 실제 화면 — 휴대폰" loading="lazy"></figure></div>
- <p class="wt">이런 칸을 붙일 수 있어요</p><div class="wg"><span><i>📋</i>할 일</span><span><i>📅</i>일정·달력</span><span><i>🔔</i>마감 알림</span><span><i>☀️</i>아침 브리핑</span><span><i>📌</i>메모판</span><span><i>📁</i>최근 만든 파일</span><span><i>💰</i>받을 돈 장부</span><span><i>🧾</i>입금 확인</span><span><i>📊</i>콘텐츠 일정표</span><span><i>🗂</i>거래처 목록</span><span><i>🙋</i>신청자 확인</span><span><i>📨</i>메일 요약</span><span><i>📰</i>지원사업 공고</span><span><i>🛠</i>프로젝트 노트</span><span><i>✅</i>체크리스트</span><span><i>📈</i>사용량</span><span><i>⏰</i>자동 업무</span><span><i>➕</i>필요한 건 뭐든</span></div>
+ <p class="wt">이런 칸을 붙일 수 있어요</p><div class="wg"><span><i>📋</i>할 일</span><span><i>📅</i>일정·달력</span><span><i>🔔</i>마감 알림</span><span><i>☀️</i>아침 브리핑</span><span><i>📌</i>메모판</span><span><i>📁</i>최근 만든 파일</span><span><i>💰</i>받을 돈 장부</span><span><i>🧾</i>입금 확인</span><span><i>📊</i>콘텐츠 일정표</span><span><i>🗂</i>거래처 목록</span><span><i>🙋</i>신청자 확인</span><span><i>📨</i>메일 요약</span><span><i>📰</i>지원사업 공고</span><span><i>🛠</i>프로젝트 노트</span><span><i>✅</i>체크리스트</span><span><i>📈</i>사용량</span><span><i>⏰</i>자동 업무</span><span><i>➕</i>필요한 건 뭐든</span></div><p class="wgh">← 옆으로 넘겨 보세요 →</p>
  <p class="onote">위 화면은 기본 화면(예시 데이터)이에요. 회사 이름·부서·얼굴은 대표님 것으로 바뀌어요. 메일·일정·입금처럼 연결이 필요한 칸은 연결해 두면 보여요. 휴대폰 지시는 컴퓨터가 켜져 있을 때 처리돼요.</p>
 </div></section>
 <section data-pg="os" class="o1 o1b" id="team"><div class="ow">
@@ -2219,5 +2219,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:860px){.dplus{grid-template-columns:1fr;padding:18px}}
 </style>
 <style id="hide1218">/* 2026-12-18 대표님: 소개 페이지가 길어져 비교표·견적 하나 흐름·같은 부탁 칸은 감춤(지우지 않음, 되살리려면 data-pg="os"·hide1218 빼기) */.hide1218{display:none!important}</style>
+<style id="wg1218">/* 2026-12-18 대표님: 붙일 수 있는 칸 — 아래로 길게 말고 한 줄로 옆으로 넘겨 보기 */
+.wg{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:112px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.wg::-webkit-scrollbar{display:none}.wg span{scroll-snap-align:start}
+.wgh{margin:4px 0 0;font-size:13px;color:#8f817a;text-align:center}
+@media(max-width:860px){.wg{grid-auto-columns:96px}.wg span{padding:12px 6px;font-size:12.5px}}
+</style>
+<script id="wgdrag1218">/* 붙일 수 있는 칸 — 컴퓨터에선 마우스로 끌어 넘기기·휠로 옆으로 */
+(()=>{const g=document.querySelector('.wg');if(!g)return;let d=false,x0=0,l0=0;g.style.cursor='grab';
+ g.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;d=true;x0=e.clientX;l0=g.scrollLeft;g.style.cursor='grabbing'});
+ addEventListener('pointermove',e=>{if(!d)return;g.scrollLeft=l0-(e.clientX-x0)});
+ addEventListener('pointerup',()=>{d=false;g.style.cursor='grab'});
+ g.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){const m=g.scrollWidth-g.clientWidth;if((e.deltaY>0&&g.scrollLeft<m-2)||(e.deltaY<0&&g.scrollLeft>2)){g.scrollLeft+=e.deltaY;e.preventDefault()}}},{passive:false});
+})();</script>
 </body>
 </html>
