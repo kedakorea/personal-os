@@ -1604,7 +1604,7 @@ W0.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;work
 .rsx-hint{display:none}
 @media(min-width:900px) and (min-height:640px){
  .fxon #why.o1{overflow:clip}
- .fxon .rsx{height:300vh;position:relative}
+ .fxon .rsx{height:225vh;position:relative}
  .fxon .rs3{align-items:start}
  .fxon .rsx .rs3 small{display:none}
  .fxon .rsx .rs3>div{padding:22px 22px 20px}
@@ -1692,7 +1692,7 @@ W0.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.w;work
  const R=document.getElementById('rsx');if(!R)return;const C=[...R.querySelectorAll('.rc')],D=[...R.querySelectorAll('.rsx-dots i')];
  const big=()=>innerWidth>=900&&innerHeight>=640;
  const set=k=>{C.forEach((c,i)=>{c.classList.toggle('on',i===k);c.classList.toggle('past',big()&&i<k);c.classList.toggle('wait',big()&&i>k)});D.forEach((d,i)=>d.classList.toggle('on',i===k));R.classList.toggle('done',k>=2);R.classList.remove('k0','k1','k2');R.classList.add('k'+k)};
- let cur=-1;const tick=()=>{if(!big()){return}const r=R.getBoundingClientRect(),span=R.offsetHeight-innerHeight;const p=Math.max(0,Math.min(.999,-r.top/Math.max(1,span)));const k=Math.min(2,Math.floor(p*3));if(k!==cur){cur=k;set(k)}};
+ let cur=-1;const tick=()=>{if(!big()){return}const r=R.getBoundingClientRect(),span=R.offsetHeight-innerHeight;const p=Math.max(0,Math.min(.999,-r.top/Math.max(1,span)));const k=p<.28?0:p<.6?1:2;if(k!==cur){cur=k;set(k)}};
  if(big()){set(0);cur=0}
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{cur=-1;if(!big()){C.forEach(c=>c.classList.remove('wait','past'))}tick()});tick();
  // 휴대폰·작은 화면: 카드가 보이면 그 카드 그림이 움직임
