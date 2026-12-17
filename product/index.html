@@ -359,7 +359,7 @@ $("#m").innerHTML = `
   <details><summary>환불은요?</summary><p>${SELF ? "튜토리얼 시작 전이면 전액, 설치 키트를 받기 전이면 70% 환불돼요. 키트를 받은 뒤에는 환불되지 않아요." : "설치를 시작하기 전이면 전액 환불돼요. 시작한 뒤에는 맞춤 작업이라 환불되지 않아요(회사 사정으로 못 마치면 전액 환불)."} <a href="../refund/">환불 규정</a></p></details>
   <details><summary>구매 전 확인해 주세요 (제공 조건)</summary><dl class="facts">${SELF
    ? `<dt>제공 방식</dt><dd>온라인 · 결제 확인 후 시작 키 발급, 설치 키트 내려받기</dd><dt>배송</dt><dd>배송 상품 없음</dd><dt>결제</dt><dd>1회 결제 · 정기결제 없음</dd><dt>문의</dt><dd>카카오톡 채널(영업일 기준 순서대로 답변)</dd><dt>별도</dt><dd>Claude 구독료 월 $100</dd>`
-   : `<dt>설치 시간</dt><dd>약 3시간 · 평일 10·14·18시, 주말 10·14시</dd><dt>장소</dt><dd>${E(P.place)}</dd><dt>제공 기간</dt><dd>결제 후 30일 이내 (고르신 날짜에 설치를 마치면 제공 완료)</dd><dt>배송</dt><dd>배송 상품 없음 — ${RM ? "원격으로" : "만나서"} 설치</dd><dt>결제</dt><dd>1회 결제 · 정기결제 없음</dd><dt>별도</dt><dd>Claude 구독료 월 $100</dd>`}</dl></details>
+   : `<dt>설치 시간</dt><dd>약 3시간 · 평일 10·14·18시, 주말 10·14시<br><small style="color:#8f817a">※ 원하시는 시간이 없을 경우, 주문서의 '희망 일정 요청' 또는 카카오톡 채널로 별도 협의 가능합니다.</small></dd><dt>장소</dt><dd>${E(P.place)}</dd><dt>제공 기간</dt><dd>결제 후 30일 이내 (고르신 날짜에 설치를 마치면 제공 완료)</dd><dt>배송</dt><dd>배송 상품 없음 — ${RM ? "원격으로" : "만나서"} 설치</dd><dt>결제</dt><dd>1회 결제 · 정기결제 없음</dd><dt>별도</dt><dd>Claude 구독료 월 $100</dd>`}</dl></details>
  </div>
  <a class="cta" href="#buy" style="max-width:420px;margin:30px auto 0">${won(P.price)} · 구매하기 →</a>
 </div></section>`;
