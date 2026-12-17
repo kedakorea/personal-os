@@ -181,6 +181,85 @@ nav .links .ddm.up .soon:hover{background:none}
 @media(max-width:700px){nav .links .ddm.up{min-width:0;transform:none}}
 @media(max-width:430px){nav .links .ddt i{display:none}nav .links{font-size:12.5px}}
 nav img[src*="logo_butter"],header img[src*="logo_butter"],.logo img[src*="logo_butter"]{filter:brightness(0) invert(1)}
+</style><style id="prod1218b">/* 2026-12-18 대표님: 가독성 — 칸마다 바탕을 검정·크림·차콜로 번갈아, 글은 한두 줄, 진행 방법은 옆으로 넘겨 보기 */
+.sec{padding:66px 0 62px;scroll-margin-top:var(--stk,98px)}
+.sec.lt,.sec.ch{background:var(--bb);box-shadow:0 0 0 100vmax var(--bb);clip-path:inset(0 -100vmax)}
+.sec.lt{--bb:#f4efe8;color:#0d0a09}.sec.ch{--bb:#1c1716}
+.sec.lt .en{color:#D90368}.sec.lt h2{color:#0d0a09}.sec.lt .lead{color:#5c5552}.sec.lt .lead b{color:#0d0a09}
+.sec.lt .note a{color:#D90368;font-weight:800}
+.wh{display:inline-block;font-size:11.5px;font-weight:800;border-radius:99px;padding:2px 9px;line-height:1.5}.wh.s{background:#7FEFBD;color:#0d0a09}.wh.c{background:#fde4ef;color:#c0035c}.wh.a{background:#e9e4ff;color:#4b36c9}
+/* 한눈에 */
+.qk{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0 40px}@media(max-width:760px){.qk{grid-template-columns:1fr 1fr}}
+.qk>div{background:#1c1716;border:1px solid #2e2725;border-radius:18px;padding:16px 16px 14px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}
+.qk i{font-style:normal;font-size:28px;grid-row:span 2}.qk b{color:#fff;font-size:15.5px;line-height:1.3}.qk span{color:#9d8f87;font-size:12.5px}
+/* 칸 바로가기 */
+.snav{position:sticky;top:48px;z-index:15;background:#0d0a09;box-shadow:0 0 0 100vmax #0d0a09;clip-path:inset(0 -100vmax);border-bottom:1px solid #2e2725}
+.snav>div{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0}.snav>div::-webkit-scrollbar{display:none}
+.snav a{flex:none;text-decoration:none;color:#b3a49b;font-weight:700;font-size:14px;padding:7px 13px;border-radius:99px}
+.snav a.on{background:#fff;color:#0d0a09}
+/* 원리 */
+.sec.lt .layer{background:#0d0a09;border:0}
+.th>div{position:relative;border-radius:20px;padding:20px 20px 18px}.sec.lt .th>div{box-shadow:0 2px 0 #e4dcd2}
+.th>div:nth-child(2),.th>div:nth-child(3){background:#1c1716;color:#f7f4ef}.th>div:nth-child(2) p,.th>div:nth-child(3) p{color:#cbbbad}.th>div:nth-child(2) p b,.th>div:nth-child(3) p b{color:#7FEFBD}
+.th i{font-style:normal;font-size:30px;display:block;margin-bottom:6px}.th em{position:absolute;right:18px;top:18px}
+.th b{font-size:18px}.th p{font-size:14.5px}
+/* 받는 것 */
+.sec.ch .inc div{background:#28211f;color:#f7f4ef;border:1px solid #3a322f;border-radius:20px;padding:20px}
+.sec.ch .inc i{display:flex;width:52px;height:52px;border-radius:16px;background:#0d0a09;align-items:center;justify-content:center;font-size:26px}
+.sec.ch .inc b{color:#fff;font-size:16.5px;margin:12px 0 2px}.sec.ch .inc span{color:#b3a49b;font-size:13.5px}
+.sec.ch .inc div:first-child{background:#7FEFBD;border-color:#7FEFBD;color:#0d0a09}.sec.ch .inc div:first-child b{color:#0d0a09}.sec.ch .inc div:first-child span{color:#2f4a3d}
+/* 진행 방법 — 옆으로 넘기기 */
+.phs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 16px}.phs::-webkit-scrollbar{display:none}
+.phs button{flex:none;border:1.5px solid #d8cfc4;background:#fff;color:#0d0a09;border-radius:99px;padding:9px 15px;font:800 14px Pretendard;cursor:pointer}
+.phs button small{font-size:12px;opacity:.5;margin-left:6px}.phs button.on{background:#0d0a09;border-color:#0d0a09;color:#fff}.phs button.on small{color:#7FEFBD;opacity:1}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 16px;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}.track.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}.track.drag a{pointer-events:none}
+.sc{flex:0 0 calc((100% - 28px)/3);scroll-snap-align:start;background:#fff;color:#0d0a09;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 #e4dcd2}
+@media(max-width:900px){.sc{flex-basis:calc((100% - 14px)/2)}}@media(max-width:600px){.sc{flex-basis:84%}}
+.sc .pic{position:relative;display:block;height:200px;background:#efe8df;overflow:hidden;cursor:zoom-in}
+.sc .pic img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.sc .pic.emo{cursor:default;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 70% 30%,#3b2b2d,#0d0a09 70%)}.sc .pic.emo>span:first-child{font-size:74px;line-height:1}
+.sc[data-ph="설치 당일"] .pic.emo{background:radial-gradient(circle at 70% 30%,#D90368,#5a0230 75%)}
+.sc .no{position:absolute;left:12px;top:12px;background:#0d0a09;color:#fff;font:700 17px 'Josefin Sans',Pretendard;border-radius:12px;padding:7px 10px 4px;letter-spacing:.04em}
+.sc .zm{position:absolute;right:10px;bottom:10px;background:rgba(13,10,9,.72);color:#fff;font-size:11.5px;font-weight:700;border-radius:99px;padding:4px 10px}
+.sc .bd{padding:16px 18px 20px}.sc .pz{font-size:12px;font-weight:800;color:#D90368}
+.sc .t{display:block;font-size:19px;line-height:1.35;margin:3px 0 8px}.sc .whs{display:flex;gap:5px;margin-bottom:8px}
+.sc p{font-size:14.5px;line-height:1.65;color:#3d3633}.sc p b{color:#0d0a09}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:4px}
+.ctl button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:#0d0a09;color:#fff;font-size:22px;line-height:1;cursor:pointer}.ctl button:disabled{opacity:.2;cursor:default}
+.ctl .pg{flex:1;height:5px;background:#e0d7cc;border-radius:9px;overflow:hidden}.ctl .pg i{display:block;height:100%;width:10%;background:#D90368;border-radius:9px;transition:width .25s}
+.ctl .cnt{font:700 15px 'Josefin Sans',Pretendard;letter-spacing:.04em;min-width:62px;text-align:center}
+.hint{font-size:13px;color:#8f817a;margin-top:10px}
+/* 누가 */
+.do .they{background:#7FEFBD;color:#0d0a09}.do .me{background:#28211f;border:1.5px solid #D90368}
+.do h3{font-size:18px}.do ul{list-style:none;padding:0}.do li{position:relative;padding:9px 0 9px 30px;border-top:1px solid rgba(13,10,9,.12)}.do .me li{border-top-color:#3a322f}
+.do li:before{content:"✓";position:absolute;left:2px;top:9px;width:20px;height:20px;border-radius:50%;background:#0d0a09;color:#7FEFBD;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}.do .me li:before{background:#D90368;color:#fff}
+/* 매니저의 하루 */
+.day{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;position:relative}
+.day:before{content:"";position:absolute;left:8px;right:8px;top:19px;height:2px;background:repeating-linear-gradient(90deg,#c9bfb3 0 8px,transparent 8px 14px)}
+.day>div{position:relative;padding-top:52px}
+.day .tm{position:absolute;top:0;left:0;background:#0d0a09;color:#fff;font-size:13px;font-weight:800;border-radius:99px;padding:9px 14px;white-space:nowrap}
+.day .cd{background:#fff;border-radius:18px;padding:18px;box-shadow:0 2px 0 #e4dcd2;height:100%}.day>div:nth-child(2) .cd{background:#D90368;color:#fff;box-shadow:none}.day>div:nth-child(2) .cd span{color:#ffd6e8}
+.day .cd b{display:block;font-size:17px;margin-bottom:4px}.day .cd span{font-size:14px;color:#5c5552;line-height:1.6}
+@media(max-width:760px){.day{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:6px}.day::-webkit-scrollbar{display:none}.day>div{flex:0 0 66%;scroll-snap-align:start}.day:before{right:auto;width:260%}}
+.sec.lt .teach{background:#1c1716;border:0;margin-top:18px}
+/* 준비물·비용 */
+.bring{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bring>div{background:#28211f;border:1px solid #3a322f;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.bring i{font-style:normal;font-size:30px}.bring span{color:#f7f4ef;font-size:14.5px;font-weight:600;line-height:1.55}
+.box.deal{margin-top:14px;background:#fff6d6}.box.deal .note{color:#5c5552}
+.eqh{color:#fff;font-size:18px;margin:34px 0 12px}
+.eq{display:flex;gap:12px;align-items:stretch}@media(max-width:640px){.eq{flex-direction:column}}
+.eq>div{flex:1;background:#0d0a09;border:1px solid #3a322f;border-radius:20px;padding:20px 22px}.eq>div:first-child{border-color:#D90368}
+.eq small{display:block;color:#9d8f87;font-weight:700;font-size:13px}.eq b{display:block;color:#fff;font:700 32px 'Josefin Sans',Pretendard;margin:6px 0 2px;letter-spacing:-.01em}.eq span{color:#b3a49b;font-size:13px}
+.eq>i{font-style:normal;align-self:center;color:#7FEFBD;font-size:30px;font-weight:900}
+/* 비교 */
+.sec.lt .cmp table{box-shadow:0 2px 0 #e4dcd2}
+.snav{border-bottom:0}
+@media(max-width:600px){.sec{padding:52px 0 50px}
+ .th>div{display:grid;grid-template-columns:40px 1fr;column-gap:12px;padding:16px 16px 15px}.th i{grid-row:span 2;margin:0;font-size:28px;align-self:start}.th b{margin:0 0 3px;font-size:17px}.th em{top:14px;right:14px;font-size:13px}
+ .bring{grid-template-columns:1fr 1fr;gap:10px}.bring>div{padding:14px;gap:6px}.bring i{font-size:25px}.bring span{font-size:13.5px}
+ .eq b{font-size:28px}}
 </style><!--seo-->
 <link rel="canonical" href="https://mybrandium.com/product/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -220,32 +299,36 @@ document.title = P.name + " — 브랜디움 BRAND!UM";
 $("#barp").innerHTML = `${E(P.tag)}<b>${won(P.price)}</b>`;
 const G = (f) => `../guide/img/${f}.jpg`, I = (f) => `../img/${f}.jpg`;
 const SELF = K === "self", RM = K === "remote";
-const WHO = { s: `<span class="w s">설치 담당자</span>`, c: `<span class="w c">대표님</span>`, a: `<span class="w a">AI</span>` };
+const WHO = { s: `<span class="wh s">설치 담당자</span>`, c: `<span class="wh c">대표님</span>`, a: `<span class="wh a">AI</span>` };
+/* 2026-12-18 대표님: 글이 많아 가독성 없음 → 단계마다 한두 줄 + 옆으로 넘겨 보는 카드 */
 const STEPS = SELF ? [
- { ph: "시작", t: "구매 · 내 고객 키 받기", w: "", d: "주문하고 입금이 확인되면 마이페이지에 <b>내 고객 키</b>가 생겨요. 그 키로 셀프 설치를 시작하고, 쉬었다가 이어서 할 수도 있어요.", img: G("key_mypage") },
- { ph: "STEP 0 · 이해하기", t: "튜토리얼", w: "", d: "퍼스널 OS가 무엇이고 어떻게 일하는지 먼저 봐요. <b>오늘 하루 몇 개의 창을 오가는지</b> 세어 보는 것부터 시작해요.", img: G("05_tut") },
- { ph: "STEP 1~4 · 설계하기", t: "AI 업무 인터뷰", w: "a", d: "AI가 하시는 일 · 맡길 일 · 맡기는 방법 · 하루를 차례로 물어요. 답이 짧으면 <b>보기와 예시를 붙여 한 번 더</b> 물어서, 대표님 일을 빠짐없이 정리해요.", img: G("07_iv") },
- { ph: "STEP 1~4 · 설계하기", t: "설계도 확정", w: "", d: "매니저 · 부서 · 부서마다 하는 일이 <b>한 장의 설계도</b>로 나와요. 글자를 눌러 고치고, 부서를 빼거나 더한 뒤 확정해요.", img: G("08_prop") },
- { ph: "STEP 5 · 설치하기", t: "내 설치 키트 받기", w: "", d: "확정한 설계도로 <b>대표님 전용 설치 키트</b>를 만들어요. 회사 로고·직인 파일이 있으면 먼저 올려 두면 같이 들어가요.", img: G("09_kit") },
- { ph: "STEP 5 · 설치하기", t: "한 줄 붙여 넣고 설치", w: "", d: "가이드에 나온 <b>한 줄을 터미널에 붙여 넣고</b>, 컴퓨터 비밀번호와 Claude 로그인만 하면 나머지는 저절로 진행돼요. 화면마다 캡처 가이드가 있어요.", img: G("mac_02_paste") },
- { ph: "STEP 5 · 설치하기", t: "퍼스널 OS가 열려요", w: "", d: "설치가 끝나면 <b>업무 대시보드</b>가 열리고, 매니저에게 바로 첫 일을 맡길 수 있어요.", img: G("mac_06_done") },
- { ph: "마무리", t: "휴대폰 연결 · 실습 3가지", w: "", d: "휴대폰 카메라로 QR을 찍어 홈 화면에 앱을 추가하고 알림을 켜요. 그다음 <b>연결하기 · 나를 알아보는지 확인 · 화면 바꿔 보기</b> 실습 3가지로 마무리해요.", img: G("done_01_practice") },
- { ph: "막히면", t: "🙋 물어보기 · 원격 도움", w: "", d: "가이드 화면마다 있는 <b>🙋 물어보기</b>로 막힌 화면을 보내면 설치 도우미가 답해요(로그인한 고객). 그래도 막히면 <b>원격 도움(330,000원)</b>으로 설치 담당자가 원격 접속해 마무리해요.", img: null }
+ { ph: "시작", t: "구매 · 내 고객 키 받기", w: "c", d: "입금이 확인되면 마이페이지에 <b>내 고객 키</b>가 생겨요. 쉬었다 이어서 해도 돼요.", img: G("key_mypage") },
+ { ph: "이해하기", t: "튜토리얼", w: "", d: "퍼스널 OS가 <b>어떻게 일하는지</b> 먼저 봐요.", img: G("05_tut") },
+ { ph: "설계하기", t: "AI 업무 인터뷰", w: "a", d: "하시는 일·맡길 일을 물어요. 답이 짧으면 <b>보기와 예시</b>를 붙여 다시 물어요.", img: G("07_iv") },
+ { ph: "설계하기", t: "설계도 확정", w: "c", d: "매니저·부서·하는 일이 <b>한 장</b>으로 나와요. 눌러서 고치고 확정해요.", img: G("08_prop") },
+ { ph: "설치하기", t: "내 설치 키트 받기", w: "", d: "설계도대로 <b>대표님 전용 키트</b>를 만들어요. 로고·직인도 같이 넣어요.", img: G("09_kit") },
+ { ph: "설치하기", t: "한 줄 붙여 넣고 설치", w: "c", d: "<b>한 줄 붙여 넣기</b> + 비밀번호·Claude 로그인. 나머지는 저절로 진행돼요.", img: G("mac_02_paste") },
+ { ph: "설치하기", t: "퍼스널 OS가 열려요", w: "", d: "<b>업무 대시보드</b>가 열리면 바로 첫 일을 맡겨요.", img: G("mac_06_done") },
+ { ph: "마무리", t: "휴대폰 연결 · 실습 3가지", w: "c", d: "QR로 앱을 추가하고 알림을 켠 뒤, <b>실습 3가지</b>로 마무리해요.", img: G("done_01_practice") },
+ { ph: "막히면", t: "물어보기 · 원격 도움", w: "", d: "막힌 화면은 <b>🙋 물어보기</b>로. 그래도 막히면 원격 도움(330,000원).", img: null, emo: "🙋" }
 ] : [
- { ph: "설치 전", t: "구매 · 날짜 고르기", w: "c", d: `주문서 달력에서 날짜를 고르거나, 원하는 날짜를 적어 결제해요. <b>대면(만나서)과 원격은 같은 가격</b>이에요.`, img: null },
- { ph: "설치 전", t: "사전 설문 10분", w: "c", d: "확정 문자와 함께 고객 전용 페이지 주소를 보내 드려요. 하시는 일, 자주 쓰는 채널(메일·카톡·캘린더 등), 맡기고 싶은 일을 미리 적어 주세요.", img: null },
- { ph: "설치 전 · 선택", t: "AI 셀프 인터뷰", w: "c", d: "원하시면 AI 인터뷰로 업무를 미리 정리해 오세요. 그러면 설치 당일엔 <b>직접 써 보는 실습에 시간을 더</b> 드려요.", img: G("07_iv") },
- { ph: "설치 당일 · 약 3시간", t: "업무 인터뷰", w: "sc", d: `${RM ? "화상으로 마주 보고" : "마주 앉아"} 맡길 일, 자주 쓰는 양식·단가, 말투, 거래처를 여쭤봐요. 이걸로 <b>부서를 정하고, 매니저 이름</b>도 정해요.`, img: null },
- { ph: "설치 당일 · 약 3시간", t: "설계도 확정", w: "sc", d: "매니저 · 부서 · 부서마다 하는 일 · 자동 업무를 <b>한 장의 설계도</b>로 정리해 같이 보고 고쳐요.", img: G("08_prop") },
- { ph: "설치 당일 · 약 3시간", t: "Claude 가입 · 구독 연결", w: "c", d: "퍼스널 OS의 엔진인 Claude를 <b>대표님 이름·카드로</b> 가입해요(월 $100). 결제는 대표님이 직접, 화면은 옆에서 같이 보며 안내해 드려요.", img: null },
- { ph: "설치 당일 · 약 3시간", t: "맞춤 설치", w: "s", d: `${RM ? "원격 접속으로 " : ""}부서와 지침, <b>아침 브리핑 · 마감 알림 · 기록 백업</b> 같은 자동 업무, 업무 대시보드를 대표님 컴퓨터에 설치해요. 로고·직인이 있으면 같이 넣어요.`, img: I("os_page_pc") },
- { ph: "설치 당일 · 약 3시간", t: "휴대폰 연결", w: "sc", d: "휴대폰 카메라로 QR을 찍어 홈 화면에 앱을 추가하고 알림을 켜요. 컴퓨터가 켜져 있으면 <b>밖에서도 휴대폰으로 지시</b>할 수 있어요.", img: G("link_02_phone_qr") },
- { ph: "설치 당일 · 약 3시간", t: "첫 일 맡겨 보기", w: "c", d: "그 자리에서 실제 일을 하나 맡겨 봐요. 견적서 한 장, 메일 초안 하나처럼 <b>평소 하던 일</b>로요. 고칠 점은 바로 지침에 넣어 드려요.", img: I("os_chat") },
- { ph: "설치 후", t: "30일 무상 A/S", w: "s", d: "쓰다가 불편한 점, 더 붙이고 싶은 칸은 <b>30일 동안 무상으로</b> 고쳐 드려요.", img: null }
+ { ph: "설치 전", t: "구매 · 날짜 고르기", w: "c", d: "주문서 달력에서 날짜를 골라요. <b>대면·원격 같은 가격</b>이에요.", img: null, emo: "🗓️" },
+ { ph: "설치 전", t: "사전 설문 10분", w: "c", d: "하시는 일·자주 쓰는 채널·<b>맡기고 싶은 일</b>을 미리 적어요.", img: null, emo: "📝" },
+ { ph: "설치 전", t: "AI 셀프 인터뷰 (선택)", w: "c", d: "미리 해 오시면 당일 <b>직접 써 보는 시간</b>이 늘어요.", img: G("07_iv") },
+ { ph: "설치 당일", t: "업무 인터뷰", w: "sc", d: `${RM ? "화상으로" : "마주 앉아"} 맡길 일·양식·말투를 여쭤 <b>부서와 매니저 이름</b>을 정해요.`, img: null, emo: RM ? "🎥" : "🤝" },
+ { ph: "설치 당일", t: "설계도 확정", w: "sc", d: "매니저·부서·자동 업무를 <b>한 장</b>으로 같이 보고 고쳐요.", img: G("08_prop") },
+ { ph: "설치 당일", t: "Claude 가입 · 구독", w: "c", d: "<b>대표님 이름·카드로</b> 가입해요(월 $100). 화면은 옆에서 같이 봐요.", img: null, emo: "💳" },
+ { ph: "설치 당일", t: "맞춤 설치", w: "s", d: `${RM ? "원격 접속으로 " : ""}부서·지침·자동 업무·대시보드를 <b>대표님 컴퓨터에</b> 설치해요.`, img: I("os_page_pc") },
+ { ph: "설치 당일", t: "휴대폰 연결", w: "sc", d: "QR 찍고 알림을 켜면 <b>밖에서도 휴대폰으로 지시</b>해요.", img: G("link_02_phone_qr") },
+ { ph: "설치 당일", t: "첫 일 맡겨 보기", w: "c", d: "견적서·메일 초안처럼 <b>평소 하던 일</b>로 바로 써 봐요.", img: I("os_chat") },
+ { ph: "설치 후", t: "30일 무상 A/S", w: "s", d: "불편한 점·더 붙일 칸은 <b>30일 동안 무상</b>으로 고쳐 드려요.", img: null, emo: "🛟" }
 ];
-let lastPh = "";
-const stepHTML = STEPS.map((s, i) => { const head = s.ph !== lastPh ? `<div class="ph">${s.ph}</div>` : ""; lastPh = s.ph;
- return head + `<div class="st${s.img ? "" : " noimg"}"><div class="n">${String(i + 1).padStart(2, "0")}</div><div class="tx"><b>${s.t}</b><div class="ws">${s.w.split("").map((k) => WHO[k]).join("")}</div><p>${s.d}</p></div>${s.img ? `<a class="sh" href="${s.img}" data-z><img src="${s.img}" alt="${E(s.t)} 화면"></a>` : ""}</div>`; }).join("");
+const PHASES = [...new Set(STEPS.map((s) => s.ph))];
+const stepHTML = STEPS.map((s, i) => `<article class="sc" data-ph="${s.ph}">${s.img ? `<a class="pic" href="${s.img}" data-z><img src="${s.img}" alt="${E(s.t)} 화면" draggable="false"><span class="zm">🔍 크게</span>` : `<div class="pic emo"><span>${s.emo || "✨"}</span>`}<span class="no">${String(i + 1).padStart(2, "0")}</span>${s.img ? "</a>" : "</div>"}<div class="bd"><span class="pz">${s.ph}</span><b class="t">${s.t}</b>${s.w ? `<div class="whs">${s.w.split("").map((k) => WHO[k]).join("")}</div>` : ""}<p>${s.d}</p></div></article>`).join("");
+const QUICK = SELF
+ ? [["🕒", "내 속도로", "쉬었다 이어서"], ["🤖", "AI 업무 인터뷰", "설계도까지 한 장"], ["📦", "내 전용 설치 키트", "한 줄 붙여 넣기"], ["🙋", "막히면 물어보기", "화면 보내면 답해요"]]
+ : [["⏱️", "당일 약 3시간", "인터뷰 → 설치 → 사용"], ["🤝", "설치는 담당자가", "대표님은 답만"], ["📱", "휴대폰까지 연결", "밖에서도 지시"], ["🛟", "30일 무상 A/S", "쓰다 불편하면"]];
+const BRING_IC = (b) => /노트북|컴퓨터/.test(b) ? "💻" : /카드/.test(b) ? "💳" : /휴대폰/.test(b) ? "📱" : /화상/.test(b) ? "🎥" : /로고|직인|양식|자료/.test(b) ? "📁" : "✔️";
 const DO = SELF
  ? [["가이드와 AI가 해요", ["업무 인터뷰 질문과 설계도 정리", "대표님 전용 설치 키트 만들기", "설치 진행(한 줄 붙여 넣은 뒤 저절로)", "막힌 화면에 🙋 물어보기 답변"]], ["대표님이 직접 해요", ["인터뷰에 답하고 설계도 확정", "Claude 가입 · 구독 결제(내 카드)", "터미널에 한 줄 붙여 넣기", "컴퓨터 비밀번호 · Claude 로그인", "휴대폰 QR 찍기 · 알림 켜기"]]]
  : [["설치 담당자가 해요", ["업무 인터뷰 진행 · 설계도 정리", "부서 · 지침 · 자동 업무 설치", "업무 대시보드 · 휴대폰 앱 연결", "첫 일 맡겨 보기 옆에서 같이", "설치 후 30일 무상 A/S"]], ["대표님이 직접 해요", ["인터뷰에 답하기(평소 하시던 대로)", "Claude 가입 · 구독 결제(내 카드)", "컴퓨터 비밀번호 입력", "연결할 계정 로그인(구글·노션 등)", "설계도 보고 \"좋아\" 한마디"]]];
@@ -265,64 +348,71 @@ $("#m").innerHTML = `
   <p class="note">${SELF ? "튜토리얼 시작 전 전액 · 설치 키트 받기 전 70% 환불 · 키트를 받은 뒤에는 환불되지 않아요" : "설치 시작 전이면 전액 환불"} · <a href="../refund/">환불 규정</a></p>
  </div>
 </section>
+<div class="qk">${QUICK.map(([i, b, s]) => `<div><i>${i}</i><b>${b}</b><span>${s}</span></div>`).join("")}</div>
 
-<section class="sec"><span class="en">HOW IT WORKS</span><h2>퍼스널 OS는 이렇게 일해요</h2>
+<div class="snav" aria-label="상세 바로가기"><div><a href="#how">원리</a><a href="#get">받는 것</a><a href="#steps">진행 방법</a><a href="#who">누가 하나요</a><a href="#prep">준비물·비용</a><a href="#cmp">비교</a><a href="#faq">FAQ</a></div></div>
+
+<section class="sec lt" id="how"><span class="en">HOW IT WORKS</span><h2>퍼스널 OS는 이렇게 일해요</h2>
  <p class="lead">AI를 하나 더 배우는 게 아니라, <b>AI들을 부리는 매니저를 세우는 일</b>이에요.</p>
  <div class="why">
   <div class="layer">
-   <div class="l l1"><b>👤 대표님</b><small>말로 지시하고, 결과를 보고 판단만</small></div><i>↓</i>
+   <div class="l l1"><b>👤 대표님</b><small>말로 지시하고, 판단만</small></div><i>↓</i>
    <div class="l l2"><b>🧑‍💼 매니저</b><small>일을 나눠 맡기고, 끝나면 보고</small></div><i>↓</i>
    <div class="l l3"><span>견적·문서</span><span>디자인</span><span>일정·메일</span><span>콘텐츠</span><span>+ 내 일에 맞춘 부서</span></div><i>↓</i>
    <div class="l l4"><b>⚙️ Claude Code · 대표님 컴퓨터</b><small>파일을 직접 만들고 고치는 엔진</small></div>
   </div>
   <div class="th">
-   <div><em>01</em><b>AI 위의 운영체제</b><p>컴퓨터에 OS가 있어 앱마다 원리를 몰라도 쓰듯, 퍼스널 OS는 <b>AI들 위에 놓이는 바탕</b>이에요. 대표님은 매니저에게만 말하고, 어떤 AI·도구를 쓸지는 매니저가 골라요. 이런 구조를 <b>AI 오케스트레이터</b>라고 불러요.</p></div>
-   <div><em>02</em><b>왜 부서로 나누나요</b><p>모든 지침을 비서 한 명에게 쌓으면 일 하나를 할 때마다 그걸 전부 읽느라 <b>느려지고, 사용량도 빨리 닳아요</b>. 부서마다 필요한 지침만 꺼내 쓰니 빠르고 정확해요.</p></div>
-   <div><em>03</em><b>기억은 파일로 남아요</b><p>회사 정보·단가·말투·거래처, 업무일지와 할 일이 <b>대표님 컴퓨터에 파일로</b> 쌓여요. 대화창이 바뀌어도 매번 처음부터 설명하지 않아요.</p></div>
-   <div><em>04</em><b>사람이 할 일은 사람이</b><p>미국 Anthropic의 <b>Claude Code</b> 위에서 돌아가요. 문서·메일 초안·파일은 매니저가 만들고, <b>로그인·결제·최종 제출·보내기</b>는 대표님이 직접 해요.</p></div>
+   <div><i>🧭</i><em>01</em><b>AI 위의 운영체제</b><p>대표님은 <b>매니저에게만</b> 말해요. 어떤 AI·도구를 쓸지는 매니저가 골라요.</p></div>
+   <div><i>🗂️</i><em>02</em><b>부서로 나눠요</b><p>필요한 지침만 꺼내 쓰니 <b>빠르고, 사용량도 덜 닳아요.</b></p></div>
+   <div><i>💾</i><em>03</em><b>기억은 파일로</b><p>단가·말투·거래처가 <b>내 컴퓨터에</b> 쌓여, 매번 설명하지 않아요.</p></div>
+   <div><i>✋</i><em>04</em><b>마지막은 사람이</b><p>초안·파일은 매니저가. <b>로그인·결제·보내기</b>는 대표님이.</p></div>
   </div>
  </div>
 </section>
 
-<section class="sec"><span class="en">WHAT YOU GET</span><h2>${SELF ? "설치가 끝나면, 이런 게 생겨요" : "세팅이 끝나면, 이런 게 생깁니다"}</h2>
+<section class="sec ch" id="get"><span class="en">WHAT YOU GET</span><h2>${SELF ? "설치가 끝나면, 이런 게 생겨요" : "세팅이 끝나면, 이런 게 생겨요"}</h2>
  <div class="inc">
-  <div><i>🧑‍💼</i><b>나만의 매니저</b><span>이름·말투까지 정한 AI 매니저. 말로 지시하면 부서에 나눠 처리해요.</span></div>
-  <div><i>🗂️</i><b>내 업무에 맞춘 부서</b><span>인터뷰로 정한 부서와 일하는 기준(지침)이 통째로 들어가요.</span></div>
-  <div><i>🖥️</i><b>업무 대시보드</b><span>할 일 · 일정 · 우리 팀 · 매니저 대화를 한 화면에. 휴대폰도 같은 화면.</span></div>
-  <div><i>📱</i><b>휴대폰 앱 연결</b><span>컴퓨터가 켜져 있으면 밖에서도 휴대폰으로 지시하고, 끝나면 알림을 받아요.</span></div>
-  <div><i>⚙️</i><b>자동 업무</b><span>아침 브리핑 · 마감 알림 · 기록 백업이 정해진 시간에 돌아가요.</span></div>
-  <div><i>${SELF ? "🙋" : "🛟"}</i><b>${SELF ? "물어보기 · 원격 도움" : "30일 무상 A/S"}</b><span>${SELF ? "막히면 화면을 보내 묻고, 그래도 안 되면 원격 도움(330,000원)으로 마무리해요." : "설치 후 30일 동안 불편한 점을 무상으로 고쳐 드려요."}</span></div>
+  <div><i>🧑‍💼</i><b>나만의 매니저</b><span>이름·말투까지 정한 AI 매니저</span></div>
+  <div><i>🗂️</i><b>내 업무에 맞춘 부서</b><span>인터뷰로 정한 부서와 일하는 기준</span></div>
+  <div><i>🖥️</i><b>업무 대시보드</b><span>할 일·일정·우리 팀·대화를 한 화면에</span></div>
+  <div><i>📱</i><b>휴대폰 앱 연결</b><span>밖에서 지시하고, 끝나면 알림</span></div>
+  <div><i>⚙️</i><b>자동 업무</b><span>아침 브리핑·마감 알림·기록 백업</span></div>
+  <div><i>${SELF ? "🙋" : "🛟"}</i><b>${SELF ? "물어보기 · 원격 도움" : "30일 무상 A/S"}</b><span>${SELF ? "막히면 화면을 보내 물어요" : "쓰다 불편한 점은 무상으로"}</span></div>
  </div>
 </section>
 
-<section class="sec"><span class="en">STEP BY STEP</span><h2>${SELF ? "셀프 설치는 이렇게 진행돼요" : "설치는 이렇게 진행돼요"}</h2>
- <p class="lead">${SELF ? "화면마다 캡처 가이드가 있어요. 아래는 실제 설치 화면이에요." : `${RM ? "화상 + 원격 접속으로, " : "마주 앉아, "}처음부터 끝까지 설치 담당자가 옆에서 해요. 대표님 손이 가는 곳은 <span class="w c">대표님</span> 표시만 보시면 돼요.`}</p>
- <div class="steps">${stepHTML}</div>
+<section class="sec lt" id="steps"><span class="en">STEP BY STEP</span><h2>${SELF ? "셀프 설치는 이렇게 진행돼요" : "설치는 이렇게 진행돼요"}</h2>
+ <p class="lead">${SELF ? "실제 설치 화면이에요. 옆으로 넘겨 보세요." : `${RM ? "화상 + 원격 접속으로" : "마주 앉아"} 설치 담당자가 끝까지 해요. 대표님 손이 가는 곳은 <span class="wh c">대표님</span> 표시만 보세요.`}</p>
+ <div class="car">
+  <div class="phs">${PHASES.map((p, i) => `<button data-p="${p}" class="${i ? "" : "on"}">${p}<small>${STEPS.filter((s) => s.ph === p).length}</small></button>`).join("")}</div>
+  <div class="track" id="trk">${stepHTML}</div>
+  <div class="ctl"><button id="cpv" aria-label="이전 단계">‹</button><div class="pg"><i id="cpg"></i></div><span class="cnt" id="ccn">01 / ${String(STEPS.length).padStart(2, "0")}</span><button id="cnx" aria-label="다음 단계">›</button></div>
+  <p class="hint">👉 옆으로 밀거나 화살표를 눌러 넘겨 보세요 · 사진을 누르면 크게 보여요</p>
+ </div>
 </section>
 
-<section class="sec"><span class="en">WHO DOES WHAT</span><h2>누가 무엇을 하나요</h2>
+<section class="sec ch" id="who"><span class="en">WHO DOES WHAT</span><h2>누가 무엇을 하나요</h2>
  <div class="do">${DO.map(([h, li], i) => `<div class="${i ? "me" : "they"}"><h3>${h}</h3><ul>${li.map((x) => `<li>${E(x)}</li>`).join("")}</ul></div>`).join("")}</div>
 </section>
 
-<section class="sec"><span class="en">AFTER SETUP</span><h2>설치 다음 날부터</h2>
- <div class="aft">
-  <div><i>🌅</i><b>아침 브리핑이 먼저 와요</b><span>근무 시작 시각에 오늘 할 일·일정을 정리해 보내요. 답장하면 그 브리핑을 기억한 채 이어서 일해요.</span></div>
-  <div><i>⏰</i><b>마감을 먼저 알려요</b><span>매일 9시 이후 오늘·내일 마감인 일을 휴대폰으로 알려요.</span></div>
-  <div><i>📲</i><b>끝나면 휴대폰으로</b><span>오래 걸리는 일은 맡겨 두고 자리를 비우세요. 끝나면 알림이 와요.</span></div>
-  <div><i>🗄️</i><b>기록은 매일 백업</b><span>업무일지·지침·대화 기록을 하루 한 번 정리해 백업해요.</span></div>
+<section class="sec lt"><span class="en">AFTER SETUP</span><h2>설치 다음 날부터, 매니저의 하루</h2>
+ <div class="day">
+  <div><span class="tm">🌅 근무 시작</span><div class="cd"><b>아침 브리핑</b><span>오늘 할 일·일정을 정리해 보내요</span></div></div>
+  <div><span class="tm">⏰ 9시 이후</span><div class="cd"><b>마감 알림</b><span>오늘·내일 마감을 휴대폰으로</span></div></div>
+  <div><span class="tm">📲 자리 비운 동안</span><div class="cd"><b>끝나면 알림</b><span>오래 걸리는 일은 맡겨 두고 외출</span></div></div>
+  <div><span class="tm">🗄️ 하루 한 번</span><div class="cd"><b>기록 백업</b><span>업무일지·지침·대화를 정리해 백업</span></div></div>
  </div>
  <div class="teach"><b>🎓 처음 몇 주는 매니저를 가르치는 시간이에요.</b> "이건 이렇게 해 줘"라고 고쳐 말할 때마다 지침에 쌓여, 쓸수록 대표님 방식대로 일해요.</div>
 </section>
 
-<section class="sec"><span class="en">BEFORE YOU ${SELF ? "START" : "BOOK"}</span><h2>${SELF ? "이것만 준비해 주세요" : RM ? "이것만 준비해 주세요" : "이것만 챙겨 오세요"}</h2>
- <div class="two">
-    <div class="box"><h3>${K === "visit" ? "가져오실 것" : "준비해 주실 것"}</h3><ul>${P.bring.map((b) => `<li>${E(b)}</li>`).join("")}</ul></div>
- </div>
- ${P.deal ? `<div class="box" style="margin-top:14px;background:#fff6d6"><h3>🙋 체험단으로 해 주실 것</h3><ul>${P.deal.map((b) => `<li>${E(b)}</li>`).join("")}</ul><p class="note" style="opacity:.75">체험단 가격 대신 위 세 가지를 부탁드려요. 주문할 때 동의 칸이 있어요.</p></div>` : ""}
- <div class="cost" style="margin-top:14px"><b>비용은 이게 전부예요</b><br>${SELF ? "셀프형" : "세팅비"} <b>${won(P.price)}</b>(한 번만, VAT 포함) + Claude 구독료 <b>월 $100</b>(약 15만 원, 고객님 카드로 Claude에 직접 결제${SELF ? "" : " · 결제·연결은 세팅 때 함께 해 드려요"}).</div>
+<section class="sec ch" id="prep"><span class="en">BEFORE YOU ${SELF ? "START" : "BOOK"}</span><h2>${SELF || RM ? "이것만 준비해 주세요" : "이것만 챙겨 오세요"}</h2>
+ <div class="bring">${P.bring.map((b) => `<div><i>${BRING_IC(b)}</i><span>${E(b)}</span></div>`).join("")}</div>
+ ${P.deal ? `<div class="box deal"><h3>🙋 체험단으로 해 주실 것</h3><ul>${P.deal.map((b) => `<li>${E(b)}</li>`).join("")}</ul><p class="note">체험단 가격 대신 위 세 가지를 부탁드려요. 주문할 때 동의 칸이 있어요.</p></div>` : ""}
+ <h3 class="eqh">비용은 이게 전부예요</h3>
+ <div class="eq"><div><small>${SELF ? "셀프형" : "세팅비"} · 한 번만</small><b>${won(P.price)}</b><span>VAT 포함 · 정기결제 없음</span></div><i>+</i><div><small>Claude 구독 · 매달</small><b>$100</b><span>약 15만 원 · 내 카드로 Claude에 직접${SELF ? "" : " · 연결은 세팅 때 같이"}</span></div></div>
 </section>
 
-<section class="sec"><span class="en">COMPARE</span><h2>담당자 설치 vs 셀프형</h2>
+<section class="sec lt" id="cmp"><span class="en">COMPARE</span><h2>담당자 설치 vs 셀프형</h2>
  <div class="cmp"><table>
   <tr><th></th><th class="${SELF ? "" : "on"}">담당자 설치<small>990,000원</small></th><th class="${SELF ? "on" : ""}">셀프형<small>330,000원</small></th></tr>
   <tr><td>업무 인터뷰</td><td>설치 담당자와 마주 보고</td><td>AI 인터뷰로 혼자</td></tr>
@@ -345,7 +435,7 @@ $("#m").innerHTML = `
  </div>
 </section>
 
-<section class="sec"><span class="en">FAQ</span><h2>자주 묻는 질문</h2>
+<section class="sec" id="faq"><span class="en">FAQ</span><h2>자주 묻는 질문</h2>
  <details><summary>컴퓨터를 잘 몰라도 되나요?</summary><p>${SELF ? "셀프형은 터미널에 한 줄 붙여 넣는 정도는 직접 하셔야 해요. 화면마다 캡처 가이드가 있지만, 컴퓨터가 낯서시면 담당자 설치를 추천해요." : "네. 설치·연결은 설치 담당자가 다 하고, 대표님은 인터뷰에 답하시면 됩니다. 컴퓨터가 낯서시면 원격 말고 대면 진행을 추천해요."}</p></details>
  <details><summary>맥이 아니라 윈도우도 되나요?</summary><p>${SELF ? "셀프 설치 가이드는 맥 기준으로 가장 자세해요. 윈도우라면 카톡으로 먼저 물어봐 주세요." : "됩니다. 늘 켜 두는 데스크톱이면 가장 좋고, 노트북도 됩니다. 전용 PC가 필요하면 맥 미니(약 119만 원~, 실비)로 준비해 드려요."}</p></details>
  <details><summary>내 자료는 어디에 저장되나요?</summary><p>지침·업무일지·할 일·만든 파일은 대표님 컴퓨터에 파일로 남아요. 하루 한 번 정리해 백업합니다.</p></details>
@@ -357,8 +447,34 @@ $("#m").innerHTML = `
 /* 사진 크게 보기 */
 document.querySelectorAll("[data-z]").forEach((a) => a.onclick = (e) => { e.preventDefault(); const z = document.createElement("div"); z.className = "zoom"; z.innerHTML = `<img src="${a.getAttribute("href")}" alt="">`; z.onclick = () => z.remove(); document.body.appendChild(z); });
 
+/* 진행 방법 — 옆으로 넘기기 (2026-12-18 대표님) */
+(function(){ const tr = document.getElementById("trk"); if (!tr) return; const cards = [...tr.children], N = cards.length;
+ const step = () => cards[0].getBoundingClientRect().width + 14, idx = () => Math.min(N - 1, Math.round(tr.scrollLeft / step()));
+ const vis = () => Math.max(1, Math.round(tr.clientWidth / step()));
+ const go = (i) => tr.scrollTo({ left: Math.max(0, Math.min(N - 1, i)) * step(), behavior: "smooth" });
+ const upd = () => { const i = idx(), end = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4, last = end ? N : i + vis();
+  document.getElementById("ccn").textContent = `${String(end ? N : i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
+  document.getElementById("cpg").style.width = (Math.min(last, N) / N * 100) + "%";
+  document.getElementById("cpv").disabled = tr.scrollLeft < 4; document.getElementById("cnx").disabled = end;
+  const ph = cards[end ? N - 1 : i].dataset.ph; document.querySelectorAll(".phs button").forEach((b) => b.classList.toggle("on", b.dataset.p === (end ? ph : cards[i].dataset.ph))); };
+ document.getElementById("cpv").onclick = () => go(idx() - vis()); document.getElementById("cnx").onclick = () => go(idx() + vis());
+ document.querySelectorAll(".phs button").forEach((b) => b.onclick = () => go(cards.findIndex((c) => c.dataset.ph === b.dataset.p)));
+ tr.addEventListener("scroll", () => requestAnimationFrame(upd), { passive: true }); addEventListener("resize", upd); upd();
+ /* 컴퓨터: 마우스로 잡아 끌기 */
+ let sx = 0, sl = 0, down = false, moved = false;
+ tr.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; });
+ addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; tr.classList.add("drag"); } if (moved) tr.scrollLeft = sl - dx; });
+ addEventListener("pointerup", () => { if (!down) return; down = false; if (moved) { const i = idx(); tr.classList.remove("drag"); go(i); } });
+ tr.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+})();
+/* 칸 바로가기 — 위 메뉴 높이만큼 내려 붙이기(메뉴가 바뀌어도 맞게) */
+(function(){ const nv = document.querySelector("body>nav"), sn = document.querySelector(".snav"); if (!nv || !sn) return; const f = () => { const h = nv.offsetHeight; sn.style.top = h + "px"; document.documentElement.style.setProperty("--stk", (h + sn.offsetHeight) + "px"); }; f(); addEventListener("resize", f); addEventListener("load", f); })();
+/* 칸 바로가기 — 지금 보는 칸 표시 */
+(function(){ const L = [...document.querySelectorAll(".snav a")], S = L.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+ const f = () => { let cur = null; S.forEach((s) => { if (s.getBoundingClientRect().top < (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--stk")) || 98) + 40) cur = s; }); L.forEach((a) => a.classList.toggle("on", cur && a.getAttribute("href") === "#" + cur.id)); const on = document.querySelector(".snav a.on"), bx = on && on.parentNode; if (on && on !== f.last) { f.last = on; bx.scrollTo({ left: on.offsetLeft - (bx.clientWidth - on.offsetWidth) / 2, behavior: "smooth" }); } };
+ addEventListener("scroll", () => requestAnimationFrame(f), { passive: true }); f(); })();
 /* 갤러리 */
-(function(){ const m = document.getElementById("gm"); document.getElementById("gcap").dataset.t = document.getElementById("gcap").textContent; document.querySelectorAll(".thumbs img").forEach((im) => im.onclick = () => { m.style.backgroundImage = `url(${im.src})`; document.getElementById("gcap").textContent = /thumb_/.test(im.src) ? document.getElementById("gcap").dataset.t : "세팅 후 생기는 '사무실 화면' 예시 — 6가지 디자인 중 하나를 고르게 돼요"; document.querySelectorAll(".thumbs img").forEach((x) => x.classList.toggle("on", x === im)); }); })();
+(function(){ const m = document.getElementById("gm"); document.getElementById("gcap").dataset.t = document.getElementById("gcap").textContent; document.querySelectorAll(".thumbs img").forEach((im) => im.onclick = () => { m.style.backgroundImage = `url(${im.src})`; document.getElementById("gcap").textContent = /thumb_/.test(im.src) ? document.getElementById("gcap").dataset.t : "세팅 후 생기는 업무 대시보드 화면 예시 — 컴퓨터·휴대폰 같은 화면"; document.querySelectorAll(".thumbs img").forEach((x) => x.classList.toggle("on", x === im)); }); })();
 /* 예약 달력 — 평일 10:00·15:00, 오늘+5일 ~ 30일 */
 (async function(){
  const sb = supabase.createClient(OS_URL, OS_ANON);
