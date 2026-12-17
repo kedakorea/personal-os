@@ -59,6 +59,19 @@ textarea{min-height:76px;resize:vertical}
 .bank b{font-size:18px}
 .small{font-size:12.5px;opacity:.65;line-height:1.7}
 .pay.pm{display:block;cursor:pointer;border:2px solid #e2dbd0;transition:border-color .15s,background .15s}.pay.pm:has(input:checked){border-color:#0064ff;background:#f5f9ff;box-shadow:0 0 0 3px rgba(0,100,255,.08)}.pay.pm input[type=radio]{accent-color:#0064ff;width:18px;height:18px;vertical-align:-3px;margin:0 6px 0 0}.pm .pmh{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pm .pmh>b{font-size:15.5px}.pm .tossb{margin-left:auto;display:inline-flex;align-items:center;gap:4px;background:#0064ff;color:#fff;border-radius:999px;padding:4px 10px 4px 9px;font-size:12px;font-weight:800;letter-spacing:-.1px;white-space:nowrap;font-family:-apple-system,BlinkMacSystemFont,"Pretendard",sans-serif}.pm .tossb i{font-style:normal;font-weight:900;font-size:13px}.pm .pmd{margin:8px 0 0 24px;font-size:13px;line-height:1.7;color:#4a3c3b}.pm .pmd .safe{display:inline-flex;align-items:center;gap:4px;font-weight:800;color:#0064ff}.pm .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pm .chips span{background:#fff;border:1px solid #d6e4ff;color:#1b4fb8;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}@media(max-width:420px){.pm .tossb{margin-left:24px}}
+</style><style>/* 2026-12-17 주문서 안 달력 */
+.bk2{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px;margin-top:6px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.cal .hd b{font-size:17px}
+.cal .hd button{border:2px solid var(--ink);background:#fff;border-radius:10px;width:36px;height:34px;font-size:16px;cursor:pointer}.cal .hd button:disabled{opacity:.25;cursor:default}
+.cal .g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal .g .dw{font-size:12px;opacity:.55;font-weight:700;padding:4px 0}
+.cal .g button{aspect-ratio:1/1;border:0;border-radius:12px;background:transparent;font:700 15px Pretendard;color:var(--ink);cursor:pointer;padding:0;margin:0;width:auto}
+.cal .g button.ok{background:var(--cream)}.cal .g button.ok:hover{background:#f6d36b}.cal .g button.sel{background:var(--ink);color:#fffaf0}.cal .g button:disabled{opacity:.25;cursor:default;background:transparent}
+.legend{font-size:12.5px;opacity:.65;margin-top:8px}
+.times{margin-top:14px}.times h4{font-size:15px;margin-bottom:8px}.times .t{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.times .t button{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:12px 6px;font:800 15px Pretendard;color:var(--ink);cursor:pointer;margin:0;width:auto}
+.times .t button small{display:block;font-size:11.5px;font-weight:600;opacity:.6;margin-top:2px}.times .t button.sel{background:var(--ink);color:#fffaf0}.times .t button:disabled{opacity:.3;text-decoration:line-through;cursor:default}
+.pick{margin-top:12px;background:var(--cream);border-radius:12px;padding:12px 14px;font-size:15px}
+.reqt{display:block;width:100%;margin:12px 0 4px;padding:13px 14px;border:2px dashed var(--ink);border-radius:14px;background:transparent;font:800 15px Pretendard;color:var(--ink);cursor:pointer;text-align:left}
 </style></head><body>
 <nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a href="../account/" style="font-size:13px;opacity:.75">마이페이지</a></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
@@ -126,9 +139,9 @@ function form(u, m) {
   const NS = ["self", "selfplus", "selfhelp"].includes(pick);   // 2026-11-17 셀프형 — 일정 없이 바로 결제
   const REQ = new URLSearchParams(location.search).get("req") === "1" && !CH && !NS;
   const WANT_T = ["09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20"].map((h) => `<option${h === "10" ? " selected" : ""}>${h}:00</option>`).join("") + "<option>시간 상관없음</option>";   // 2026-12-17 대표님: 시간대별로 고를 수 있게   // 2026-12-17 대표님: 달력에 원하는 일정이 없으면 희망 일정 적고 결제
-  if (!CH && !NS && !REQ && (!SLD || isNaN(SLD))) { location.replace(`../product/?p=${["remote", "trial"].includes(pick) ? pick : "visit"}#book`); return; }
+  const PICK = !CH && !NS && (!SLD || isNaN(SLD));   // 2026-12-17 대표님: 링크를 누르면 달력 화면 대신 바로 주문서 — 일정은 주문서 아래에서 고르고, 없으면 희망 일정
   const slotTxt = SLD ? SLD.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" }) : "";
-  M.innerHTML = `<p class="en">ORDER</p><h1>${CH ? "칩 충전하기" : pick === "self" ? "셀프형 주문서" : pick === "selfplus" ? "셀프 플러스 주문서" : "주문서"}</h1><p class="sub">${CH ? "충전할 묶음을 고르고 주문하시면, 입금이 확인되는 대로 칩이 들어옵니다." : pick === "self" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>되고, 그 키로 튜토리얼 → 인터뷰 → 설치 키트 받기까지 혼자 진행하실 수 있어요." : pick === "selfplus" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>돼요. 튜토리얼 → AI 인터뷰 → 제안서 확정까지 직접 하시면, <b>설치는 브랜디움 매니저가 원격으로 접속해</b> 끝까지 해 드려요." : pick === "selfhelp" ? "셀프형으로 진행하다 막힌 설치를 원격으로 도와 드려요. 결제가 확인되면 카카오톡 채널로 일정을 잡아 드립니다." : (REQ && !SLD ? "희망 일정을 적어 주문해 주세요. 결제가 확인되면 카카오톡으로 일정을 확정하고, 사전 설문 안내를 보내 드립니다." : (FOR ? `${osEsc(FOR)} 대표님을 위해 준비된 일정이에요. ` : "고르신 일정으로 ") + "주문서를 확인해 주세요. 입금이 확인되면 예약이 확정되고, 사전 설문 안내를 보내 드립니다.")}</p>
+  M.innerHTML = `<p class="en">ORDER</p><h1>${CH ? "칩 충전하기" : pick === "self" ? "셀프형 주문서" : pick === "selfplus" ? "셀프 플러스 주문서" : "주문서"}</h1><p class="sub">${CH ? "충전할 묶음을 고르고 주문하시면, 입금이 확인되는 대로 칩이 들어옵니다." : pick === "self" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>되고, 그 키로 튜토리얼 → 인터뷰 → 설치 키트 받기까지 혼자 진행하실 수 있어요." : pick === "selfplus" ? "결제가 확인되면 <b>고객 키가 바로 발급</b>돼요. 튜토리얼 → AI 인터뷰 → 제안서 확정까지 직접 하시면, <b>설치는 브랜디움 매니저가 원격으로 접속해</b> 끝까지 해 드려요." : pick === "selfhelp" ? "셀프형으로 진행하다 막힌 설치를 원격으로 도와 드려요. 결제가 확인되면 카카오톡 채널로 일정을 잡아 드립니다." : (PICK ? "아래에서 설치 날짜를 고르고 주문해 주세요. 원하시는 일정이 없으면 희망 날짜를 적어 주셔도 돼요. 결제가 확인되면 일정을 확정하고 사전 설문 안내를 보내 드립니다." : (FOR ? `${osEsc(FOR)} 대표님을 위해 준비된 일정이에요. ` : "고르신 일정으로 ") + "주문서를 확인해 주세요. 입금이 확인되면 예약이 확정되고, 사전 설문 안내를 보내 드립니다.")}</p>
   <h3>상품 선택</h3>
   ${PL.filter((p) => CH || p.k === pick).map((p) => `<label class="prod" data-k="${p.k}"><input type="radio" name="p" value="${p.k}"><b>${p.label || p.name}</b>${p.chip ? '<span class="badge">🪙 칩</span>' : p.k === "trial" ? '<span class="badge">체험단</span>' : p.ns ? '<span class="badge">셀프</span>' : '<span class="badge">런칭 이벤트</span>'}<span class="pr">${p.list ? `<s>${won(p.list)}</s>` : ""}${won(p.price)} <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small></span><p>${p.inc}</p></label>`).join("")}
   <p class="small">${CH ? "부가세 포함 · 충전한 칩 5년·보너스 칩 1년 유효 · 7일 안 미사용 시 전액 환불" : "부가세 포함 · 1회 결제(정기결제 없음) · Claude 구독료(월 $100)는 고객님 명의로 Claude에 직접 결제"}${pick === "selfplus" ? '<br>🖥️ 설치는 매니저가 원격으로 해 드려요. 원격 날 필요한 건 켜 둔 컴퓨터와 휴대폰(로그인 인증)뿐이에요.' : ""}${pick === "self" ? '<br>📘 시작 전에 <a href="../guide/" target="_blank">셀프 설치 가이드</a>를 한 번 훑어보세요. 맥·윈도우 화면을 한 장씩 보여 드려요.' : ""}</p>
@@ -140,10 +153,15 @@ function form(u, m) {
   <label class="f">이름</label><input type="text" id="nm" value="${osEsc(m.name || "")}">
   <label class="f">휴대폰</label><input type="tel" id="ph" value="${osEsc(m.phone || "")}">
   <label class="f">이메일 (진행 안내용)</label><input type="text" id="em" value="${osEsc(m.email || "")}" placeholder="name@example.com">
-  ${CH || NS ? "" : REQ && !SLD ? `<h3>세팅 일정 — 원하시는 일정 요청</h3><div class="pay" style="line-height:1.7">📝 달력에 원하는 일정이 없을 때 — <b>희망 날짜와 시간대</b>를 적어 주시면 확인 후 카카오톡으로 일정을 확정해 드려요. <a href="../product/?p=${pick}#book" style="font-size:13px">달력 다시 보기</a></div>
+  ${CH || NS ? "" : PICK ? `<h3>세팅 일정</h3>
+  <div class="bk2"><div class="cal"><div class="hd"><button type="button" id="pv" aria-label="이전 달">‹</button><b id="mt"></b><button type="button" id="nx" aria-label="다음 달">›</button></div><div class="g" id="cg"></div>
+   <p class="legend">노란 날짜를 고를 수 있어요 · 평일 10·14·18시 · 주말 10·14시 · 약 3~4시간</p></div>
+   <div class="times"><h4 id="th">날짜를 고르면 시간이 나와요</h4><div class="t" id="tt"></div><div class="pick" id="pk" hidden></div></div></div>
+  <button type="button" class="reqt" id="reqt">📝 원하는 일정이 없어요 — 희망 날짜·시간 적기</button>
+  <div id="reqf" hidden><div class="pay" style="line-height:1.7">희망 날짜와 시간을 적어 주시면 확인 후 카카오톡으로 일정을 확정해 드려요.</div>
   <label class="f">희망 일정 1순위</label><div style="display:flex;gap:8px"><input type="date" id="wd1" style="flex:1 1 auto;min-width:0;margin:0"><select id="wt1" style="flex:0 0 auto;width:auto;margin:0">${WANT_T}</select></div>
   <label class="f">희망 일정 2순위 (선택)</label><div style="display:flex;gap:8px"><input type="date" id="wd2" style="flex:1 1 auto;min-width:0;margin:0"><select id="wt2" style="flex:0 0 auto;width:auto;margin:0">${WANT_T}</select></div>
-  <label class="f">그 밖에 가능한 날·시간 (선택)</label><input type="text" id="wdx" placeholder="예: 1월 둘째 주 평일 오후는 다 괜찮아요">` : `<h3>세팅 일정</h3><div class="pay">📅 <b>${slotTxt}</b> · 약 3~4시간 <a href="../product/?p=${pick}#book" style="float:right;font-size:13px">바꾸기</a></div>`}
+  <label class="f">그 밖에 가능한 날·시간 (선택)</label><input type="text" id="wdx" placeholder="예: 1월 둘째 주 평일 오후는 다 괜찮아요"></div>` : `<h3>세팅 일정</h3><div class="pay">📅 <b>${slotTxt}</b> · 약 3~4시간 <a href="../product/?p=${pick}#book" style="float:right;font-size:13px">바꾸기</a></div>`}
   <div ${CH ? "hidden" : ""}><input type="hidden" id="wd" value="">
   <label class="f">요청 사항 (선택)</label><textarea id="mo" placeholder="${pick === "selfhelp" ? "어느 단계에서 막혔는지, 쓰시는 컴퓨터(맥/윈도우)" : "쓰시는 컴퓨터(맥/윈도우), 궁금한 점 등"}"></textarea></div>
   <h3>결제 방법</h3>
@@ -170,6 +188,41 @@ function form(u, m) {
       const pp = P.find((x) => x.k === l.dataset.k), pr = l.querySelector(".pr"), hit = REF && REF.k === l.dataset.k && REF.price < pp.price;
       if (pr && !CHP) pr.innerHTML = hit ? `<s>${won(pp.price)}</s><span style="color:#d81e7a">${won(REF.price)}</span> <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small><br><span style="display:inline-block;margin-top:4px;padding:2px 9px;border-radius:99px;background:#d81e7a;color:#fff;font-size:11.5px;font-weight:800">🎟️ ${won(pp.price - REF.price)} 할인 적용</span>` : `${pp.list ? `<s>${won(pp.list)}</s>` : ""}${won(pp.price)} <small style="font-size:11px;font-weight:600;opacity:.6">VAT 포함</small>`; }); $("#tot").innerHTML = REF && REF.k === k && REF.price < P.find((p) => p.k === k).price ? `<s style="opacity:.45;font-size:.8em;margin-right:6px">${won(P.find((p) => p.k === k).price)}</s>${won(priceOf(k))}` : won(priceOf(k)); };
   M.querySelectorAll(".prod").forEach((l) => l.onclick = () => sel(l.dataset.k));
+  if (PICK) (async function () {   // 2026-12-17 주문서 안 달력 (상품 화면 달력과 같은 규칙)
+    window._pickSlot = null;
+    const { data } = await sb.rpc("taken_slots");
+    const taken = new Set((data && data.taken || []).map((t) => new Date(t).getTime())), blocked = new Set(data && data.blocked || []);
+    const closed = new Set((data && data.closed || []).map((t) => new Date(t).getTime()));
+    const WD = [["10:00", "오전", "10시 ~ 13시경"], ["14:00", "오후", "14시 ~ 17시경"], ["18:00", "저녁", "18시 ~ 21시경"]];
+    const TIMES_OF = (d) => { const dw = new Date(d + "T12:00:00+09:00").getUTCDay(); return dw === 0 || dw === 6 ? WD.slice(0, 2) : WD; };
+    const kst = (d, hm) => new Date(`${d}T${hm}:00+09:00`);
+    const ymd = (dt) => new Date(dt.getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+    const today = ymd(new Date()), addD = (d, n) => { const x = new Date(d + "T00:00:00+09:00"); x.setDate(x.getDate() + n); return ymd(x); };
+    const from = addD(today, 5), to = addD(today, 30), GAP = 5 * 3600e3;
+    const free = (d, hm) => { const t = kst(d, hm).getTime(); return !closed.has(t) && ![...taken].some((x) => Math.abs(x - t) < GAP); };
+    const dayOk = (d) => d >= from && d <= to && !blocked.has(d) && TIMES_OF(d).some(([hm]) => free(d, hm));
+    let cur = from.slice(0, 7), selD = null, selT = null;
+    const draw = () => {
+      const [y, m] = cur.split("-").map(Number), first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay(), days = new Date(Date.UTC(y, m, 0)).getUTCDate();
+      $("#mt").textContent = `${y}년 ${m}월`; $("#pv").disabled = cur <= from.slice(0, 7); $("#nx").disabled = cur >= to.slice(0, 7);
+      let h = "일월화수목금토".split("").map((d) => `<div class="dw">${d}</div>`).join("") + "<div></div>".repeat(first);
+      for (let d = 1; d <= days; d++) { const k = `${cur}-${String(d).padStart(2, "0")}`, ok = dayOk(k); h += `<button type="button" data-d="${k}" class="${ok ? "ok" : ""} ${k === selD ? "sel" : ""}" ${ok ? "" : "disabled"}>${d}</button>`; }
+      $("#cg").innerHTML = h; M.querySelectorAll("#cg button[data-d]").forEach((b) => b.onclick = () => { selD = b.dataset.d; selT = null; window._pickSlot = null; draw(); times(); });
+    };
+    const times = () => {
+      const dw = "일월화수목금토"[new Date(selD + "T12:00:00+09:00").getUTCDay()];
+      $("#th").textContent = `${+selD.slice(5, 7)}월 ${+selD.slice(8)}일 (${dw}) — 시간을 골라 주세요`;
+      $("#tt").innerHTML = TIMES_OF(selD).map(([hm, a, r]) => { const full = !free(selD, hm); return `<button type="button" data-t="${hm}" class="${hm === selT ? "sel" : ""}" ${full ? "disabled" : ""}>${a} ${hm}<small>${full ? "예약 마감" : r}</small></button>`; }).join("");
+      M.querySelectorAll("#tt button").forEach((b) => b.onclick = () => { selT = b.dataset.t; window._pickSlot = kst(selD, selT).toISOString(); times(); });
+      const pk = $("#pk");
+      if (selT) { pk.hidden = false; pk.innerHTML = `📅 선택한 일정 <b>${+selD.slice(5, 7)}월 ${+selD.slice(8)}일 (${dw}) ${selT}</b> · 약 3~4시간`; $("#reqf").hidden = true; } else pk.hidden = true;
+    };
+    $("#pv").onclick = () => { const [y, m] = cur.split("-").map(Number); cur = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`; draw(); };
+    $("#nx").onclick = () => { const [y, m] = cur.split("-").map(Number); cur = m === 12 ? `${y + 1}-01` : `${y}-${String(m + 1).padStart(2, "0")}`; draw(); };
+    $("#reqt").onclick = () => { const f = $("#reqf"); f.hidden = !f.hidden; if (!f.hidden) { selT = null; window._pickSlot = null; if (selD) times(); $("#wd1").focus(); } };
+    if (REQ) $("#reqf").hidden = false;
+    draw();
+  })();
   sel(PL.some((p) => p.k === pick) ? pick : PL[0].k);
   if (!CH && pick !== "trial") M.querySelector(".prod").insertAdjacentHTML("afterend", `<p class="small" style="margin:-4px 0 6px"><a href="../product/?p=${pick === "visit" ? "remote" : "visit"}">${pick === "visit" ? "💻 원격 진행 옵션(880,000원)" : "☕ 라운지 방문(990,000원)"}으로 바꾸기 →</a></p>`);
   if ($("#rcb")) $("#rcb").onclick = async () => {
@@ -205,11 +258,11 @@ function form(u, m) {
     if (TAX && v("tbn") && !/^\d{3}-?\d{2}-?\d{5}$/.test(v("tbn"))) return err("사업자등록번호를 확인해 주세요. (예: 123-45-67890)");
     if (TAX && !/^\S+@\S+\.\S+$/.test(v("te"))) return err("세금계산서 받을 이메일을 적어 주세요.");
     if (TAX && BF && BF.size > 10 * 1024 * 1024) return err("사업자등록증 파일은 10MB 이하로 올려 주세요.");
-    if ($("#wd1")) {   // 희망 일정 요청 주문
+    if (PICK && !window._pickSlot) {   // 달력에서 안 골랐으면 희망 일정이 있어야 함
+      if (!$("#wd1") || !v("wd1")) { if ($("#reqf")) $("#reqf").hidden = false; return err("설치 날짜·시간을 고르시거나, '원하는 일정이 없어요'를 눌러 희망 일정을 적어 주세요."); }
       const fmt = (d, t) => { if (!d) return ""; const x = new Date(d + "T12:00:00+09:00"); return `${x.getMonth() + 1}/${x.getDate()}(${"일월화수목금토"[x.getDay()]}) ${t}`; };
-      if (!v("wd1")) return err("희망 일정 1순위 날짜를 골라 주세요.");
       $("#wd").value = ["1순위 " + fmt(v("wd1"), $("#wt1").value), v("wd2") ? "2순위 " + fmt(v("wd2"), $("#wt2").value) : "", v("wdx") ? "그 밖에: " + v("wdx") : ""].filter(Boolean).join(" · ");
-    }
+    } else if (PICK) $("#wd").value = "";
     if (!$("#ag").checked) return err("구매 동의에 체크해 주세요.");
     if ($("#agt") && !$("#agt").checked) return err("체험단 조건 동의에 체크해 주세요.");
     if ($("#ags") && !$("#ags").checked) return err("셀프 설치 안내(내 컴퓨터에 직접 설치)에 동의해 주세요.");
@@ -222,7 +275,7 @@ function form(u, m) {
       if (up.error) { $("#go").disabled = false; return err("사업자등록증을 올리지 못했습니다. 다시 시도해 주세요. (" + up.error.message + ")"); }
     }
     const { data, error } = await sb.from("orders").insert({ tax_email: TAX ? v("te") : null, biz_cert: BC, member_id: u.id, product: p.name, price: p.price, name: v("nm"), phone: v("ph"), email: v("em") || null,
-      depositor: CARD ? null : v("dp"), receipt_type: CARD ? null : (v("rt") || null), receipt_no: CARD ? null : (TAX ? (v("tbn") || null) : (v("rn") || null)), pay_method: CARD ? "카드(토스)" : "계좌입금", want_dates: v("wd") || null, ref_code: REF ? REF.code : null, memo: (($("#wd1") ? "[희망 일정 요청 — 일정 확정 필요] " : "") + (pick === "trial" ? "[체험단 조건 동의] " : pick === "self" ? "[셀프 설치 난이도 안내 동의] " : "") + v("mo")).trim() || null, slot_at: SLD ? SLD.toISOString() : null, agree_at: new Date().toISOString() }).select().single();
+      depositor: CARD ? null : v("dp"), receipt_type: CARD ? null : (v("rt") || null), receipt_no: CARD ? null : (TAX ? (v("tbn") || null) : (v("rn") || null)), pay_method: CARD ? "카드(토스)" : "계좌입금", want_dates: v("wd") || null, ref_code: REF ? REF.code : null, memo: ((PICK && !window._pickSlot ? "[희망 일정 요청 — 일정 확정 필요] " : "") + (pick === "trial" ? "[체험단 조건 동의] " : pick === "self" ? "[셀프 설치 난이도 안내 동의] " : "") + v("mo")).trim() || null, slot_at: SLD && !isNaN(SLD) ? SLD.toISOString() : (window._pickSlot || null), agree_at: new Date().toISOString() }).select().single();
     $("#go").disabled = false;
     if (error) return err(/orders_slot_once|duplicate/.test(error.message) ? "방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요." : /예약할 수 없는/.test(error.message) ? "예약할 수 없는 시간이에요. 다른 시간을 골라 주세요." : /추천인 코드/.test(error.message) ? "할인 코드(추천인 코드)를 확인해 주세요. 이 상품에 쓸 수 없는 코드일 수 있어요." : "주문을 저장하지 못했습니다: " + error.message);
     if (CARD) return showPay(u, data);
