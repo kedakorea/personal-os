@@ -6,7 +6,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../../os.js"></script>
 <style>
-:root{--ink:#432f2e;--cream:#feefb8;--sand:#ead9c6;--sky:#c4dae8}
+:root{--ink:#0d0a09;--cream:#FAD6E6;--sand:#e7e1da;--sky:#7FEFBD}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fffaf0;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 nav{background:var(--ink);color:#fffaf0;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
@@ -70,6 +70,26 @@ main{max-width:860px}
 .done{color:#1a7f5a;font-weight:800}
 .tot{background:var(--cream);border-radius:14px;padding:14px 16px;font-weight:800;margin-top:6px;display:flex;justify-content:space-between}
 @media(max-width:600px){.bar{width:60px}.ls .t{font-size:14px}}
+</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap">
+<style id="room1218">/* 2026-12-18 대표님: 강의실도 새 톤 — 밤 차콜 바탕 · 차콜 카드 · 민트 진행 막대 · 베리 버튼 */
+html{background:#0d0a09}body{background:radial-gradient(90% 40% at 100% 0%,rgba(217,3,104,.14),transparent 60%) no-repeat,#0d0a09!important;color:#FFF8E6!important}
+nav{background:#0d0a09!important;border-bottom:1px solid rgba(255,255,255,.1)}nav img[src*="logo_butter"]{filter:brightness(0) invert(1)}
+.en{font:700 13px 'Josefin Sans',Pretendard,sans-serif!important;letter-spacing:.2em!important;color:#7FEFBD;opacity:1!important}
+h1{color:#fff;font-weight:900;letter-spacing:-.02em}.sub{color:#CBBBAD;opacity:1!important}.small{color:#a89c95;opacity:1!important}
+.btn{border-radius:999px!important}.btn.dark{background:#D90368!important;color:#fff!important;box-shadow:0 0 26px rgba(217,3,104,.28)}.btn.ghost{color:#FFF8E6!important;border-color:rgba(255,248,230,.35)!important}
+.card{background:#24201E!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:22px!important;color:#FFF8E6}
+.gift{background:rgba(127,239,189,.08)!important;border:1px solid rgba(127,239,189,.3);color:#FFF8E6!important}.gift b{color:#7FEFBD}
+.tot{background:#24201E!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:20px!important;color:#FFF8E6;padding:15px 18px!important}.tot>span:last-child{color:#7FEFBD}
+.tot.box>span:last-child,.tot.box .btn{color:#fff}
+.tot .small b{color:#7FEFBD}
+.ntc{background:rgba(217,3,104,.10)!important;border:1px solid rgba(217,3,104,.55)!important;color:#FFF8E6;border-radius:18px!important}
+#book2{background:transparent!important;color:#FFF8E6!important;border:1.5px solid rgba(255,248,230,.35)!important}
+.ls{background:#24201E!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:18px!important;color:#FFF8E6}
+.ls.on{border-color:#7FEFBD!important;box-shadow:0 0 0 1px #7FEFBD inset!important;background:#1f2a24!important}
+.ls .no{background:#0d0a09!important;color:#7FEFBD;border:1px solid rgba(127,239,189,.35)}
+.bar{background:rgba(255,255,255,.1)!important}.bar i{background:#7FEFBD!important}.pct{color:#CBBBAD}.pct.done{color:#7FEFBD}
+.ptitle{color:#fff}.player{border:1px solid rgba(255,255,255,.1)}
+footer{background:#0d0a09!important;border-top:1px solid rgba(255,255,255,.1);color:#8f827b!important}footer a{color:#CBBBAD!important}
 </style></head><body>
 <nav><a href="../../"><img src="../../logo_butter.png" alt="BRANDiUM"></a><span style="display:flex;gap:16px;font-size:13px"><a href="../" style="opacity:.75">과정 안내</a><a href="../../account/" style="opacity:.75">마이페이지</a></span></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
@@ -101,11 +121,11 @@ function draw() {
   const done = L.filter((l) => P[l.id] && P[l.id].completed).length;
   M.innerHTML = `<p class="en">CLASS</p><h1>${COHORT_NAME}<br>강의실</h1>
   <p class="sub">강의는 이 강의실에서 재생해야 수강이 인정돼요. 끝까지(90% 이상) 보시면 자동으로 완료 처리됩니다.</p>
-  <p class="sub" style="background:#f4f6ff;border-radius:12px;padding:10px 14px;font-size:14px">🎁 <b>1기 혜택</b> · 시험 합격 뒤 받는 2급·1급 자격증 발급비(원래 2급 8만 원·1급 15만 원)가 <b>무료</b>예요.</p>
+  <p class="sub gift" style="border-radius:14px;padding:11px 15px;font-size:14px">🎁 <b>1기 혜택</b> · 시험 합격 뒤 받는 2급·1급 자격증 발급비(원래 2급 8만 원·1급 15만 원)가 <b>무료</b>예요.</p>
   <div class="tot"><span>내 수강 현황</span><span>${done} / ${L.length}강 완료</span></div>
-  ${(NOTICE[COHORT] || []).map((n) => `<div style="background:#fff8e6;border:1.5px solid #f0c94a;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:14px;line-height:1.6"><b>📢 공지 · ${n.date} · ${n.title}</b><br>${n.body}</div>`).join("")}
-  ${BOOK[COHORT] ? `<div class="tot" style="background:#fff;border:2px solid var(--ink);align-items:center;gap:12px;flex-wrap:wrap"><span>📘 수강생 교재 <span class="small" style="font-weight:600">${BOOK[COHORT].label}</span></span><button class="btn dark" id="book" style="width:auto;height:44px;padding:0 18px;font-size:14px;margin:0">교재 PDF 받기</button>${BOOK[COHORT].extra ? `<button class="btn" id="book2" style="width:auto;height:44px;padding:0 14px;font-size:13px;margin:0;background:#fff;border:1.5px solid var(--ink)">${BOOK[COHORT].extra.label}</button>` : ""}</div>` : ""}
-  ${EXAM[COHORT] ? `<div class="tot" style="background:#fff;border:2px solid var(--ink);align-items:center;gap:12px;flex-wrap:wrap"><span style="word-break:keep-all">📝 2급 필기시험<br><span class="small" style="font-weight:600">${EXAM[COHORT].label}</span>${EXAM[COHORT].code ? `<br><span class="small" style="font-weight:600">입장: 이름 + 휴대폰 끝 4자리 + 수강생 코드 <b>${EXAM[COHORT].code}</b></span>` : ""}</span><a class="btn dark" href="${EXAM[COHORT].url}" target="_blank" rel="noopener" style="width:auto;height:44px;padding:0 18px;font-size:14px;margin:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none">필기시험 보러 가기</a></div>` : ""}
+  ${(NOTICE[COHORT] || []).map((n) => `<div class="ntc" style="border-radius:14px;padding:12px 16px;margin:10px 0;font-size:14px;line-height:1.6"><b>📢 공지 · ${n.date} · ${n.title}</b><br>${n.body}</div>`).join("")}
+  ${BOOK[COHORT] ? `<div class="tot box" style="align-items:center;gap:12px;flex-wrap:wrap"><span>📘 수강생 교재 <span class="small" style="font-weight:600">${BOOK[COHORT].label}</span></span><button class="btn dark" id="book" style="width:auto;height:44px;padding:0 18px;font-size:14px;margin:0">교재 PDF 받기</button>${BOOK[COHORT].extra ? `<button class="btn" id="book2" style="width:auto;height:44px;padding:0 14px;font-size:13px;margin:0;background:#fff;border:1.5px solid var(--ink)">${BOOK[COHORT].extra.label}</button>` : ""}</div>` : ""}
+  ${EXAM[COHORT] ? `<div class="tot box" style="align-items:center;gap:12px;flex-wrap:wrap"><span style="word-break:keep-all">📝 2급 필기시험<br><span class="small" style="font-weight:600">${EXAM[COHORT].label}</span>${EXAM[COHORT].code ? `<br><span class="small" style="font-weight:600">입장: 이름 + 휴대폰 끝 4자리 + 수강생 코드 <b>${EXAM[COHORT].code}</b></span>` : ""}</span><a class="btn dark" href="${EXAM[COHORT].url}" target="_blank" rel="noopener" style="width:auto;height:44px;padding:0 18px;font-size:14px;margin:0;display:inline-flex;align-items:center;justify-content:center;text-decoration:none">필기시험 보러 가기</a></div>` : ""}
   <div id="pv"></div>
   <div class="lessons">${L.map((l) => { const p = P[l.id], pc = pctOf(p); return `<div class="ls ${cur && cur.id === l.id ? "on" : ""}" data-id="${l.id}"><span class="no">${l.no}강</span><span class="t">${osEsc(l.title)}</span><span class="bar"><i style="width:${pc}%"></i></span><span class="pct ${p && p.completed ? "done" : ""}">${p && p.completed ? "✅ 완료" : pc + "%"}</span></div>`; }).join("")}</div>`;
   M.querySelectorAll(".ls").forEach((d) => d.onclick = () => open(L.find((l) => l.id == d.dataset.id)));

@@ -13,7 +13,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../os.js"></script>
 <style>
-:root{--ink:#432f2e;--cream:#feefb8;--sand:#ead9c6;--sky:#c4dae8}
+:root{--ink:#0d0a09;--cream:#FAD6E6;--sand:#e7e1da;--sky:#7FEFBD}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#fffaf0;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 nav{background:var(--ink);color:#fffaf0;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
@@ -266,7 +266,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 .bank{background:var(--sf);border:1.5px solid var(--lime);color:var(--tx)}
 .card{background:var(--sf);border-color:var(--ln2);color:var(--tx)}
 .row{border-bottom-color:var(--ln2)}
-.selfwarn{color:#2a1f1d}.selfwarn a{color:#2a1f1d!important}
+.selfwarn{color:#0d0a09}.selfwarn a{color:#0d0a09!important}
 div[style*="FEE500"]{color:#191600}div[style*="FEE500"] a{color:#FEE500!important}
 #pmw,#agw{background:#fff;color:#191600}
 </style><style>/* 2026-12-17 대표님: 위계에 따라 흰 박스/검은 박스
@@ -414,7 +414,7 @@ function form(u, m) {
   <p class="small">${CH ? "부가세 포함 · 충전한 칩 5년·보너스 칩 1년 유효 · 7일 안 미사용 시 전액 환불" : "부가세 포함 · 한 번만 결제 · Claude 구독료(월 $100)는 별도로 직접 결제"}${pick === "selfplus" ? '<br>🖥️ 설치는 담당자가 원격으로 해 드려요. 원격 날 필요한 건 켜 둔 컴퓨터와 휴대폰(로그인 인증)뿐이에요.' : ""}${pick === "self" ? '<br>📘 시작 전에 <a href="../guide/" target="_blank">셀프 설치 가이드</a>를 한 번 훑어보세요. 맥·윈도우 화면을 한 장씩 보여 드려요.' : ""}</p>
   ${CH ? "" : `<div id="refbox"><div style="display:flex;gap:8px"><input type="text" id="rc" placeholder="할인·추천인 코드 (있으신 분만)" style="flex:1 1 auto;width:auto;min-width:0;text-transform:uppercase;margin:0"><button type="button" class="btn" id="rcb" style="flex:0 0 auto;width:auto;margin:0;padding:0 22px;white-space:nowrap">적용</button></div>
    <p class="small" id="rcm" style="margin:6px 0 0"></p></div>`}
-  ${pick === "self" ? `<div class="selfwarn" style="margin:14px 0 4px;padding:16px 18px;border:2px solid #e8a33d;background:#fff7e6;border-radius:14px;line-height:1.75;font-size:14px"><b style="font-size:15.5px">⚠️ 셀프형은 내 컴퓨터에 직접 설치해요</b><br>설치 키트를 받은 뒤 <b>대표님 컴퓨터의 터미널(명령 창)</b>에 한 줄을 붙여 넣고, 맥이라면 <b>시스템 설정 › 개인정보 보호 및 보안</b>에서 직접 허용하는 단계가 있어요. 컴퓨터에 익숙하지 않은 분께는 <b>어려울 수 있어요.</b><br>대신 브랜디움이 <b>화면마다 캡처로 따라 하는 셀프 설치 가이드</b>를 드려요. 먼저 <a href="../guide/" target="_blank" style="font-weight:800">가이드</a>를 훑어보시고, 자신 없으시면 인터뷰는 직접 하고 설치만 설치 담당자가 원격으로 해 드리는 <a href="./?p=selfplus" style="font-weight:800">셀프 플러스</a>를 권해요.</div>` : ""}
+  ${pick === "self" ? `<div class="selfwarn" style="margin:14px 0 4px;padding:16px 18px;border:1px solid rgba(217,3,104,.6);background:rgba(217,3,104,.10);color:#f3ece4;border-radius:18px;line-height:1.75;font-size:14px"><b style="font-size:15.5px">⚠️ 셀프형은 내 컴퓨터에 직접 설치해요</b><br>설치 키트를 받은 뒤 <b>대표님 컴퓨터의 터미널(명령 창)</b>에 한 줄을 붙여 넣고, 맥이라면 <b>시스템 설정 › 개인정보 보호 및 보안</b>에서 직접 허용하는 단계가 있어요. 컴퓨터에 익숙하지 않은 분께는 <b>어려울 수 있어요.</b><br>대신 브랜디움이 <b>화면마다 캡처로 따라 하는 셀프 설치 가이드</b>를 드려요. 먼저 <a href="../guide/" target="_blank" style="font-weight:800">가이드</a>를 훑어보시고, 자신 없으시면 인터뷰는 직접 하고 설치만 설치 담당자가 원격으로 해 드리는 <a href="./?p=selfplus" style="font-weight:800">셀프 플러스</a>를 권해요.</div>` : ""}
   <h3>주문자</h3>
   <label class="f">이름</label><input type="text" id="nm" value="${osEsc(m.name || "")}">
   <label class="f">휴대폰</label><input type="tel" id="ph" value="${osEsc(m.phone || "")}">
@@ -553,7 +553,7 @@ function form(u, m) {
   };
 }
 // 2026-11-16 대표님: 주문·결제 뒤 브랜디움 카카오톡 채널 추가 유도 — 손님이 한 번 말을 걸어야 채널에서 안내를 보낼 수 있음
-const KCH = `<div style="margin:18px 0;background:#FEE500;border:2px solid #432f2e;border-radius:16px;padding:14px 16px;line-height:1.6"><b>💬 앞으로 설치 안내는 브랜디움 카카오톡 채널로 드려요</b><br><span style="font-size:14.5px">채널을 추가하고 <b>"안녕하세요"</b> 한 줄만 남겨 주시면, 준비물·일정 안내를 그 방으로 보내 드립니다.</span><a href="https://pf.kakao.com/_gMxogd/chat" target="_blank" rel="noopener" style="display:block;margin-top:10px;background:#432f2e;color:#FEE500;text-align:center;border-radius:12px;padding:11px;font-weight:900;text-decoration:none">카카오톡 채널 추가하고 인사하기 →</a></div>`;
+const KCH = `<div style="margin:18px 0;background:#24201E;color:#FFF8E6;border:1px solid rgba(127,239,189,.35);border-radius:20px;padding:16px 18px;line-height:1.6"><b>💬 앞으로 설치 안내는 브랜디움 카카오톡 채널로 드려요</b><br><span style="font-size:14.5px">채널을 추가하고 <b>"안녕하세요"</b> 한 줄만 남겨 주시면, 준비물·일정 안내를 그 방으로 보내 드립니다.</span><a href="https://pf.kakao.com/_gMxogd/chat" target="_blank" rel="noopener" style="display:block;margin-top:10px;background:#0d0a09;color:#FEE500;text-align:center;border-radius:12px;padding:11px;font-weight:900;text-decoration:none">카카오톡 채널 추가하고 인사하기 →</a></div>`;
 // 셀프형 결제 완료 — 고객 키와 시작 버튼 (2026-11-17)
 function selfDone(key, no, j, plus) {
   if (plus) return `<p class="en">THANK YOU</p><h1>결제가 완료되었습니다 🎉</h1><p class="sub">주문번호 <b>${osEsc(no || "")}</b>${j && j.totalAmount ? ` · ${won(j.totalAmount)}` : ""} · 셀프 플러스</p>

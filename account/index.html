@@ -5,37 +5,75 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../os.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap">
 <style>
-:root{--ink:#0d0a09;--cream:#f7f4ef;--sand:#e7e1da;--sky:#7FEFBD}
+/* 2026-12-18 대표님: 마이페이지도 새 톤 — 밤 차콜 바탕 · 차콜 카드 · 크림 글자 · 민트 꼬리표 · 베리 주 버튼 */
+:root{--bg:#0d0a09;--card:#24201E;--card2:#1a1614;--line:rgba(255,255,255,.1);--cream:#FFF8E6;--sub:#CBBBAD;--mint:#7FEFBD;--berry:#D90368;--pink:#FAD6E6;--ink:#0d0a09;--sand:rgba(255,255,255,.12)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#fffaf0;color:var(--ink);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
-nav{background:var(--ink);color:#fffaf0;padding:14px 22px;display:flex;justify-content:space-between;align-items:center}
-nav a{color:#fffaf0;text-decoration:none} nav img{height:22px;display:block}
+html{background:var(--bg)}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(90% 60% at 100% 0%,rgba(217,3,104,.16),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(127,239,189,.07),transparent 60%)}
+body{background:transparent;color:var(--cream);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;line-height:1.6;min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+/* 위 메뉴 — 다른 쪽과 같은 자리 */
+nav.gn{position:sticky;top:0;z-index:20;background:#0d0a09;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px}
+nav.gn .lg img{height:20px;display:block;filter:brightness(0) invert(1)}
+nav.gn .ln{display:flex;gap:22px;font:700 15px 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+nav.gn .ln a{text-decoration:none;opacity:.75;white-space:nowrap}nav.gn .ln a:hover{opacity:1}
+nav.gn .me{flex:none;text-decoration:none;font:700 14px 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.04em;padding:7px 15px 6px;border-radius:999px;border:1.5px solid var(--mint);color:var(--mint)}
+@media(max-width:760px){nav.gn{flex-wrap:wrap;padding:12px 16px;row-gap:8px}nav.gn .ln{order:3;width:100%;gap:14px;font-size:12.5px;letter-spacing:.02em;overflow-x:auto;scrollbar-width:none}nav.gn .ln::-webkit-scrollbar{display:none}}
 main{flex:1;width:100%;max-width:440px;margin:0 auto;padding:48px 22px 60px}
-.en{font-size:12px;letter-spacing:.14em;font-weight:700;opacity:.55}
-h1{font-size:26px;margin:6px 0 8px;line-height:1.35} .sub{opacity:.75;font-size:15px;margin-bottom:28px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:14px;font:700 16px Pretendard;border:0;cursor:pointer;margin-bottom:12px;text-decoration:none}
-.kakao{background:#FEE500;color:#191600} .naver{background:#03C75A;color:#fff} .naver svg{width:16px;height:16px} .google{background:#fff;color:#1f1f1f;border:1.5px solid #dadce0}
-.dark{background:var(--ink);color:#fffaf0} .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+main.wide{max-width:620px}
+.en{font:700 13px 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.2em;color:var(--mint)}
+h1{font-size:28px;font-weight:900;margin:8px 0 8px;line-height:1.3;color:#fff;letter-spacing:-.02em} .sub{color:var(--sub);font-size:15px;margin-bottom:26px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:54px;border-radius:999px;font:800 16px Pretendard;border:0;cursor:pointer;margin-bottom:12px;text-decoration:none}
+.kakao{background:#FEE500;color:#191600} .naver{background:#03C75A;color:#fff} .naver svg{width:16px;height:16px} .google{background:#fff;color:#1f1f1f}
+.dark{background:var(--berry);color:#fff;box-shadow:0 0 30px rgba(217,3,104,.3)} .ghost{background:transparent;color:var(--cream);border:1.5px solid rgba(255,248,230,.35)} .ghost:hover{border-color:var(--cream)}
+.btn.kk{background:var(--card);color:var(--cream);border:1px solid rgba(255,255,255,.16)} .btn.kk svg path{fill:#FEE500}
 .btn svg{width:20px;height:20px}
-.note{font-size:13px;opacity:.65;margin-top:14px;text-align:center}
+.note{font-size:13px;color:var(--sub);margin-top:14px;text-align:center}
 .note a{color:inherit}
-label.f{display:block;font-size:14px;font-weight:700;margin:18px 0 6px}
-input[type=text],input[type=tel],input[type=email],input[type=password]{width:100%;height:50px;border:1.5px solid var(--sand);border-radius:12px;padding:0 14px;font:16px Pretendard;background:#fff;color:var(--ink)}
-input:focus{outline:none;border-color:var(--ink)}
-.agree{background:#fff;border:1.5px solid var(--sand);border-radius:14px;padding:6px 16px;margin:22px 0 18px}
+details.idlogin summary{color:var(--sub)}
+label.f{display:block;font-size:14px;font-weight:700;margin:18px 0 6px;color:var(--cream)}
+input[type=text],input[type=tel],input[type=email],input[type=password]{width:100%;height:50px;border:1.5px solid rgba(255,255,255,.14);border-radius:14px;padding:0 14px;font:16px Pretendard;background:var(--card2);color:var(--cream)}
+input::placeholder{color:#7d726c}
+input:focus{outline:none;border-color:var(--mint)}
+.agree{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 18px;margin:22px 0 18px}
 .agree label{display:flex;gap:10px;align-items:center;padding:10px 0;font-size:14px;cursor:pointer}
-.agree label.all{font-weight:800;border-bottom:1px solid var(--sand);font-size:15px}
-.agree input{width:20px;height:20px;accent-color:var(--ink);flex:none}
-.agree a{margin-left:auto;font-size:12px;opacity:.6;color:inherit}
-.card{background:#fff;border:1.5px solid var(--sand);border-radius:18px;padding:20px;margin-bottom:14px}
-.card h2{font-size:16px;margin-bottom:8px} .card p{font-size:14px;opacity:.8}
-.row{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px dashed var(--sand)} .row:last-child{border:0}
-.err{color:#c0392b;font-size:14px;margin-top:10px;min-height:20px}
-.links{display:flex;justify-content:space-between;margin-top:24px;font-size:13px} .links button{background:none;border:0;color:var(--ink);opacity:.6;text-decoration:underline;cursor:pointer;font:13px Pretendard}
-footer{background:var(--ink);color:#bbb;font-size:12px;line-height:1.8;padding:24px 22px} footer a{color:#ddd}
-</style><style id="logo1217">/* 12/17 대표님: 메인처럼 브랜디움 로고 흰색 */nav img[src*="logo_butter"],header img[src*="logo_butter"],.logo img[src*="logo_butter"]{filter:brightness(0) invert(1)}</style></head><body>
-<nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a href="../" style="font-size:13px;opacity:.75">← 사이트로</a></nav>
+.agree label.all{font-weight:800;border-bottom:1px solid var(--line);font-size:15px}
+.agree input{width:20px;height:20px;accent-color:var(--mint);flex:none}
+.agree a{margin-left:auto;font-size:12px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 22px 20px;margin-bottom:16px}
+.card h2{font-size:17px;font-weight:900;margin-bottom:10px;color:#fff;display:flex;align-items:center;gap:8px} .card h2 .r{margin-left:auto;font:700 20px 'Josefin Sans',Pretendard;color:var(--mint)} .card p{font-size:14px;color:var(--sub)}
+.card p a{color:var(--mint)}
+.row{display:flex;justify-content:space-between;gap:12px;font-size:14.5px;padding:9px 0;border-bottom:1px dashed var(--line)} .row:last-child{border:0} .row>span{color:var(--sub)} .row b{color:var(--cream);text-align:right;word-break:break-all}
+.row small{color:#8f827b}.row small a{color:var(--mint)}
+.err{color:#ff7ab8;font-size:14px;margin-top:10px;min-height:20px}
+.links{display:flex;justify-content:space-between;margin-top:24px;font-size:13px} .links button{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;font:13px Pretendard}
+.pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:800 14px Pretendard;padding:10px 16px;border-radius:999px;white-space:nowrap;transition:transform .15s}
+.pill:hover{transform:translateY(-1px)}
+.pill.b{background:var(--berry);color:#fff}.pill.m{background:var(--mint);color:#0d0a09}.pill.o{border:1.5px solid rgba(255,248,230,.4);color:var(--cream)}
+/* 내 바로가기 */
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:-6px 0 18px}
+.quick a{display:flex;flex-direction:column;gap:4px;text-decoration:none;padding:16px 16px 15px;border-radius:20px;background:var(--card);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.quick a:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.25)}
+.quick a i{font-style:normal;font-size:24px;line-height:1}.quick a b{font-size:15px;color:#fff}.quick a small{font-size:12.5px;color:var(--sub)}
+.quick a.cls{background:linear-gradient(135deg,#D90368,#a3024e);border:0}.quick a.cls small{color:#ffd6e8}
+/* 주문 */
+.od{padding:14px 0 16px;border-bottom:1px dashed var(--line)}.od:last-of-type{border:0;padding-bottom:4px}
+.od .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.od .nm{font-weight:800;font-size:15px;color:#fff;line-height:1.45}.od .nm small{display:block;font-weight:500;font-size:12.5px;color:#8f827b;margin-top:2px}
+.st{flex:none;font:800 12px Pretendard;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:var(--cream)}
+.st.ok{background:rgba(127,239,189,.14);border-color:rgba(127,239,189,.5);color:var(--mint)}.st.wait{border-color:rgba(217,3,104,.6);color:#ff7ab8}
+.od .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.keybox{margin-top:12px;background:var(--card2);border:1px solid rgba(127,239,189,.35);border-radius:18px;padding:14px 16px}
+.keybox .k{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.keybox .k b{font:700 17px 'Josefin Sans',Pretendard;letter-spacing:.08em;color:var(--mint)}
+.keybox .acts{margin-top:10px}
+.bankn{margin-top:12px;font-size:13px;color:var(--sub);background:var(--card2);border-radius:14px;padding:10px 14px}
+.trial{background:var(--pink);color:#0d0a09;border-radius:18px;padding:13px 16px;margin:6px 0 16px;font-size:14.5px;line-height:1.6}
+@media(max-width:600px){.quick{grid-template-columns:1fr;gap:8px}.quick a{flex-direction:row;align-items:center;gap:12px;padding:13px 16px;border-radius:18px}.quick a b{flex:1}}
+footer{background:#0d0a09;border-top:1px solid var(--line);color:#8f827b;font-size:12px;line-height:1.8;padding:24px 22px} footer a{color:var(--sub)}
+</style></head><body>
+<nav class="gn"><a class="lg" href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><div class="ln"><a href="../os/">Personal OS</a><a href="../setup/">Setup</a><a href="../chips/">Upgrade</a><a href="../class/">Class</a><a href="../#apply">Apply</a></div><a class="me" id="navAcc" href="../account/">로그인</a></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
 <footer>주식회사 캐다 · 대표 최유정 · 사업자등록번호 118-86-03525 · 통신판매업신고 제2026-인천부평-1769호<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="../terms/">이용약관</a> · <a href="../privacy/"><b>개인정보처리방침</b></a> · <a href="../refund/">환불 규정</a></footer>
 <script>
@@ -51,7 +89,7 @@ const IC = {
 };
 function loginView(msg) {
   M.innerHTML = `<p class="en">SIGN IN</p><h1>브랜디움 시작하기</h1>
-  ${(() => { try { const f = new URL(sessionStorage.getItem("after_login") || "", location.href).searchParams.get("for"); return f ? `<div style="background:#fff4d6;border-radius:12px;padding:12px 14px;margin:6px 0 14px;font-size:14.5px;line-height:1.6">📅 <b>${osEsc(f)} 대표님 전용 예약</b>이 준비돼 있어요.<br>가입하시면 바로 결제 화면으로 이어집니다.</div>` : ""; } catch (e) { return ""; } })()}
+  ${(() => { try { const f = new URL(sessionStorage.getItem("after_login") || "", location.href).searchParams.get("for"); return f ? `<div class="trial">📅 <b>${osEsc(f)} 대표님 전용 예약</b>이 준비돼 있어요.<br>가입하시면 바로 결제 화면으로 이어집니다.</div>` : ""; } catch (e) { return ""; } })()}
   <p class="sub">${/\/start\//.test(sessionStorage.getItem("after_login") || "") ? "고객 전용 페이지는 로그인 뒤 들어가실 수 있습니다. 쓰시던 계정으로 3초면 됩니다." : "쓰시던 계정으로 3초 만에 가입·로그인됩니다."}</p>
   <button class="btn kakao" data-p="kakao">${IC.kakao}카카오로 시작하기</button>
   ${NAVER_ON ? `<button class="btn naver" data-p="naver">${IC.naver}네이버로 시작하기</button>` : ""}
@@ -105,27 +143,45 @@ function joinView(u) {
     boot();
   };
 }
-function myView(u, m, od, cb, cl) {
+const KK_IC = '<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
+const PAID = (o) => !["입금대기", "취소", "환불", "중지"].includes(o.status);
+const isClass = (o) => /자격과정/.test(o.product || "");
+function myView(u, m, od, cb, cl, en) {
   const pv = { kakao: "카카오", google: "Google", naver: "네이버" }[m.provider] || m.provider || "";
+  // 2026-12-18 대표님: 자격과정 산 분은 '내 강의실'로 바로 — 강의실은 기수 명단(class_enroll)에 있어야 열림. 명단이 아직 안 읽히면 결제된 자격과정 주문으로도 보임
+  const hasClass = (en && en.length) || od.some((o) => isClass(o) && PAID(o));
+  const keyOrd = od.find((o) => o.key_code && PAID(o)) || od.find((o) => o.key_code);
+  const roomUrl = "../class/room/" + (en && en.length && en[0].cohort && en[0].cohort !== "cert2-1" ? "?c=" + encodeURIComponent(en[0].cohort) : "");
+  const quick = [
+    hasClass ? `<a class="cls" href="${roomUrl}"><i>🎓</i><b>내 강의실</b><small>자격과정 강의 이어 보기</small></a>` : "",
+    keyOrd ? `<a href="../start/?k=${encodeURIComponent(keyOrd.key_code)}"><i>🛠</i><b>셀프 설치 이어하기</b><small>내 고객 키로 바로</small></a>` : "",
+    (cl.length || cb > 0) ? `<a href="../chips/"><i>🧩</i><b>확장 상점</b><small>내 칩 ${cb}개 · 기능 더하기</small></a>` : "",
+  ].filter(Boolean);
+  const stc = (o) => PAID(o) ? "ok" : o.status === "입금대기" ? "wait" : "";
+  const order = (o) => `<div class="od"><div class="hd"><div class="nm">${osEsc(o.product)}<small>${osEsc(o.order_no)} · ${new Date(o.created_at).toLocaleDateString("ko-KR")} · ${o.price.toLocaleString("ko-KR")}원</small></div><span class="st ${stc(o)}">${osEsc(o.status)}</span></div>
+    ${(isClass(o) && PAID(o)) || (o.status === "입금대기" && o.price > 0) ? `<div class="acts">${isClass(o) && PAID(o) ? `<a class="pill b" href="${roomUrl}">🎓 내 강의실 들어가기 →</a>` : ""}${o.status === "입금대기" && o.price > 0 ? `<a class="pill b" href="../order/?pay=${encodeURIComponent(o.order_no)}">💳 카드로 결제하기 →</a>` : ""}</div>` : ""}
+    ${o.key_code ? `<div class="keybox"><div class="k">🔑 내 고객 키 <b>${osEsc(o.key_code)}</b></div>${isClass(o) ? `<p style="font-size:12.5px;color:#8f827b;margin-top:4px">자격과정에 퍼스널 OS 설치가 함께 들어 있어요</p>` : ""}<div class="acts"><a class="pill m" href="../start/?k=${encodeURIComponent(o.key_code)}">▶ 셀프 설치 시작·이어하기</a><a class="pill o" href="../guide/">📘 가이드</a></div></div>` : ""}</div>`;
+  M.className = "wide";
   M.innerHTML = `<p class="en">MY PAGE</p><h1>${osEsc(m.name)}님, 반갑습니다</h1><p class="sub">브랜디움 회원으로 가입되어 있습니다.</p>
-  <div class="card"><h2>내 정보</h2>
+  ${quick.length ? `<div class="quick">${quick.join("")}</div>` : ""}
+  <div class="card"><h2>🧾 내 주문</h2>${od.length ? od.map(order).join("") + (od.some((o) => o.status === "입금대기") ? '<p class="bankn">입금 계좌 · 기업은행 114-193627-04-019 (주)캐다</p>' : "") : "<p>아직 주문 내역이 없습니다.</p>"}</div>
+  ${cl.length ? `<div class="card"><h2>🪙 내 칩 <span class="r">${cb}칩</span></h2>${cl.map((x) => `<div class="row"><span>${osEsc(x.reason || "")}${x.bonus ? " (보너스)" : ""}<br><small>${new Date(x.created_at).toLocaleDateString("ko-KR")}${x.item_key ? ` · <a href="../chips/?item=${osEsc(x.item_key)}">${x.status === "자동설치" ? "설치 문구 보기" : osEsc(x.status)}</a>` : ""}</small></span><b>${x.delta > 0 ? "+" : ""}${x.delta}</b></div>`).join("")}
+   <div class="acts" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><a class="pill o" href="../chips/">🧩 OS 확장 상점 가기</a><a class="pill o" href="../order/?p=chip3">칩 충전하기</a></div></div>` : ""}
+  <div class="card"><h2>👤 내 정보</h2>
    <div class="row"><span>이름</span><b>${osEsc(m.name)}</b></div>
    <div class="row"><span>휴대폰</span><b>${osEsc(m.phone || "")}</b></div>
    <div class="row"><span>이메일</span><b>${osEsc(m.email || "—")}</b></div>
    <div class="row"><span>가입 방법</span><b>${osEsc(pv)}</b></div></div>
-  <div class="card"><h2>내 주문</h2>${od.length ? od.map((o) => `<div class="row"><span>${osEsc(o.order_no)} · ${osEsc(o.product)}<br><small style="opacity:.6">${new Date(o.created_at).toLocaleDateString("ko-KR")} · ${o.price.toLocaleString("ko-KR")}원</small></span><b>${osEsc(o.status)}</b></div>${o.status === "입금대기" && o.price > 0 ? `<a href="../order/?pay=${encodeURIComponent(o.order_no)}" style="display:inline-block;margin:4px 0 10px;font-weight:800">💳 카드로 결제하기 →</a>` : ""}${o.key_code ? `<div style="background:#fff3c4;border-radius:12px;padding:12px 14px;margin:6px 0 10px;font-size:14px">🔑 내 고객 키 <b style="letter-spacing:.05em">${osEsc(o.key_code)}</b><br><a href="../start/?k=${encodeURIComponent(o.key_code)}" style="font-weight:800">▶ 셀프 설치 시작·이어하기</a> · <a href="../guide/">📘 가이드</a></div>` : ""}`).join("") + (od.some((o) => o.status === "입금대기") ? '<p style="margin-top:10px;font-size:13px">입금 계좌: 기업은행 114-193627-04-019 (주)캐다</p>' : "") : "<p>아직 주문 내역이 없습니다.</p>"}</div>
-  ${cl.length ? `<div class="card"><h2>🪙 내 칩 <span style="float:right">${cb}칩</span></h2>${cl.length ? cl.map((x) => `<div class="row"><span>${osEsc(x.reason || "")}${x.bonus ? " (보너스)" : ""}<br><small style="opacity:.6">${new Date(x.created_at).toLocaleDateString("ko-KR")}${x.item_key ? ` · <a href="../chips/?item=${osEsc(x.item_key)}">${x.status === "자동설치" ? "설치 문구 보기" : osEsc(x.status)}</a>` : ""}</small></span><b>${x.delta > 0 ? "+" : ""}${x.delta}</b></div>`).join("") : "<p>아직 칩 내역이 없습니다.</p>"}
-   <p style="margin-top:10px;font-size:13px"><a href="../chips/">OS 확장 상점 가기 →</a> · <a href="../order/?p=chip3">칩 충전하기 →</a></p></div>` : ""}
-  <a class="btn dark" href="../order/">퍼스널 OS 구매하기</a>
+  ${od.some(PAID) ? "" : `<a class="btn dark" href="../order/">퍼스널 OS 구매하기</a>`}
   <a class="btn ghost" href="../#apply">상담 먼저 받아 보기</a>
-  <a class="btn ghost" href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카카오톡으로 문의</a>
+  <a class="btn kk" href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">${KK_IC}카카오톡으로 문의</a>
   <div class="links"><button id="out">로그아웃</button><button id="del">회원 탈퇴</button></div><p class="err"></p>`;
-  $("#out").onclick = async () => { await sb.auth.signOut(); loginView(); };
+  $("#out").onclick = async () => { await sb.auth.signOut(); M.className = ""; loginView(); };
   $("#del").onclick = async () => {
     if (!confirm("탈퇴하면 회원 정보가 바로 지워집니다. 탈퇴할까요?")) return;
     const { error } = await sb.rpc("delete_me");
     if (error) return $(".err").textContent = "탈퇴하지 못했습니다: " + error.message;
-    await sb.auth.signOut(); loginView("탈퇴가 끝났습니다. 그동안 고마웠습니다.");
+    await sb.auth.signOut(); M.className = ""; loginView("탈퇴가 끝났습니다. 그동안 고마웠습니다.");
   };
 }
 async function naverBack(q) {
@@ -155,8 +211,9 @@ async function boot() {
   if (!m.email && me && !/@naver\.mybrandium\.com$/.test(me)) { m.email = me; await sb.from("members").update({ email: me }).eq("id", u.id); }
   const nx = sessionStorage.getItem("after_login");
   if (nx) { sessionStorage.removeItem("after_login"); return location.replace(nx); }
-  const [{ data: od }, { data: cb }, { data: cl }] = await Promise.all([sb.from("orders").select("*").order("id", { ascending: false }), sb.rpc("chip_balance"), sb.from("chip_ledger").select("*").order("id", { ascending: false }).limit(20)]);
-  myView(u, m, od || [], cb || 0, cl || []);
+  const [{ data: od }, { data: cb }, { data: cl }, { data: en }] = await Promise.all([sb.from("orders").select("*").order("id", { ascending: false }), sb.rpc("chip_balance"), sb.from("chip_ledger").select("*").order("id", { ascending: false }).limit(20), sb.from("class_enroll").select("cohort").eq("member_id", u.id)]);
+  const na = document.getElementById("navAcc"); if (na) na.textContent = "마이페이지";
+  myView(u, m, od || [], cb || 0, cl || [], en || []);
 }
 boot();
 </script>
