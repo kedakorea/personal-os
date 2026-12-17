@@ -58,6 +58,7 @@ nav img{height:21px;display:block}nav .r{display:flex;gap:16px;font-size:13.5px}
 details{border-bottom:1px solid var(--sand);padding:14px 2px}summary{font-weight:800;cursor:pointer;font-size:15.5px}details p{font-size:14.5px;opacity:.8;margin-top:8px}
 /* 예약 */
 #book{scroll-margin-top:70px}
+.reqbox{margin-top:14px;padding:14px 16px;border:2px dashed var(--ink,#432f2e);border-radius:16px;line-height:1.6}.reqbox b{display:block;font-size:15.5px}.reqbox span{display:block;font-size:13.5px;opacity:.8;margin:4px 0 10px}.reqbox .cta{margin:0}
 .bk{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media(max-width:860px){.bk{grid-template-columns:1fr}}
 .cal .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
@@ -156,7 +157,8 @@ $("#m").innerHTML = `
   <div class="times"><h4 id="th">날짜를 먼저 골라 주세요</h4><div class="t" id="tt"></div>
    <div class="pick" id="pk" hidden></div>
    <button class="cta" id="go" disabled>날짜·시간을 고르면 구매할 수 있어요</button>
-   <p class="note">· 한 시간대에 한 팀만 받습니다. 입금이 확인되면 예약이 확정돼요(주문 후 12시간 안 입금).<br>· 일정 변경은 2일 전까지 한 번 무료 · 원하시는 시간이 없으면 <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카톡으로 문의</a>해 주세요.</p>
+   <div class="reqbox"><b>📝 원하는 일정이 달력에 없나요?</b><span>희망 날짜·시간대를 적어서 먼저 구매해 주세요. 확인 후 카카오톡으로 일정을 확정해 드려요.</span><a class="cta ghost" href="../order/?p=${K}&req=1">원하는 일정 요청하고 구매하기 →</a></div>
+   <p class="note">· 한 시간대에 한 팀만 받습니다. 입금이 확인되면 예약이 확정돼요(주문 후 12시간 안 입금).<br>· 일정 변경은 2일 전까지 한 번 무료 · 궁금한 점은 <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카톡으로 문의</a>해 주세요.</p>
   </div>
  </div>
 </section>
