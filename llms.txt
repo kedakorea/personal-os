@@ -44,7 +44,7 @@
 - [퍼스널 OS란?](https://mybrandium.com/os/)
 - [세팅 상품·가격](https://mybrandium.com/setup/)
 - [퍼스널 OS — 진행 방식·자주 묻는 질문](https://mybrandium.com/os/#how)
-- [같은 부탁 다른 결과·실제 활용 사례](https://mybrandium.com/os/#cases)
+- [같은 부탁 다른 결과·실제 활용 사례](https://mybrandium.com/os/#chores)
 - [OS 확장 상점(설치 고객용)](https://mybrandium.com/chips/)
 - [셀프 설치 가이드](https://mybrandium.com/guide/)
 - [전체 안내 글 모음](https://mybrandium.com/llms-full.txt)
