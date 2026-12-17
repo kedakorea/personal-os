@@ -34,7 +34,7 @@ header img{height:26px}
 header nav{display:flex;gap:22px;align-items:center}
 header nav a{color:#e8d9c9;text-decoration:none;font-size:15px;font-weight:600}
 header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-radius:99px;font-weight:800}
-#track{height:1080vh;position:relative}
+#track{height:945vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
 /* 빛 — 노트북 화면이 방을 밝힌다 */
 .glow{position:absolute;left:50%;top:43%;width:1300px;height:860px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff8e638,#7fefbd1f 45%,transparent);transition:opacity .5s;pointer-events:none}
@@ -422,14 +422,14 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .say-it .big span+span{color:var(--berry2);text-shadow:0 0 50px #e5137e55;transform:translateX(calc((1 - var(--p,1)) * 30vw))}
 .say-it .ko2{font-size:clamp(20px,2.4vw,30px);font-weight:900;margin-top:26px;color:#e8d9c9}
 /* DONE 흐름 */
-.show{position:relative;height:520vh;background:#0d0a09}
+.show{position:relative;height:620vh;background:#0d0a09}
 .pin{position:sticky;top:0;height:100vh;overflow:hidden;transition:background .6s}
 .lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .35s,filter .35s;filter:blur(14px)}
 .lay.on{opacity:1;filter:none}
 .lay .dcap{position:absolute;top:14%;left:0;right:0;text-align:center;z-index:2}
 .lay .dcap b{font-family:'Josefin Sans';font-size:24px;color:var(--mint);letter-spacing:.08em;border-bottom:2px solid var(--mint)}
 .lay .dcap p{font-size:clamp(18px,2vw,26px);font-weight:900;margin-top:14px;color:#fff8e6}
-.lay .dcap small{display:block;font-size:15px;font-weight:600;margin-top:8px;color:var(--mu)}
+.lay .dcap small{display:block;font-size:15px;font-weight:600;margin-top:8px;color:var(--mu)}.dcap small{max-width:640px;margin-left:auto;margin-right:auto}.dcap .you{display:inline-block!important;position:static!important;opacity:1!important;margin-top:12px;font-style:normal;font-size:14px;font-weight:700;color:#fff8e6;background:#ffffff14;border:1px solid #ffffff24;border-radius:99px;padding:6px 14px}.dcap .you b{color:var(--mint)}
 .lay .dword{position:absolute;top:50%;left:0;white-space:nowrap;font-family:'Josefin Sans';font-weight:700;font-size:15vw;line-height:1;transform:translate(var(--x,0),-8%);color:#3a3431}
 .lay svg{position:relative;width:min(30vw,340px);height:auto;margin-top:8vh;filter:drop-shadow(0 30px 50px #000c)}
 .lay svg text,.dnsvg text{font-family:'Josefin Sans';font-weight:700;fill:#1a1614}
@@ -523,7 +523,7 @@ mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
 .ladder{display:flex;align-items:stretch;gap:10px;margin-top:54px}
 .ladder .st{flex:1;background:var(--ch);border:1px solid #ffffff14;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
 .ladder .st em{font-style:normal;font:700 12.5px 'Josefin Sans',Pretendard;letter-spacing:.2em;color:var(--mu2)}
-.ladder .st b{font-size:18px;font-weight:900;color:#fff8e6;line-height:1.4}.ladder .st span{font-size:14px;color:#a8978d;line-height:1.55}.ladder .st small{display:block;font-size:12.5px;opacity:.8}
+.ladder .st b{font-size:18px;font-weight:900;color:#fff8e6;line-height:1.4}.lad2 .st{position:relative;padding-top:20px}.lad2 .st .no{position:absolute;top:18px;right:20px;font:900 30px Anton,Pretendard;font-style:normal;color:#ffffff22}.lad2 .st.hl .no{color:#d9036877}.lad2 .st b{font-size:22px}.lad2 .st span{font-size:15px;color:#cbbbad}.lad2 .st span u{text-decoration:none;color:#fff8e6;font-weight:800}.lad2 .st em{color:#a8978d}.vend .vh{font-size:clamp(20px,2vw,28px)!important}.vend .vs{font-size:16.5px!important}.ladder .st span{font-size:14px;color:#a8978d;line-height:1.55}.ladder .st small{display:block;font-size:12.5px;opacity:.8}
 .ladder .st.hl{background:#2a0f1c;border-color:#d9036888;box-shadow:0 0 40px #d9036833}.ladder .st.hl em{color:var(--berry2)}.ladder .st.hl span b{color:var(--mint)}
 .ladder>i{align-self:center;font-style:normal;font:900 26px Anton;color:#5a4f4a}
 .pvn{margin-top:28px;font-size:16px;line-height:1.75;color:#d8c9ba;text-align:center}.pvn b{color:#fff8e6}
@@ -772,15 +772,15 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
    <p class="tu">› OO상사 견적서, 지난번 단가로 만들어서 PDF로 저장해 줘</p>
    <p class="lg1">● 단가표.xlsx 읽는 중 <em>…</em></p><p class="lg1">● 견적서_OO상사.xlsx 만들기 <b>✓</b></p><p class="lg1">● 직인 얹어 견적서_OO상사.pdf 저장 <b>✓</b></p><p class="lg1">● 메일 써서 임시보관함에 넣기 <b>✓</b></p>
    <p class="tfin">완료 — 보내기만 눌러 주세요<span class="cur"></span></p></div></div></div>
-  </div><div class="pvB"><div class="vend"><p class="vh" data-at=".56">AI를 만드는 회사들이 <b>직접 내놓은 공식 도구</b>예요</p>
+  </div><div class="pvB"><div class="vend"><p class="vh" data-at=".56">AI 회사 3곳이 모두 내놓은 <b>'일하는 AI'</b></p>
    <div class="vg"><div class="vc" data-at=".6"><i class="lgx" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude Code</b><span>Anthropic</span></div>
    <div class="vc" data-at=".64"><i class="lgx" style="--m:url(/story/logo/openai.svg);--c:#fff8e6"></i><b>Codex CLI</b><span>OpenAI</span></div>
    <div class="vc" data-at=".68"><i class="lgx" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini CLI</b><span>Google</span></div></div>
-   <p class="vs" data-at=".72">AI 회사 세 곳이 모두 '터미널에서 일하는 AI'를 내놨다는 건, <b>이게 AI의 다음 쓰임새</b>라는 뜻이에요.</p></div>
-  <div class="ladder"><div class="st" data-at=".78"><em>채팅창 AI</em><b>묻고 → 복사해서 → 내가 옮김</b><span>대부분의 사람</span></div><i>→</i>
-   <div class="st" data-at=".84"><em>터미널 AI</em><b>말하면 → AI가 파일까지 완성</b><span>잘 쓰는 사람 · 개발자 <small>(검은 화면·명령어를 다룰 줄 알아야 함)</small></span></div><i>→</i>
-   <div class="st hl" data-at=".9"><em>퍼스널 OS</em><b>같은 방식을, 터미널 몰라도</b><span>검은 화면은 매니저가 맡고, 대표님은 <b>대화창·휴대폰에서 말로만</b></span></div></div>
-  <p class="pvn" data-at=".94">퍼스널 OS는 Anthropic의 <b>Claude Code</b>를 엔진으로, 대표님 업무에 맞춘 부서·지침·자동 업무를 세팅해 드려요. 이미 검증된 방식을, 대표님이 바로 쓸 수 있게.</p></div></div>
+   <p class="vs" data-at=".72">대답만 하던 AI가, 이제 <b>직접 일하는 AI</b>로 가고 있다는 뜻이에요.</p></div>
+  <div class="ladder lad2"><div class="st" data-at=".78"><i class="no">1</i><em>채팅창 AI</em><b>답만 줘요</b><span>옮기고, 고치고, 보내는 건 <u>내가</u></span></div><i>→</i>
+   <div class="st" data-at=".84"><i class="no">2</i><em>터미널 AI</em><b>파일까지 만들어요</b><span>단, 검은 화면·명령어를 <u>알아야</u> 해요</span></div><i>→</i>
+   <div class="st hl" data-at=".9"><i class="no">3</i><em>퍼스널 OS</em><b>파일까지, 말로만</b><span>명령어 몰라도 <b>대화창·휴대폰에서 한마디</b></span></div></div>
+  <p class="pvn" data-at=".94">퍼스널 OS의 엔진은 Anthropic의 <b>Claude Code</b>. 그 위에 대표님 업무에 맞춘 <b>부서·지침·자동 업무</b>를 세팅해 드려요.</p></div></div>
 </section>
 <section id="engine" class="pinsec" data-h="280">
   <div class="k">ENGINE → COMPANY</div>
@@ -842,8 +842,8 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
       <!-- 4 NEXT -->
       <div class="view" id="v4"><div class="chat"><div class="hd">💬 매니저 <small>일하는 중</small></div>
         <div class="bd" style="justify-content:flex-start;gap:.7em"><div class="msg me">OO상사, 지난번처럼 견적서 보내 줘</div>
-        <ul class="ck" id="ck"><li>지난 단가 찾기 <small>단가표.xlsx</small></li><li>견적서 만들기 <small>엑셀</small></li><li>직인 얹어 PDF <small>견적서.pdf</small></li><li>메일 써서 임시보관함에 <small>첨부 완료</small></li><li>'답장 확인' 할 일 추가 <small>할일</small></li></ul></div>
-        <div class="sendbar" id="send">보내기 버튼만 대표님이 <i>보내기 ▶</i></div></div></div>
+        <ul class="ck" id="ck"><li>지난 단가 찾기 <small>단가표.xlsx</small></li><li>견적서 만들고 직인 PDF <small>견적서.pdf</small></li><li>메일 써서 첨부까지 <small>임시보관함</small></li><li>'답장 확인' 할 일 추가 <small>할일</small></li><li>거래처 기록 남기기 <small>업무일지</small></li><li>끝나면 휴대폰으로 알림 <small>📱</small></li></ul></div>
+        <div class="sendbar" id="send">한마디에 6가지 일, 한 번에 끝 <i>확인 ▶</i></div></div></div>
       <!-- 5 MINE -->
       <div class="view" id="v5"><div class="mine"><h4>💻 내 컴퓨터 <small>● 매니저 근무 중</small></h4>
         <div class="pane"><b>📁 내 파일</b><p>견적서_OO상사.pdf <span>방금</span></p><p>단가표.xlsx <span>찾음</span></p><p>회사소개서.pptx <span>고침</span></p><p>업무일지.md <span>기록</span></p></div>
@@ -966,10 +966,9 @@ const SC=[
  {w:"MORE AI",cls:"",v:"v1",k:"02 · MORE AI",h:"AI는 매달 새로 나오고,<br>배울 것도 매달 늘어요",p:"문서는 Claude, 글은 ChatGPT, 이미지는 Gemini, 전화·예약은 피클… <b>이건 이제 누구나 하는 방식</b>"},
  {w:"ONE",cls:"fill",v:"v2",k:"03 · ONE — SINGLE INTERFACE",h:"오가던 창 37개를,<br>대화창 하나로",p:"방금 떠 있던 메일·카톡·엑셀·드라이브·AI 탭 37개. 이제 말은 한 곳에서만 하고, <b>각 창은 매니저가 대신 열어서</b> 일해요"},
  {w:"OS",cls:"",v:"v2",k:"04 · AI ORCHESTRATION",h:"새 AI가 나와도<br>조급하지 않은 이유",p:"이걸 <b>AI 오케스트레이션</b>이라고 해요. 나는 위에서 말하고, 매니저가 아래층 AI를 골라 지휘해요. 새 AI가 나오면? 매니저에게 링크 하나"},
- {w:"NEXT",cls:"",v:"v4",k:"05 · AI AGENT",h:"AI, 이미 잘 쓰고 계시죠.<br>차이는 그 <span style='color:var(--mint)'>다음</span>이에요",p:"대답에서 멈추지 않고 실행까지 — <b>AI 에이전트</b>예요. 채팅창 AI는 파일에서 멈추고, 매니저는 메일 임시보관함까지. 보내기 버튼만 대표님이"},
+ {w:"NEXT",cls:"",v:"v4",k:"05 · AI AGENT",h:"AI, 이미 잘 쓰고 계시죠.<br>차이는 그 <span style='color:var(--mint)'>다음</span>이에요",p:"대답에서 멈추지 않고 실행까지 — <b>AI 에이전트</b>예요. 채팅창 AI는 답을 주고 끝나지만, 매니저는 <b>자료 찾기 → 파일 → 메일 → 할 일 → 기록</b>까지 이어서 하고 끝나면 휴대폰으로 알려 드려요"},
  {w:"MINE",cls:"",v:"v5",k:"06 · LOCAL AGENT · MEMORY",h:"채팅창이 아니라,<br>내 컴퓨터에 사는 매니저",p:"내 파일을 찾아 고치고, 아침 브리핑은 먼저 보내고, 밖에선 휴대폰으로 한마디. 한 번 알려 준 건 <b>지침(컨텍스트 메모리)</b>으로 남아요 <small>(휴대폰 지시는 컴퓨터가 켜져 있을 때)</small>"},
- {w:"DONE",cls:"fill",v:"v6",k:"07 · OUTCOME, NOT TOOLS",h:"어떤 작업이든,<br><span style='color:var(--mint)'>배우지 말고 시키세요</span>",p:"영상·디자인·문서·엑셀… 새 프로그램을 깔고 배우는 대신 <b>원하는 결과물을 말하면</b> 매니저가 만들어 와요. 이제 익힐 건 툴 사용법이 아니라 '무엇이 필요한지' 하나예요 — 가끔 \"크레딧 충전해 주세요\" 부탁은 하지만요 😉 <small>(브랜디움 대표의 실제 한 주: 영상 3편 납품, 편집 프로그램 0번)</small>"},
- {w:"TO-BE",cls:"mint",v:"v7",k:"08 · HUMAN IN THE LOOP",h:"과정은 AI가 잘해요.<br>나는 '무엇을, 왜'만",p:"어떤 프로그램을 쓸지, 어떤 순서로 할지는 매니저가 알아서 정해요. 대표님은 <b>무엇을 원하는지, 왜 필요한지</b>만 말해 주세요. 다 되면 결과를 보고 '좋아' 또는 '여기만 고쳐 줘' 한마디. 메일 보내기·결제처럼 <b>밖으로 나가는 마지막 버튼은 늘 대표님이</b> 눌러요"}
+ {w:"DONE",cls:"fill",v:"v6",k:"07 · OUTCOME, NOT TOOLS",h:"어떤 작업이든,<br><span style='color:var(--mint)'>배우지 말고 시키세요</span>",p:"영상·디자인·문서·엑셀… 새 프로그램을 깔고 배우는 대신 <b>원하는 결과물을 말하면</b> 매니저가 만들어 와요. 이제 익힐 건 툴 사용법이 아니라 '무엇이 필요한지' 하나예요 — 가끔 \"크레딧 충전해 주세요\" 부탁은 하지만요 😉 <small>(브랜디움 대표의 실제 한 주: 영상 3편 납품, 편집 프로그램 0번)</small>"}
 ];
 const N=SC.length; let cur=-1;
 $("dots").innerHTML=SC.map(()=>"<i></i>").join("");
@@ -1068,6 +1067,7 @@ const EM=[
  {w:['BRIEF','DONE'],roof:BL,blk:B2,draw:f=>`<path d="M0 0L110-146L220 0Z" fill="${f}" ${st}/><path d="M74-88h72v66H74zM74-70h72M98-70V-22M122-70V-22M74-46h72M90-98v16M130-98v16" ${ln} stroke-width="6"/><path d="M34-10H186" ${ln}/>`},
  {w:['SEAL','DONE'],roof:MC,blk:BL,draw:f=>`<path d="M92-102V-136a18 14 0 0 1 36 0V-102" fill="${f}" ${st}/><path d="M10 0A100 100 0 0 1 210 0Z" fill="${f}" ${st}/><path d="M38 0A72 72 0 0 1 182 0" ${ln}/><path d="M110-62V-12M84-38H136M88-58l10 10M132-58l-10 10" ${ln} stroke-width="6"/><path d="M40-66l-22-18M180-66l22-18" ${ln} stroke-width="6"/>`},
  {w:['TEXT','DONE'],roof:B2,blk:DB,draw:f=>`<path d="M40-132H180Q206-132 206-106V-58Q206-32 180-32H88L46 0 58-32H40Q14-32 14-58V-106Q14-132 40-132Z" fill="${f}" ${st}/><circle cx="70" cy="-82" r="11" fill="${C}"/><circle cx="110" cy="-82" r="11" fill="${C}"/><circle cx="150" cy="-82" r="11" fill="${C}"/>`},
+ {w:['YOUR','CALL'],roof:BL,blk:LT,draw:f=>`<rect x="18" y="-118" width="184" height="78" rx="39" fill="${f}" ${st}/><path d="M96-96L132-79L96-62Z" fill="${C}"/><path d="M152-58V-6L164-18L174 4L186-1L176-23H194Z" fill="${WH}" ${st} stroke-width="5"/>`}
 ];
 function em(i,cls){const e=EM[i];return `<g class="${cls||''}"><g class="roof">${e.draw(e.roof)}</g><rect class="blk" x="0" y="0" width="220" height="150" fill="${e.blk}"/><g class="lab"><text x="6" y="68" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[0]}</text><text x="6" y="142" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[1]}</text><path d="M60 148H160" stroke="${C}" stroke-width="5"/></g></g>`}
 
@@ -1076,11 +1076,13 @@ const CAP=[['견적서','"견적서랑 비교견적서 두 건 만들어 줘"','
 ['보고서','"이번 달 운영 결과 보고서 써 줘"','발행 수·예산 집행표·다음 달 제안까지 6쪽으로.'],
 ['일정 브리핑','"오늘 뭐 해야 해?"','일정·답할 메일·마감 임박을 아침마다 한 장으로.'],
 ['계약서 날인','"직인이랑 내 이름, 오늘 날짜 넣어 줘"','최종본 PDF로 만들어 휴대폰에서 바로 확인.'],
-['안내 문자','"신청자분들께 장소 변경 문자 보내 줘"','명단의 연락처로 17명에게 같은 안내를.']];
-const BG=['#120d0b','#0f1a15','#1a0c13','#120f0d','#0f1a15'];
+['안내 문자','"신청자분들께 장소 변경 문자 보내 줘"','명단의 연락처로 17명에게 같은 안내를.'],
+['대표님 몫','"좋아, 보내자"','어떤 프로그램을 어떤 순서로 쓸지는 매니저가. 대표님은 무엇을·왜만 말하고, 메일 보내기·결제처럼 밖으로 나가는 마지막 버튼만 눌러요.']];
+const YOU=['보내기만 누르기','읽고 "좋아" 한마디','아침에 읽기만','최종본 확인만','"보내도 돼" 한마디',''];
+const BG=['#120d0b','#0f1a15','#1a0c13','#120f0d','#0f1a15','#1a0c13'];
 const pin=document.querySelector('.pin'),show=document.querySelector('.show');
 const lays=EM.map((e,i)=>{const d=document.createElement('div');d.className='lay';
- d.innerHTML=`<div class="dcap"><b>${e.w.join(' ')}</b><p>${CAP[i][0]} · ${CAP[i][1]}</p><small>${CAP[i][2]}</small></div><div class="dword">( ${e.w[0]} ${e.w[1]} )</div><svg viewBox="-10 -160 240 320">${em2(i)}</svg>`;pin.appendChild(d);return d});
+ d.innerHTML=`<div class="dcap"><b>${e.w.join(' ')}</b><p>${CAP[i][0]} · ${CAP[i][1]}</p><small>${CAP[i][2]}</small>${YOU[i]?`<div class="you">대표님은 → <b>${YOU[i]}</b></div>`:''}</div><div class="dword">( ${e.w[0]} ${e.w[1]} )</div><svg viewBox="-10 -160 240 320">${em2(i)}</svg>`;pin.appendChild(d);return d});
 const sayIn=document.querySelector('.say-it');let cur=-1,mTimer=null,mk=0;
 const dots=document.createElement('div');dots.className='mdots';dots.innerHTML=EM.map(()=>'<i></i>').join('');pin.appendChild(dots);
 function mShow(n){lays.forEach((l,k)=>l.classList.toggle('on',k===n));mk=n;pin.style.background=BG[n];[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n))}

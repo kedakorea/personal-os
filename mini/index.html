@@ -72,13 +72,24 @@ h1 em{font-style:normal;color:var(--mint)}
 .again{display:block;margin:18px auto 0;background:none;border:0;color:var(--tx2);font:600 13.5px Pretendard;text-decoration:underline;cursor:pointer}
 footer{border-top:1px solid var(--ln);color:#8f7d75;font-size:12px;line-height:1.8;padding:24px 22px}
 footer a{color:#cbbbad}
-</style></head><body>
+
+/* 12/17 대표님: 질문과 고르는 칸이 구분되게 — 질문은 검은 바탕 큰 글씨, 고르는 칸은 한 단계 밝은 판 안에 */
+.step{margin-top:38px}
+.step h2{font-size:21px;margin-bottom:14px}
+.step h2 i{font-size:13px;padding:6px 10px 4px}
+.pane{background:#1f1a18;border:1px solid #352d2a;border-radius:20px;padding:6px 16px 18px}
+.pane .grp{color:#a8978d;margin:14px 0 8px}
+.pane .chips button{background:#2c2523;border-color:#3d3431}
+.pane .works{padding-top:12px}
+.pane .works button{background:#2c2523;border-color:#3d3431}
+.chips button.on,.works button.on{background:#fff!important;color:var(--bk)!important;border-color:#fff!important}
+</style><style id="logo1217">/* 12/17 대표님: 메인처럼 브랜디움 로고 흰색 */nav img[src*="logo_butter"],header img[src*="logo_butter"],.logo img[src*="logo_butter"]{filter:brightness(0) invert(1)}</style></head><body>
 <nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a class="bk" href="../">← 브랜디움</a></nav>
 <main>
 <section id="pick">
  <div class="hero"><p class="en">MINI BLUEPRINT</p><h1>30초 만에 보는<br><em>내 퍼스널 OS</em> 미니 설계도</h1><p class="sub">두 가지만 고르면, 대표님 OS에 생길 부서 3개를 바로 보여 드려요. 로그인도, 기다림도 없어요.</p></div>
- <div class="step"><h2><i>01</i> 어떤 일을 하세요?</h2><div id="jobs"></div></div>
- <div class="step"><h2><i>02</i> 제일 귀찮은 일 2개 <small id="wc">0 / 2</small></h2><div class="works" id="works"></div></div>
+ <div class="step"><h2><i>01</i> 어떤 일을 하세요?</h2><div class="pane" id="jobs"></div></div>
+ <div class="step"><h2><i>02</i> 제일 귀찮은 일 2개 <small id="wc">0 / 2</small></h2><div class="pane"><div class="works" id="works"></div></div></div>
  <button class="go" id="go" disabled>미니 설계도 보기 →</button>
  <p class="hint" id="hint">직업 하나와 귀찮은 일 2개를 골라 주세요</p>
 </section>
