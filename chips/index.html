@@ -831,6 +831,85 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
 </style>
 <script>/* 서비스 상품 보기 → 서비스 탭 눌러 주기 */
 document.addEventListener('click',e=>{const a=e.target.closest('.svgo');if(!a)return;setTimeout(()=>{const b=[...document.querySelectorAll('#ftabs button')].find(x=>x.dataset.c===a.dataset.tab);b&&b.click();const it=document.getElementById('ftabs');it&&it.scrollIntoView({behavior:'smooth',block:'start'})},60)});</script>
+<style id="chipscene1218">/* 2026-12-18 대표님: 첫 칸 — 고르기·칩·붙여넣기·능력 장착을 한 장면으로 */
+.sc{position:relative;margin-top:34px;display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1.05fr);gap:10px;align-items:stretch;max-width:1100px}
+.scs,.scm{background:#1a1514;border:1px solid #2e2725;border-radius:24px;padding:16px;position:relative;min-width:0}
+.sch{font-size:14px;font-weight:900;color:#ff7ab8;margin-bottom:10px}
+.scg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk{background:#221c1a;border:1px solid #3a322f;border-radius:16px;padding:14px 12px;display:flex;flex-direction:column;gap:4px;transition:transform .45s cubic-bezier(.2,1.4,.4,1),border-color .3s,box-shadow .3s,opacity .3s}
+.sk i{font-style:normal;font-size:28px;line-height:1}.sk b{font-size:14px;color:#fff;line-height:1.35}.sk span{font-size:12px;font-weight:800;color:#ffd76a}
+.sk.skp{transform:translateY(-8px) scale(1.05);border-color:#7FEFBD;box-shadow:0 14px 30px #0009,0 0 0 3px #7fefbd44;z-index:2;position:relative}
+.sk.skg{opacity:.45}.sk.skg span:after{content:" · 받음 ✓";color:#7FEFBD}
+.scn{position:absolute;inset:0;pointer-events:none}
+.scn .c{position:absolute;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b631 60%,#c88a12);border:2px solid #ffd76a;box-shadow:0 4px 10px #0008;font:900 12px/26px 'Josefin Sans',Pretendard;text-align:center;color:#5a3d00;animation:scdrop .55s cubic-bezier(.4,1.6,.5,1) both}
+@keyframes scdrop{from{transform:translateY(-70px);opacity:0}to{transform:none;opacity:1}}
+.scp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.scp span{font-size:12px;font-weight:900;color:#8f817a;background:#1a1514;border:1px solid #2e2725;border-radius:99px;padding:4px 10px}
+.scp i{width:4px;height:70px;border-radius:9px;background:repeating-linear-gradient(#7FEFBD 0 8px,transparent 8px 16px);background-size:100% 16px;animation:scflow 1s linear infinite;opacity:.6}
+@keyframes scflow{to{background-position:0 16px}}
+.smh{display:flex;align-items:center;gap:10px}
+.av{width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,#7FEFBD,#3fae84);display:grid;place-items:center;font-size:22px}
+.smh b{display:block;font-size:15px;color:#fff}.smh small{font-size:11.5px;color:#8f817a}
+.slots{margin-left:auto;display:flex;gap:6px}
+.slots i{font-style:normal;width:34px;height:34px;border-radius:10px;border:2px dashed #3a322f;display:grid;place-items:center;font-size:18px;transition:border-color .3s,background .3s}
+.slots i.on{border:2px solid #7FEFBD;background:#13201b;animation:scsnap .5s cubic-bezier(.2,1.8,.4,1)}
+@keyframes scsnap{0%{transform:scale(1.6)}100%{transform:scale(1)}}
+.smc{margin-top:12px;background:#fff;border-radius:16px;padding:12px;min-height:128px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden}
+.smc p{margin:0;max-width:92%;font-size:13.5px;line-height:1.45;border-radius:14px;padding:7px 11px;animation:scin .35s ease both}
+.smc .hint{align-self:center;color:#b3a49b;font-size:12.5px;background:none;animation:none}
+.smc .me{align-self:flex-end;background:#0a84ff;color:#fff;font-weight:700;border-radius:14px 14px 4px 14px}
+.smc .pr{align-self:flex-end;background:#eef6ff;color:#0a5bc4;font-family:ui-monospace,Menlo,monospace;font-size:12px;border:1px dashed #0a84ff88;border-radius:12px}
+.smc .mg{align-self:flex-start;background:#e9fbf2;color:#0d6b47;font-weight:800;border-radius:14px 14px 14px 4px}
+@keyframes scin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.smd{margin-top:10px;background:#120e0d;border:1px solid #2e2725;border-radius:14px;padding:10px 12px;transition:background .6s}
+.smd .t{font-size:12px;font-weight:900;color:#cbbbad}
+.tl2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tl2 em{font-style:normal;font-size:12px;font-weight:800;color:#e9dfd6;background:#262020;border-radius:8px;padding:5px 9px}
+.tl2 em.nw{background:#7FEFBD;color:#0d0a09;animation:scsnap .5s cubic-bezier(.2,1.8,.4,1)}
+.smd.winter{background:linear-gradient(135deg,#1d2a3a,#2b3f55);border-color:#5d7fa3}.smd.winter .t:after{content:" ❄️"}
+.fly{position:absolute;left:0;top:0;z-index:5;pointer-events:none;opacity:0;background:#221c1a;border:2px solid #7FEFBD;border-radius:14px;padding:8px 12px;font-size:13px;font-weight:800;color:#fff;box-shadow:0 14px 30px #000a;transition:transform .8s cubic-bezier(.5,0,.2,1),opacity .25s;white-space:nowrap}
+.cxs-sm.pad{padding-top:56px;padding-bottom:56px}
+.h1l{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.h1l span{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:800;color:#e9dfd6;background:#1a1514;border:1px solid #2e2725;border-radius:99px;padding:10px 16px}
+.h1l span i{font-style:normal;width:24px;height:24px;border-radius:50%;background:#7FEFBD;color:#0d0a09;display:grid;place-items:center;font:700 13px 'Josefin Sans',Pretendard;padding-top:2px}
+.h1l span b{color:#7FEFBD}.h1l em{font-style:normal;font-weight:900;color:#D90368}
+@media(max-width:860px){
+ .sc{grid-template-columns:minmax(0,1fr);gap:6px}
+ .scg{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sk{padding:10px 6px;align-items:center;text-align:center}.sk i{font-size:22px}.sk b{font-size:11px}.sk span{font-size:10.5px}
+ .scp{flex-direction:row;height:34px}.scp i{width:44px;height:4px;background:repeating-linear-gradient(90deg,#7FEFBD 0 8px,transparent 8px 16px);transform:rotate(90deg)}
+ .slots i{width:28px;height:28px;font-size:15px}.smc{min-height:118px}
+ .h1l{flex-direction:column;align-items:stretch}.h1l em{transform:rotate(90deg);align-self:center;line-height:1}.h1l span{font-size:14.5px;border-radius:16px}
+}
+@media(prefers-reduced-motion:reduce){.scp i{animation:none}}
+</style>
+<script>/* 첫 칸 장면: 고르기 → 칩 → 복사·붙여넣기 → 설치 완료 → 능력 장착 (보일 때만 돈다) */
+addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('scStage');if(!S)return;
+ const K=[...S.querySelectorAll('.sk')],slots=[...S.querySelectorAll('.slots i')],chat=document.getElementById('scChat'),coins=document.getElementById('scCoins'),fly=document.getElementById('scFly'),tiles=document.getElementById('scTiles'),dash=document.getElementById('scDash');
+ const W=ms=>new Promise(r=>setTimeout(r,ms));let run=false,vis=false;
+ const rel=el=>{const a=el.getBoundingClientRect(),b=S.getBoundingClientRect();return{x:a.left-b.left,y:a.top-b.top,w:a.width,h:a.height}};
+ const reset=()=>{K.forEach(k=>k.classList.remove('skp','skg'));slots.forEach(s=>{s.className='';s.textContent=''});chat.innerHTML='<p class="hint">여기에 프롬프트를 붙여넣으면…</p>';tiles.innerHTML='<em>✅ 할 일</em><em>📅 일정</em>';dash.classList.remove('winter');coins.innerHTML=''};
+ const say=(c,t)=>{const h=chat.querySelector('.hint');h&&h.remove();const p=document.createElement('p');p.className=c;p.textContent=t;chat.appendChild(p);while(chat.children.length>4)chat.firstChild.remove()};
+ const final=()=>{K.forEach((k,i)=>{k.classList.add('skg');slots[i].className='on';slots[i].textContent=k.querySelector('i').textContent});tiles.innerHTML='<em>✅ 할 일</em><em>📅 일정</em><em>📝 회의록</em><em>🎨 카드뉴스</em><em>🧾 지출표</em>';dash.classList.add('winter');say('mg','✅ 능력 4개 붙었어요')};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){final();return}
+ async function loop(){if(run)return;run=true;
+  while(vis){reset();await W(700);
+   for(let i=0;i<K.length&&vis;i++){const k=K[i];
+    k.classList.add('skp');await W(650);
+    // 칩 떨어짐
+    const r=rel(k),n=+k.dataset.c;coins.innerHTML='';for(let j=0;j<n;j++){const c=document.createElement('span');c.className='c';c.textContent='C';c.style.left=(r.x+r.w/2-15+(j-(n-1)/2)*20)+'px';c.style.top=(r.y+r.h-34)+'px';c.style.animationDelay=(j*.12)+'s';coins.appendChild(c)}
+    await W(700+n*120);coins.innerHTML='';
+    // 복사 → 날아가서 붙여넣기
+    const t=rel(chat);fly.textContent=k.querySelector('i').textContent+' 프롬프트 복사됨';fly.style.transition='none';fly.style.transform=`translate(${r.x+8}px,${r.y+8}px)`;fly.style.opacity=1;void fly.offsetWidth;
+    fly.style.transition='';fly.style.transform=`translate(${t.x+t.w-fly.offsetWidth-12}px,${t.y+t.h-46}px)`;await W(850);fly.style.opacity=0;
+    say('pr','['+k.querySelector('b').textContent+' 프롬프트 붙여넣기]');await W(650);
+    say('mg','✅ 설치 완료! 이제 "'+k.dataset.say+'"만 하세요');await W(500);
+    slots[i].className='on';slots[i].textContent=k.querySelector('i').textContent;
+    if(k.dataset.tile==='theme')dash.classList.add('winter');else{const e=document.createElement('em');e.className='nw';e.textContent=k.dataset.tile;tiles.appendChild(e)}
+    k.classList.remove('skp');k.classList.add('skg');await W(1300)}
+   await W(1800)}
+  run=false}
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop()}),{threshold:.3}).observe(S);
+});</script>
 <style id="chips1218">section.final a.cta.kk{background:#1a1514!important;color:#f7f4ef!important;border:1px solid #3a322f!important;box-shadow:none!important}
 /* 2026-12-18 대표님: OS 확장 상점 — 메인·소개 톤(검정·차콜·민트·베리), 무엇인지·무엇을 하는지 먼저, 상품 썸네일은 아이콘 + '이렇게 말해요' */
 #chips.pad{background:#0d0a09!important;color:#f7f4ef}
@@ -1109,9 +1188,19 @@ document.addEventListener('click',e=>{const a=e.target.closest('.svgo');if(!a)re
 <section class="pad cxs c1" data-pg="chips" id="cwhat"><div class="reveal">
  <span class="label">WHAT IS IT</span><h2 class="cx-h">칩 상점은<br><em>내 매니저용 앱스토어</em>예요</h2>
  <p class="cx-lead">휴대폰에 앱을 깔면 새 기능이 생기죠. 똑같이, 내 매니저에게 <b>새 능력을 하나씩 붙이는 곳</b>이에요.</p>
- <div class="an">
-  <div class="anr"><span class="w">📱 휴대폰</span><i>→</i><span>앱스토어에서 앱 깔기</span><i>=</i><span class="r">📸 새 기능</span></div>
-  <div class="anr on"><span class="w">🙋 내 매니저</span><i>→</i><span>칩 상점에서 능력 붙이기</span><i>=</i><span class="r">📝 새 능력</span></div>
+ <div class="sc" id="scStage" aria-label="칩 상점에서 프롬프트를 골라 매니저에게 붙이는 장면">
+  <div class="scs"><div class="sch">🛍️ 칩 상점</div><div class="scg">
+   <div class="sk" data-i="0" data-c="1" data-say="회의록 정리해 줘" data-tile="📝 회의록"><i>📝</i><b>회의록 정리 규칙</b><span>🪙 1칩</span></div>
+   <div class="sk" data-i="1" data-c="3" data-say="이번 주 카드뉴스 만들어 줘" data-tile="🎨 카드뉴스"><i>🎨</i><b>카드뉴스 템플릿</b><span>🪙 3칩</span></div>
+   <div class="sk" data-i="2" data-c="1" data-say="이 영수증 정리해 줘" data-tile="🧾 지출표"><i>🧾</i><b>영수증 → 지출 정리</b><span>🪙 1칩</span></div>
+   <div class="sk" data-i="3" data-c="3" data-say="겨울 테마로 바꿔 줘" data-tile="theme"><i>🍂</i><b>사무실 화면 시즌 테마</b><span>🪙 3칩</span></div>
+  </div><div class="scn" id="scCoins"></div></div>
+  <div class="scp"><span>복사</span><i></i><span>붙여넣기</span></div>
+  <div class="scm"><div class="smh"><span class="av">🙋</span><div><b>내 매니저</b><small>붙인 능력</small></div><div class="slots"><i></i><i></i><i></i><i></i></div></div>
+   <div class="smc" id="scChat"><p class="hint">여기에 프롬프트를 붙여넣으면…</p></div>
+   <div class="smd" id="scDash"><span class="t">🏢 내 사무실</span><div class="tl2" id="scTiles"><em>✅ 할 일</em><em>📅 일정</em></div></div>
+  </div>
+  <div class="fly" id="scFly"></div>
  </div>
  <div class="pq"><span class="pqi">📋</span><div><b>여기 상품은 전부 '프롬프트'예요</b><p>매니저에게 <u>복사해서 붙여넣기만 하면 되는 지시문</u>이에요. 붙여넣는 순간 매니저가 배우고, 그다음부터는 한마디로 그 일을 해요.</p></div><div class="pqx"><span>복사</span><i>→</i><span>매니저 채팅창에 붙여넣기</span><i>→</i><span class="ok">새 능력 ✓</span></div></div>
 </div></section>
@@ -1142,14 +1231,10 @@ document.addEventListener('click',e=>{const a=e.target.closest('.svgo');if(!a)re
  </div>
  <div class="svn"><span class="svi">🧑‍💻</span><div><b>딱 하나, 프롬프트가 아닌 상품이 있어요</b><p>상품 목록 <em>서비스</em> 칸의 <u>「1:1 원격 점검·추가 세팅 30분」</u>(20칩)은 붙여넣는 글이 아니라, <b>설치 담당자가 원격으로 내 컴퓨터에 접속해</b> 막힌 곳을 고치고 새 업무를 직접 붙여 드리는 서비스예요. 혼자 붙이기 어려울 때 고르세요.</p><a href="#chips" class="svgo" data-tab="서비스">서비스 상품 보기 ↓</a></div></div>
 </div></section>
-<section class="pad cxs c2" data-pg="chips" id="chow"><div class="reveal">
- <span class="label">HOW TO USE</span><h2 class="cx-h">딱 3단계면<br><em>내 OS에 붙어요</em></h2>
- <p class="cx-lead">강의를 듣거나 설정을 만질 필요가 없어요. <b>설치와 시험은 매니저가</b> 해요.</p>
- <div class="hw3">
-  <div class="hws"><span class="n">STEP 1</span><div class="cx-v v-pick"><i>📋</i><i class="on">🎨</i><i>⏰</i><i>📸</i></div><b>골라요</b><p>아래 상품에서 필요한 것 하나</p></div>
-  <div class="hws"><span class="n">STEP 2</span><div class="cx-v v-chip"><span>🪙 칩 3개</span><em>받기</em></div><b>칩 내고 받아요</b><p>복사할 프롬프트(설치 문구)가 나와요</p></div>
-  <div class="hws"><span class="n">STEP 3</span><div class="cx-v v-chat"><p class="me">[복사한 프롬프트 붙여넣기]</p><p class="mg"><i>✅</i>설치 완료! 이제 "○○해 줘"라고만 하세요</p></div><b>붙여넣으면 끝</b><p>내 OS 채팅창에 붙여넣으면 매니저가 설치해요</p></div>
- </div>
+<section class="pad cxs c2 cxs-sm" data-pg="chips" id="chow"><div class="reveal">
+ <span class="label">HOW TO USE · 한 줄 요약</span>
+ <div class="h1l"><span><i>1</i>🧩 아래에서 골라요</span><em>→</em><span><i>2</i>🪙 칩 내고 받으면 프롬프트가 나와요</span><em>→</em><span><i>3</i>📋 내 OS 채팅창에 붙여넣으면 끝 <b>✅ 설치 완료!</b></span></div>
+ <p class="an-n">강의를 듣거나 설정을 만질 필요가 없어요. 설치와 시험은 매니저가 해요.</p>
 </div></section>
 <section class="pad cxs c1" data-pg="chips" id="chonest"><div class="reveal">
  <span class="label">HONESTLY</span><h2 class="cx-h">사실,<br><em>칩 상점 없이도 돼요</em> 🤫</h2>
