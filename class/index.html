@@ -845,6 +845,20 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
 .cst .nx b{color:#7FEFBD}
 .closed1{margin:10px auto 0;max-width:720px;font-size:15.5px;opacity:.85}
 #st3>div{opacity:.6}
+/* 2026-12-18 대표님: 들어오자마자 '1기 마감'이 보이게 — 맨 위 띠 · 대표 그림 도장 · 제목 위 큰 배지 */
+.closebar{background:var(--berry,#D90368);color:#fff;padding:16px calc(var(--frame,0px) + 18px);display:flex;align-items:center;justify-content:center;gap:16px 22px;flex-wrap:wrap;text-align:center;position:relative;z-index:5}
+.closebar .ck{display:inline-flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;line-height:1.2}
+.closebar .ck i{font-style:normal;background:#fff;color:var(--berry,#D90368);font-family:'Josefin Sans',Pretendard;font-weight:800;font-size:.55em;letter-spacing:.14em;padding:6px 10px 4px;border-radius:6px}
+.closebar .cs{font-size:clamp(14.5px,1.5vw,17px);font-weight:600;opacity:.95}
+.closebar .cs b{font-weight:900;border-bottom:2px solid rgba(255,255,255,.7)}
+.closebar a{flex:none;background:#fff;color:var(--berry,#D90368);text-decoration:none;font-weight:800;font-size:14.5px;padding:9px 16px;border-radius:999px}
+.chero .kv{position:relative}
+.chero .kv img{filter:saturate(.55) brightness(.62)}
+.chero .kv .stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-9deg);border:5px solid #fff;outline:3px solid var(--berry,#D90368);background:rgba(217,3,104,.92);color:#fff;border-radius:16px;padding:16px 30px 14px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55);white-space:nowrap}
+.chero .kv .stamp b{display:block;font-weight:900;font-size:clamp(30px,4.6vw,54px);letter-spacing:-.02em;line-height:1.1}
+.chero .kv .stamp small{display:block;font-family:'Josefin Sans',Pretendard;font-weight:800;font-size:clamp(12px,1.3vw,15px);letter-spacing:.3em;margin-top:6px;opacity:.9}
+.cls .chero .label.closed{display:inline-block;background:var(--berry);color:#fff;font-family:Pretendard,sans-serif;font-weight:900;font-size:clamp(18px,1.9vw,22px);letter-spacing:0;padding:9px 18px 8px;border-radius:999px;box-shadow:0 10px 30px rgba(217,3,104,.4);margin-bottom:4px}
+@media(max-width:640px){.closebar{padding:14px 16px;gap:8px 12px}.closebar .cs{font-size:14px;word-break:keep-all}.closebar .cs b{display:table;margin:4px auto 0}.chero .kv .stamp{padding:12px 22px 10px;border-width:4px}.closebar a{font-size:13.5px;padding:8px 14px}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AI퍼스널브랜딩전문가 2급 자격과정", "description": "AI가 나를 설명할 수 있도록 증거와 데이터를 쌓는 7단계 퍼스널 브랜딩 자격과정(온라인 23강 + 오프라인 16시간).", "provider": {"@type": "Organization", "name": "브랜디움 BRAND!UM", "url": "https://mybrandium.com/", "parentOrganization": {"@type": "Organization", "name": "주식회사 캐다 (keda)", "url": "https://kedakorea.com/"}}, "url": "https://mybrandium.com/class/", "inLanguage": "ko", "offers": {"@type": "Offer", "price": 2200000, "priceCurrency": "KRW", "url": "https://mybrandium.com/class/"}}</script><!--seo-->
 <link rel="canonical" href="https://mybrandium.com/class/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
@@ -857,12 +871,13 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
 <div class="links"><a href="os/">PERSONAL OS</a><a href="setup/">SETUP</a><div class="dd"><a href="chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="class/" class="ddt on">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 진행 중</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 안내</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" id="navAcc" href="account/" title="회원가입·로그인">로그인</a></div><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script></nav>
 <div class="wrap">
 
+<div class="closebar" role="status"><span class="ck"><i>CLOSED</i>1기 모집 마감</span><span class="cs">2급 자격과정 1기 모집이 마감되었습니다 · <b>2기는 2027년 상반기 모집 예정</b></span><a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">2기 소식 받기 →</a></div>
 <section class="chero"><div class="in">
  <div>
-  <div class="kv"><img src="class/img/main_1218.jpg" alt="AI퍼스널브랜딩전문가 2급 자격과정 1기 교육 진행 중 — 온라인 23강 + 오프라인 16시간, 7D 퍼스널 OS"></div>
+  <div class="kv"><img src="class/img/main_1218.jpg" alt="AI퍼스널브랜딩전문가 2급 자격과정 1기 교육 진행 중 — 온라인 23강 + 오프라인 16시간, 7D 퍼스널 OS"><div class="stamp" aria-hidden="true"><b>1기 모집 마감</b><small>CLOSED</small></div></div>
  </div>
  <div>
-  <span class="label">CLASS · 1기 모집 마감</span>
+  <span class="label closed">🔒 1기 모집 마감 · 교육 진행 중</span>
   <h1>AI퍼스널브랜딩전문가<br>2급 자격과정</h1>
   <p class="one"><b>7계단으로, 이름값을 자격으로.</b><br>AI가 나를 설명할 수 있도록 <b>증거와 데이터를 쌓는</b> 과정. 7D를 내 퍼스널 OS로 직접 해 봅니다.</p>
   <div class="cst"><div class="r"><span class="bd">1기</span><div><b>모집 마감 · 교육 과정 진행 중</b><small>1기 수강생과 함께 온라인 강의와 오프라인 실습 과정을 운영하고 있습니다.</small></div></div><div class="r nx"><span class="bd g">2기</span><div><b>2027년 상반기 모집 예정</b><small>일정과 수강료는 확정되는 대로 안내드립니다.</small></div></div></div>
