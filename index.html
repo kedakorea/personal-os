@@ -789,7 +789,7 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
 #hqLog li{font-size:12.5px;font-weight:700;color:#e9dfd6;background:#ffffff0d;border-radius:8px;padding:5px 9px;animation:hqin .4s ease both}
 @keyframes hqin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .hqc>b{font-size:19px;color:#fff;margin-top:10px}.hqc>small{font-size:13px;color:#8f817a}
-.hqmsg{position:absolute;z-index:4;font-size:13.5px;font-weight:800;border-radius:16px;padding:8px 12px;white-space:nowrap;opacity:0;pointer-events:none}
+.hqmsg{position:absolute;left:0;top:0;z-index:4;font-size:13.5px;font-weight:800;border-radius:16px;padding:8px 12px;white-space:nowrap;opacity:0;pointer-events:none}
 .hqmsg.hqm1{background:#0a84ff;color:#fff;border-radius:16px 16px 4px 16px}
 .hqmsg.hqm2{background:#fff;color:#0d6b47;border-radius:16px 16px 16px 4px}
 .hqs.hqoff .hqpc .hqscr{background:#0d0a09;box-shadow:0 0 0 1px #3a322f,0 24px 50px #000b}.hqs.hqoff .hqpw{background:#3a322f;box-shadow:none}
@@ -816,9 +816,11 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
 addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('hqS');if(!S)return;
  const L=document.getElementById('hqLog'),m1=S.querySelector('.hqm1'),m2=S.querySelector('.hqm2'),lap=S.querySelector('.hql2 .hqdv'),ph=S.querySelector('.hqp2 .hqdv'),pc=S.querySelector('.hqpc .hqscr');
  const W=ms=>new Promise(r=>setTimeout(r,ms));let vis=false,run=false;
- const pos=el=>{const a=el.getBoundingClientRect(),b=S.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2}};
- const fly=async(m,from,to)=>{const a=pos(from),b=pos(to);m.style.transition='none';m.style.opacity=1;m.style.transform=`translate(${a.x-m.offsetWidth/2}px,${a.y-60}px)`;void m.offsetWidth;await W(450);
-  m.style.transition='transform 1s cubic-bezier(.5,0,.2,1),opacity .3s';m.style.transform=`translate(${b.x-m.offsetWidth/2}px,${b.y-70}px)`;await W(1100);m.style.opacity=0};
+ const pos=el=>{const a=el.getBoundingClientRect(),b=S.getBoundingClientRect();return{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,t:a.top-b.top,bt:a.bottom-b.top}};
+ const fly=async(m,from,to)=>{const a=pos(from),b=pos(to),h=m.offsetHeight||34,isPc=x=>x===pc;
+  const y0=isPc(from)?a.bt-h-14:a.t-h-8, y1=isPc(to)?b.bt-h-14:b.t-h-8;
+  m.style.transition='none';m.style.opacity=1;m.style.transform=`translate(${a.x-m.offsetWidth/2}px,${y0}px)`;void m.offsetWidth;await W(450);
+  m.style.transition='transform 1s cubic-bezier(.5,0,.2,1),opacity .3s';m.style.transform=`translate(${b.x-m.offsetWidth/2}px,${y1}px)`;await W(1100);m.style.opacity=0};
  const log=t=>{const li=document.createElement('li');li.textContent=t;L.appendChild(li);while(L.children.length>3)L.firstChild.remove()};
  const jobs=[[ph,'"견적서 만들어 줘"','📄 견적서 작성 중…','✅ 다 됐어요 · 견적서.pdf'],[lap,'"이번 주 일정 정리해 줘"','📅 일정 정리 중…','✅ 이번 주 일정 5건 정리했어요']];
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){log('📄 견적서 다 됐어요');log('📅 이번 주 일정 정리 완료');return}
