@@ -730,6 +730,74 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
  .cg-vs{grid-template-columns:1fr}
 }
 </style>
+<style id="chipsplit1218">/* 2026-12-18 대표님: 칩 상점 안내를 소개 페이지처럼 나눔 */
+.cxs{background:#0d0a09;color:#f7f4ef}.cxs.c2{background:#16110f}
+.cxs .label{color:#7FEFBD!important}
+.cxs .cx-h{font-size:clamp(34px,4.6vw,58px);line-height:1.18;letter-spacing:-.03em;color:#fff;margin:10px 0 0}.cxs .cx-h em{font-style:normal;color:#7FEFBD}
+.cxs .cx-lead{margin-top:16px;font-size:18px;line-height:1.75;color:#cbbbad;max-width:760px}.cxs .cx-lead b{color:#fff}
+.cxs .reveal>*:not(.label):not(.cx-h):not(.cx-lead){transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.cxs .reveal:not(.on)>.an,.cxs .reveal:not(.on)>.ba,.cxs .reveal:not(.on)>.cn,.cxs .reveal:not(.on)>.hw3,.cxs .reveal:not(.on)>.hv{opacity:0;transform:translateY(30px)}
+.cxs .reveal.on>.an,.cxs .reveal.on>.ba,.cxs .reveal.on>.cn,.cxs .reveal.on>.hw3,.cxs .reveal.on>.hv{transition-delay:.25s}
+/* 비유 */
+.an{margin-top:34px;display:flex;flex-direction:column;gap:12px;max-width:980px}
+.anr{display:grid;grid-template-columns:170px 34px 1fr 34px 170px;align-items:center;gap:6px;background:#1a1514;border:1px solid #2e2725;border-radius:20px;padding:16px 18px}
+.anr span{font-size:18px;font-weight:800;color:#cbbbad}.anr .w{color:#fff}.anr i{font-style:normal;text-align:center;font-weight:900;color:#6b5f59;font-size:20px}
+.anr .r{text-align:center;background:#262020;border-radius:99px;padding:8px 12px}
+.anr.on{background:linear-gradient(90deg,#13201b,#1a1514);border-color:#23463a}.anr.on span{color:#e9fbf2}.anr.on i{color:#7FEFBD}.anr.on .r{background:#7FEFBD;color:#0d0a09}
+.an-n{margin-top:18px;font-size:15px;color:#a3948c}.an-n b{color:#fff}
+/* 전·후 */
+.ba{margin-top:34px;display:grid;grid-template-columns:1fr 50px 1fr;gap:12px;align-items:stretch;max-width:1060px}
+.bac{background:#1a1514;border:1px solid #2e2725;border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:9px}
+.bac.on{background:#fff;border-color:#fff}
+.bl{align-self:flex-start;font-size:12.5px;font-weight:900;border-radius:99px;padding:4px 12px;background:#2e2725;color:#cbbbad}.bac.on .bl{background:#0d0a09;color:#7FEFBD}
+.bac p{margin:0;max-width:88%;font-size:15.5px;line-height:1.5;border-radius:16px;padding:9px 13px}
+.bac .me{align-self:flex-end;background:#0a84ff;color:#fff;font-weight:700;border-radius:16px 16px 4px 16px}
+.bac .mg{align-self:flex-start;background:#262020;color:#cbbbad;border-radius:16px 16px 16px 4px}
+.bac.on .mg{background:#e9fbf2;color:#0d6b47;font-weight:800}.bac .mg small{font-weight:600;font-size:13px;color:#3f8c6c}
+.bar{display:grid;place-items:center;font-size:30px;font-weight:900;color:#D90368}
+.bac:not(.on){opacity:.85}
+.reveal:not(.on) .bac p{opacity:0;transform:translateY(8px)}.bac p{transition:opacity .4s,transform .45s}
+.reveal.on .bac p:nth-of-type(2){transition-delay:.5s}.reveal.on .bac p:nth-of-type(3){transition-delay:.85s}.reveal.on .bac p:nth-of-type(4){transition-delay:1.2s}
+.reveal.on .bac.on p:nth-of-type(1){transition-delay:1.5s}.reveal.on .bac.on p:nth-of-type(2){transition-delay:1.9s}
+/* 칩 */
+.cn{margin-top:34px;display:grid;grid-template-columns:320px 1fr;gap:14px;max-width:1060px}
+.cnp{background:linear-gradient(150deg,#2a1520,#1a1514);border:1px solid #D9036855;border-radius:22px;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+.coins{display:flex;margin-bottom:10px}.coins i{font-style:normal;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font:900 22px 'Josefin Sans',Pretendard;padding-top:3px;color:#5a3d00;background:radial-gradient(circle at 35% 30%,#ffe9a8,#f2b631 60%,#c88a12);box-shadow:inset 0 -4px 0 #a86f0a55,0 6px 16px #0008;margin-left:-12px;border:3px solid #ffd76a}
+.coins i:first-child{margin-left:0}
+.reveal:not(.on) .coins i{transform:translateY(-40px);opacity:0}.coins i{transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .3s}.reveal.on .coins i:nth-child(2){transition-delay:.15s}.reveal.on .coins i:nth-child(3){transition-delay:.3s}
+.cnp b{font-size:24px;color:#fff}.cnp small{font-size:13px;color:#a3948c}
+.cnf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cnf li{background:#1a1514;border:1px solid #2e2725;border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;gap:4px;position:relative}
+.cnf li span{width:30px;height:30px;border-radius:50%;background:#7FEFBD;color:#0d0a09;display:grid;place-items:center;font:700 15px 'Josefin Sans',Pretendard;padding-top:2px;margin-bottom:8px}
+.cnf b{font-size:20px;color:#fff}.cnf small{font-size:14px;color:#a3948c}
+.cnf li:not(:last-child):after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);z-index:1;font-weight:900;color:#D90368;font-size:18px}
+/* 3단계 */
+.hw3{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.hws{background:#1a1514;border:1px solid #2e2725;border-radius:22px;padding:18px 18px 22px}
+.hws .n{font:700 13px 'Josefin Sans',Pretendard;color:#D90368;letter-spacing:.1em}
+.hws .cx-v{height:110px}
+.hws b{display:block;font-size:21px;color:#fff;margin-top:14px}.hws p{font-size:14.5px;color:#b3a49b;margin:4px 0 0}
+.reveal.on .hws:nth-child(2){transition-delay:.15s}
+/* 솔직히 */
+.hj{margin:8px 0 0;font-size:15px;color:#8f817a;font-style:italic}
+.hv{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:980px}
+.hvc{background:#1a1514;border:1px solid #2e2725;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:4px}
+.hvc.on{background:#13201b;border-color:#23463a}
+.hvc i{font-style:normal;font-size:32px;line-height:1;margin-bottom:10px}.hvc b{font-size:22px;color:#fff}.hvc p{margin:0;font-size:15.5px;color:#cbbbad}
+.hvc span{align-self:flex-start;margin-top:12px;font-size:13.5px;font-weight:800;border-radius:99px;padding:5px 12px;background:#262020;color:#cbbbad}.hvc.on span{background:#7FEFBD;color:#0d0a09}
+.hwn{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hwn b{font-size:15px;color:#fff;margin-right:4px}.hwn i{font-style:normal;font-size:14px;font-weight:700;color:#e9dfd6;background:#1a1514;border:1px solid #3a322f;border-radius:99px;padding:7px 13px}
+.cg-div.cg-top{margin:0 0 30px}
+@media(max-width:860px){
+ .cxs .cx-lead{font-size:16px}
+ .anr{grid-template-columns:1fr;gap:6px;text-align:left;padding:14px 16px}.anr i{display:none}.anr .r{justify-self:start}.anr span{font-size:16px}
+ .anr .w{font-size:13px;color:#8f817a}.anr.on .w{color:#7FEFBD}
+ .ba{grid-template-columns:1fr;gap:8px}.bar{transform:rotate(90deg);font-size:24px;height:30px}
+ .cn{grid-template-columns:1fr}.cnf{grid-template-columns:1fr}.cnf li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:14px 16px}.cnf li span{margin:0}.cnf small{flex-basis:100%;margin-left:40px}
+ .cnf li:not(:last-child):after{content:"↓";right:auto;left:26px;top:auto;bottom:-15px;transform:none}
+ .hw3,.hv{grid-template-columns:1fr}
+}
+</style>
 <style id="chips1218">section.final a.cta.kk{background:#1a1514!important;color:#f7f4ef!important;border:1px solid #3a322f!important;box-shadow:none!important}
 /* 2026-12-18 대표님: OS 확장 상점 — 메인·소개 톤(검정·차콜·민트·베리), 무엇인지·무엇을 하는지 먼저, 상품 썸네일은 아이콘 + '이렇게 말해요' */
 #chips.pad{background:#0d0a09!important;color:#f7f4ef}
@@ -1003,44 +1071,58 @@ section.final{position:relative;background:radial-gradient(60% 80% at 50% 110%,#
    <ul><li><span>대표님 시간</span><em>인터뷰 최대 60분</em></li><li><span>세팅</span><em>대표님 업무에 맞춰 전부</em></li><li><span>사용법</span><em>설치 때 바로 써 보며 안내</em></li><li><span>사후 관리</span><em>설치 후 30일 무상 A/S</em></li></ul></div>
  </div></div>
 </section>
+
+<!-- 2026-12-18 대표님: 칩 상점 안내 — 소개 페이지처럼 한 칸에 한 이야기로 나눔 -->
+<section class="pad cxs c1" data-pg="chips" id="cwhat"><div class="reveal">
+ <span class="label">WHAT IS IT</span><h2 class="cx-h">칩 상점은<br><em>내 매니저용 앱스토어</em>예요</h2>
+ <p class="cx-lead">휴대폰에 앱을 깔면 새 기능이 생기죠. 똑같이, 내 매니저에게 <b>새 능력을 하나씩 붙이는 곳</b>이에요.</p>
+ <div class="an">
+  <div class="anr"><span class="w">📱 휴대폰</span><i>→</i><span>앱스토어에서 앱 깔기</span><i>=</i><span class="r">📸 새 기능</span></div>
+  <div class="anr on"><span class="w">🙋 내 매니저</span><i>→</i><span>칩 상점에서 능력 붙이기</span><i>=</i><span class="r">📝 새 능력</span></div>
+ </div>
+ <p class="an-n">상품 하나 = 붙여넣기만 하면 되는 <b>완성형 지시서</b> 한 장 = 매니저의 새 능력 하나</p>
+</div></section>
+<section class="pad cxs c2" data-pg="chips" id="cba"><div class="reveal">
+ <span class="label">BEFORE &amp; AFTER</span><h2 class="cx-h">능력 하나 붙이면,<br><em>한마디로 끝나요</em></h2>
+ <p class="cx-lead">예를 들어 <b>'회의록 정리 규칙'</b>을 붙이면 이렇게 달라져요.</p>
+ <div class="ba">
+  <div class="bac"><span class="bl">붙이기 전</span><p class="me">회의록 정리해 줘</p><p class="mg">어떤 양식으로 정리할까요? 🤔</p><p class="me">음… 지난번처럼, 결정 사항 먼저…</p><p class="mg">지난번이 어떤 양식이었는지 알려 주세요</p></div>
+  <div class="bar">→</div>
+  <div class="bac on"><span class="bl">붙인 뒤</span><p class="me">회의록 정리해 줘</p><p class="mg ok">✅ 늘 쓰던 양식대로 정리했어요<br><small>결정 사항 · 할 일 · 담당자 · 마감일 순서</small></p></div>
+ </div>
+</div></section>
+<section class="pad cxs c1" data-pg="chips" id="ccoin"><div class="reveal">
+ <span class="label">CHIP</span><h2 class="cx-h">칩은<br><em>상점에서 쓰는 코인</em>이에요</h2>
+ <p class="cx-lead">오락실 코인처럼 <b>미리 충전해 두고</b>, 상품마다 정해진 칩을 내고 받아요.</p>
+ <div class="cn">
+  <div class="cnp"><div class="coins"><i>C</i><i>C</i><i>C</i></div><b>칩 3개 = 1,000원부터</b><small>VAT 포함</small></div>
+  <ol class="cnf"><li><span>1</span><b>충전</b><small>마이페이지나 받기 화면에서</small></li><li><span>2</span><b>칩 내기</b><small>상품마다 정해진 개수</small></li><li><span>3</span><b>받기</b><small>설치 문구가 나와요</small></li></ol>
+ </div>
+ <p class="an-n">🛠 <b>1:1 추가 세팅</b>만은 지시서가 아니라, 담당자가 직접 해 드리는 서비스예요.</p>
+</div></section>
+<section class="pad cxs c2" data-pg="chips" id="chow"><div class="reveal">
+ <span class="label">HOW TO USE</span><h2 class="cx-h">딱 3단계면<br><em>내 OS에 붙어요</em></h2>
+ <p class="cx-lead">강의를 듣거나 설정을 만질 필요가 없어요. <b>설치와 시험은 매니저가</b> 해요.</p>
+ <div class="hw3">
+  <div class="hws"><span class="n">STEP 1</span><div class="cx-v v-pick"><i>📋</i><i class="on">🎨</i><i>⏰</i><i>📸</i></div><b>골라요</b><p>아래 상품에서 필요한 것 하나</p></div>
+  <div class="hws"><span class="n">STEP 2</span><div class="cx-v v-chip"><span>🪙 칩 3개</span><em>받기</em></div><b>칩 내고 받아요</b><p>'설치 문구'가 나와요</p></div>
+  <div class="hws"><span class="n">STEP 3</span><div class="cx-v v-chat"><p class="me">[설치 문구 붙여넣기]</p><p class="mg"><i>✅</i>설치 완료! 이제 "○○해 줘"라고만 하세요</p></div><b>붙여넣으면 끝</b><p>내 OS 채팅창에 붙여넣으면 매니저가 설치해요</p></div>
+ </div>
+</div></section>
+<section class="pad cxs c1" data-pg="chips" id="chonest"><div class="reveal">
+ <span class="label">HONESTLY</span><h2 class="cx-h">사실,<br><em>칩 상점 없이도 돼요</em> 🤫</h2>
+ <p class="cx-lead">내가 필요한 규칙을 하나하나 정리해서 매니저에게 붙여넣어도, <b>매니저는 똑같이 배워요.</b></p>
+ <p class="hj">…상품 파는 사람이 할 말은 아닌데, 사실이라서요 ㅎㅎ</p>
+ <div class="hv">
+  <div class="hvc"><i>✍️</i><b>직접 만들기</b><p>규칙을 내가 정리해서 붙여넣기</p><span>무료 · 대신 내 시간이 들어요</span></div>
+  <div class="hvc on"><i>🛍️</i><b>칩 상점</b><p>만들어 둔 완성본을 붙여넣기만</p><span>"뭐라고 말하지?" 고민 없이</span></div>
+ </div>
+ <div class="hwn"><b>이럴 땐 칩 상점이 편해요</b><i>✍️ 직접 쓰기 번거로울 때</i><i>🤔 어디서 시작할지 막막할 때</i><i>🐣 AI가 아직 손에 안 익었을 때</i></div>
+</div></section>
 <section class="pad light" data-pg="chips" id="chips">
  <div class="reveal">
- <span class="label">UPGRADE YOUR OS</span><h2 class="cx-h">내 매니저에게<br><em>새 능력을 붙여요</em></h2>
- <p class="cx-lead">퍼스널 OS는 쓸수록 자라요. 새 업무 규칙·디자인 도구·자동 업무를 <b>앱처럼 골라 붙이면</b>, 내 매니저가 설치하고 시험까지 끝내요. 강의를 듣거나 설정을 만질 필요가 없어요.</p>
- <div class="cg" id="guide">
-  <span class="cg-tag">📖 처음 오셨나요? · 칩 상점 안내서</span>
-  <h3 class="cg-one">한 줄로 말하면, <em>내 매니저용 앱스토어</em>예요</h3>
-  <div class="cg-eq">
-   <div class="cg-t"><i>🛍️</i><span>칩 상점</span><b>매니저용 앱스토어</b></div>
-   <div class="cg-t"><i>🧩</i><span>상품 하나</span><b>새 능력 하나</b><small>붙여넣기만 하면 되는 완성형 지시서</small></div>
-   <div class="cg-t"><i>🪙</i><span>칩</span><b>상점 코인</b><small>3개 1,000원부터(VAT 포함)</small></div>
-  </div>
-  <div class="cg-ex">
-   <p class="cg-exh">예를 들어 <b>'회의록 정리 규칙'</b>을 붙이면</p>
-   <div class="cg-ba">
-    <div class="cg-b"><span class="cg-lb">붙이기 전</span><p class="me">회의록 정리해 줘</p><p class="mg">어떤 양식으로 정리할까요? 🤔</p></div>
-    <div class="cg-ar">→</div>
-    <div class="cg-b on"><span class="cg-lb">붙인 뒤</span><p class="me">회의록 정리해 줘</p><p class="mg">✅ 늘 쓰던 양식대로 정리했어요</p></div>
-   </div>
-  </div>
-  <ol class="cg-steps">
-   <li><span class="cg-n">1</span><i>🧩</i><div><b>골라요</b><p>아래 상품에서</p></div></li>
-   <li><span class="cg-n">2</span><i>🪙</i><div><b>칩 내고 받아요</b><p>'설치 문구'가 나와요</p></div></li>
-   <li><span class="cg-n">3</span><i>📋</i><div><b>붙여넣으면 끝</b><p>내 OS 채팅창에 → <em>✅ 설치 완료!</em></p></div></li>
-  </ol>
-  <div class="cg-honest">
-   <span class="cg-stamp">솔직히 말하면</span>
-   <h3>사실, 칩 상점 없이도 돼요 🤫</h3>
-   <div class="cg-vs">
-    <div class="cg-w"><i>✍️</i><b>직접 만들기</b><p>내가 규칙을 정리해서 붙여넣기</p><span class="ok">매니저는 똑같이 배워요</span></div>
-    <div class="cg-w shop"><i>🛍️</i><b>칩 상점</b><p>만들어 둔 완성본을 붙여넣기만</p><span class="ok">"뭐라고 말하지?" 고민 없이</span></div>
-   </div>
-   <p class="cg-joke">…상품 파는 사람이 할 말은 아닌데, 사실이라서요 ㅎㅎ</p>
-   <div class="cg-when"><span>이럴 땐 칩 상점이 편해요</span><i>✍️ 직접 쓰기 번거로울 때</i><i>🤔 어디서 시작할지 막막할 때</i><i>🐣 AI가 아직 손에 안 익었을 때</i></div>
-  </div>
-  <p class="cg-note">🛠 1:1 추가 세팅은 지시서가 아니라, 담당자가 직접 해 드리는 서비스예요.</p>
- </div>
- <div class="cg-div"><span>SHOP</span><b>여기부터 상품이에요</b><em>↓</em></div>
+ <div class="cg-div cg-top"><span>SHOP</span><b>여기부터 상품이에요</b><em>↓</em></div>
+ <h2 class="cx-h">어떤 능력을<br><em>붙여 볼까요?</em></h2>
  <div class="cx-cats"><span>이런 능력을 붙일 수 있어요</span><i>📋 업무 규칙</i><i>🎨 디자인</i><i>📸 사진·영상</i><i>⏰ 자동 업무</i><i>🎪 행사 운영</i><i>🛠 1:1 추가 세팅</i></div>
  <p class="chiprule" style="margin-top:4px">퍼스널 OS 세팅을 받으신 분이 쓰는 곳이에요 · 칩은 3개 1,000원부터(VAT 포함), 필요할 때 마이페이지나 받기 화면에서 충전 · <a href="refund/">환불 규정</a></p>
  <div class="wallet" id="wallet"><span>🪙 내 칩</span><span id="wbal"><a href="account/">로그인하면 보여요</a></span></div>
