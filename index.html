@@ -751,7 +751,22 @@ header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(1
 .tbody .rs,.tw .rs{font-size:12.5px;color:#8f817a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}.tbody .rs b,.tw .rs b{color:#7FEFBD}
 .tbody .df u,.tw .df u{text-decoration:none;color:#5fd38d}.tbody .df s,.tw .df s{text-decoration:none;color:#ff6b6b}
 .tbody p{margin:2px 0}
-</style></head>
+</style><style id="engarr1218">/* 2026-12-18 대표님: 엔진→회사 '퍼스널 OS 설치' 화살표를 가운데·눈에 띄게 */
+#engine .arr span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:900;color:#0d0a09;background:#7FEFBD;padding:9px 18px;border-radius:99px;box-shadow:0 0 0 6px #0d0a09,0 0 28px #7fefbd99;animation:engpulse 1.8s ease-in-out infinite;white-space:nowrap}
+#engine .arr span:before{content:"⚙️ "}
+@media(min-width:761px){#engine .arr{flex:0 0 260px}#engine .arr span{font-size:15px;padding:8px 14px}}
+#engine .arr i{height:4px}
+#engine .arr i:after{border-left-width:18px;border-width:11px;border-left:18px solid var(--mint);top:-9px;right:-20px}
+@keyframes engpulse{50%{box-shadow:0 0 0 6px #0d0a09,0 0 44px #7fefbdcc;transform:translate(-50%,-50%) scale(1.06)}}
+@media(max-width:760px){
+ #engine .arr{flex:0 0 auto;width:100%;height:150px}
+ #engine .arr i{width:4px;height:auto;top:6px;bottom:24px}
+ #engine .arr i:after{left:-10px;bottom:-20px;top:auto;right:auto;border:12px solid transparent;border-top:18px solid var(--mint)}
+ #engine .arr span{left:50%;top:46%;font-size:18px;padding:11px 22px}
+}
+@media(prefers-reduced-motion:reduce){#engine .arr span{animation:none}}
+</style>
+</head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><a href="/os/">PERSONAL OS</a><a href="/setup/">SETUP</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
