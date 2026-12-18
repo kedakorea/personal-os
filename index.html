@@ -827,6 +827,32 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('hqS');
   if(!vis)break;await W(800);S.classList.add('hqoff');await W(2400);S.classList.remove('hqoff');L.innerHTML='';log('🟢 전원 켜짐 · 매니저 다시 출근');await W(1800)}run=false}
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop()}),{threshold:.3}).observe(S);
 });</script>
+<style id="hq1218b">/* 2026-12-18 대표님: 본사 그림 한눈에 — 판 위로 올리고 간판·크게·전원 알약 */
+.hqs{background:linear-gradient(160deg,#16241d,#120e0d 70%);border:1px solid #2f6b53;border-radius:32px;padding:36px 26px 30px;box-shadow:0 30px 80px #000c,inset 0 0 80px #7fefbd10}
+.hqsign{font-size:22px;font-weight:900;color:#0d0a09;background:#7FEFBD;border-radius:14px;padding:8px 22px;margin-bottom:12px;box-shadow:0 0 0 4px #7fefbd33,0 10px 26px #7fefbd44;letter-spacing:-.02em}
+.hqs.hqoff .hqsign{background:#3a322f;color:#8f817a;box-shadow:none}
+.hqpc{width:min(380px,100%)}
+.hqscr{border-color:#3a3330!important;position:relative}
+.hqman{position:absolute;right:14px;top:12px;display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1;transition:opacity .4s,transform .4s}
+.hqman i{font-style:normal;font-size:10.5px;font-weight:800;color:#7FEFBD;margin-top:3px}
+.hqs.hqoff .hqman{opacity:.25;transform:translateY(6px) scale(.9);filter:grayscale(1)}
+.hqst{font-size:17px!important}
+#hqLog li{font-size:13.5px!important}
+.hqpow{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.hqpow span{font-size:15px;font-weight:900;border-radius:99px;padding:8px 16px}
+.hqpow .a{background:#7FEFBD;color:#0d0a09;box-shadow:0 0 22px #7fefbd66}.hqpow .b{display:none;background:#2a2321;color:#cbbbad}
+.hqs.hqoff .hqpow .a{display:none}.hqs.hqoff .hqpow .b{display:inline-block}
+.hqd .hqdv{width:104px!important;height:104px!important;font-size:52px!important;border-color:#2f6b53!important;background:#16201b!important}
+.hqd b{font-size:19px!important}
+.hqln{height:6px!important;opacity:1!important;filter:drop-shadow(0 0 6px #7fefbdaa)}
+@media(max-width:760px){
+ .hqs{padding:24px 14px 22px;border-radius:24px}
+ .hqsign{font-size:19px}
+ .hqd .hqdv{width:78px!important;height:78px!important;font-size:38px!important}
+ .hqln{width:6px!important;height:30px!important}
+ .hqst{font-size:15px!important}.hqman{font-size:24px}
+}
+</style>
 </head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><a href="/os/">PERSONAL OS</a><a href="/setup/">SETUP</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
@@ -1004,8 +1030,8 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('hqS');
   <div class="hqs" id="hqS">
     <div class="hqd hql2"><div class="hqdv">💻</div><b>노트북</b><small>집 · 카페에서</small><i class="hqln"><em></em></i></div>
     <div class="hqc">
-      <div class="hqpc"><div class="hqscr"><span class="hqst hqon">🟢 매니저 출근 중</span><span class="hqst hqof">😴 본사 불 꺼짐 · 매니저 퇴근</span><ul id="hqLog"></ul></div><i class="hqstn"></i><i class="hqpw" title="전원"></i></div>
-      <b>🏢 본사 컴퓨터</b><small>사무실·집에 켜 둔 PC</small>
+      <div class="hqsign">🏢 본사</div><div class="hqpc"><div class="hqscr"><div class="hqman">🙋<i>매니저</i></div><span class="hqst hqon">🟢 매니저 출근 중</span><span class="hqst hqof">😴 본사 불 꺼짐 · 매니저 퇴근</span><ul id="hqLog"></ul></div><i class="hqstn"></i><i class="hqpw" title="전원"></i></div>
+      <div class="hqpow"><span class="a">⚡ 전원 ON = 매니저 출근</span><span class="b">💤 전원 OFF = 매니저 퇴근</span></div><small>사무실·집에 켜 둔 컴퓨터</small>
     </div>
     <div class="hqd hqp2"><div class="hqdv">📱</div><b>휴대폰</b><small>외출 · 출장 중에</small><i class="hqln"><em></em></i></div>
     <div class="hqmsg hqm1">"견적서 만들어 줘"</div>
