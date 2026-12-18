@@ -2060,23 +2060,30 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .chreal{grid-column:1/-1;margin:0;font-size:14.5px;font-weight:700;color:#7FEFBD;background:#13201b;border:1px solid #23463a;border-radius:14px;padding:12px 16px}
 @media(max-width:860px){.chs.on{grid-template-columns:1fr}.chchat{min-height:0}.chtabs button{font-size:14px;padding:9px 13px}}
 </style>
-<script>/* 귀찮은 일 — 컴퓨터: 멈춘 채 스크롤하면 사례가 옆으로 넘어가며 대화가 한 줄씩 / 휴대폰: 사례 셋을 위아래로 다 보여 줌 (2026-12-18 대표님) */
+<script>/* 귀찮은 일 — 컴퓨터·휴대폰 모두: 멈춘 채 스크롤하면 사례가 옆으로 넘어가며 대화가 한 줄씩 (2026-12-18 대표님 — 휴대폰도 다 보고 지나가게) */
 (()=>{const box=document.getElementById('chores'),W=document.getElementById('chPin');if(!box||!W)return;
- const T=[...box.querySelectorAll('#chtabs button')],S=[...box.querySelectorAll('.chs')],st=box.querySelector('.chst'),n=S.length;
+ const T=[...box.querySelectorAll('#chtabs button')],S=[...box.querySelectorAll('.chs')],st=box.querySelector('.chst'),n=S.length,pi=W.querySelector('.chpi'),tabs=box.querySelector('#chtabs');
  const L=S.map(s=>[...s.querySelectorAll('.chchat p')]);
- const big=()=>innerWidth>=900&&innerHeight>=640&&document.documentElement.classList.contains('fxon');
- const R=1,M=.8,U=n*R+(n-1)*M,GAP=40;
+ const fx=()=>document.documentElement.classList.contains('fxon');
+ const big=()=>innerWidth>=900&&innerHeight>=640&&fx();
+ const sm=()=>!big()&&innerWidth<900&&innerHeight>=480&&fx();   // 휴대폰 멈춤 장면
+ const on=()=>big()||sm();
+ const R=1,M=.8,U=n*R+(n-1)*M;
  const prog=()=>{const r=W.getBoundingClientRect(),span=W.offsetHeight-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(1,span)))};
- const tick=()=>{if(!big())return;const u=prog()*U;let pos=0,rev=[];
+ const tick=()=>{if(!on())return;const u=prog()*U;let pos=0,rev=[];
   for(let i=0;i<n;i++){const s0=i*(R+M);if(u<s0){rev[i]=0;continue}const t=u-s0;if(t<R){pos=i;rev[i]=Math.min(1,t/(R*.8))}else{rev[i]=1;pos=i<n-1?Math.min(i+1,i+(t-R)/M):i}}
-  const w=st.clientWidth;st.style.transform=`translateX(${-pos*(w+GAP)}px)`;
+  const w=st.clientWidth,gap=parseFloat(getComputedStyle(st).columnGap)||40;st.style.transform=`translateX(${-pos*(w+gap)}px)`;
   const k=Math.round(pos);T.forEach((b,i)=>b.classList.toggle('on',i===k));
-  L.forEach((ps,i)=>{const m=Math.round((rev[i]||0)*ps.length);ps.forEach((p,j)=>p.classList.toggle('sh',j<m))})};
- const setup=()=>{const on=big();W.classList.toggle('pinon',on);box.classList.toggle('chbig',on);if(!on){st.style.transform='';S.forEach(s=>s.classList.add('on'))}tick()};
- T.forEach((b,i)=>b.onclick=()=>{if(!big())return;const span=W.offsetHeight-innerHeight,y=W.getBoundingClientRect().top+scrollY+span*((i*(R+M)+R*.98)/U);scrollTo({top:y,behavior:'smooth'})});
- // 휴대폰: 보이면 그 사례 대화가 한 줄씩
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(big()||!e.isIntersecting)return;const ps=[...e.target.querySelectorAll('.chchat p')];ps.forEach((p,j)=>setTimeout(()=>p.classList.add('sh'),300+j*420));io.unobserve(e.target)}),{threshold:.25});S.forEach(s=>io.observe(s));
- addEventListener('scroll',tick,{passive:true});addEventListener('resize',setup);setup();
+  L.forEach((ps,i)=>{const m=Math.round((rev[i]||0)*ps.length);ps.forEach((p,j)=>p.classList.toggle('sh',j<m))});
+  if(W.classList.contains('pinm'))box.querySelectorAll('.chchat').forEach(c=>{c.scrollTop=c.scrollHeight})};
+ const setup=()=>{const b=big(),m=sm();W.classList.toggle('pinon',b||m);W.classList.toggle('pinm',m);box.classList.toggle('chbig',b);box.classList.toggle('chsm',m);
+  if(m){pi.style.removeProperty('--chh');const h=tabs.offsetTop,nv=document.querySelector('nav');pi.style.setProperty('--chh',h+'px');pi.style.setProperty('--chnav',(nv?nv.offsetHeight:54)+'px')}else pi.style.removeProperty('--chh');
+  if(!b&&!m){st.style.transform='';S.forEach(s=>s.classList.add('on'))}tick()};
+ T.forEach((b,i)=>b.onclick=()=>{if(!on())return;const span=W.offsetHeight-innerHeight,y=W.getBoundingClientRect().top+scrollY+span*((i*(R+M)+R*.98)/U);scrollTo({top:y,behavior:'smooth'})});
+ // 멈춤 장면을 못 쓰는 화면(아주 낮은 가로 화면·움직임 줄이기): 보이면 그 사례 대화가 한 줄씩
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(on()||!e.isIntersecting)return;const ps=[...e.target.querySelectorAll('.chchat p')];ps.forEach((p,j)=>setTimeout(()=>p.classList.add('sh'),300+j*420));io.unobserve(e.target)}),{threshold:.25});S.forEach(s=>io.observe(s));
+ let rw=innerWidth;addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{if(sm()&&Math.abs(innerWidth-rw)<2&&W.classList.contains('pinm')){tick();return}rw=innerWidth;setup()});setup();
+ document.fonts&&document.fonts.ready.then(setup);
 })();</script>
 
 <style id="life1218">/* 2026-12-18 대표님: 생활 사례를 '말 한마디 → 여러 일이 한 번에' 대화로 */
@@ -2202,6 +2209,50 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{root:T,threshold:.55});T.querySelectorAll('.lf').forEach(c=>io.observe(c));
  const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){T.querySelectorAll('.lf').forEach(c=>{const r=c.getBoundingClientRect(),t=T.getBoundingClientRect();if(r.left<t.right-40)c.classList.add('in')});io2.disconnect()}}),{threshold:.3});io2.observe(T);
 })();</script>
+<style id="chores1218m">/* 2026-12-18 대표님: 귀찮은 일 — 휴대폰도 멈춘 채 옆으로 넘기기. 사례 하나가 한 화면에 들어오게 줄임 */
+@media(max-width:899px){
+ #chPin.pinm{height:330vh;position:relative}
+ /* 제목·설명은 평소처럼 위로 지나가고, 점·사례부터 화면 위(메뉴 아래)에 붙음 */
+ #chPin.pinm .chpi{position:sticky;top:calc(var(--chnav,54px) - var(--chh,0px));height:calc(100svh - var(--chnav,54px) + var(--chh,0px));display:flex;flex-direction:column;overflow:hidden}
+ #chPin.pinm .chtabs{display:flex!important;justify-content:center;gap:7px;margin:10px 0 0;flex:0 0 auto}
+ #chPin.pinm .chtabs button{font-size:0;width:8px;height:8px;padding:0;border:0;background:#4a403c;border-radius:99px;transition:width .3s,background .3s}
+ #chPin.pinm .chtabs button.on{width:26px;background:#7FEFBD}
+ #chPin.pinm .chst{display:flex;gap:16px;margin-top:8px;flex:1 1 auto;min-height:0;will-change:transform;padding-bottom:84px}
+ #chores #chPin.pinm .chs{display:flex!important;flex-direction:column;flex:0 0 100%;min-width:0;gap:8px;margin:0;height:100%}
+ #chPin.pinm .chs:before{font-size:17px;line-height:1.3;flex:0 0 auto}
+ /* 숨은 곳: 한 줄 띠 */
+ #chPin.pinm .chmap{padding:9px 10px 10px;gap:7px;border-radius:16px;flex:0 0 auto}
+ #chPin.pinm .chmh .ct{font-size:11px;padding:3px 9px}#chPin.pinm .chmh .cnt{font-size:11px}#chPin.pinm .chmh .cnt b{font-size:16px}
+ #chPin.pinm .tiles{display:flex;gap:5px;padding:7px 4px 0 0;margin-top:-4px}
+ #chPin.pinm .tl{flex:1 1 0;min-width:0;padding:6px 2px 5px;gap:3px;border-radius:10px;height:auto;position:relative}
+ #chPin.pinm .tl.wide{flex:1 1 0}
+ #chPin.pinm .fi{width:24px;height:29px;font-size:6.5px;padding-bottom:3px;border-radius:4px 8px 4px 4px;letter-spacing:0}
+ #chPin.pinm .fi:before{width:8px;height:8px}#chPin.pinm .fi:after{top:8px;left:5px;right:7px;height:7px;background:repeating-linear-gradient(#ffffff59 0 1px,transparent 1px 3px)}
+ #chPin.pinm .tl em{font-size:10px;line-height:1.2;letter-spacing:-.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+ #chPin.pinm .tl s,#chPin.pinm .tl u{display:none!important}
+ #chPin.pinm .tl.dn{transform:translateY(-2px)}
+ #chPin.pinm .tl.dn:after{content:"✓";position:absolute;top:-6px;right:-4px;width:16px;height:16px;border-radius:99px;background:#7FEFBD;color:#0d0a09;font:900 10px/16px Pretendard;text-align:center;animation:chpop .45s cubic-bezier(.2,1.6,.4,1)}
+ #chPin.pinm .tl.ls.dn:after{background:#9ccfff;content:"📋";font-size:8px}
+ /* 예전엔 반나절 → 작은 꼬리표 한 줄 */
+ #chPin.pinm .tm{flex-direction:row;flex-wrap:wrap;gap:4px 10px;padding:0;background:none}
+ #chPin.pinm .tm .r{display:flex;gap:5px;align-items:baseline}
+ #chPin.pinm .tm .bar{display:none}
+ #chPin.pinm .tm span{font-size:11px}#chPin.pinm .tm b{font-size:11.5px}
+ #chPin.pinm .tm .r:first-child b{text-decoration:line-through;text-decoration-color:#ff7ab899}
+ #chPin.pinm .tm .r:last-child:before{content:"→";color:#7FEFBD;font-weight:900;font-size:12px;margin-right:2px}
+ #chPin.pinm .chmap .cap{display:none}
+ /* 대화: 남은 칸을 채우고, 새 줄이 아래에서 올라옴 */
+ #chPin.pinm .chchat{flex:1 1 auto;min-height:0;overflow:hidden;justify-content:flex-start;scroll-behavior:smooth;padding:12px;gap:6px;border-radius:16px}
+ #chPin.pinm .chchat{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 26px);mask-image:linear-gradient(180deg,transparent 0,#000 26px)}
+ #chPin.pinm .chchat p{font-size:13.5px;padding:7px 11px;flex:0 0 auto}
+ #chPin.pinm .chchat .m.l{font-size:12.5px;padding:4px 10px}
+ #chPin.pinm .chchat p:not(.sh){display:none}
+ #chPin.pinm .chchat p.sh{animation:chin .35s cubic-bezier(.2,.8,.2,1)}
+ #chPin.pinm .chreal{font-size:12px;padding:7px 11px;border-radius:12px;flex:0 0 auto;line-height:1.45}
+}
+@media(max-width:899px) and (max-height:700px){#chPin.pinm .chs:before{font-size:15.5px}#chPin.pinm .chchat p{font-size:13px;padding:6px 10px}#chPin.pinm .chreal{display:none}}
+@keyframes chin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+</style>
 <style id="dplus1218">/* 2026-12-18 대표님: 매니저의 하루는 기본 세팅 — 원하는 건 더하고 빼요 */
 .dplus{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:16px;background:linear-gradient(120deg,#13201b,#16110f 60%);border:1px solid #23463a;border-radius:24px;padding:24px}
 .dpl .tg{display:inline-block;font-size:12.5px;font-weight:900;color:#0d0a09;background:#7FEFBD;border-radius:99px;padding:4px 12px}
