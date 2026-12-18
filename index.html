@@ -853,6 +853,11 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('hqS');
  .hqst{font-size:15px!important}.hqman{font-size:24px}
 }
 </style>
+<style id="hq1218c">/* 2026-12-18 대표님: 노트북도 OK · 출근할 때만 켜도 OK */
+.hqfx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:820px}
+.hqfx span{font-size:15px;font-weight:800;color:#e9fbf2;background:#13201b;border:1px solid #2f6b53;border-radius:99px;padding:8px 15px}
+@media(max-width:760px){.hqfx span{font-size:13.5px;padding:7px 12px}}
+</style>
 </head>
 <body>
 <header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><a href="/os/">PERSONAL OS</a><a href="/setup/">SETUP</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 모집</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 · 얼리버드</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
@@ -1025,21 +1030,22 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('hqS');
 <!-- 2026-12-18 대표님: '본사' 개념 — 켜 둔 컴퓨터가 본사, 노트북·휴대폰은 본사에 연결해 일 시키기 -->
 <section id="hq">
   <div class="k">HEADQUARTERS</div>
-  <h2>켜 둔 내 컴퓨터가<br><em>우리 회사 본사</em>예요</h2>
-  <p class="hql">퍼스널 OS는 대표님 컴퓨터에 설치돼요. 그 컴퓨터가 <b>본사</b>예요.<br><b>본사 컴퓨터를 켜 두면 매니저가 출근</b>하고, 노트북·휴대폰은 어디서든 본사에 연결해 일을 시키는 창구예요.</p>
+  <h2>퍼스널 OS를 설치한 내 컴퓨터가<br><em>우리 회사 본사</em>예요</h2>
+  <p class="hql">퍼스널 OS는 대표님 컴퓨터에 설치돼요. 그 컴퓨터가 <b>본사</b>예요.<br><b>본사 컴퓨터를 켜면 매니저가 출근</b>하고, 끄면 퇴근해요. 켜져 있는 동안은 휴대폰·다른 기기로 어디서든 일을 시킬 수 있어요.</p>
+  <div class="hqfx"><span>💻 노트북에 설치해도 OK</span><span>☀️ 출근할 때만 켜서 써도 OK</span><span>🌙 늘 켜 두면 24시간 출근</span></div>
   <div class="hqs" id="hqS">
     <div class="hqd hql2"><div class="hqdv">💻</div><b>노트북</b><small>집 · 카페에서</small><i class="hqln"><em></em></i></div>
     <div class="hqc">
       <div class="hqsign">🏢 본사</div><div class="hqpc"><div class="hqscr"><div class="hqman">🙋<i>매니저</i></div><span class="hqst hqon">🟢 매니저 출근 중</span><span class="hqst hqof">😴 본사 불 꺼짐 · 매니저 퇴근</span><ul id="hqLog"></ul></div><i class="hqstn"></i><i class="hqpw" title="전원"></i></div>
-      <div class="hqpow"><span class="a">⚡ 전원 ON = 매니저 출근</span><span class="b">💤 전원 OFF = 매니저 퇴근</span></div><small>사무실·집에 켜 둔 컴퓨터</small>
+      <div class="hqpow"><span class="a">⚡ 전원 ON = 매니저 출근</span><span class="b">💤 전원 OFF = 매니저 퇴근</span></div><small>퍼스널 OS를 설치한 컴퓨터 (노트북도 OK)</small>
     </div>
     <div class="hqd hqp2"><div class="hqdv">📱</div><b>휴대폰</b><small>외출 · 출장 중에</small><i class="hqln"><em></em></i></div>
     <div class="hqmsg hqm1">"견적서 만들어 줘"</div>
     <div class="hqmsg hqm2">✅ 다 됐어요 · 견적서.pdf</div>
   </div>
   <div class="hqr">
-    <div><div class="e">🏢</div><b>본사는 늘 켜 두는 컴퓨터</b><span>켜 둔 데스크톱이면 24시간 출근해요. 노트북도 켜 둔 동안은 일하고, 덮으면 쉬어요.</span></div>
-    <div><div class="e">📲</div><b>어디서든 본사에 연결</b><span>밖에서는 휴대폰·노트북으로 말만 하세요. 일은 본사 컴퓨터가 하고, 끝나면 휴대폰으로 알려 드려요.</span></div>
+    <div><div class="e">🏢</div><b>켜는 시간은 내 방식대로</b><span>노트북이면 출근할 때 켜서 쓰고 퇴근할 때 덮으면 돼요. 밤에도 일을 맡기고 싶으면 켜 두세요 — 그동안 24시간 일해요.</span></div>
+    <div><div class="e">📲</div><b>켜져 있으면 어디서든 연결</b><span>본사 컴퓨터가 켜져 있는 동안엔 밖에서 휴대폰으로 말만 하세요. 일은 본사 컴퓨터가 하고, 끝나면 휴대폰으로 알려 드려요.</span></div>
     <div><div class="e">🗂</div><b>자료도 본사에 그대로</b><span>견적서 양식·직인·파일은 본사 컴퓨터에 두고, 매니저가 거기서 꺼내 써요.</span></div>
   </div>
 </section>
