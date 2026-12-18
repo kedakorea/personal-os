@@ -1004,6 +1004,15 @@ addEventListener('DOMContentLoaded',()=>{const G=document.getElementById('nkG');
 .pm .th{background:#120e0d!important;border-right:1px solid #2e2725!important}.pm .x{color:#f7f4ef!important}
 .pm .say span{background:#fff;color:#0d0a09}.pm .buy{background:#D90368!important;color:#fff!important}.pm .buy[disabled]{background:#2e2725!important;color:#8f817a!important}
 .pm .ptxt{background:#0d0a09!important;color:#e9dfd6!important;border-color:#3a322f!important}
+
+/* 2026-12-18 대표님 — 칩 상점 칸들이 왼쪽으로 쏠림: 넓은 화면에서 한 폭(1200)으로 가운데 정렬, 안쪽 블록은 그 폭을 꽉 채움 */
+@media(min-width:861px){
+[data-pg=chips].pad>.reveal{max-width:1200px;margin-left:auto;margin-right:auto}
+.cxs .sc,.cxs .pq,.cxs .dba,.cxs .cn,.cxs .svn,.cxs .hv{max-width:none}
+.cxs .sc{grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr)}
+.cxs .cn{grid-template-columns:360px 1fr}
+.pghead[data-pg=chips]{padding-left:max(42px,calc((100% - 1200px) / 2));padding-right:max(42px,calc((100% - 1200px) / 2))}
+}
 </style>
 </head>
 <body data-pg="chips">
