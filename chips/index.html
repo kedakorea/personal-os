@@ -910,6 +910,58 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('scStag
   run=false}
  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop()}),{threshold:.3}).observe(S);
 });</script>
+<style id="chipnick1218">/* 2026-12-18 대표님: '칩 상점' 별명 + 컴퓨터에 꽂는 칩 그림 / 상품 말풍선 잘림 */
+.pghead .nick{display:inline-flex;align-items:center;gap:6px;margin-top:14px;position:relative;z-index:1;font-size:16px;font-weight:800;color:#0d0a09;background:#fff;border:2px solid #0d0a09;border-radius:99px;padding:7px 16px;box-shadow:3px 3px 0 #0d0a09}
+.pghead .nick b{color:#D90368}
+.nkw{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.nkn{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.nkn span{font-size:15px;font-weight:800;color:#e9dfd6;background:#1a1514;border:1px solid #3a322f;border-radius:99px;padding:8px 14px}
+.nkg{position:relative;display:flex;flex-direction:column;align-items:center;gap:0}
+.mon{width:min(380px,100%);position:relative}
+.scr{background:#0d0a09;border:10px solid #2a2321;border-radius:18px;aspect-ratio:16/9;padding:14px 16px;box-shadow:0 20px 40px #000a,inset 0 0 40px #7fefbd14}
+.scr b{font-size:14px;color:#fff}
+.scr ul{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.scr li{font-size:13px;font-weight:800;color:#7FEFBD;animation:nkin .4s ease both}.scr li.d{color:#6b5f59;font-weight:600;animation:none}
+.scr li:before{content:"✓ ";}.scr li.d:before{content:""}
+.stand{display:block;width:70px;height:26px;margin:0 auto;background:linear-gradient(#2a2321,#1a1514);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.brd{position:relative;margin-top:14px;width:min(440px,100%);background:linear-gradient(135deg,#0f3d2e,#0b2a20);border:2px solid #1f6b50;border-radius:18px;padding:30px 18px 18px;
+ background-image:linear-gradient(135deg,#0f3d2e,#0b2a20),repeating-linear-gradient(90deg,#1f6b5033 0 2px,transparent 2px 26px);background-blend-mode:normal}
+.brd:before{content:"";position:absolute;inset:0;border-radius:16px;background:repeating-linear-gradient(0deg,transparent 0 22px,#2f8f6a22 22px 24px),repeating-linear-gradient(90deg,transparent 0 30px,#2f8f6a1a 30px 32px);pointer-events:none}
+.bt{position:absolute;top:8px;left:14px;font:700 10.5px 'Josefin Sans',Pretendard;letter-spacing:.14em;color:#7FEFBD99}
+.slots2{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative}
+.sl{height:92px;border:2px dashed #7fefbd55;border-radius:12px;position:relative;background:#06180f88}
+.led{position:absolute;bottom:-14px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#2a3a33;transition:background .3s,box-shadow .3s}
+.sl.on .led{background:#7FEFBD;box-shadow:0 0 12px #7FEFBD,0 0 24px #7fefbd88}
+.chps{position:absolute;left:18px;right:18px;top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;pointer-events:none}
+.cp{height:92px;border-radius:10px;background:linear-gradient(160deg,#2b2b2f,#141416);border:1px solid #444;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;
+ transform:translateY(-150px) rotate(-4deg);opacity:0;transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .3s;box-shadow:0 10px 20px #000a}
+.cp:before,.cp:after{content:"";position:absolute;top:12px;bottom:12px;width:6px;background:repeating-linear-gradient(#e8c15a 0 4px,transparent 4px 9px)}
+.cp:before{left:-6px}.cp:after{right:-6px}
+.cp em{font-style:normal;font-size:26px;line-height:1}.cp small{font:700 9px 'Josefin Sans',Pretendard;letter-spacing:.1em;color:#e8c15a}
+.cp.hv{transform:translateY(-70px) rotate(0);opacity:1}
+.cp.in{transform:none;opacity:1;border-color:#7FEFBD;box-shadow:0 0 0 2px #7fefbd55,0 0 22px #7fefbd55}
+@keyframes nkin{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+/* 상품 썸네일 말풍선 잘림 */
+@media(max-width:860px){
+ #chips .prd .th{aspect-ratio:auto;min-height:0;padding:30px 8px 16px;justify-content:center;gap:12px}
+ #chips .prd .th i{width:72px;height:72px;font-size:36px;border-radius:22px}
+ #chips .prd .th em{top:8px;bottom:auto;left:8px}
+ #chips .prd .th .say1{max-width:94%;font-size:11px;padding:4px 9px}
+ .nkw{grid-template-columns:1fr;gap:26px}
+ .sl,.cp{height:74px}.cp em{font-size:21px}.slots2,.chps{gap:9px}.chps{left:14px;right:14px}.brd{padding:28px 14px 18px}
+ .pghead .nick{font-size:14px}
+}
+</style>
+<script>/* 칩 꽂기 그림: 위에서 칩이 내려와 보드에 꽂히면 불이 들어오고 화면에 능력이 생김 */
+addEventListener('DOMContentLoaded',()=>{const G=document.getElementById('nkG');if(!G)return;
+ const C=[...G.querySelectorAll('.cp')],S=[...G.querySelectorAll('.sl')],L=document.getElementById('nkL');const W=ms=>new Promise(r=>setTimeout(r,ms));let vis=false,run=false;
+ const reset=()=>{C.forEach(c=>c.className='cp');S.forEach(x=>x.classList.remove('on'));L.innerHTML='<li class="d">능력 칩을 꽂아 주세요…</li>'};
+ const add=n=>{const d=L.querySelector('.d');d&&d.remove();const li=document.createElement('li');li.textContent=n+' 능력 ON';L.appendChild(li)};
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){C.forEach((c,i)=>{c.className='cp in';S[i].classList.add('on');add(c.dataset.n)});return}
+ async function loop(){if(run)return;run=true;while(vis){reset();await W(500);
+  for(let i=0;i<C.length&&vis;i++){C[i].className='cp hv';await W(650);C[i].className='cp in';await W(380);S[i].classList.add('on');add(C[i].dataset.n);await W(900)}
+  await W(2200)}run=false}
+ new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis)loop()}),{threshold:.3}).observe(G);
+});</script>
 <style id="chips1218">section.final a.cta.kk{background:#1a1514!important;color:#f7f4ef!important;border:1px solid #3a322f!important;box-shadow:none!important}
 /* 2026-12-18 대표님: OS 확장 상점 — 메인·소개 톤(검정·차콜·민트·베리), 무엇인지·무엇을 하는지 먼저, 상품 썸네일은 아이콘 + '이렇게 말해요' */
 #chips.pad{background:#0d0a09!important;color:#f7f4ef}
@@ -959,7 +1011,7 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('scStag
 <div class="links"><a href="os/">PERSONAL OS</a><a href="setup/">SETUP</a><div class="dd"><a href="chips/" class="ddt on">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="chips/" class="cur"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="class/">2급 자격과정 · 1기 모집</a><a href="class/#7d">7D 프로세스</a><a href="class/#levels">2급 vs 1급</a><a href="class/#price">수강료 · 얼리버드</a><a href="class/room/">내 강의실</a></div></div><a href="./#apply">APPLY</a></div><div class="navr"><a class="kd" id="navAcc" href="account/" title="회원가입·로그인">로그인</a></div><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script></nav>
 <div class="wrap">
 
-<section class="pghead" data-pg="chips"><span class="label">OS PLUS STORE</span><h1>OS 확장<br>상점</h1><p>퍼스널 OS를 세팅받은 뒤에도, 필요한 기능을 하나씩 골라 내 OS에 더하는 곳입니다. 앱스토어처럼 고르고, 붙여넣으면 매니저가 설치해요.</p><i class="hw">OS PLUS</i></section>
+<section class="pghead" data-pg="chips"><span class="label">OS PLUS STORE</span><h1>OS 확장<br>상점</h1><span class="nick">💾 줄여서 <b>칩 상점</b>이라고 불러요</span><p>퍼스널 OS를 세팅받은 뒤에도, 필요한 기능을 하나씩 골라 내 OS에 더하는 곳입니다. 앱스토어처럼 고르고, 붙여넣으면 매니저가 설치해요.</p><i class="hw">OS PLUS</i></section>
 <section data-pg="home" class="hero" id="top">
  <div class="stage"><svg id="art" viewBox="0 0 1400 700" role="img" aria-label="퍼스널 OS가 만드는 결과물 — 견적서, 보고서, 일정 브리핑, 계약서 날인, 안내 문자"></svg></div>
  <h1 class="sr">퍼스널 OS — Your work, Your OS.</h1>
@@ -1185,6 +1237,23 @@ addEventListener('DOMContentLoaded',()=>{const S=document.getElementById('scStag
 </section>
 
 <!-- 2026-12-18 대표님: 칩 상점 안내 — 소개 페이지처럼 한 칸에 한 이야기로 나눔 -->
+<section class="pad cxs c2" data-pg="chips" id="cnick"><div class="reveal nkw">
+ <div class="nkt"><span class="label">WHY "CHIP"?</span><h2 class="cx-h">공식 이름은 OS 확장 상점,<br><em>줄여서 '칩 상점'</em></h2>
+ <p class="cx-lead">컴퓨터에 <b>칩을 하나 꽂으면 새 기능</b>이 생기죠. 여기 상품도 똑같아요. 내 퍼스널 OS에 칩처럼 하나씩 꽂으면, <b>매니저에게 새 능력</b>이 생겨요.</p>
+ <div class="nkn"><span>💾 상품 하나 = 칩 하나</span><span>🔌 꽂을수록 OS가 똑똑해져요</span></div></div>
+ <div class="nkg" id="nkG" aria-label="퍼스널 OS 보드에 능력 칩을 꽂는 그림">
+  <div class="mon"><div class="scr"><b>🙋 내 매니저</b><ul id="nkL"><li class="d">능력 칩을 꽂아 주세요…</li></ul></div><i class="stand"></i></div>
+  <div class="brd"><span class="bt">PERSONAL OS BOARD</span>
+   <div class="slots2"><div class="sl"><i class="led"></i></div><div class="sl"><i class="led"></i></div><div class="sl"><i class="led"></i></div><div class="sl"><i class="led"></i></div></div>
+   <div class="chps">
+    <div class="cp" data-n="회의록 정리"><em>📝</em><small>MEETING</small></div>
+    <div class="cp" data-n="카드뉴스 만들기"><em>🎨</em><small>DESIGN</small></div>
+    <div class="cp" data-n="지출 정리"><em>🧾</em><small>RECEIPT</small></div>
+    <div class="cp" data-n="휴대폰 지시"><em>📱</em><small>MOBILE</small></div>
+   </div>
+  </div>
+ </div>
+</div></section>
 <section class="pad cxs c1" data-pg="chips" id="cwhat"><div class="reveal">
  <span class="label">WHAT IS IT</span><h2 class="cx-h">칩 상점은<br><em>내 매니저용 앱스토어</em>예요</h2>
  <p class="cx-lead">휴대폰에 앱을 깔면 새 기능이 생기죠. 똑같이, 내 매니저에게 <b>새 능력을 하나씩 붙이는 곳</b>이에요.</p>
