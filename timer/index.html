@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>발표 타이머</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#111;color:#fff;font-family:-apple-system,"Apple SD Gothic Neo",Pretendard,sans-serif;overflow:hidden}
+body{display:flex;flex-direction:column;transition:background .3s}
+body.warn{background:#e8890c}
+body.over{background:#d8201a}
+body.over.blink #t{opacity:.35}
+#top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 16px 0}
+#lab{font-size:clamp(16px,3.2vw,30px);font-weight:700;opacity:.75}
+#stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+#t{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;font-size:min(36vw,62vh)}
+#msg{margin-top:2vh;font-size:clamp(18px,4.5vw,56px);font-weight:800;min-height:1.2em}
+#bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:0 12px calc(env(safe-area-inset-bottom) + 14px)}
+button{font:inherit;font-size:clamp(14px,2.6vw,20px);font-weight:700;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:999px;padding:10px 16px}
+button.on{background:#fff;color:#111}
+#go{background:#1e31ef;min-width:120px}
+</style></head><body>
+<div id="top"><div id="lab">발표 시간</div><div id="lab2" style="font-size:clamp(14px,2.6vw,22px);opacity:.6">화면 누르기 = 시작·멈춤</div></div>
+<div id="stage"><div id="t">5:00</div><div id="msg"></div></div>
+<div id="bar">
+  <button id="go">▶ 시작</button>
+  <button id="rs">↺ 처음으로</button>
+  <button data-m="3">3분</button><button data-m="5" class="on">5분</button><button data-m="7">7분</button><button data-m="10">10분</button><button data-m="20">20분</button>
+  <button id="snd">🔕 소리 끔</button>
+  <button id="fs">⛶ 전체 화면</button>
+</div>
+<script>
+let total=300, left=300, run=false, endAt=0, tick=null, sound=false, beeped1=false, beeped0=false, lock=null;
+const $=id=>document.getElementById(id), T=$('t'), M=$('msg'), B=document.body;
+function fmt(s){s=Math.abs(s);const m=Math.floor(s/60),x=Math.floor(s%60);return m+':'+String(x).padStart(2,'0')}
+function beep(n){if(!sound)return;try{const a=new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);const s=a.currentTime+i*0.35;g.gain.setValueAtTime(.35,s);g.gain.exponentialRampToValueAtTime(.001,s+.28);o.start(s);o.stop(s+.3)}}catch(e){}}
+function draw(){
+  const s=Math.ceil(left);
+  B.classList.toggle('warn', s<=60 && s>0);
+  B.classList.toggle('over', s<=0);
+  if(s>0){T.textContent=fmt(s);M.textContent= s<=60 ? '1분 남았습니다' : (run?'':(left===total?'':'잠시 멈춤'));}
+  else{T.textContent='+'+fmt(-left);M.textContent='발표 시간이 끝났습니다';}
+  if(s<=60&&!beeped1&&run){beeped1=true;beep(1)}
+  if(s<=0&&!beeped0&&run){beeped0=true;beep(3)}
+  $('go').textContent=run?'⏸ 멈춤':'▶ 시작';
+}
+function loop(){left=(endAt-Date.now())/1000;draw();if(left<=0)B.classList.toggle('blink',Math.floor(-left*2)%2===0)}
+async function wake(){try{if('wakeLock' in navigator){lock=await navigator.wakeLock.request('screen')}}catch(e){}}
+function start(){if(run)return;run=true;endAt=Date.now()+left*1000;tick=setInterval(loop,100);wake();draw()}
+function pause(){if(!run)return;run=false;clearInterval(tick);loop();run=false;draw()}
+function reset(){run=false;clearInterval(tick);left=total;beeped1=beeped0=false;B.classList.remove('blink');draw()}
+function toggle(){run?pause():start()}
+$('stage').onclick=toggle; $('go').onclick=toggle; $('rs').onclick=reset;
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('on'));b.classList.add('on');total=+b.dataset.m*60;reset()});
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'🔔 소리 켬':'🔕 소리 끔';$('snd').classList.toggle('on',sound);if(sound)beep(1)};
+$('fs').onclick=()=>{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d)};
+document.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();toggle()}if(e.key==='r'||e.key==='R'||e.key==='Escape')reset()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&run)wake()});
+const q=new URLSearchParams(location.search).get('m');if(q&&+q>0){total=+q*60;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x.dataset.m===q));}
+reset();
+</script>
+</body></html>
