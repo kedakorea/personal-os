@@ -213,10 +213,11 @@ a.wm.home{color:inherit;text-decoration:none;cursor:pointer}nav a.wm.home:hover 
 const FN="https://ergkmihtllkpuiaevvcv.supabase.co/functions/v1/minwon";
 const P=new URLSearchParams(location.search);let R=P.get("r"),K=P.get("k"),IMG=null;
 /* 12/11 대표님: 주소 깔끔하게 — 받은 링크(?r=&k=)로 한 번 열면 이 기기에 기억하고 주소창은 mybrandium.com/clip/ 만 남김 */
-(()=>{let ok=false;try{if(R&&K){localStorage.setItem("clip_rk",JSON.stringify([R,K]));ok=true}else{const v=JSON.parse(localStorage.getItem("clip_rk")||"null");if(v&&v[0]&&v[1]){R=v[0];K=v[1];ok=true}}}catch(e){}
+const SHORT=(location.search.match(/^\?([a-z0-9]{5,12})$/i)||[])[1]||null;   /* 12/19: 짧은 링크가 기기에 기억된 키보다 먼저 */
+(()=>{let ok=false;try{if(R&&K){localStorage.setItem("clip_rk",JSON.stringify([R,K]));ok=true}else if(!SHORT){const v=JSON.parse(localStorage.getItem("clip_rk")||"null");if(v&&v[0]&&v[1]){R=v[0];K=v[1];ok=true}}}catch(e){}
  if(ok&&(location.search||location.hash))history.replaceState(null,"",location.pathname)})();
 /* 12/12 대표님: 짧은 링크 mybrandium.com/clip?코드 — 코드로 방·키를 받아 기억 */
-(()=>{const m=location.search.match(/^\?([a-z0-9]{5,12})$/i);if(!m||(R&&K))return;
+(()=>{const m=SHORT?[0,SHORT]:null;if(!m||(R&&K))return;
  fetch(FN,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"short",c:m[1]})}).then(r=>r.json()).then(j=>{if(j.ok)location.replace(location.pathname+"?r="+encodeURIComponent(j.r)+"&k="+encodeURIComponent(j.k))}).catch(()=>{})})();
 /* 메뉴·버튼(#use 등)은 주소에 #을 붙이지 않고 부드럽게 이동, CL!P 로고는 첫 화면(맨 위)으로 */
 document.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const h=a.getAttribute("href")||"";
@@ -271,5 +272,8 @@ function renderCases(CS){$("#ccnt").innerHTML=CS.length?' <span class="lc'+(CS.s
   if((j.status==="done"||j.status==="error")&&j.answer)h+='<div class="meta"><div class="hint">'+esc(j.answer)+'</div></div>';
   return h+'</div>'}).join("")}
 function copyF(id){navigator.clipboard.writeText(document.getElementById("f"+id).innerText);const b=document.getElementById("g"+id);b.textContent="복사됨 ✓";setTimeout(()=>b.textContent="답변 복사",1500)}
-if(!R||!K){$("#list").innerHTML='<p class="err">받은 주소 그대로 열어 주세요.</p>'}else{call({action:"info"}).then(r=>{if(r.ok)$("#ttl").textContent="";else $("#list").innerHTML='<p class="err">'+esc(r.error)+'</p>'});load()}
+if(SHORT&&!(R&&K)){$("#list").innerHTML='<p class="hint">여는 중…</p>'}
+else if(!R||!K){$("#list").innerHTML='<p class="err">처음 받은 짧은 링크(mybrandium.com/clip?…)로 한 번만 다시 열어 주세요.</p>'}
+else{call({action:"info"}).then(r=>{if(r.ok)$("#ttl").textContent="";else{try{localStorage.removeItem("clip_rk")}catch(e){}  /* 12/19: 잘못 기억된 키는 지움 */
+ $("#list").innerHTML='<p class="err">이 기기에 기억된 링크가 맞지 않아요. 처음 받은 짧은 링크(mybrandium.com/clip?…)로 한 번만 다시 열어 주세요.</p>'}});load()}
 </script></body></html>
