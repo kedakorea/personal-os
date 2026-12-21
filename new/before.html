@@ -8,6 +8,9 @@
 <script>if(/[?&]v=/.test(location.search))document.documentElement.classList.add("pre")</script>
 <style>html.pre,html.pre body{background:#05080a}html.pre header,html.pre #hero{visibility:hidden}#hero .hchip,#hero .hbot,#hero .htop .k,#hero .en,header.mn{transition:opacity .8s ease}
 #hero.quiet .hchip,#hero.quiet .hbot,#hero.quiet .htop .k,#hero.quiet .en,html.quiet header.mn{opacity:0!important}
+#hero .hbot .osnote{max-width:640px;margin:10px auto 0;font-size:clamp(11.5px,.85vw,13px);line-height:1.6;font-weight:500;color:#cdbfb1;opacity:.85;word-break:keep-all;text-shadow:0 2px 14px #000}
+#hero.quiet .osnote{opacity:0!important}
+#hero .osnote{transition:opacity .8s ease}
 </style>
 <meta name="description" content="AI를 배우는 사람 말고, AI를 부리는 사람으로. 퍼스널 OS는 내 컴퓨터에 설치되는 AI 위의 OS예요.">
 <meta property="og:title" content="창 37개를 1개로 — 퍼스널 OS">
@@ -642,7 +645,7 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
 
 <div id="heroWrap"><section id="hero"><a id="top"></a>
   <div class="hbg"></div><div class="hshade"></div>
-  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:22%;top:80%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:78%;top:80%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/midjourney.svg);--c:#111"></i><b>미드저니</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
+  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:22%;top:80%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:78%;top:80%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/canva.svg);--c:#00C4CC"></i><b>Canva</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
   <div class="htop">
     <div class="k">BRAND!UM · PERSONAL OS</div>
     <h1>AI 위의 <em>OS</em></h1>
@@ -650,6 +653,7 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
   </div>
   <div class="hbot">
     <p>AI를 하나하나 배우지 마세요. <b>위에서 부리세요.</b><span>여러 AI를 골라 지휘하는 <i class="term">AI 오케스트레이션</i> — 새 AI는 아래에서 계속 생겨나고, 퍼스널 OS가 골라서 대신 씁니다.</span></p>
+    <p class="osnote">※ 컴퓨터 운영체제가 아니라, Claude를 엔진으로 내 일을 부서·지침·자동 업무로 굴러가게 세팅한 '일의 운영 체계'예요. 다른 AI는 연결해 두면 매니저가 골라 씁니다(일부 유료).</p>
     <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/start/?trial=1">무료 설계도 받기</a></div>
   </div>
 </section></div>
@@ -701,7 +705,7 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
         <div class="pane"><b>⏰ 시간 되면 혼자</b><p>아침 브리핑 <span>먼저 보냄</span></p><p>오늘·내일 마감 <span>알림</span></p><p>일 끝나면 <span>휴대폰 알림</span></p><p>기록 백업 <span>하루 한 번</span></p></div>
         <div class="rule">📌 지침에 남은 것 — <b>견적은 부가세 별도 · 말투는 존댓말 · 거래처 담당자</b> · 새 대화에서도 다시 설명 안 해요</div></div></div>
       <!-- 6 DONE -->
-      <div class="view" id="v6"><div class="chat"><div class="hd">💬 매니저 <small>만드는 중</small></div><div class="bd" style="justify-content:center;gap:.7em"><div class="msg me">다음 주 행사 홍보 영상 30초짜리 필요해</div><div class="msg ai">완성했어요 🎬 <b style="color:var(--mint)">홍보영상_30초.mp4</b><br>자막·배경음악까지 넣었어요</div><div class="nt"><span>🎞 편집 프로그램 <b>0번</b></span><span>🎨 디자인 툴 <b>0번</b></span><span>📚 새로 배운 것 <b>0개</b></span></div></div></div></div>
+      <div class="view" id="v6"><div class="chat"><div class="hd">💬 매니저 <small>만드는 중</small></div><div class="bd" style="justify-content:center;gap:.7em"><div class="msg me">다음 주 행사 홍보 영상 30초짜리 필요해</div><div class="msg ai">완성했어요 🎬 <b style="color:var(--mint)">홍보영상_30초.mp4</b><br>자막·배경음악까지 넣었어요</div><div class="nt" style="opacity:.75"><span>🏢 브랜디움 본사 실제 사례</span></div><div class="nt"><span>🎞 편집 프로그램 <b>0번</b></span><span>🎨 디자인 툴 <b>0번</b></span><span>📚 새로 배운 것 <b>0개</b></span></div></div></div></div>
       <!-- 7 TO-BE -->
       <div class="view" id="v7"><div class="tobe"><b><i>✓</i> 오늘 맡긴 일 끝</b><span>남은 건 대표님의 한마디</span><div class="go">좋아, 보내자</div></div></div>
     </div>
@@ -725,7 +729,7 @@ body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 
   <div class="tr2"><div><h2 data-at="0">채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
    <p class="big5" data-at=".12">AI에게 <mark>겨우 40%</mark>만 일을 시키고 있는 셈이에요.</p>
    <p class="lead" data-at=".22">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 실제 대화를 보면 <b>절반은 묻고 답 듣기</b>, 일을 시키는 건 <b>40%</b>뿐이에요. 그마저도 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠.</p>
-   <p class="cnote" data-at=".62">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 77%</b>를 맡겨요. <span>Anthropic Economic Index 2025</span></p></div>
+   <p class="cnote" data-at=".62">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 79%</b>를 맡겨요. <span>Anthropic · 2025.4 (Claude.ai 49% · Claude Code 79%)</span></p></div>
    <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
     <div class="rt"><b id="rn">40<small>%</small></b><span id="rl">채팅창 AI 대화 중<br>일을 '시키는' 대화</span><em class="src">OpenAI·NBER · 2025 · 150만 대화</em></div></div></div>
   <p class="close" data-at=".78">나머지 60%까지 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
@@ -852,7 +856,7 @@ WINS.forEach(([s,c,n,b],k)=>{const d=document.createElement("div");d.className="
   const a=k/WINS.length*Math.PI*2+(k%3)*.4, r=0.30+((k*37)%100)/100*0.22;
   W.push({el:d,x:Math.cos(a)*r,y:Math.sin(a)*r*0.78,rot:((k*53)%30)-15,dl:(k%8)/8});});
 /* 바깥: AI 비 → 아래층 */
-const AIS=[["openai","#111","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],["pickle.png","","피클","전화·예약"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#1f9d6a","닷츠","오픈AI · 늘 켜진 비서"],["midjourney","#111","미드저니","그림"],["anthropic","#b07a4f","MCP","도구 연결"],["notion","#111","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","링크 하나면 붙여요","?"]];
+const AIS=[["openai","#111","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],["pickle.png","","피클","전화·예약"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#1f9d6a","닷츠","오픈AI · 늘 켜진 비서"],["figma","#111","Figma","디자인 파일"],["anthropic","#b07a4f","MCP","도구 연결"],["notion","#111","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","링크 하나면 붙여요","?"]];
 const A=[];
 AIS.forEach(([s,c,n,sub,t],k)=>{const d=document.createElement("div");d.className="aic"+(s?"":" txt");
   d.innerHTML=(s?L(s,c):`<span class="dot" style="background:${c}">${t}</span>`)+`<div><b>${n}</b><small>${sub}</small></div>`;$("ais").appendChild(d);
