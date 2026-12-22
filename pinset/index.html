@@ -45,6 +45,12 @@ body.hasbar main{height:calc(100vh - 102px)}
 .nav{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}.nav button{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:6px 16px;cursor:pointer;font-weight:700;transition:background .12s}.nav button:hover{background:var(--butter)}
 .wrap{position:relative;max-width:100%;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--ink);background:#fff;cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
 .wrap.locked{cursor:default;touch-action:auto}
+.hb.res{background:#7FEFBD;border-color:var(--ink);font-weight:800}
+.hb.res.on{background:var(--ink);color:#7FEFBD}
+.resbadge{position:absolute;left:10px;top:10px;z-index:3;background:#7FEFBD;color:#111;border:2px solid #111;font:800 13px/1 sans-serif;padding:6px 9px;letter-spacing:.02em}
+.rescard{border:2px solid var(--ink);background:#EFFFF7;padding:14px 14px 12px;margin-bottom:14px;box-shadow:4px 4px 0 var(--ink)}
+.rescard b{font-size:15px}.rescard p{font-size:13.5px;line-height:1.6;margin:6px 0 0;color:#333}
+.rescard .bts2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .wrap img{display:block;max-width:100%;max-height:calc(100vh - 180px);pointer-events:none}
 .pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 0;rotate:-45deg;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
 .pin span{rotate:45deg;color:#fff;font-size:12px;font-weight:800}.pin.done,.box.done{opacity:.45}
@@ -353,8 +359,11 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
   <a class="hb" id="srcLink" target="_blank" rel="noopener" style="display:none;text-decoration:none">🌐 원본 사이트</a>
   <button class="hb" id="share">🔗 링크 복사</button>
   <button class="hb" id="exp">📦 정리본</button>
+  <button class="hb res" id="resBtn" style="display:none">🔍 수정본 보기</button>
+  <a class="hb" href="./#new" style="text-decoration:none" title="다른 파일로 새 핀셋 만들기">＋ 새 파일</a>
   <button class="hb fin" id="fin" style="display:none">✅ 수정 메모 완료</button>
 </header>
+<input type="file" id="resFile" accept=".pdf,image/*" multiple style="display:none">
 <div class="bar" id="bar"></div>
 <div class="wait" id="wait"></div>
 <main id="main">
@@ -384,7 +393,8 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
     <button id="exMgr"><b>🤖 내 퍼스널 OS 매니저에게 맡기기</b><small>이 글을 매니저 채팅에 붙여 넣으면, 매니저가 메모를 읽어 원본 파일을 고치고 반영한 메모에 ✓ 를 찍어요.</small></button>
   </div>
   <div id="expMsg" style="font-size:13px;color:var(--ok);margin-top:8px;font-weight:700"></div>
-  <div class="bt"><button class="b2" onclick="$('expPop').classList.remove('on')">닫기</button></div>
+  <div style="font-size:12.5px;color:#555;line-height:1.6;margin-top:10px;border-top:1px dashed #bbb;padding-top:10px">✨ 매니저나 내가 고친 결과물을 올리면 이 핀셋 위쪽에 <b>🔍 수정본 보기</b>가 생겨 원본·메모와 바로 비교할 수 있어요. 직접 올리려면 <a href="#" onclick="$('resFile').click();return false">⬆ 수정본 올리기</a>.</div>
+  <div class="bt"><a class="b2" href="./#new" style="text-decoration:none;display:inline-flex;align-items:center">＋ 새 파일 올리기</a><button class="b2" onclick="$('expPop').classList.remove('on')">닫기</button></div>
 </div></div>
 
 <script>
@@ -395,6 +405,7 @@ const $ = (i) => document.getElementById(i), esc = (t) => String(t ?? "").replac
 // 관리 링크(&o=)로 들어오면 이 브라우저에 기억하고 주소창에선 지움(링크 복사할 때 새지 않게)
 if (DOC && Q.get("o")) { localStorage.setItem("rv_own_" + DOC, Q.get("o")); Q.delete("o"); history.replaceState(null, "", location.pathname + "?" + Q.toString()); }
 const OWN = DOC ? localStorage.getItem("rv_own_" + DOC) || "" : "";
+let RURLS = [], VIEWRES = false;
 let D = null, URLS = [], PINS = [], PAGE = +(localStorage.getItem("rv_p_" + DOC) || 1), FILTER = "all", SEL = null, NEW = null, EDIT = null, IS_OWNER = false;
 const COLORS = ["#e8a43a", "#2f7de1", "#d9467a", "#2e9e6b", "#8a5cd6", "#e0662f", "#1a9bb0", "#7a6a2f"];
 const colorOf = (n) => { if (n === "엘빈" || n === "매니저") return "#432f2e"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
@@ -411,9 +422,14 @@ const fmt = (s) => { const d = new Date(s); return isNaN(d) ? "" : `${d.getMonth
 function vis(p) { return FILTER === "all" || (FILTER === "open" ? !p.done : p.done); }
 function draw() {
   if (!D || !URLS.length) return;
-  PAGE = Math.max(1, Math.min(D.pages, PAGE)); localStorage.setItem("rv_p_" + DOC, PAGE);
-  $("pno").textContent = `${PAGE} / ${D.pages}`;
-  if ($("img").dataset.p != PAGE) { $("img").src = URLS[PAGE - 1]; $("img").dataset.p = PAGE; }
+  const NP = VIEWRES ? RURLS.length : D.pages;
+  PAGE = Math.max(1, Math.min(NP, PAGE)); if (!VIEWRES) localStorage.setItem("rv_p_" + DOC, PAGE);
+  $("pno").textContent = (VIEWRES ? "수정본 " : "") + `${PAGE} / ${NP}`;
+  const want = (VIEWRES ? "r" : "o") + PAGE;
+  if ($("img").dataset.p != want) { $("img").src = VIEWRES ? RURLS[PAGE - 1] : URLS[PAGE - 1]; $("img").dataset.p = want; }
+  document.querySelectorAll(".resbadge").forEach((x) => x.remove());
+  $("resBtn").classList.toggle("on", VIEWRES); $("resBtn").textContent = VIEWRES ? "↩ 원본 보기" : "🔍 수정본 보기";
+  if (VIEWRES) { drawRes(); return; }
   document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => p.page === n && !p.done).length; t.classList.toggle("on", n === PAGE); t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
   document.querySelectorAll(".pin,.box").forEach((x) => x.remove());
   const here = PINS.filter((p) => p.page === PAGE && vis(p));
@@ -449,15 +465,55 @@ function memoHtml(p, n) {
 }
 function bar() {
   const b = $("bar"); let h = "";
-  if (D.finished_at) { b.className = "bar on done"; h = `✅ <b>${fmt(D.finished_at)}</b> 만든 분이 수정 메모를 마감했어요. 이제 정리본으로 고치는 단계예요.` + (IS_OWNER ? ` <button class="hb" onclick="openExp()">📦 정리본 받기</button> <button class="hb" onclick="reopen()">메모 다시 받기</button>` : ""); }
+  if (D.finished_at || D.result) {
+    b.className = "bar on done";
+    const R = D.result;
+    h = R ? `✨ <b>수정본이 올라왔어요</b> · ${fmt(R.at)}${R.by ? " · " + esc(R.by) : ""}${R.note ? " — " + esc(R.note) : ""} <button class="hb res" onclick="showRes(true)">🔍 수정본 보기</button>`
+          : `✅ <b>${fmt(D.finished_at)}</b> 만든 분이 수정 메모를 마감했어요. 고친 결과물이 올라오면 여기서 바로 볼 수 있어요.`;
+    h += ` <button class="hb" onclick="$('resFile').click()">⬆ 수정본 ${R ? "다시 " : ""}올리기</button>`;
+    if (IS_OWNER) h += ` <button class="hb" onclick="openExp()">📦 정리본</button>` + (D.finished_at ? ` <button class="hb" onclick="reopen()">메모 다시 받기</button>` : "");
+    h += ` <a class="hb" href="./#new" style="text-decoration:none;margin-left:auto">＋ 새 파일 올리기</a>`;
+  }
   else if (IS_OWNER) { b.className = "bar on"; h = `👑 내가 만든 핀셋이에요. 메모가 다 모이면 오른쪽 위 <b>✅ 수정 메모 완료</b>를 눌러 주세요. <button class="hb" onclick="removeDoc()" style="margin-left:auto">🗑 핀셋 지우기</button>`; }
   else b.className = "bar";
   b.innerHTML = h; document.body.classList.toggle("hasbar", b.classList.contains("on"));
   $("fin").style.display = IS_OWNER && !D.finished_at ? "" : "none";
 }
+function drawRes() {
+  const R = D.result || {}, NP = RURLS.length;
+  document.querySelectorAll(".pin,.box").forEach((x) => x.remove());
+  const bd = document.createElement("div"); bd.className = "resbadge"; bd.textContent = "수정본 " + (R.ver ? "v" + R.ver : ""); $("wrap").appendChild(bd);
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.classList.toggle("on", n === PAGE); t.style.opacity = n <= NP ? "" : ".35"; t.querySelector("img").src = n <= NP ? RURLS[n - 1] : URLS[n - 1]; t.querySelector("i").style.display = "none"; });
+  const here = PINS.filter((p) => p.page === PAGE);
+  let h = `<div class="rescard"><b>✨ 수정본 ${R.ver ? "v" + R.ver : ""}</b><p>${fmt(R.at)}${R.by ? " · " + esc(R.by) + " 올림" : ""}${R.note ? "<br>" + esc(R.note) : ""}</p>
+    <div class="bts2"><button class="hb" onclick="showRes(false)">↩ 원본·메모 보기</button><button class="hb" onclick="$('resFile').click()">⬆ 다시 올리기</button><a class="hb" href="./#new" style="text-decoration:none">＋ 새 파일 올리기</a></div></div>`;
+  h += `<h3>${PAGE}쪽에 있던 메모 ${here.length}개</h3>`;
+  h += here.length ? here.map((p, i) => `<div class="memo${p.done ? " done" : ""}"><div class="hd"><b>${i + 1}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : '<span style="color:#b5483a;font-weight:700">아직</span>'}</div><div class="tx">${esc(p.note)}</div></div>`).join("") : `<p class="hint" style="text-align:left">이 쪽엔 메모가 없었어요.</p>`;
+  $("side").innerHTML = h;
+  $("wrap").classList.add("locked");
+  $("hint").innerHTML = "수정본을 보고 있어요 · <b>↩ 원본 보기</b>로 메모와 비교 · 키보드 ← → 로 넘기기";
+}
+window.showRes = (on) => { VIEWRES = !!on && RURLS.length > 0; if (!VIEWRES) document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.style.opacity = ""; t.querySelector("img").src = URLS[n - 1]; }); SEL = null; draw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("resBtn").onclick = () => showRes(!VIEWRES);
+$("resFile").onchange = async (e) => {
+  const fs = [...e.target.files]; e.target.value = ""; if (!fs.length) return;
+  const who = $("me").value.trim() || (IS_OWNER ? (D.owner || "만든 분") : "");
+  if (!who) { alert("먼저 위에 '내 이름'을 적어 주세요."); return $("me").focus(); }
+  const note = prompt("무엇을 고쳤는지 한 줄 남겨 주세요 (비워도 돼요)", "") ?? null; if (note === null) return;
+  const say = (t) => { $("bar").classList.add("on"); $("bar").innerHTML = "⬆ " + esc(t); };
+  try {
+    let blobs = []; for (const f of fs) { say(`${f.name} 펼치는 중…`); blobs.push(...(await fileToCanvases(f, say))); }
+    blobs = blobs.slice(0, 200);
+    const r = await api({ action: "result_start", pages: blobs.length, by: who, note });
+    if (!r.ok) throw new Error(r.error);
+    for (let i = 0; i < blobs.length; i++) { say(`수정본 올리는 중… ${i + 1}/${blobs.length}장`); await put(r.uploads[i], blobs[i], "image/jpeg"); }
+    const rd = await api(r.ready_body); if (!rd.ok) throw new Error(rd.error);
+    VIEWRES = true; await load(true);
+  } catch (err) { alert("수정본을 올리지 못했어요: " + err.message); bar(); }
+};
 let waitT = null;
 async function load(first) {
-  const r = await api({ action: "get", withImages: first || !URLS.length });
+  const r = await api({ action: "get", withImages: first || !URLS.length, withResult: true });
   if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
   D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · P!NSET 핀셋";
   if (D.src && /^https?:\/\//.test(D.src)) { $("srcLink").href = D.src; $("srcLink").style.display = ""; $("srcLink").title = D.src; }
@@ -474,6 +530,9 @@ async function load(first) {
     $("thumbs").innerHTML = URLS.map((u, i) => `<div class="th" data-p="${i + 1}"><img loading="lazy" src="${u}"><b>${i + 1}</b><i></i></div>`).join("");
     document.querySelectorAll(".th").forEach((t) => t.onclick = () => { PAGE = +t.dataset.p; SEL = null; draw(); });
   }
+  RURLS = r.rurls || []; $("resBtn").style.display = D.result && RURLS.length ? "" : "none";
+  if (VIEWRES && !RURLS.length) VIEWRES = false;
+  if (first && Q.get("v") === "result" && RURLS.length) VIEWRES = true;
   PINS = r.pins; bar(); draw();
 }
 function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 위에 '내 이름'을 적어 주세요. 누가 남긴 메모인지 보여요."); $("me").focus(); } return n; }
@@ -481,7 +540,7 @@ function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 �
 let DR = null;
 const rel = (e) => { const r = $("img").getBoundingClientRect(); return { x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) }; };
 $("wrap").addEventListener("pointerdown", (e) => {
-  if (!D || D.finished_at || e.button > 0) return;
+  if (!D || D.finished_at || VIEWRES || e.button > 0) return;
   DR = { s: rel(e), el: null }; $("wrap").setPointerCapture(e.pointerId);
 });
 $("wrap").addEventListener("pointermove", (e) => {
@@ -552,7 +611,7 @@ $("exAi").onclick = () => {
 };
 $("exMgr").onclick = () => {
   const m = memoText();
-  copy(`핀셋(P!NSET) 메모를 원본에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title}${D.src ? `\n- 원본 사이트: ${D.src} (${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면을 위에서부터 찍은 장 · N쪽 = N번째 화면)\n  내 사이트면 그 코드를 고치고, 참고 사이트면 메모에 적은 효과·디자인을 내 작업물(사이트·자료)에 옮겨 줘. 움직임·효과는 사이트를 직접 열어(헤드리스 브라우저 등) 스크롤해 보며 확인해.` : D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
+  copy(`핀셋(P!NSET) 메모를 원본에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title}${D.src ? `\n- 원본 사이트: ${D.src} (${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면을 위에서부터 찍은 장 · N쪽 = N번째 화면)\n  내 사이트면 그 코드를 고치고, 참고 사이트면 메모에 적은 효과·디자인을 내 작업물(사이트·자료)에 옮겨 줘. 움직임·효과는 사이트를 직접 열어(헤드리스 브라우저 등) 스크롤해 보며 확인해.` : D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 결과물을 이 핀셋에 '수정본'으로 올려 줘(export 응답 맨 아래 '수정본 올리기' 방법) — 핀셋 화면 🔍 수정본 보기에 원본과 나란히 떠.\n- 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
   $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요.";
 };
 const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = no; i.src = src; });
