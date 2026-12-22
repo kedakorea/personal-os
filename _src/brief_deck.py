@@ -20,8 +20,10 @@ def dv(n):
             f'<div class="dvp">{row}</div></section>')
 
 
-def fr(f, p, t, y0, y1=None):
-    return f'<section class="s fr" data-t="{t}" data-f="{f}" data-p="{p}" data-y0="{y0}" data-y1="{y1 or y0}"></section>'
+def fr(f, p, t, y, g='', cap='', dy=0, m=''):
+    # y = 1920×1080 화면 기준 '모션이 다 끝난' 위치 · g = 같은 묶음이면 클릭 때 제자리에서 펼쳐짐 · cap = 제목이 위로 밀려나는 장은 제목을 따로 띄움
+    return (f'<section class="s fr" data-t="{t}" data-f="{f}" data-p="{p}" data-y="{y}"' + (f' data-g="{g}"' if g else '') +
+            (f' data-cap="{cap}"' if cap else '') + (f' data-dy="{dy}"' if dy else '') + (f' data-m="{m}"' if m else '') + '></section>')
 
 
 COVER = '''<section class="s dark cv" data-t="시작 · 이 자료를 먼저 보는 이유">
@@ -43,7 +45,7 @@ ts = [k / 60 for k in range(61)]
 line = lambda f: 'M' + ' L'.join(f'{P(t, f(t))[0]:.1f} {P(t, f(t))[1]:.1f}' for t in ts)
 area = lambda f: line(f) + f' L{X1} {YB} L{X0} {YB} Z'
 cx, cy = P(.34, .5)
-dots = ''.join(f'<g class="pt" style="animation-delay:{1.1 + k * .25:.2f}s"><circle cx="{P(t, mg(t))[0]:.1f}" cy="{P(t, mg(t))[1]:.1f}" r="7"/>'
+dots = ''.join(f'<g class="pt" style="animation-delay:{.7 + k * .15:.2f}s"><circle cx="{P(t, mg(t))[0]:.1f}" cy="{P(t, mg(t))[1]:.1f}" r="7"/>'
                f'<text x="{P(t, mg(t))[0] - 14:.1f}" y="{P(t, mg(t))[1] - 18:.1f}" text-anchor="middle">{w}</text></g>'
                for k, (t, w) in enumerate(((.13, '+지침'), (.24, '+단가'), (.5, '+말투'), (.72, '+거래처'))))
 xl = ''.join(f'<text x="{P(t, 0)[0]:.1f}" y="{YB + 30}" text-anchor="middle" class="ax">{w}</text>'
@@ -73,24 +75,28 @@ LEARN = f'''<section class="s" data-t="쓸수록 매니저가 더 많이 해요"
 </section>'''
 
 S1 = [dv('1'),
-      fr(1, 1, 'AI 위의 OS', 982),
-      fr(1, 1, '채팅창 AI엔 겨우 40%', 1882, 3382),
-      fr(1, 1, 'AI를 잘 쓰는 사람들은 이미 이렇게', 4782, 5450),
-      fr(1, 1, 'AI 회사 3곳이 내놓은 일하는 AI', 6182, 6882),
-      fr(1, 1, 'Claude는 엔진, 퍼스널 OS는 회사', 7882, 9382),
-      fr(1, 1, '새 AI가 나와도 조급하지 않은 이유', 13842, 14542),
-      fr(1, 1, '차이는 그 다음 — AI 에이전트', 14942, 15242),
-      fr(1, 1, '배우지 말고 시키세요', 17042, 17342),
-      fr(1, 1, '한 장 요약 — 내 컴퓨터에 설치된 우리 회사', 24742, 25742),
-      fr(1, 1, '내 컴퓨터가 우리 회사 본사', 27142, 27842)]
+      fr(1, 1, 'AI 위의 OS', 'hero'),
+      fr(1, 1, '채팅창 AI엔 겨우 40%', 4200),
+      fr(1, 1, 'AI를 잘 쓰는 사람들은 이미 이렇게', 6600),
+      fr(1, 1, 'AI 회사 3곳이 내놓은 일하는 AI', 8200),
+      fr(1, 1, 'Claude는 엔진, 퍼스널 OS는 회사', 11400),
+      fr(1, 1, '새 AI가 나와도 조급하지 않은 이유', 17400),
+      fr(1, 1, '차이는 그 다음 — AI 에이전트', 18600),
+      fr(1, 1, '배우지 말고 시키세요', 21000),
+      fr(1, 1, '한 장 요약 — 내 컴퓨터에 설치된 우리 회사', 31200),
+      fr(1, 1, '내 컴퓨터가 우리 회사 본사', 32400)]
 S2 = [dv('2'),
-      fr(2, 2, '이런 장면, 익숙하시죠?', 360),
-      fr(2, 2, 'AI도 계단이 있어요', 980, 1120),
-      fr(2, 2, '그래서 퍼스널 OS여야 하는 이유', 1800, 4050),
-      fr(2, 2, '대시보드는 내 업무에 맞게', 4420, 4700),
-      fr(2, 2, '말은 한 사람에게, 일은 부서가', 6300, 7650),
-      fr(2, 2, '같은 AI도 키우는 사람이 차이', 9000, 10350),
-      fr(2, 2, '대표님과 매니저, 역할을 나눠요', 10800, 11250)]
+      fr(2, 2, '이런 장면, 익숙하시죠?', 'pain', dy=150, m='0,725'),
+      fr(2, 2, 'AI도 계단이 있어요', 1030, m='40,0'),
+      fr(2, 2, '이유 1 · 쓸수록 나를 아는 매니저', 2150, 'why'),
+      fr(2, 2, '이유 2 · 배우는 게 아니라 맡기는 것', 2850, 'why'),
+      fr(2, 2, '이유 3 · 엔진은 누구나, 회사는 지어야', 4100, 'why'),
+      fr(2, 2, '대시보드는 내 업무에 맞게', 5150),
+      fr(2, 2, '말은 한 사람에게, 일은 부서가', 7500, 'team'),
+      fr(2, 2, '부서로 나누면', 8150, 'team'),
+      fr(2, 2, '견적서 한 장을 만들 때', 9250, 'team', dy=170, m='300,790'),
+      fr(2, 2, '같은 AI도 키우는 사람이 차이', 11750, '', 'IT GROWS WITH YOU|같은 AI도, <em>키우는 사람</em>이 차이를 만들어요', 175, '0,860'),
+      fr(2, 2, '대표님과 매니저, 역할을 나눠요', 12620, m='0,850')]
 p3 = [OLD[k] for k in OLD if 'data-part' not in OLD[k]]
 t3 = ['오늘 이렇게 진행해요', '설계도 확인', '준비물 · 시작 전 체크']
 S3 = [dv('3')] + [OLD[k] for k in t3]
@@ -100,8 +106,12 @@ S4 = [dv('4')] + r4[:k2] + [LEARN] + r4[k2:]
 SL = [COVER] + S1 + S2 + S3 + S4
 
 DECK_CSS = '''<style id="deckx">
-.fl{position:absolute;left:0;top:0;width:1600px;height:900px;border:0;display:block;visibility:hidden;pointer-events:none;background:#0d0a09;border-radius:6px;z-index:1}
-.fl.on{visibility:visible;pointer-events:auto}.s{z-index:2}
+.fl{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;visibility:hidden;pointer-events:none;background:#0d0a09;border-radius:6px;z-index:1}
+.fl.on{visibility:visible;pointer-events:auto;z-index:3}
+.mk{position:absolute;left:0;width:1600px;z-index:4;pointer-events:none;display:none}#mt{top:0;background:linear-gradient(#0d0a09 75%,rgba(13,10,9,0))}#mb{bottom:0;background:linear-gradient(rgba(13,10,9,0),#0d0a09 25%)}
+#plab{z-index:5!important}#cap{z-index:5!important}
+.fl iframe{width:1920px;height:1080px;border:0;transform:scale(.833333);transform-origin:0 0;display:block}
+#cap{position:absolute;left:150px;top:84px;z-index:4;display:none;pointer-events:none}#cap .k{font:700 13px 'Josefin Sans';letter-spacing:.42em;color:#7FEFBD}#cap h2{font-size:42px;font-weight:900;letter-spacing:-.03em;line-height:1.18;margin:12px 0 0;color:#fff8e6}#cap h2 em{font-style:normal;color:#7FEFBD;background:none}.s{z-index:2}
 #plab{position:absolute;left:34px;top:26px;z-index:4;font:700 13px 'Josefin Sans',Pretendard;letter-spacing:.3em;color:#7FEFBD;background:rgba(13,10,9,.78);border:1px solid rgba(127,239,189,.35);padding:9px 14px 7px;border-radius:99px;display:none}
 .cv h1{font-size:76px;margin:6px 0 26px}.cv .lead{font-size:24px;max-width:1100px}
 .cps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
@@ -130,34 +140,46 @@ DECK_CSS = '''<style id="deckx">
 .lc .lme{stroke:#E5137E}.lc .lmg{stroke:#7FEFBD}.lc .ar{opacity:0}
 .lc .pt circle{fill:#0d0a09;stroke:#7FEFBD;stroke-width:3}.lc .pt text{fill:#7FEFBD;font:800 17px Pretendard}.lc .pt{opacity:0}
 .lc .cx circle{fill:#fff8e6}.lc .cx rect{fill:#fff8e6}.lc .cx text{fill:#0d0a09;font:800 16px Pretendard}.lc .cx{opacity:0}
-.s.on .lc .ln{animation:lcDraw 1.6s .2s cubic-bezier(.4,.1,.2,1) forwards}.s.on .lc .lmg{animation-delay:.45s}
-.s.on .lc .ar{animation:lcFade 1s 1s forwards}.s.on .lc .pt{animation:lcPop .5s forwards}.s.on .lc .cx{animation:lcPop .5s 2.2s forwards}
+.s.on .lc .ln{animation:lcDraw 1s .1s cubic-bezier(.4,.1,.2,1) forwards}.s.on .lc .lmg{animation-delay:.25s}
+.s.on .lc .ar{animation:lcFade .8s .6s forwards}.s.on .lc .pt{animation:lcPop .4s forwards}.s.on .lc .cx{animation:lcPop .4s 1.4s forwards}
 @keyframes lcDraw{to{stroke-dashoffset:0}}@keyframes lcFade{to{opacity:1}}@keyframes lcPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #ui{z-index:7}
 </style>'''
 
 DECK_JS = '''<script>
-const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck'),FL={1:document.getElementById('f1'),2:document.getElementById('f2')},PL=document.getElementById('plab');
+/* 12/22 밤 대표님 2차: 장을 넘기면 모션이 '다 끝난' 화면이 바로 · 스크롤 움직임 안 보이게 · 카드 묶음(g)은 클릭마다 제자리에서 펼쳐짐 */
+const S=[...document.querySelectorAll('.s')],deck=document.getElementById('deck'),PL=document.getElementById('plab'),CAP=document.getElementById('cap');
+const FL=[...document.querySelectorAll('.fl')];FL.forEach(c=>{c.at=-1;c.fr=c.querySelector('iframe');});
 const PN={1:'PART 1 · 퍼스널 OS는 무엇인가요',2:'PART 2 · 왜 퍼스널 OS인가요',3:'PART 3 · 오늘 진행 순서',4:'PART 4 · 미리 알아 두세요'};
-let i=-1,raf=0,tok=0;
+let i=-1,tok=0,cur=null,raf=0;
 function fit(){const k=Math.min(innerWidth/1600,(innerHeight-8)/900);deck.style.transform='scale('+k+')';}
-const el=s=>s.dataset.f?FL[s.dataset.f]:s;
-const win=s=>{try{return FL[s.dataset.f].contentWindow}catch(e){return null}};
-function jump(s){const w=win(s);if(w)w.scrollTo({top:+s.dataset.y0,behavior:'instant'});}
-function play(s,t){cancelAnimationFrame(raf);const y0=+s.dataset.y0,y1=+s.dataset.y1;if(y1===y0)return;const w=win(s);if(!w)return;
- const d=Math.min(6500,Math.max(1400,(y1-y0)*2.4));let st=0;
- const step=ts=>{if(t!==tok)return;if(!st)st=ts+450;const p=Math.min(1,Math.max(0,(ts-st)/d));const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
-  w.scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(p<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);}
-const show=(e,on)=>e.classList.toggle('on',on);
-const IN=d=>[{transform:'translateX('+(90*d)+'px)',opacity:0},{transform:'none',opacity:1}],OUT=d=>[{transform:'none',opacity:1},{transform:'translateX('+(-90*d)+'px)',opacity:0}];
+const win=c=>{try{return c.fr.contentWindow}catch(e){return null}};
+function yOf(s,c){const v=s.dataset.y;if(/^\\d+$/.test(v))return +v;const w=win(c),e=w&&w.document.getElementById(v);return e?Math.round(e.getBoundingClientRect().top+w.scrollY)-(v==='hero'?0:40):0;}
+function ready(c){const w=win(c);return w&&w.document.readyState==='complete';}
+function put(c,k){const w=win(c);if(!w)return;c.at=k;c.t=Date.now();c.fr.style.transition='none';c.fr.style.transform='translateY('+(+S[k].dataset.dy||0)+'px) scale(.833333)';w.scrollTo({top:yOf(S[k],c),behavior:'instant'});}
+function slot(k,avoid){const s=S[k];if(!s||!s.dataset.f)return null;const L=FL.filter(c=>c.dataset.pg===s.dataset.f);
+ return L.find(c=>c.at===k&&c!==avoid)||L.find(c=>c!==avoid&&c!==cur)||L.find(c=>c!==avoid);}
+function prep(k){const s=S[k];if(!s||!s.dataset.f)return;const c=slot(k,cur);if(c&&c.at!==k&&ready(c))put(c,k);}
+const IN=d=>[{transform:'translateX('+(70*d)+'px)',opacity:0},{transform:'none',opacity:1}],OUT=d=>[{transform:'none',opacity:1},{transform:'translateX('+(-70*d)+'px)',opacity:0}];
 function ui(b){document.getElementById('pn').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
- history.replaceState(null,'','#'+(i+1));if(b.dataset.f){PL.textContent=PN[b.dataset.p];PL.style.display='block'}else PL.style.display='none';}
+ history.replaceState(null,'','#'+(i+1));if(b.dataset.f){PL.textContent=PN[b.dataset.p];PL.style.display='block'}else PL.style.display='none';
+ const mm=(b.dataset.m||'0,0').split(',').map(Number),MT=document.getElementById('mt'),MB=document.getElementById('mb');MT.style.display=b.dataset.f&&mm[0]?'block':'none';MT.style.height=(mm[0]+40)+'px';MB.style.display=b.dataset.f&&mm[1]?'block':'none';MB.style.height=(900-mm[1]+40)+'px';MB.style.top=(mm[1]-40)+'px';MB.style.bottom='auto';
+ const cp=b.dataset.cap;if(cp){const [k,h]=cp.split('|');CAP.innerHTML='<div class="k">'+k+'</div><h2>'+h+'</h2>';CAP.style.display='block'}else CAP.style.display='none';}
+function glide(c,y0,y1,t){cancelAnimationFrame(raf);const w=win(c);let st=0;const D=950;
+ const f=ts=>{if(t!==tok)return;if(!st)st=ts;const p=Math.min(1,(ts-st)/D),e=1-Math.pow(1-p,3);w.scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(p<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);}
 function go(n,inst){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;const d=n>i?1:-1,a=S[i],b=S[n],t=++tok;cancelAnimationFrame(raf);
- const ea=a?el(a):null,eb=el(b);i=n;ui(b);
- const enter=()=>{if(b.dataset.f)jump(b);show(eb,true);if(!inst)eb.animate(IN(d),{duration:430,easing:'cubic-bezier(.2,.8,.2,1)'});if(b.dataset.f){play(b,t);setTimeout(()=>{if(t!==tok)return;const w=win(b);if(w&&+b.dataset.y0===+b.dataset.y1&&Math.abs(w.scrollY-b.dataset.y0)>40)jump(b)},900);}};
- if(!ea||inst){S.forEach(s=>{const e=el(s);if(e!==eb)show(e,false)});enter();return;}
- if(ea===eb){const o=ea.animate(OUT(d),{duration:200,easing:'ease-in',fill:'forwards'});o.onfinish=()=>{o.cancel();if(t!==tok)return;enter();};}
- else{const o=ea.animate(OUT(d),{duration:280,easing:'ease-in'});o.onfinish=()=>{if(el(S[i])!==ea)show(ea,false)};enter();}}
+ const prev=i;i=n;ui(b);
+ // 같은 묶음 카드: 보이는 화면에서 그대로 펼침
+ if(!inst&&a&&b.dataset.f&&a.dataset.g&&a.dataset.g===b.dataset.g&&cur&&cur.at===prev){const c=cur;c.at=n;c.fr.style.transition='transform .95s cubic-bezier(.2,.8,.2,1)';c.fr.style.transform='translateY('+(+b.dataset.dy||0)+'px) scale(.833333)';glide(c,yOf(a,c),yOf(b,c),t);setTimeout(()=>{if(t===tok)prep(n+d)},1000);return;}
+ const old=a?(a.dataset.f?cur:a):null;
+ let nx;if(b.dataset.f){nx=slot(n,null);if(nx.at!==n)put(nx,n);}else nx=b;
+ const wait=b.dataset.f?Math.max(0,420-(Date.now()-(nx.t||0))):0;
+ const show=()=>{if(t!==tok)return;if(b.dataset.f){cur=nx;}nx.classList.add('on');if(!inst)nx.animate(IN(d),{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'});
+  FL.forEach(c=>{if(c!==nx&&c!==old)c.classList.remove('on')});S.forEach(s=>{if(s!==nx&&s!==old)s.classList.remove('on')});
+  setTimeout(()=>{if(t===tok){prep(n+1);prep(n-1)}},450);};
+ if(old&&old!==nx&&!inst){const o=old.animate(OUT(d),{duration:240,easing:'ease-in',fill:'forwards'});o.onfinish=()=>{old.classList.remove('on');o.cancel();};setTimeout(show,Math.max(wait,120));}
+ else{if(old&&old!==nx)old.classList.remove('on');setTimeout(show,inst?0:wait);}
+ if(!b.dataset.f)cur=null;}
 let lock=0;function wheel(e){e.preventDefault();const now=Date.now(),q=now>lock;lock=now+380;if(!q)return;const v=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;if(Math.abs(v)<4)return;go(i+(v>0?1:-1));}
 function key(e){if(document.getElementById('toc').style.display==='block'){if(e.key==='Escape')toc(false);return}
  if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
@@ -169,10 +191,10 @@ addEventListener('touchstart',ts,{passive:true});addEventListener('touchend',te)
 document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
 document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth*0.3?go(i+1):go(i-1));});
 document.querySelectorAll('[data-goto]').forEach(a=>a.onclick=e=>{e.preventDefault();e.stopPropagation();go(S.findIndex(s=>s.dataset.part===a.dataset.goto))});
-Object.entries(FL).forEach(([k,f])=>f.addEventListener('load',()=>{const w=f.contentWindow;
+FL.forEach(c=>c.fr.addEventListener('load',()=>{const w=win(c);
  w.addEventListener('keydown',key);w.addEventListener('wheel',wheel,{passive:false});w.addEventListener('touchstart',ts,{passive:true});w.addEventListener('touchend',te);
- w.document.addEventListener('click',e=>{if(e.target.closest('a,button'))return;e.preventDefault();go(i+(e.clientX>480?1:-1))},true);
- const c=S[i];if(c&&c.dataset.f===k){jump(c);play(c,tok)}}));
+ w.document.addEventListener('click',e=>{if(e.target.closest('a,button'))return;e.preventDefault();go(i+(e.clientX>576?1:-1))},true);
+ setTimeout(()=>{if(c===cur&&S[i].dataset.f)put(c,i);else{prep(i);prep(i+1);}},300);}));
 function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
 document.getElementById('fs').onclick=full;
 function toc(on){document.getElementById('toc').style.display=on?'block':'none';}
@@ -185,7 +207,7 @@ go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1),true);
 
 d = b
 a0 = d.index(old[0]); a1 = d.index(old[-1]) + len(old[-1])
-d = d[:a0] + '<iframe class="fl" id="f1" src="/brief/p1/" title="퍼스널 OS 소개 1"></iframe><iframe class="fl" id="f2" src="/brief/p2/" title="퍼스널 OS 소개 2"></iframe><div id="plab"></div>\n' + '\n\n'.join(SL) + d[a1:]
+d = d[:a0] + '<div class="fl" data-pg="1"><iframe src="/brief/p1/?c=1" title="퍼스널 OS 소개 1"></iframe></div><div class="fl" data-pg="1"><iframe src="/brief/p1/?c=2" title="퍼스널 OS 소개 1"></iframe></div><div class="fl" data-pg="2"><iframe src="/brief/p2/?c=1" title="퍼스널 OS 소개 2"></iframe></div><div class="fl" data-pg="2"><iframe src="/brief/p2/?c=2" title="퍼스널 OS 소개 2"></iframe></div><div id="plab"></div><div id="cap"></div><div class="mk" id="mt"></div><div class="mk" id="mb"></div>\n' + '\n\n'.join(SL) + d[a1:]
 d = re.sub(r'<script>\s*const S=\[\.\.\.document.*?</script>', lambda mm: DECK_JS, d, 1, re.S)
 d = re.sub(r'<title>.*?</title>', '<title>퍼스널 OS 설치 당일 안내 — 브랜디움 BRAND!UM</title>', d, 1)
 d = d.replace('</head>', NEWTONE + '\n' + DECK_CSS + '\n<meta name="robots" content="noindex">\n</head>', 1)
