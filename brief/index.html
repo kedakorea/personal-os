@@ -1,453 +1,1460 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<script>try{sessionStorage.setItem("brdIntro","1")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>퍼스널 OS 설치 당일 안내 — 브랜디움 BRAND!UM</title>
-<meta name="description" content="퍼스널 OS가 무엇인지, 시작 전에 알아 둘 것, 설치 당일 순서까지 한 번에 보는 안내 자료">
-<meta property="og:title" content="퍼스널 OS 설치 당일 안내 — 브랜디움">
-<meta property="og:description" content="AI를 배우는 사람 말고, AI에게 맡기는 사람으로.">
+<title>퍼스널 OS 설치 당일 안내 · PART 1 — 브랜디움 BRAND!UM</title>
+<script>/* 12/17 대표님: 오프닝은 링크로 처음 들어왔을 때만 — 사이트 안에서 로고 등으로 첫 화면에 돌아오면(같은 사이트에서 온 경우·이번 창에서 이미 본 경우) 건너뜀 */
+window.__skipIntro=(()=>{try{if(sessionStorage.getItem("brdIntro"))return true}catch(e){}try{return !!document.referrer&&new URL(document.referrer).host===location.host}catch(e){return false}})();
+if(!window.__skipIntro&&!/[?&]v=0/.test(location.search)&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pre")</script>
+<style>html.pre,html.pre body{background:#05080a}html.pre header,html.pre #hero{visibility:hidden}#hero .hchip,#hero .hbot,#hero .htop .k,#hero .en,header.mn{transition:opacity .8s ease}
+#hero.quiet .hchip,#hero.quiet .hbot,#hero.quiet .htop .k,#hero.quiet .en,html.quiet header.mn{opacity:0!important}
+#hero .hbot .osnote{max-width:640px;margin:10px auto 0;font-size:clamp(11.5px,.85vw,13px);line-height:1.6;font-weight:500;color:#cdbfb1;opacity:.85;word-break:keep-all;text-shadow:0 2px 14px #000}
+#hero.quiet .osnote{opacity:0!important}
+#hero .osnote{transition:opacity .8s ease}
+</style>
+<meta name="description" content="AI를 배우는 사람 말고, AI에게 맡기는 사람으로. 퍼스널 OS는 내 컴퓨터에 설치되는 AI 위의 OS예요.">
+<meta property="og:title" content="브랜디움 BRAND!UM — 퍼스널 OS · AI 위의 OS">
+<meta property="og:description" content="AI를 하나하나 배우지 마세요. 위에서 맡기세요. 내 컴퓨터에 설치되는 AI 위의 OS, 퍼스널 OS.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mybrandium.com/brief/"><meta name="robots" content="noindex">
+<meta property="og:site_name" content="브랜디움 BRAND!UM">
 <meta property="og:image" content="https://mybrandium.com/og.jpg?v=1218b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="BRAND!UM — From ? to !">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://mybrandium.com/og.jpg?v=1218b">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
 <link rel="icon" type="image/png" href="/favicon.png?v=3">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0a09;--paper:#fff8e6;--cream:#f7f4ef;--sand:#e7e1da;--butter:#7FEFBD;--mint:#7FEFBD;--green:#2f9a6a;--red:#c8372d;--mute:#8a7a72}
+:root{--bg:#0d0a09;--ink:#0d0a09;--mint:#7FEFBD;--mintd:#1f9d6a;--butter:#FAD6E6;--cream:#fff8e6;--paper:#fbf8f2;--red:#ff5a3d}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#0d0a09;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
-#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#deck{width:1600px;height:900px;position:relative;transform-origin:center center}
-.s{position:absolute;inset:0;background:var(--paper);padding:60px 96px 70px;display:none;flex-direction:column;justify-content:center;overflow:hidden;border-radius:6px}
-.s.on{display:flex}
-.s.dark{background:var(--ink);color:var(--paper)}
-.lab{font:700 18px 'Josefin Sans',Pretendard;letter-spacing:4px;color:var(--mute);text-transform:uppercase;margin-bottom:18px}
-.lab b{color:var(--ink);background:var(--butter);padding:4px 10px 2px;border-radius:6px;margin-right:12px;letter-spacing:2px}
-.dark .lab{color:#c9b8ad}
-h1{font-size:84px;font-weight:900;letter-spacing:-3px;line-height:1.12}
-h2{font-size:58px;font-weight:900;letter-spacing:-2px;line-height:1.2;margin-bottom:34px}
-h2 em,h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--butter) 62%)}
-.dark h1 em,.dark h2 em{background:none;color:var(--mint)}
-p.lead{font-size:27px;line-height:1.65;color:#5a4744;font-weight:500}
-p.lead b{color:var(--ink);font-weight:800}
-.small{font-size:20px;color:var(--mute);line-height:1.6}
-.grow{flex:1}
-.cards{display:grid;gap:22px}
-.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
-.card{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:34px 32px 32px}
-.card .ic{font-size:54px;line-height:1;margin-bottom:14px}
-.card h3{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
-.card p{font-size:23px;line-height:1.55;color:#5c5552}
-.box{background:var(--ink);color:var(--paper);border-radius:20px;padding:30px 36px;font-size:28px;font-weight:600;line-height:1.55;margin-top:26px}
-.box b{color:var(--butter)}
-.dark .box{background:var(--paper);color:var(--ink)}.dark .box b{color:var(--red)}
-.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font:700 15px 'Josefin Sans',Pretendard;letter-spacing:2px;color:#b8a79c}
-.dark .foot{color:#8f7d75}
-.steps{display:flex;flex-direction:column;gap:16px}
-.step{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--sand);border-radius:18px;padding:22px 28px}
-.step .n{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--butter);font:800 25px Pretendard;display:flex;align-items:center;justify-content:center}
-.step h3{font-size:30px;font-weight:800;letter-spacing:-.6px}
-.step p{font-size:22px;color:#5c5552;line-height:1.5;margin-top:3px}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
-.cmp .col{border-radius:22px;padding:30px 34px}
-.cmp .a{background:#efe5da}.cmp .b{background:#fff;border:3px solid var(--ink)}
-.cmp h3{font-size:30px;font-weight:900;margin-bottom:18px}
-.cmp li{list-style:none;font-size:29px;line-height:1.5;padding:10px 0 10px 40px;position:relative;border-top:1px dashed #d8c7b8}
-.cmp li:first-child{border-top:none}
-.cmp .a li:before{content:'✕';position:absolute;left:4px;color:#b19c90;font-weight:800}
-.cmp .b li:before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:900}
-.shot{border-radius:14px;border:2px solid var(--sand);box-shadow:0 8px 24px rgba(13,10,9,.12);background:#fff;object-fit:contain;max-width:100%}
-.row{display:flex;gap:40px;align-items:center}
-.tag{display:inline-block;font-size:18px;font-weight:800;padding:5px 14px;border-radius:99px;background:var(--mint);color:var(--ink);margin-right:8px}
-.tag.y{background:var(--butter)}.tag.r{background:#ffd9d2;color:var(--red)}
-.layer{border-radius:20px;padding:22px 30px;display:flex;align-items:center;gap:22px;font-size:26px}
-.layer b{font-size:30px;font-weight:900;white-space:nowrap}
-.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tl .t{background:#fff;border:2px solid var(--sand);border-radius:18px;padding:26px 26px;min-height:200px;position:relative}
-.tl .t .k{font:800 18px Pretendard;color:var(--mute);letter-spacing:1px}
-.tl .t h3{font-size:30px;font-weight:800;margin:6px 0 6px;letter-spacing:-.5px}
-.tl .t p{font-size:21px;color:#5c5552;line-height:1.45}
-.tl .t.hl{background:var(--butter);border-color:var(--butter)}
-.chk{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
-.chk div{font-size:27px;padding:18px 0 18px 50px;position:relative;border-bottom:1px dashed #d8c7b8}
-.chk div:before{content:'';position:absolute;left:0;top:20px;width:28px;height:28px;border:3px solid var(--ink);border-radius:8px}
-.big{font-size:120px;font-weight:900;letter-spacing:-4px;line-height:1}
-
-.win-cloud{display:flex;flex-wrap:wrap;gap:12px;transform:rotate(-1.5deg)}
-.win-cloud span{background:#fff;border:2px solid var(--sand);border-radius:12px;padding:12px 18px;font-size:23px;font-weight:700;box-shadow:0 4px 0 #e6d6c4}
-.win-cloud span:nth-child(3n){transform:translateY(8px) rotate(2deg)}.win-cloud span:nth-child(4n){transform:translateY(-6px) rotate(-2deg)}
-.morning{display:flex;flex-direction:column;gap:10px}
-.morning div{display:flex;align-items:center;gap:22px;background:#fff;border:2px solid var(--sand);border-radius:14px;padding:13px 24px}
-.morning i{font-style:normal;font:800 22px Pretendard;color:var(--mute);width:74px}
-.morning b{flex:1;font-size:25px;font-weight:700}
-.morning s{text-decoration:none;font-weight:800;font-size:22px;color:var(--red)}
-.morning .end{background:var(--ink);border-color:var(--ink)}.morning .end b,.morning .end i{color:var(--butter)}
-.ai-line{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
-.ai-line:before{content:'';position:absolute;left:0;right:0;top:27px;height:4px;background:var(--sand)}
-.ai-line .yr{position:relative;display:flex;flex-direction:column;gap:10px}
-.ai-line .yr b{align-self:flex-start;background:var(--ink);color:var(--butter);font:800 20px Pretendard;border-radius:99px;padding:12px 18px;margin-bottom:6px}
-.ai-line .yr span{background:#fff;border:2px solid var(--sand);border-radius:12px;padding:12px 14px;font-size:22px;font-weight:700}
-.ai-line .next b{background:var(--red)}.ai-line .next span{border-style:dashed;color:var(--mute)}
-.feel{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:stretch;margin-top:6px}
-.feel .news{display:inline-flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;font-size:22px;font-weight:800;margin-bottom:18px}
-.feel .news i{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 10px;font-size:17px;letter-spacing:.06em}
-.feel .rx{border-radius:20px;padding:20px 26px;margin-bottom:14px}
-.feel .rx small{display:block;font-size:18px;font-weight:800;letter-spacing:.04em;opacity:.7;margin-bottom:6px}
-.feel .rx p{font-size:27px;font-weight:700;line-height:1.45}
-.feel .rx.a{background:#efe7dc;color:#6f5d58}.feel .rx.a p{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#b9a89f}
-.feel .rx.b{background:var(--ink);color:var(--paper)}.feel .rx.b p b{color:var(--mint)}
-.feel .qt{background:var(--butter);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;gap:16px}
-.feel .qt p{font-size:26px;font-weight:700;line-height:1.5}.feel .qt p:before{content:'“';font-size:40px;line-height:0;vertical-align:-12px;margin-right:4px;opacity:.5}
-.feel .qt span{font-size:18px;font-weight:700;opacity:.65;margin-top:auto}
-.stack{display:flex;flex-direction:column;gap:8px}
-.stack .lv{display:flex;gap:22px;align-items:center;border-radius:20px;padding:20px 30px}
-.stack .lv .ic{font-size:46px}.stack .lv b{font-size:30px;font-weight:900}.stack .lv p{font-size:22px;margin-top:4px}
-.stack .top{background:var(--butter)}
-.stack .mid{background:var(--ink);color:var(--paper)}.stack .mid b{color:var(--mint)}.stack .mid p{color:#e8d9c9}
-.stack .bot{background:#fff;border:2px dashed var(--sand)}
-.stack .ar{text-align:center;font:800 18px Pretendard;color:var(--mute)}
-.stack .chips{display:flex;flex-wrap:wrap;gap:10px}
-.stack .chips span{background:#f4ebe1;border-radius:99px;padding:9px 18px;font-size:21px;font-weight:700}
-.stack .chips .nw{background:#fff;border:2px dashed var(--red);color:var(--red)}
-.lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.lvl span{background:#efe5da;border-radius:12px;padding:16px;text-align:center;font-size:22px;font-weight:800;color:var(--mute)}
-.lvl .on{background:var(--ink);color:var(--butter)}
-/* 컨트롤 */
-#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px;z-index:5;opacity:.25;transition:opacity .2s}
-#ui:hover{opacity:1}
-#ui button{font:700 15px Pretendard;border:0;border-radius:99px;padding:9px 16px;background:#fff8e6;color:var(--ink);cursor:pointer}
-#ui span{color:#fff8e6;font:700 15px Pretendard;align-self:center;min-width:70px;text-align:center}
-#bar{position:fixed;left:0;top:0;height:5px;background:var(--butter);z-index:6;transition:width .2s}
-#toc{position:fixed;inset:0;background:rgba(42,30,29,.92);z-index:9;display:none;overflow:auto;padding:50px}
-#toc .in{max-width:1100px;margin:0 auto;color:#fff8e6}
-#toc h4{font:700 16px 'Josefin Sans';letter-spacing:4px;color:var(--butter);margin:26px 0 10px}
-#toc a{display:block;color:#fff8e6;text-decoration:none;font-size:20px;padding:8px 12px;border-radius:10px}
-#toc a:hover{background:rgba(255,248,230,.1)}
-#toc a i{font-style:normal;color:#b8a79c;margin-right:12px;font-size:16px}
-@media print{
-  html,body{overflow:visible;background:#fff}
-  #stage{position:static;display:block}#deck{transform:none!important;width:1600px;height:auto}
-  .s{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always;break-after:page;border-radius:0}
-  #ui,#bar,#toc{display:none!important}
-  @page{size:1600px 900px;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font-family:Pretendard,-apple-system,sans-serif;word-break:keep-all;overflow-x:hidden}
+header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 34px;background:linear-gradient(#0d0a09cc,#0d0a0900)}
+header img{height:26px}
+header nav{display:flex;gap:22px;align-items:center}
+header nav a{color:#e8d9c9;text-decoration:none;font-size:15px;font-weight:600}
+header nav a.cta{background:var(--mint);color:#0d0a09;padding:9px 18px;border-radius:99px;font-weight:800}
+#track{height:945vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;width:100%;overflow:hidden}
+/* 빛 — 노트북 화면이 방을 밝힌다 */
+.glow{position:absolute;left:50%;top:43%;width:1300px;height:860px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff8e638,#7fefbd1f 45%,transparent);transition:opacity .5s;pointer-events:none}
+.spill{position:absolute;left:50%;top:68%;width:980px;height:260px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#fff8e62e,#7fefbd12 55%,transparent);pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34vh;background:linear-gradient(transparent,#0006),repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 90px);transform-origin:bottom;transform:perspective(600px) rotateX(58deg);opacity:.7}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 90px;opacity:.25}
+/* 큰 단어 (노트북 뒤) */
+.word{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-family:Anton,Pretendard,sans-serif;font-size:min(30vw,460px);line-height:.85;letter-spacing:2px;white-space:nowrap;color:transparent;-webkit-text-stroke:2px #fff8e640;pointer-events:none;will-change:transform,opacity}
+.word.fill{color:#fff8e6;-webkit-text-stroke:0;text-shadow:0 0 60px #7fefbd55}
+.word.mint{color:var(--mint);-webkit-text-stroke:0;text-shadow:0 0 80px #7fefbd88}
+/* 노트북 — 밝은 화면 */
+.lap{position:absolute;left:50%;top:43%;width:min(44vw,640px);transform:translate(-50%,-50%);will-change:transform;z-index:5}
+.scr{position:relative;aspect-ratio:16/10;border-radius:16px 16px 6px 6px;background:var(--paper);border:10px solid #0b0909;outline:2px solid #8d8681;box-shadow:0 0 0 1px #000 inset,0 30px 80px #000c,0 0 90px 10px #fff8e633,0 0 220px 40px #7fefbd2e;overflow:hidden;color:var(--ink)}
+.scr:after{content:'';position:absolute;inset:0;background:linear-gradient(120deg,#ffffff55,transparent 35%);pointer-events:none;mix-blend-mode:soft-light}
+.base{height:16px;margin:0 -7%;background:linear-gradient(#e3ddd8,#8a827d);border-radius:0 0 18px 18px;box-shadow:0 18px 40px #000a}
+.base:before{content:'';display:block;width:18%;height:6px;margin:0 auto;background:#6b6460;border-radius:0 0 8px 8px}
+.view{position:absolute;inset:0;opacity:0;transition:opacity .35s;font-size:clamp(7px,.82vw,12.5px)}
+.view.on{opacity:1}
+.lg{-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--c,#111);display:inline-block;flex:none}
+/* 화면 0: 창 난장판 */
+.mbar{height:7%;display:flex;align-items:center;gap:.6em;padding:0 3%;background:#ece6dd;border-bottom:1px solid #d9d1c6;font-weight:700;color:#6b5853}
+.mbar i{width:.8em;height:.8em;border-radius:50%;background:#cfc6bb}.mbar span{margin-left:auto}
+.desk{position:absolute;inset:7% 0 0 0;background:linear-gradient(135deg,#efe9ff,#e5f7ef 60%,#fde4ef)}
+.mw{position:absolute;width:27%;background:#fff;border-radius:6px;box-shadow:0 4px 14px #0d0a0933;border:1px solid #00000014;overflow:visible}
+.mw .tb{display:flex;align-items:center;gap:.45em;padding:.45em .6em;border-bottom:1px solid #eee;font-weight:800;white-space:nowrap;overflow:hidden;border-radius:6px 6px 0 0;border-top:3px solid var(--h)}
+.mw .tb .lg{width:1.3em;height:1.3em}
+.mw .bd{padding:.6em;display:grid;gap:.4em}.mw .bd i{height:.45em;border-radius:3px;background:#eee8e1}.mw .bd i:nth-child(2){width:70%}.mw .bd i:nth-child(3){width:45%}
+.mw em{position:absolute;right:-.6em;top:-.7em;min-width:1.7em;height:1.7em;padding:0 .35em;border-radius:99px;background:var(--red);color:#fff;font:800 1em/1.7em Pretendard;font-style:normal;text-align:center;box-shadow:0 2px 6px #ff5a3d66}
+/* 화면 1: AI 탭 */
+.brow{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.tabs{display:flex;gap:2px;padding:2.4% 2% 0;background:#e7e1d8;overflow:hidden}
+.tab{display:flex;align-items:center;gap:.35em;min-width:0;flex:1;padding:.55em .5em;border-radius:7px 7px 0 0;background:#d8d1c7;font-weight:700;white-space:nowrap;overflow:hidden}
+.tab.on{background:#fff}.tab .lg{width:1.2em;height:1.2em}
+.url{margin:1.6% 2%;padding:.55em 1em;border-radius:99px;background:#f2eee8;color:#8a7a72;font-weight:600}
+.brow .q{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8em;text-align:center}
+.brow .q b{font-size:2.3em;font-weight:900;letter-spacing:-.04em;color:#0d0a09}
+.brow .q span{display:flex;gap:.5em;flex-wrap:wrap;justify-content:center}
+.brow .q span i{font-style:normal;padding:.45em .9em;border-radius:99px;background:#fff0ec;color:#d8402a;font-weight:800;border:1px solid #ffd3c9}
+/* 화면 2·3: 매니저 대화 */
+.chat{position:absolute;inset:0;display:flex;flex-direction:column;background:#fff}
+.chat .hd{display:flex;align-items:center;gap:.6em;padding:3% 4%;border-bottom:1px solid #eee5da;font-weight:900;font-size:1.15em}
+.chat .hd small{font-weight:700;font-size:.75em;color:var(--mintd)}.chat .hd small:before{content:'● '}
+.chat .bd{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:.8em;padding:4%}
+.msg{max-width:78%;padding:.75em 1em;border-radius:14px;line-height:1.45;font-weight:600;transition:opacity .3s,transform .3s}
+.msg.me{align-self:flex-end;background:var(--mint);color:#0d0a09;font-weight:800;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:#f1ece5;color:#0d0a09;border-bottom-left-radius:4px}
+.msg.hide{opacity:0;transform:translateY(8px)}
+.chat .in{margin:0 4% 3.5%;padding:.7em 1em;border-radius:99px;border:1.5px solid #e4dcd1;color:#a8968b;font-weight:600;display:flex;justify-content:space-between}
+.chat .in b{color:var(--mintd)}
+/* 화면 4: 그 다음까지 */
+.ck{list-style:none;display:grid;gap:.55em;padding:0 5% 0;margin-top:.2em}
+.ck li{display:flex;align-items:center;gap:.6em;font-weight:700;color:#b5a69c;transition:color .3s}
+.ck li:before{content:'';width:1.3em;height:1.3em;border-radius:50%;border:2px solid #d9cfc4;flex:none;transition:.3s}
+.ck li.ok{color:#0d0a09}.ck li.ok:before{background:var(--mint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 7' fill='none' stroke='%230d0a09' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/80% no-repeat;border-color:var(--mint)}
+.ck li small{margin-left:auto;font-weight:700;color:var(--mintd);opacity:0;transition:.3s}.ck li.ok small{opacity:1}
+.sendbar{margin:3.5% 5% 4%;padding:.75em 1em;border-radius:12px;background:#0d0a09;color:#fff8e6;font-weight:800;display:flex;justify-content:space-between;align-items:center;opacity:0;transition:.4s}
+.sendbar.on{opacity:1}.sendbar i{font-style:normal;background:var(--mint);color:#0d0a09;padding:.3em .9em;border-radius:99px}
+/* 화면 5: 내 컴퓨터 */
+.mine{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr auto;gap:3.5%;padding:4.5%;background:linear-gradient(160deg,#fff,#f3f9f5)}
+.mine h4{grid-column:1/-1;font-size:1.25em;font-weight:900;display:flex;justify-content:space-between}
+.mine h4 small{font-size:.75em;color:var(--mintd)}
+.pane{background:#fff;border:1px solid #ebe3d8;border-radius:10px;padding:.9em 1em;box-shadow:0 2px 10px #0d0a090d}
+.pane b{display:block;font-weight:900;margin-bottom:.55em}
+.pane p{display:flex;justify-content:space-between;gap:.5em;padding:.32em 0;border-top:1px dashed #eee5da;font-weight:600;white-space:nowrap}
+.pane p span{color:var(--mintd);font-weight:800}
+.rule{grid-column:1/-1;background:#fff8e6;border:1px solid #f1e2b8;border-radius:10px;padding:.8em 1em;font-weight:700}
+.rule b{color:#b07d00}
+/* 화면 6·7 */
+.done{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:5%;align-content:center;padding:7%;background:#fff}
+.done div{background:#f6f2ec;border-radius:12px;padding:9% 10%;font-size:1.3em;font-weight:800;color:#0d0a09;border:1px solid #eee5da}
+.done div b{color:var(--mintd)}
+.tobe{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.6em;background:radial-gradient(circle at 50% 45%,#e6fbf1,#fff 70%)}
+.tobe b{font-size:2.4em;font-weight:900;color:#0d0a09;letter-spacing:-.03em}.tobe b i{font-style:normal;color:var(--mintd)}
+.tobe span{font-size:1.25em;color:#6b5853;font-weight:700}
+.tobe .go{margin-top:.6em;padding:.6em 1.4em;border-radius:99px;background:var(--mint);color:#0d0a09;font-weight:900;font-size:1.15em}
+/* 떠다니는 창 (밝은 카드) */
+.win{position:absolute;left:50%;top:50%;width:156px;border-radius:12px;background:#fffdf8;border:1px solid #fff;box-shadow:0 14px 34px #000a,0 0 24px #fff8e61a;padding:10px 12px;display:flex;gap:10px;align-items:center;will-change:transform,opacity;z-index:4}
+.win .lg{width:24px;height:24px}
+.win b{font-size:13px;font-weight:800;color:#0d0a09;white-space:nowrap}
+.win:after{content:attr(data-n);position:absolute;right:-7px;top:-8px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:800 11px/20px Pretendard;text-align:center}
+.win[data-n=""]:after{display:none}
+/* AI 칩 */
+.aic{position:absolute;left:0;top:0;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border-radius:16px;background:#fffdf8;border:1px solid #fff;box-shadow:0 12px 30px #000b;will-change:transform,opacity;z-index:6}
+.aic .lg{width:32px;height:32px}
+.lgi{background:none;-webkit-mask:none;mask:none;object-fit:contain}
+.aic b{font-size:18px;font-weight:900;color:#0d0a09;white-space:nowrap}
+.aic small{display:block;font-size:12px;color:#8a7a72;font-weight:700}
+.aic.txt .dot{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font:900 16px Pretendard;color:#0d0a09}
+/* 결과물 */
+.out{position:absolute;left:50%;top:50%;width:200px;border-radius:14px;background:#fff8e6;color:#0d0a09;padding:14px 16px;box-shadow:0 20px 50px #000b;will-change:transform,opacity;z-index:6}
+.out .k{font-size:26px}.out b{display:block;font-size:16px;font-weight:800;margin-top:4px}.out p{font-size:13px;color:#6b5853;margin-top:2px}
+/* 층 이름 */
+.you{position:absolute;left:50%;top:0;padding:12px 24px;border-radius:99px;background:var(--butter);color:#0d0a09;font-weight:900;font-size:18px;opacity:0;z-index:7;white-space:nowrap;box-shadow:0 0 40px #FAD6E655}
+.mgr{position:absolute;left:50%;top:0;padding:9px 20px;border-radius:99px;background:var(--mint);color:#0d0a09;font-weight:900;font-size:15px;opacity:0;z-index:7;white-space:nowrap;box-shadow:0 0 40px #7fefbd66}
+/* 장면 4: 채팅창 AI 카드 */
+.gpt{position:absolute;left:0;top:0;width:270px;padding:18px 20px;border-radius:18px;background:#1d1917f2;border:1px solid #ffffff2e;box-shadow:0 20px 50px #000c;z-index:8;opacity:0;will-change:transform,opacity}
+.gpt .t{font:800 13px Pretendard;color:#b9a99c;display:flex;align-items:center;gap:8px}
+.gpt .t .lg{width:18px;height:18px}
+.gpt .r{margin-top:10px;padding:10px 12px;border-radius:12px;background:#2c2623;color:#f3e6d8;font-weight:700;font-size:15px}
+.gpt .left{margin-top:14px;font:800 13px Pretendard;color:#ff8d76;letter-spacing:.5px}
+.gpt ul{list-style:none;margin-top:6px;display:grid;gap:5px}
+.gpt li{font-size:14px;font-weight:700;color:#e9dbcc;display:flex;gap:8px;align-items:center}
+.gpt li:before{content:'';width:13px;height:13px;border:2px solid #ff8d76;border-radius:3px;flex:none}
+.gpt .vs{position:absolute;right:-46px;top:50%;transform:translateY(-50%);font:900 20px Anton,Pretendard;color:var(--mint);letter-spacing:1px}
+/* 장면 5: 휴대폰 */
+.phone{position:absolute;left:0;top:0;width:210px;padding:12px 10px 14px;border-radius:30px;background:#0b0909;border:2px solid #8d8681;box-shadow:0 20px 60px #000c,0 0 60px #fff8e622;z-index:8;opacity:0;will-change:transform,opacity}
+.phone .sc{border-radius:22px;background:#fff;padding:12px 10px 14px;display:flex;flex-direction:column;gap:8px;min-height:190px}
+.phone .st{display:flex;justify-content:space-between;font:800 11px Pretendard;color:#0d0a09;padding:0 4px}
+.phone .nm{font:900 13px Pretendard;color:#0d0a09;padding:4px 4px 6px;border-bottom:1px solid #eee5da}
+.phone .msg{font-size:12.5px;max-width:88%}
+.phone .loc{font:700 11px Pretendard;color:#8a7a72;text-align:center}
+/* 자막·계기판 */
+.cap{position:absolute;left:50%;bottom:4.5vh;transform:translateX(-50%);text-align:center;width:min(92vw,960px);z-index:9}
+.cap:before{content:"";position:absolute;inset:-30px -60px -20px;background:radial-gradient(closest-side,#0d0a09e6,#0d0a09aa 60%,transparent);z-index:-1;pointer-events:none}
+.cap .k{font:700 14px 'Josefin Sans';letter-spacing:5px;color:var(--mint);margin-bottom:10px}
+.cap h2{font-size:clamp(24px,3.1vw,46px);font-weight:900;letter-spacing:-1.5px;line-height:1.25;text-shadow:0 4px 30px #000}
+.cap p{font-size:clamp(15px,1.35vw,20px);color:#d8c9ba;margin-top:10px;line-height:1.6;text-shadow:0 2px 14px #000}
+.cap p b{color:var(--mint)}
+.cap p small{font-size:.8em;opacity:.6}
+.meter{position:absolute;left:34px;bottom:30px;z-index:9;font:700 13px 'Josefin Sans';letter-spacing:3px;color:#b9a99c}
+.meter b{display:block;font-family:Anton,Pretendard;font-size:54px;letter-spacing:1px;color:var(--cream);line-height:1;margin-top:4px}
+.meter b em{font-style:normal;color:var(--mint)}
+.dots{position:absolute;right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px;z-index:9}
+.dots i{width:8px;height:8px;border-radius:50%;background:#ffffff33;transition:.3s}
+.dots i.on{background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font:700 12px 'Josefin Sans';letter-spacing:4px;color:#8f7d75;z-index:9;animation:bob 1.6s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+/* 한 장으로 정리 */
+#sum{position:relative;padding:16vh 24px 4vh;background:linear-gradient(#0d0a09,#14110f)}
+#sum .k{text-align:center;font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#sum h2{text-align:center;font-size:clamp(28px,4vw,56px);font-weight:900;letter-spacing:-2px;line-height:1.2;margin-top:14px}
+#sum h2 em{font-style:normal;color:var(--mint)}
+.eq{display:flex;align-items:stretch;justify-content:center;gap:14px;max-width:1100px;margin:48px auto 0;flex-wrap:wrap}
+.eq .c{flex:1 1 200px;max-width:240px;background:#fffdf8;color:#0d0a09;border-radius:20px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px #000a}
+.eq .c .e{font-size:34px}.eq .c b{display:block;font-size:20px;font-weight:900;margin-top:8px}.eq .c span{display:block;font-size:14px;color:#6b5853;font-weight:600;margin-top:6px;line-height:1.5}
+.eq .c.r{background:var(--mint)}
+.eq .op{align-self:center;font:900 34px Anton,Pretendard;color:#8f7d75}
+.eq .op.eqs{color:var(--mint)}
+.rules{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:1100px;margin:56px auto 0}
+.rules div{border:1px solid #ffffff1f;border-radius:18px;padding:22px 20px;background:#1a1614}
+.rules .e{font-size:26px}.rules b{display:block;font-size:18px;font-weight:900;margin-top:8px}.rules span{display:block;font-size:14px;color:#cbbbad;margin-top:6px;line-height:1.55}
+.rules small{display:block;font-size:12px;color:#8f7d75;margin-top:6px}
+/* 끝 */
+#end #apply{position:absolute;top:0;left:0;width:1px;height:1px}
+#end{position:relative;padding:14vh 24px 12vh;text-align:center;background:radial-gradient(ellipse at top,#1d2a23,#0d0a09 60%)}
+#end .k{font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#end h1{font-size:clamp(34px,5.4vw,78px);font-weight:900;letter-spacing:-2.5px;line-height:1.15;margin-top:16px}
+#end h1 em{font-style:normal;color:var(--mint)}
+#end p{font-size:clamp(16px,1.5vw,21px);color:#d8c9ba;margin-top:22px;line-height:1.7}
+#end .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+#end .btns a{padding:18px 30px;border-radius:99px;font-weight:800;font-size:18px;text-decoration:none}
+#end .btns .a{background:var(--mint);color:#0d0a09}#end .btns .b{border:2px solid #fff8e655;color:var(--cream)}
+#end .note{font-size:12px;color:#6f625b;margin-top:60px;line-height:1.7}
+@media(max-width:760px){
+  header{padding:14px 18px}header nav a:not(.cta){display:none}
+  .lap{width:84vw}.scr{border-width:6px}
+  .win{width:118px;padding:8px}.win b{font-size:11px}.win .lg{width:18px;height:18px}
+  .aic{padding:7px 11px 7px 9px;gap:8px;border-radius:12px}.aic .lg,.aic.txt .dot{width:22px;height:22px;font-size:12px}.aic b{font-size:12px}.aic small{display:none}
+  .out{width:140px;padding:10px}.out b{font-size:13px}.out p{display:none}.out .k{font-size:20px}
+  .meter{left:18px;bottom:14px}.meter b{font-size:30px}.cap{bottom:12vh}.dots{right:10px;gap:9px}
+  .cap h2{font-size:24px}.cap p{font-size:14px}
+  .you{font-size:14px;padding:8px 16px}.mgr{font-size:12px;padding:6px 14px}
+  .gpt{width:250px;padding:12px 14px}.gpt .r{font-size:13px;margin-top:6px;padding:7px 10px}.gpt .left{margin-top:8px;font-size:12px}.gpt ul{grid-template-columns:1fr 1fr;gap:3px 8px}.gpt li{font-size:12px}.gpt .vs{display:none}
+  .phone{width:150px;border-radius:22px;padding:7px 6px 8px}.phone .loc{font-size:10px}.phone .nm{font-size:12px}.phone .sc{min-height:0;padding:8px 8px 10px;gap:6px;border-radius:18px}.phone .msg{font-size:11px}
+  .rules{grid-template-columns:1fr 1fr}.eq .op{font-size:24px}.eq .c{flex-basis:40%;padding:16px 12px}.eq .c b{font-size:17px}.eq .c span{font-size:12.5px}
 }
 
-/* 2026-12-17 대표님: 믿고 다 맡기기 */
-.trust{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:stretch}
-.trust .trL{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:28px 30px}
-.trust .tq{font-weight:800;color:var(--mute);font-size:20px}
-.dbt{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.dbt span{align-self:flex-start;background:#f3ece4;border-radius:18px 18px 18px 6px;padding:12px 18px;font-size:22px;font-weight:700;color:#5c5552}
-.dbt span:nth-child(2){align-self:center}.dbt span:nth-child(3){align-self:flex-end;border-radius:18px 18px 6px 18px}
-.tres{margin-top:18px;font-size:21px;line-height:1.5}.tres b{color:var(--red)}.tres small{font-size:15px;color:var(--mute)}
-.rule1{height:100%;background:var(--ink);color:var(--paper);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
-.rule1 .ic{font-size:40px}.rule1 h3{font-size:30px;line-height:1.35;font-weight:900}.rule1 h3 em{font-style:normal;color:var(--mint)}
-.rule1 p{font-size:18px;line-height:1.6;color:#e8d9c9}
-.cyc{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
-.cyc span{background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:12px 20px;font-weight:800;font-size:20px}
-.cyc span.me{background:var(--mint)}.cyc i{font-style:normal;font-weight:900;font-size:24px;color:var(--mute)}
-.tmoment{text-align:center;margin-top:20px;font-size:22px;font-weight:700}.tmoment b{background:linear-gradient(transparent 60%,var(--butter) 60%)}
-@media(max-width:800px){.trust{grid-template-columns:1fr}.cyc span{font-size:16px;padding:9px 14px}.dbt span{font-size:18px}.rule1 h3{font-size:24px}}
-.trL{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.trL .t{background:#fff;border:2px solid var(--sand);border-radius:20px;padding:28px 28px 26px;min-height:236px}
-.trL .t .k{font:800 20px 'Josefin Sans',Pretendard;letter-spacing:1px;color:var(--mute);margin-bottom:10px}
-.trL .t h3{font-size:31px;font-weight:900;letter-spacing:-.6px;margin-bottom:8px}
-.trL .t p{font-size:21px;line-height:1.5;color:#5c5552}
-.trL .t.hl{background:var(--mint);border-color:var(--ink)}
-.trL .t.hl .k{color:var(--ink)}
+/* 2026-12-17 대표님: 흰 화면이라 주변 카드가 묻힘 → 노트북 화면을 차콜로, 안쪽 요소는 밝게 */
+.scr{background:#24201e;color:#f3ece4;box-shadow:0 0 0 1px #000 inset,0 30px 80px #000c,0 0 70px 6px #7fefbd26,0 0 200px 30px #7fefbd1a}
+.scr .lg{background:var(--c,#f3ece4)}
+.scr:after{background:linear-gradient(120deg,#ffffff14,transparent 35%);mix-blend-mode:normal}
+.mbar{background:#1a1715;border-bottom-color:#3a3431;color:#bfb2a6}.mbar i{background:#4a433e}
+.desk{background:linear-gradient(135deg,#2b2836,#22302a 60%,#35301f)}
+.mw{background:#35302c;border-color:#ffffff14;box-shadow:0 6px 18px #0008}.mw .tb{border-bottom-color:#ffffff12;color:#f3ece4}.mw .bd i{background:#4b4540}
+.brow{background:#24201e}.tabs{background:#171412}.tab{background:#2e2a27;color:#d8ccc0}.tab.on{background:#3b3633;color:#fff8e6}.url{background:#1b1816;color:#a3958a}
+.brow .q b{color:#fff8e6}.brow .q span i{background:#3a221d;color:#ff9b85;border-color:#5a2e25}
+.chat{background:#24201e}.chat .hd{border-bottom-color:#3a3431;color:#fff8e6}.msg.ai{background:#38322e;color:#f3ece4}
+.chat .in{border-color:#4a433e;color:#9f9086}
+.ck li{color:#8f8279}.ck li.ok{color:#fff8e6}.ck li:before{border-color:#5a524c}
+.sendbar{background:#3b3633}
+.mine{background:linear-gradient(160deg,#24201e,#1f2a24)}.mine h4{color:#fff8e6}
+.pane{background:#2f2a27;border-color:#ffffff14;box-shadow:none;color:#f3ece4}.pane p{border-top-color:#ffffff14}
+.rule{background:#2a1a22;border-color:#5c1f3d;color:#f3ece4}.rule b{color:var(--butter)}
+.done{background:#24201e}.done div{background:#312c29;border-color:#ffffff14;color:#fff8e6}
+.tobe{background:radial-gradient(circle at 50% 45%,#1f3a2e,#24201e 70%)}.tobe b{color:#fff8e6}.tobe span{color:#cbbbad}
+header img{filter:brightness(0) invert(1)}
+/* 첫 화면 */
+#hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 24px;overflow:hidden;background:radial-gradient(ellipse at 50% 60%,#163026 0%,#0d0a09 62%)}
+#hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1.5px);background-size:90px 90px;opacity:.25}
+#hero .k{position:relative;font:700 15px 'Josefin Sans';letter-spacing:7px;color:var(--mint)}
+#hero h1{position:relative;font-family:Anton,Pretendard;font-size:clamp(64px,11vw,190px);line-height:.95;letter-spacing:1px;margin-top:22px;color:#fff8e6;text-shadow:0 0 80px #7fefbd44}
+#hero h1 em{font-style:normal;color:var(--mint)}
+#hero h1 s{text-decoration:none;color:transparent;-webkit-text-stroke:2px #fff8e666}
+#hero p{position:relative;font-size:clamp(18px,1.9vw,28px);font-weight:800;margin-top:26px;letter-spacing:-.5px}
+#hero p span{display:block;font-size:.72em;font-weight:600;color:#cbbbad;margin-top:10px;letter-spacing:0}
+#hero .btns{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+#hero .btns a{padding:16px 28px;border-radius:99px;font-weight:800;font-size:17px;text-decoration:none}
+#hero .btns .a{background:var(--mint);color:#0d0a09;box-shadow:0 0 40px #7fefbd55}#hero .btns .b{border:2px solid #fff8e655;color:var(--cream)}
+#hero .ring{position:absolute;left:50%;top:50%;width:min(120vw,1500px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px dashed #7fefbd22;pointer-events:none}
+#hero .scroll{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:700 12px 'Josefin Sans';letter-spacing:5px;color:#8f7d75;animation:bob 1.6s infinite}
+
+/* 2026-12-17 대표님: 첫 화면 'AI 위의 OS' — 구름 위 노트북에서 빛줄기가 아래 AI들로 (제미나이 생성 그림) */
+#hero{background:#05080a!important;justify-content:flex-start!important;padding:0!important}
+#hero:before{display:none}
+#hero .hbg{position:absolute;inset:-3%;background:url(/story/img/hero_above.jpg) center 62%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07) translateY(-1%)}}
+#hero .hshade{position:absolute;inset:0;background:linear-gradient(#05080af2 0%,#05080a99 22%,transparent 42%,transparent 70%,#05080acc 100%)}
+#hero .htop{position:relative;z-index:3;margin-top:13vh;text-align:center}
+#hero .htop h1{font-family:Pretendard;font-weight:900;font-size:clamp(64px,10.5vw,176px);letter-spacing:-.05em;line-height:1;margin-top:16px;color:#fff8e6;text-shadow:0 0 60px #000,0 0 120px #7fefbd33}
+#hero .htop h1 em{font-style:normal;color:var(--mint);text-shadow:0 0 50px #7fefbdaa}
+#hero .en{font:700 clamp(12px,1.1vw,16px) 'Josefin Sans';letter-spacing:.6em;color:#cfe9dd;margin-top:14px;opacity:.85}
+#hero .hbot{position:absolute;left:0;right:0;bottom:7vh;z-index:3;text-align:center;padding:0 20px}
+#hero .hbot p{font-size:clamp(18px,1.7vw,26px);font-weight:800;text-shadow:0 2px 20px #000}
+#hero .hbot p b{color:var(--mint)}
+#hero .hbot p span{display:block;font-size:.66em;font-weight:600;color:#d8c9ba;margin-top:8px}
+#hero .hbot .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+#hero .ring,#hero .scroll{display:none}
+.hchip{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 13px 8px 9px;border-radius:12px;background:#fffdf8e6;color:#0d0a09;box-shadow:0 10px 30px #000b,0 0 20px #7fefbd33;transform:translate(-50%,-50%);animation:hb 5s ease-in-out infinite}
+.hchip .lg,.hchip img{width:22px;height:22px;object-fit:contain}
+.hchip b{font-size:13px;font-weight:800;white-space:nowrap}
+@keyframes hb{50%{transform:translate(-50%,calc(-50% - 8px))}}
+@media(max-width:760px){.hchip{display:none}.hchip.m{display:flex}#hero .hbg{background-image:url(/story/img/hero_above_m.jpg);background-position:50% 60%}.hchip{padding:5px 9px 5px 6px}.hchip b{font-size:11px}.hchip .lg,.hchip img{width:16px;height:16px}#hero .htop{margin-top:16vh}}
+
+header nav a.pill{color:#fff8e6;border:1.5px solid #fff8e6cc;border-radius:999px;padding:8px 16px 7px;font-weight:800;font-size:14px}header nav a.pill:hover{background:#fff8e6;color:#0d0a09}header nav a.pill.hl{background:#fff8e6;color:#0d0a09}@media(max-width:760px){header nav a.pill{display:inline-block!important;padding:6px 11px 5px;font-size:12.5px}}
+
+/* 2026-12-17 대표님: 엔진(매니저 월급) → 회사 차리기 */
+#engine{position:relative;padding:16vh 24px 6vh;text-align:center;background:radial-gradient(ellipse at 50% 70%,#132a20,#0d0a09 65%)}
+#engine .k{font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#engine h2{font-size:clamp(28px,3.8vw,54px);font-weight:900;letter-spacing:-2px;line-height:1.25;margin-top:14px}
+#engine h2 em{font-style:normal;color:var(--mint)}
+.eg{display:flex;align-items:center;justify-content:center;gap:0;max-width:1100px;margin:56px auto 0}
+.ec{flex:1 1 0;max-width:420px;border-radius:26px;padding:34px 28px 30px;background:#1a1614;border:1px solid #ffffff1f;box-shadow:0 30px 70px #000a;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
+.ec.co{background:linear-gradient(160deg,#1d2f26,#16130f);border-color:#7fefbd55;box-shadow:0 30px 70px #000a,0 0 80px #7fefbd22;transition-delay:.9s}
+#engine.on .ec{opacity:1;transform:none}
+.ec b{display:block;font-size:30px;font-weight:900;margin-top:18px;letter-spacing:-1px}
+.ec .tag{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:99px;background:#fff8e6;color:#0d0a09;font-weight:900;font-size:16px}
+.ec.co .tag{background:var(--mint)}
+.ec p{margin-top:14px;font-size:15px;line-height:1.6;color:#cbbbad;font-weight:600}.ec p u{text-decoration:none;color:#ff9b85}
+.gear{position:relative;width:150px;height:150px;margin:6px auto 0;display:flex;align-items:center;justify-content:center}
+.gear .ring{position:absolute;inset:0;border-radius:50%;border:10px dashed #d9775766;animation:spin 14s linear infinite}
+.gear .ring:after{content:'';position:absolute;inset:14px;border-radius:50%;border:2px solid #d9775744}
+.gear .lg{width:64px;height:64px;filter:drop-shadow(0 0 18px #d9775788)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arr{flex:0 0 170px;position:relative;height:60px;display:flex;align-items:center;justify-content:center}
+.arr i{position:absolute;left:10px;right:22px;top:50%;height:3px;background:repeating-linear-gradient(90deg,var(--mint) 0 14px,transparent 14px 24px);background-size:24px 3px;animation:flow .6s linear infinite;opacity:0;transition:opacity .6s .5s}
+.arr i:after{content:'';position:absolute;right:-16px;top:-8px;border:9px solid transparent;border-left:14px solid var(--mint)}
+#engine.on .arr i{opacity:1}
+@keyframes flow{to{background-position:24px 0}}
+.arr span{position:relative;top:-26px;font-weight:900;font-size:14px;color:var(--mint);white-space:nowrap;background:#0d0a09;padding:2px 10px;border-radius:99px}
+.org{display:grid;gap:9px;justify-items:center;min-height:150px;align-content:center}
+.org>div{opacity:0;transform:scale(.9);transition:.5s}
+#engine.on .org>div{opacity:1;transform:none}
+#engine.on .org .o1{transition-delay:1.3s}#engine.on .org .o2{transition-delay:1.6s}#engine.on .org .o3{transition-delay:1.9s}#engine.on .org .o4{transition-delay:2.2s}
+.o1,.o2{padding:7px 16px;border-radius:12px;font-weight:900;font-size:15px}
+.o1{background:var(--butter);color:#0d0a09}.o2{background:var(--mint);color:#0d0a09}
+.org small{font-weight:700;font-size:11.5px;opacity:.7;margin-left:4px}
+.o3{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.o3 span{padding:6px 10px;border-radius:10px;background:#fff8e6;color:#0d0a09;font-weight:800;font-size:13px}
+.o4{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.o4 em{font-style:normal;padding:4px 10px;border-radius:99px;border:1px solid #7fefbd66;color:#cfe9dd;font-weight:700;font-size:12px}
+#engine .sub{margin-top:46px;font-size:clamp(17px,1.6vw,23px);font-weight:800;color:#e8d9c9}
+#engine .sub b{color:#ff9b85}#engine .sub em{font-style:normal;color:var(--mint)}
+#sum{padding-top:10vh}
+@media(max-width:760px){
+  #engine{padding:12vh 18px 4vh}.eg{flex-direction:column;margin-top:36px}.ec{width:100%;padding:24px 18px}
+  .arr{flex:0 0 96px;width:60px}.arr i{left:50%;right:auto;top:10px;bottom:22px;width:3px;height:auto;background:repeating-linear-gradient(180deg,var(--mint) 0 14px,transparent 14px 24px);background-size:3px 24px;animation:flowv .6s linear infinite}
+  .arr i:after{right:auto;left:-8px;top:auto;bottom:-16px;border:9px solid transparent;border-top:14px solid var(--mint)}
+  @keyframes flowv{to{background-position:0 24px}}
+  .arr span{top:0;left:52px;position:absolute}
+  .gear{width:110px;height:110px}.gear .lg{width:48px;height:48px}.ec b{font-size:24px}
+}
+
+/* 2026-12-17 대표님: 화면 크기가 달라도 사방 여백 — 특히 아래. 노트북 크기·자리는 스크립트가 화면 높이에 맞춰 정함 */
+.cap{bottom:max(44px,7vh)}
+.meter{left:max(34px,3vw);bottom:max(40px,6.5vh)}
+.dots{right:max(30px,2.4vw)}
+header{padding:22px max(34px,3vw)}
+#hero .hbot{bottom:max(60px,10vh)}
+@media(max-width:760px){.cap{bottom:13vh}.meter{left:18px;bottom:max(18px,3vh)}header{padding:14px 18px}}
+
+/* 2026-12-17 대표님 확정: 첫 화면 '베리 × 민트'(브랜디움 인스타 톤) — 실사 노트북·밝힌 화면, OS는 베리, 첫 버튼 베리, 나머지 포인트는 민트 */
+:root{--berry:#D90368}
+#hero{background:#0a0508!important}
+#hero .hbg{background-image:url(/story/img/hero_berry.jpg)!important;background-position:center 0%!important}
+#hero .hshade{background:linear-gradient(#0a0508f0 0%,#0a050880 24%,transparent 44%,transparent 66%,#0a0508d9 92%)!important}
+#hero .k{color:#7FEFBD!important}
+#hero .htop h1{text-shadow:0 0 60px #000,0 6px 40px #0009!important}
+#hero .htop h1 em{color:#E5137E!important;text-shadow:0 0 40px #e5137e88,0 0 90px #e5137e44!important}
+#hero .en{color:#f3dde8!important}
+#hero .hbot p b{color:#7FEFBD!important}
+#hero .btns .a{background:var(--berry)!important;color:#fff!important;box-shadow:0 0 34px #d9036866!important}
+.hchip{box-shadow:0 10px 30px #000c,0 0 18px #d9036840!important}
+#hero .htop{margin-top:11vh}
+#end .btns .a{background:var(--berry);color:#fff;box-shadow:0 0 34px #d9036855}
+@media(max-width:760px){#hero .hbg{background-position:50% 0%!important}#hero .htop{margin-top:14vh}}
+@media(min-width:761px) and (max-height:840px){#hero .htop{margin-top:9.5vh}#hero .htop h1{font-size:min(10.5vw,17vh)}#hero .hbg{background-position:center 72%!important}#hero .hbot{bottom:max(40px,6vh)}}
+
+/* 2026-12-17 대표님: 맨 아래 '브랜디움과 캐다' + 사업자 정보 — 베리 × 민트 톤 */
+#end{padding-bottom:9vh}
+#about{position:relative;padding:12vh 24px 9vh;background:linear-gradient(#0d0a09,#120a0e);border-top:1px solid #ffffff12}
+#about .k{max-width:1100px;margin:0 auto;font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+#about h2{max-width:1100px;margin:12px auto 0;font-size:clamp(32px,4.4vw,60px);font-weight:900;letter-spacing:-2px;color:#fff8e6}
+.ab2{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:1100px;margin:40px auto 0}
+.abx{position:relative;border-radius:24px;padding:36px 34px 34px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.abx h3{font-size:clamp(20px,1.8vw,26px);font-weight:900;line-height:1.35;letter-spacing:-.5px}
+.abx p{font-size:15px;line-height:1.75;font-weight:500}
+.abx .abtn{align-self:flex-start;margin-top:auto;padding:11px 20px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;transition:.2s}
+.abx.abr{background:#2b2725;border:1px solid #ffffff1a;box-shadow:0 30px 70px #000a;color:#f3e6dc}   /* 2026-12-17 대표님: 차콜 단색(배경이 잘 보이게) */
+
+.abx.abr .lgw{height:34px;width:auto;align-self:flex-start;filter:brightness(0) invert(1)}
+.abx.abr h3{color:#fff8e6}.abx.abr h3 em{font-style:normal;color:#E5137E;text-shadow:0 0 20px #e5137e88}
+.abx.abr b{color:#7FEFBD}
+.abx.abr .abtn{background:var(--berry);color:#fff;box-shadow:0 0 26px #d9036855}.abx.abr .abtn:hover{filter:brightness(1.12)}
+.abx .abbs{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px}.abx .abbs .abtn{margin-top:0}   /* 2026-12-18 대표님: 브랜디움 인스타 바로가기 */
+.abx.abr .abtn.ig{background:none;border:1.5px solid #fff8e6aa;color:#fff8e6;box-shadow:none}.abx.abr .abtn.ig:hover{background:#fff8e6;color:#2b2725;filter:none}
+.abx.akd{background:linear-gradient(160deg,#fde4ef,#f7d2e2);color:#3a2226;border:1px solid #fff}
+.abx.akd .lgk{height:46px;width:auto;align-self:flex-start}
+.abx.akd h3{color:#2a1a1d}.abx.akd .sl{font-size:15.5px;line-height:1.55}
+.abx.akd .ax{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:#8a2a55}.abx.akd .ax span{white-space:nowrap}
+.abx.akd .abtn{border:1.5px solid #2a1a1d;color:#2a1a1d}.abx.akd .abtn:hover{background:#2a1a1d;color:#fde4ef}
+footer.sf{padding:34px 24px 46px;text-align:center;font-size:12.5px;line-height:1.9;color:#8f7d82;background:#0a0708;border-top:1px solid #ffffff10}
+footer.sf b{color:#cbbbc0}footer.sf a{color:#cbbbc0;text-decoration:none}footer.sf a:hover{color:#7FEFBD}
+@media(max-width:760px){.ab2{grid-template-columns:1fr}.abx{padding:28px 22px 26px}#about{padding:9vh 18px 7vh}footer.sf{font-size:11.5px;padding-bottom:30px}}
+
+/* ══ 2026-12-17 대표님: 새 메인(한눈에 → 메인) — 스타일 기준 v1 (차콜 · 베리 · 민트 · 연핑크) ══ */
+:root{--ch:#24201E;--ch2:#2B2725;--mu:#CBBBAD;--mu2:#8F7D75;--pink:#FAD6E6;--pink2:#FDE4EF;--berry2:#E5137E}
+header.mn{padding:14px max(28px,2.6vw);gap:20px;background:linear-gradient(#0d0a09f2,#0d0a09cc 70%,#0d0a0900)}
+header.mn .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+header.mn .logo img{height:24px}header.mn .logo small{font:500 11px Pretendard;color:#cbbbad;letter-spacing:.04em}
+header.mn .links{display:flex;gap:26px;align-items:center;font:700 15px 'Josefin Sans',Pretendard;letter-spacing:.06em;text-transform:uppercase}
+header.mn .links>a,header.mn .links .ddt{color:#e8d9c9;text-decoration:none;opacity:.85;display:inline-flex;align-items:center;padding:4px 0;border-bottom:2px solid transparent;transition:.2s}
+header.mn .links>a:hover,header.mn .links .ddt:hover{opacity:1;border-color:var(--mint);color:#fff8e6}
+header.mn .links .ddt i{font-style:normal;font-size:.7em;opacity:.7;margin-left:4px}
+header.mn .dd{position:relative;display:inline-flex}
+header.mn .dd:after{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
+header.mn .ddm{display:none;position:absolute;top:calc(100% + 14px);left:50%;transform:translateX(-50%);min-width:220px;background:#1e1a19f7;backdrop-filter:blur(10px);border:1px solid #ffffff1f;border-radius:16px;box-shadow:0 24px 60px #000c;padding:8px;z-index:60}
+header.mn .ddm a{display:block;color:#f3e6dc;text-transform:none;font:700 15px Pretendard;letter-spacing:0;padding:10px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+header.mn .ddm a:hover{background:#ffffff12;color:var(--mint)}
+@media(hover:hover){header.mn .dd:hover .ddm{display:block}}header.mn .dd.open .ddm{display:block}
+header.mn .ddm.up{min-width:340px}
+header.mn .ddm.up .hd{display:block;font:800 12px Pretendard;color:#8f7d75;padding:6px 12px;text-transform:none;letter-spacing:0}
+header.mn .ddm.up a,header.mn .ddm.up .soon{display:grid;grid-template-columns:38px 1fr auto;column-gap:12px;align-items:center;padding:10px 12px;border-radius:12px;white-space:normal;color:#f3e6dc;font-family:Pretendard}
+header.mn .ddm.up .ic{grid-row:1/span 2;width:38px;height:38px;border:1px solid #ffffff26;border-radius:11px;display:grid;place-items:center;font-size:18px;background:#2b2725}
+header.mn .ddm.up .t{font:800 15px Pretendard}header.mn .ddm.up .t em{font-style:normal;color:var(--berry2)}
+header.mn .ddm.up .b{font:800 11px Pretendard;padding:3px 8px;border-radius:99px;background:#7fefbd22;color:var(--mint);align-self:center}header.mn .ddm.up .b.free{background:var(--berry);color:#fff}
+header.mn .ddm.up .s{grid-column:2/4;font:500 12.5px Pretendard;color:#a8978d}
+header.mn .ddm.up .soon{opacity:.45}
+header.mn .navr{display:flex;gap:10px;flex:none}
+header.mn .navr a.pill{color:#fff8e6;border:1.5px solid #fff8e6cc;border-radius:999px;padding:8px 18px 7px;font-weight:800;font-size:14px;text-decoration:none;white-space:nowrap}header.mn .navr a.pill:hover{background:#fff8e6;color:#0d0a09}
+@media(max-width:1000px){header.mn{flex-wrap:wrap;row-gap:8px}header.mn .links{order:3;width:100%;justify-content:space-between;gap:6px;font-size:13px;letter-spacing:.02em;border-top:1px solid #ffffff1a;padding-top:8px}header.mn .logo small{display:none}
+ header.mn .dd{position:static}header.mn .links{position:relative}header.mn .ddm,header.mn .ddm.up{left:0;right:0;transform:none;min-width:0;top:calc(100% + 6px)}}
+.term{font-style:normal;color:var(--mint);font-weight:800;border-bottom:1px dashed #7fefbd88}
+/* 공통 섹션 */
+.pd{position:relative;padding:15vh 24px}
+.pd .in{max-width:1100px;margin:0 auto}
+.pd .k,.say-it .k{font:700 15px 'Josefin Sans';letter-spacing:6px;color:var(--mint)}
+.pd h2{font-size:clamp(32px,4.4vw,60px);font-weight:900;letter-spacing:-2px;line-height:1.18;margin-top:14px;color:#fff8e6}
+.pd h2 em{font-style:normal;color:var(--mint)}
+.pd .lead{font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:#d8c9ba;margin-top:20px;max-width:760px}
+.pd .lead b{color:#fff8e6}
+mark{background:var(--berry);color:#fff;padding:0 .25em;border-radius:6px}
+/* THE PROBLEM */
+#problem{background:#0d0a09}
+.bubbles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.bubbles span{background:var(--ch2);border:1px solid #ffffff1a;border-radius:20px 20px 20px 6px;padding:20px 22px;font-size:16.5px;font-weight:700;color:#f3e6dc;line-height:1.5;box-shadow:0 18px 40px #0008}
+.bubbles span:nth-child(3n+2){border-radius:20px 20px 6px 20px}
+.bubbles span:last-child{background:var(--pink2);color:#2a1a1d;border-color:#fff}
+/* THE TRUTH */
+#truth{background:linear-gradient(#0d0a09,#120d0b)}
+.tr2{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.big5{font-size:clamp(22px,2.4vw,34px);font-weight:900;margin-top:26px;color:#fff8e6}
+.pct .n{font-family:Anton;font-size:clamp(140px,17vw,260px);line-height:.9;color:var(--mint);text-shadow:0 0 60px #7fefbd55}
+.pct .n small{font-size:.6em}
+.pct .bar{height:14px;border-radius:99px;background:repeating-linear-gradient(-45deg,#3a3431 0 6px,#2b2725 6px 12px);border:1px solid #ffffff1f;overflow:hidden;margin-top:18px}
+.pct .bar i{display:block;width:5%;height:100%;background:var(--mint)}
+.pct .bl{display:flex;justify-content:space-between;font-size:13px;color:var(--mu2);margin-top:8px}
+.cmp{margin-top:54px;border-radius:22px;overflow:hidden;border:1px solid #ffffff1a}
+.cmp .ch,.cmp .r{display:grid;grid-template-columns:1fr 1fr}
+.cmp .ch span{padding:14px 22px;font-weight:800;font-size:14px;color:var(--mu2);background:#1a1614}
+.cmp .ch span+span{color:var(--mint);background:#1d2a23}
+.cmp .r span,.cmp .r b{padding:18px 22px;font-size:16px;border-top:1px solid #ffffff12}
+.cmp .r span{color:#9f9086;background:var(--ch);text-decoration:line-through;text-decoration-color:#ff8d7666}
+.cmp .r b{background:#1f2e27;color:#fff8e6;font-weight:800}
+.close .p100{color:#7FEFBD;font-size:1.45em;font-family:'Josefin Sans',Pretendard;letter-spacing:-.01em;vertical-align:-.06em;text-shadow:0 0 24px #7fefbd66}.close{margin-top:40px;font-size:clamp(20px,2.2vw,30px);font-weight:900;line-height:1.5;color:#fff8e6}
+/* say it */
+.say-it{background:#0d0a09;padding:16vh 24px 10vh;text-align:center;overflow:hidden}
+.say-it .big{font-family:'Josefin Sans';font-weight:700;font-size:clamp(64px,12vw,200px);line-height:.95;letter-spacing:-.03em;margin-top:18px;color:#fff8e6}
+.say-it .big span{display:block;transform:translateX(calc((1 - var(--p,1)) * -30vw));opacity:var(--p,1)}
+.say-it .big span+span{color:var(--berry2);text-shadow:0 0 50px #e5137e55;transform:translateX(calc((1 - var(--p,1)) * 30vw))}
+.say-it .ko2{font-size:clamp(20px,2.4vw,30px);font-weight:900;margin-top:26px;color:#e8d9c9}
+/* DONE 흐름 */
+.show{position:relative;height:620vh;background:#0d0a09}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;transition:background .6s}
+.lay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .35s,filter .35s;filter:blur(14px)}
+.lay.on{opacity:1;filter:none}
+.lay .dcap{position:absolute;top:14%;left:0;right:0;text-align:center;z-index:2}
+.lay .dcap b{font-family:'Josefin Sans';font-size:24px;color:var(--mint);letter-spacing:.08em;border-bottom:2px solid var(--mint)}
+.lay .dcap p{font-size:clamp(18px,2vw,26px);font-weight:900;margin-top:14px;color:#fff8e6}
+.lay .dcap small{display:block;font-size:15px;font-weight:600;margin-top:8px;color:var(--mu)}.dcap small{max-width:640px;margin-left:auto;margin-right:auto}.dcap .you{display:inline-block!important;position:static!important;opacity:1!important;margin-top:12px;font-style:normal;font-size:14px;font-weight:700;color:#fff8e6;background:#ffffff14;border:1px solid #ffffff24;border-radius:99px;padding:6px 14px}.dcap .you b{color:var(--mint)}
+.lay .dword{position:absolute;top:50%;left:0;white-space:nowrap;font-family:'Josefin Sans';font-weight:700;font-size:15vw;line-height:1;transform:translate(var(--x,0),-8%);color:#3a3431}
+.lay svg{position:relative;width:min(30vw,340px);height:auto;margin-top:8vh;filter:drop-shadow(0 30px 50px #000c)}
+.lay svg text,.dnsvg text{font-family:'Josefin Sans';font-weight:700;fill:#1a1614}
+.lay svg .onb text{fill:#fff}.lay svg .onb path{stroke:#fff}
+.scroll-hint{position:absolute;bottom:5vh;left:0;right:0;text-align:center;font:700 12px 'Josefin Sans';letter-spacing:4px;color:#8f7d75;z-index:3}
+.scroll-hint i{display:block;width:18px;height:28px;border:2px solid #8f7d75;border-radius:12px;margin:8px auto 0;position:relative}
+.scroll-hint i::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:6px;margin-left:-1.5px;background:#8f7d75;border-radius:2px;animation:wheel 1.4s infinite}
+@keyframes wheel{to{transform:translateY(8px);opacity:0}}
+.mdots{display:none}
+/* 엔진 칸 덧말 */
+#engine .notedu{margin:18px auto 0;max-width:760px;font-size:16px;line-height:1.7;color:#cbbbad}#engine .notedu b{color:var(--mint)}
+/* 후기 */
+#voices{background:#0d0a09}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.vcard{background:var(--ch2);border:1px solid #ffffff1a;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px #0009}
+.vq{font-size:17px;font-weight:900;line-height:1.5;color:#fff8e6}.vq:before{content:'“';color:var(--berry2);font-size:1.4em;line-height:0;margin-right:2px}
+.vw{font-size:13px;color:var(--mu2);line-height:1.5}
+.vi{border-radius:14px;overflow:hidden;margin-top:auto;background:#1a1614}.vi img{width:100%;display:block;max-height:260px;object-fit:cover;object-position:top}
+.vnote{margin-top:18px;font-size:12.5px;color:#6f625b}
+/* 테스트 */
+#ostest{background:linear-gradient(#0d0a09,#1a0d14 50%,#0d0a09)}
+.ot{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.otb{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.otb a{padding:16px 26px;border-radius:99px;font-weight:800;font-size:17px;text-decoration:none}
+.otb .a{background:var(--berry);color:#fff;box-shadow:0 0 30px #d9036855}.otb .b{border:2px solid #fff8e655;color:#fff8e6}
+.cap0{font-size:13px;color:var(--mu2);margin-top:12px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.types span{background:var(--ch2);border:1px solid #ffffff1a;border-radius:14px;padding:15px 16px;font-weight:800;font-size:15.5px;color:#f3e6dc}
+.types span:nth-child(3){background:var(--pink2);color:#2a1a1d}.types span:nth-child(6){border-color:#7fefbd66;color:var(--mint)}
+/* 구매 */
+#buy{background:#0d0a09}
+.svc2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.sv{display:flex;flex-direction:column;background:var(--ch2);border:1px solid #ffffff1a;border-radius:24px;overflow:hidden;text-decoration:none;color:#f3e6dc;box-shadow:0 24px 60px #000a;transition:transform .25s,border-color .25s}
+.sv:hover{transform:translateY(-4px);border-color:#d9036888}
+.sv .im{height:220px;background:center/cover;position:relative}
+.sv .im span{position:absolute;left:16px;top:16px;background:var(--berry);color:#fff;font:800 12px 'Josefin Sans';letter-spacing:.1em;padding:6px 12px;border-radius:99px}
+.sv .tx{padding:24px 26px 26px;display:flex;flex-direction:column;gap:8px}
+.sv em{font-style:normal;font:700 13px 'Josefin Sans';letter-spacing:.2em;color:var(--mint)}
+.sv b{font-size:23px;font-weight:900;color:#fff8e6}.sv p{font-size:15px;line-height:1.65;color:#cbbbad}
+.sv .pr{display:flex;align-items:baseline;gap:10px;margin-top:6px}.sv .pr s{color:#8f7d75;font-size:15px}.sv .pr strong{font-size:30px;font-weight:900;color:#fff8e6}.sv .pr small{color:#8f7d75}
+.sv .go{align-self:flex-start;margin-top:8px;background:var(--berry);color:#fff;padding:12px 22px;border-radius:99px;font-weight:800}
+.rule2{margin-top:14px;font-size:13.5px;color:#a8978d;line-height:1.7}.rule2 a{color:var(--mint)}
+/* 만든 사람 */
+#maker{background:linear-gradient(#0d0a09,#141010)}
+.mk{display:grid;grid-template-columns:.8fr 1.2fr;gap:50px}
+.story{margin-top:26px;display:grid;gap:4px;font-size:clamp(17px,1.5vw,20px);line-height:1.7;color:#e8d9c9}
+.story .gap{margin-top:18px}.story b{color:#fff8e6}.story .last{font-size:1.4em;font-weight:900;color:var(--mint);margin-top:6px}
+/* APPLY */
+#end .btns .b.kk{border-color:#fff8e655;color:var(--cream)}
+/* 떠 있는 버튼 */
+.fl{position:fixed;z-index:40;bottom:22px;padding:14px 20px;border-radius:99px;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 12px 30px #000a;transition:transform .2s}
+.fl:hover{transform:translateY(-2px)}
+.fl.kk{right:206px;background:#24201E;color:#FFF8E6;border:1px solid rgba(255,255,255,.2)}
+.fl.ap{right:22px;background:var(--berry);color:#fff;box-shadow:0 0 30px #d9036866}
+@media(max-width:760px){
+ .pd{padding:10vh 18px}.bubbles,.vgrid,.svc2,.types{grid-template-columns:1fr}.tr2,.ot,.mk{grid-template-columns:1fr;gap:20px}
+ .cmp .r span,.cmp .r b{padding:14px;font-size:14px}.cmp .ch span{padding:12px 14px;font-size:12.5px}
+ .show{height:auto}.pin{position:relative;height:620px}
+ .lay{justify-content:flex-start;padding:30px 20px 0;opacity:0;filter:none}.lay.on{opacity:1}
+ .lay .dcap{position:static}.lay .dword,.scroll-hint{display:none}.lay svg{width:240px;margin-top:40px}
+ .mdots{display:flex;gap:8px;position:absolute;bottom:24px;left:0;right:0;justify-content:center}.mdots i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.mdots i.on{background:var(--mint)}
+ .fl{bottom:12px;padding:13px 16px;font-size:14px}.fl.kk{right:auto;left:12px}.fl.ap{right:12px}
+}
+@media(max-width:1000px){header.mn{background:#0d0a09f7;backdrop-filter:blur(8px)}header.mn .links>a,header.mn .links .ddt{white-space:nowrap}}
+@media(max-width:520px){header.mn .links{font-size:11.5px;letter-spacing:0;gap:2px}header.mn .links .ddt i{margin-left:2px}header.mn{padding:12px 16px}}
+@media(max-width:760px){.meter{display:none!important}.lay{padding:112px 20px 0}.pin{height:680px}.pd{scroll-margin-top:96px}}
+
+/* 2026-12-17 대표님: 이미 검증된 방식 — 터미널 AI */
+#proven{background:linear-gradient(#120d0b,#0d0a09)}
+.pv2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.term-w{background:#0a0807;border:1px solid #ffffff22;border-radius:16px;overflow:hidden;box-shadow:0 30px 80px #000c,0 0 60px #7fefbd14;font:500 14.5px/1.75 ui-monospace,SFMono-Regular,Menlo,monospace}
+.term-w .tb{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#1c1817;border-bottom:1px solid #ffffff14}
+.term-w .tb i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.term-w .tb i:nth-child(2){background:#febc2e}.term-w .tb i:nth-child(3){background:#28c840}
+.term-w .tb span{margin-left:10px;font:600 12px Pretendard;color:#8f7d75}
+.tbody{padding:18px 20px 22px;min-height:270px}
+.tbody p{opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s;color:#cbbbad;white-space:pre-wrap}
+.tbody p.on{opacity:1;transform:none}
+.tbody .ps{color:var(--mint)}.tbody .cmd{color:#fff8e6}
+.tbody .tu{color:#fff8e6;font-family:Pretendard;font-weight:700;margin:8px 0 6px}
+.tbody .lg1 b{color:var(--mint)}.tbody .lg1 em{font-style:normal;color:#8f7d75}
+.tbody .tfin{color:var(--mint);font-weight:700;margin-top:8px}
+.tbody .cur{display:inline-block;width:9px;height:17px;background:var(--mint);vertical-align:-3px;margin-left:6px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.vend{margin-top:56px;text-align:center}
+.vend .vh{font-size:clamp(18px,1.7vw,24px);font-weight:900;color:#fff8e6}.vend .vh b{color:var(--mint)}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:860px;margin:22px auto 0}
+.vc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:24px 16px;background:var(--ch2);border:1px solid #ffffff1a;border-radius:20px}
+.lgx{width:40px;height:40px;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat;background:var(--c);display:block;margin-bottom:6px}
+.vc b{font:700 19px 'Josefin Sans',Pretendard;color:#fff8e6;letter-spacing:.02em}.vc span{font-size:13px;color:var(--mu2)}
+.vend .vs{margin-top:18px;font-size:15.5px;color:#cbbbad}.vend .vs b{color:#fff8e6}
+.ladder{display:flex;align-items:stretch;gap:10px;margin-top:54px}
+.ladder .st{flex:1;background:var(--ch);border:1px solid #ffffff14;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.ladder .st em{font-style:normal;font:700 12.5px 'Josefin Sans',Pretendard;letter-spacing:.2em;color:var(--mu2)}
+.ladder .st b{font-size:18px;font-weight:900;color:#fff8e6;line-height:1.4}.lad2 .st{position:relative;padding-top:20px}.lad2 .st .no{position:absolute;top:18px;right:20px;font:900 30px Anton,Pretendard;font-style:normal;color:#ffffff22}.lad2 .st.hl .no{color:#d9036877}.lad2 .st b{font-size:22px}.lad2 .st span{font-size:15px;color:#cbbbad}.lad2 .st span u{text-decoration:none;color:#fff8e6;font-weight:800}.lad2 .st em{color:#a8978d}.vend .vh{font-size:clamp(20px,2vw,28px)!important}.vend .vs{font-size:16.5px!important}.ladder .st span{font-size:14px;color:#a8978d;line-height:1.55}.ladder .st small{display:block;font-size:12.5px;opacity:.8}
+.ladder .st.hl{background:#2a0f1c;border-color:#d9036888;box-shadow:0 0 40px #d9036833}.ladder .st.hl em{color:var(--berry2)}.ladder .st.hl span b{color:var(--mint)}
+.ladder>i{align-self:center;font-style:normal;font:900 26px Anton;color:#5a4f4a}
+.pvn{margin-top:28px;font-size:16px;line-height:1.75;color:#d8c9ba;text-align:center}.pvn b{color:#fff8e6}
+@media(max-width:760px){.pv2{grid-template-columns:1fr;gap:26px}.vg{grid-template-columns:1fr}.vc{flex-direction:row;justify-content:flex-start;gap:12px;padding:16px 18px}.lgx{width:30px;height:30px;margin:0}
+ .ladder{flex-direction:column}.ladder>i{transform:rotate(90deg);align-self:center}.term-w{font-size:12.5px}.tbody{min-height:0}.pvn{text-align:left}}
+
+/* 2026-12-17 대표님: 37 설명·07 문구·THE TRUTH 지금 시점으로 다시 */
+.meter small{display:block;font:600 12px Pretendard;letter-spacing:0;color:#8f7d75;margin-top:6px}
+#v6 .nt{display:flex;gap:.5em;flex-wrap:wrap;margin-top:.4em}#v6 .nt span{padding:.45em .9em;border-radius:99px;background:#1f2e27;color:#cfe9dd;font-weight:700}#v6 .nt b{color:var(--mint)}
+.ring{position:relative;width:min(100%,380px);margin:0 auto}
+.ring svg{width:100%;display:block;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:16}
+.ring .rb{stroke:#2b2725}
+.ring .rf{stroke:url(#none);stroke:#3a1424;stroke-dasharray:578;stroke-dashoffset:578;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1) .9s,stroke .4s}
+.ring.on .rf{stroke-dashoffset:29}.ring .rf{stroke:#2a1f22}
+.ring .r5{stroke:var(--mint);stroke-dasharray:29 578;stroke-linecap:round;filter:drop-shadow(0 0 10px #7fefbd99)}
+.ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .rt b{font-family:Anton;font-size:clamp(84px,9vw,124px);line-height:1;color:var(--mint);text-shadow:0 0 40px #7fefbd55;transition:color .4s}
+.ring .rt b small{font-size:.55em}
+.ring .rt span{font-size:14px;color:#a8978d;margin-top:8px;font-weight:700}
+.ring.full .rt b{color:var(--berry2);text-shadow:0 0 40px #e5137e66}.ring.full .rf{stroke:var(--berry)}
+.vsx{margin-top:56px;display:grid;gap:10px}
+.vh2,.vr{display:grid;grid-template-columns:130px 1fr 1.25fr;gap:10px;align-items:stretch}
+.vh2 .a{grid-column:2}.vh2 span{font-weight:900;font-size:15px;padding:6px 4px;color:#a8978d}.vh2 .b{color:var(--mint)}
+.vh2 em{font-style:normal;font:700 11px 'Josefin Sans';letter-spacing:.25em;opacity:.7;margin-left:6px}
+.vr i{font-style:normal;font-weight:800;font-size:14px;color:#8f7d75;display:flex;align-items:center}
+.vr span,.vr b{border-radius:16px;padding:16px 20px;font-size:15.5px;line-height:1.5;display:flex;align-items:center}
+.vr span{background:#1a1614;color:#8f7d75;border:1px solid #ffffff0f}
+.vr b{background:linear-gradient(100deg,#1f2e27,#192520);color:#fff8e6;font-weight:800;border:1px solid #7fefbd33;position:relative}
+.vr b:before{content:'→';position:absolute;left:-20px;color:#5a4f4a;font-weight:900}
+.vr{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
+.vsx.on .vr{opacity:1;transform:none}
+.vsx.on .vr:nth-child(3){transition-delay:.1s}.vsx.on .vr:nth-child(4){transition-delay:.2s}.vsx.on .vr:nth-child(5){transition-delay:.3s}.vsx.on .vr:nth-child(6){transition-delay:.4s}.vsx.on .vr:nth-child(7){transition-delay:.5s}
+@media(max-width:760px){.vh2{display:none}.vr{grid-template-columns:1fr;gap:6px;background:#1a1614;border:1px solid #ffffff12;border-radius:18px;padding:14px}
+ .vr i{font-size:12.5px;color:var(--mint)}.vr span{padding:0;background:none;border:0;font-size:14px;text-decoration:line-through;text-decoration-color:#ff8d7666}.vr b{padding:12px 14px;font-size:15px}.vr b:before{display:none}.ring{width:72%}}
+
+/* 2026-12-17 대표님: 5%의 실제 근거 수치 */
+.ring .rt span{line-height:1.45}
+.ring .rt .src{font-style:normal;font:700 11px 'Josefin Sans',Pretendard;letter-spacing:.15em;color:#6f625b;margin-top:8px}
+.data{margin-top:50px}
+.data .dh{font-size:clamp(17px,1.6vw,22px);font-weight:900;color:#fff8e6}.data .dh b{color:var(--berry2)}
+.dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.dc{background:var(--ch2);border:1px solid #ffffff1a;border-radius:20px;padding:24px 24px 20px;display:flex;flex-direction:column;gap:10px}
+.dc b{font-family:Anton;font-size:64px;line-height:1;color:#fff8e6}.dc b small{font-size:.55em}
+.dc span{font-size:15px;line-height:1.65;color:#cbbbad}.dc strong{color:#fff8e6}
+.dc em{font-style:normal;margin-top:auto;padding-top:8px;border-top:1px dashed #ffffff1a;font-size:12px;color:#8f7d75}
+.dc.hl{border-color:#7fefbd55;background:linear-gradient(160deg,#1f2e27,#1a2420)}.dc.hl b{color:var(--mint)}
+@media(max-width:760px){.dg{grid-template-columns:1fr}.dc b{font-size:52px}}
+
+/* 2026-12-17 대표님: A안 40% + C 작은 설명 */
+.ring .r5{stroke-dasharray:0 578;transition:stroke-dasharray 1.8s cubic-bezier(.2,.8,.2,1) .3s}
+.ring.on .r5{stroke-dasharray:231 578}
+.ring .rf{display:none}
+.cnote{margin-top:14px;font-size:14px;line-height:1.7;color:#a8978d;padding-left:12px;border-left:2px solid #7fefbd66;max-width:620px}
+.cnote b{color:var(--mint)}.cnote span{display:block;font-size:11.5px;color:#6f625b;margin-top:2px}
+
+/* 2026-12-17 대표님: 첫 화면 오프닝 시안 3가지 — ?v=2 미니멀 / ?v=14 로고 맞춰짐+줄어드는 첫 화면 / ?v=15 로고 맞춰짐+커지며 열리는 첫 화면 */
+#intro{position:fixed;inset:0;z-index:200;background:#05080a;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#intro .lw{display:flex;gap:.02em;font:800 clamp(46px,8vw,120px)/1 'Josefin Sans',Pretendard,sans-serif;color:#fff8e6;letter-spacing:.04em}
+#intro .lw span{display:inline-block;min-width:.55em;text-align:center;transition:color .2s,transform .25s}
+#intro .lw span.ok{color:#fff8e6}#intro .lw span.ex{color:var(--berry2,#E5137E);text-shadow:0 0 30px #e5137e88}
+#intro .lw span.sc{color:#7fefbd99}
+#intro .sub0{position:absolute;bottom:12vh;left:0;right:0;text-align:center;font:700 12px 'Josefin Sans';letter-spacing:.5em;color:#8f7d75;opacity:0;transition:opacity .4s}
+#intro.up{transform:translateY(-100%);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro.fade{opacity:0;transition:opacity .6s ease}
+#intro .mini{width:min(46vw,300px);opacity:0;transform:scale(.96);transition:opacity .45s,transform .9s cubic-bezier(.2,.8,.2,1)}
+#intro .mini.on{opacity:1;transform:none}
+#intro .dot{position:absolute;left:50%;top:50%;width:9vw;height:5.6vw;min-width:70px;min-height:44px;transform:translate(-50%,-50%) scale(.2);border-radius:10px;background:radial-gradient(#d9fff0,#7FEFBD 60%,#1f9d6a);box-shadow:0 0 60px #7fefbdaa,0 0 140px #7fefbd55;opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+#intro .dot.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#hero.cl{clip-path:inset(46% 45.5% 46% 45.5% round 14px)}
+#hero.op{clip-path:inset(0 0 0 0 round 0);transition:clip-path 1.25s cubic-bezier(.77,0,.18,1)}
+#hero.zi .hbg{animation:none;transform:scale(1.12);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}#hero.zi.zo .hbg{transform:scale(1)}
+#hero .htop h1 .ch{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+#hero .htop h1.pop .ch{opacity:1;transform:none}
+body.v14 #heroWrap{height:150vh;position:relative}
+body.v14 #hero{position:sticky;top:0;will-change:transform;transform-origin:50% 40%}
+.v14 #hero{transition:border-radius .1s}
+
+/* 12/17 다시: ① 차분한 로고 + ⑤ 노트북 화면 속으로 */
+#intro .lg2{position:relative;display:flex;flex-direction:column;align-items:center;transition:opacity .4s,transform .4s}
+#intro .lg2.out{opacity:0;transform:scale(.94)}
+#intro .lg2 .ln{display:block;width:0;height:2px;background:linear-gradient(90deg,transparent,#7FEFBD,transparent);box-shadow:0 0 18px #7fefbd99;transition:width .5s cubic-bezier(.2,.8,.2,1);order:2;margin-top:12px}
+#intro .lg2.s1 .ln{width:min(46vw,340px)}
+#intro .lg2 .lmask{overflow:hidden;order:1}
+#intro .lg2 .lmask img{display:block;width:min(46vw,320px);filter:brightness(0) invert(1);transform:translateY(105%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#intro .lg2.s2 .lmask img{transform:none}
+#intro .lg2 .sub0{position:static;order:3;margin-top:14px}
+#intro .dev{position:absolute;left:50%;top:50%;width:var(--sw);transform:translate(-50%,-50%) scale(.92);opacity:0;transition:opacity .6s ease,transform .9s cubic-bezier(.2,.8,.2,1);will-change:transform}
+#intro .dev.in{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#intro .dev .scr2{position:relative;width:var(--sw);height:var(--sh);overflow:hidden;border-radius:10px 10px 4px 4px;outline:7px solid #0b0b0c;box-shadow:0 0 0 8px #2a2a2c,0 30px 80px #000,0 0 120px #7fefbd2e}
+#intro .dev.ph .scr2{border-radius:18px;outline-width:6px;box-shadow:0 0 0 7px #2a2a2c,0 30px 80px #000,0 0 120px #7fefbd2e}
+#intro .dev .inner{position:absolute;left:0;top:0;transform-origin:0 0}
+#intro .dev .glare{position:absolute;inset:0;background:linear-gradient(125deg,#ffffff22,transparent 40%);pointer-events:none}
+#intro .dev .base2{height:12px;margin:8px -9% 0;border-radius:0 0 14px 14px;background:linear-gradient(#cfcfd2,#7d7d82);box-shadow:0 14px 30px #000}
+
+/* 2026-12-17 대표님: 칸 순서 바꿈 + 3·4·5번 이후도 '멈춰서 움직이는' 고정 칸 */
+.pinwrap{position:relative}
+.pinwrap>.pinin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.pinwrap>.pinin>.pc{width:100%;transform-origin:50% 50%}
+.pinned [data-at]{opacity:0!important;transform:translateY(26px)!important;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)!important}
+.pinned [data-at].on{opacity:1!important;transform:none!important}
+.pinned#engine .ec,.pinned#engine .org>div{transition-delay:0s!important}
+.pinned#engine .arr i{opacity:1}
+#proven.pinned .pvA,#proven.pinned .pvB{transition:opacity .6s ease,transform .6s ease}
+#proven.pinned .pvB{position:absolute;left:0;right:0;top:50%;transform:translateY(-46%);opacity:0;pointer-events:none}
+#proven.pinned.stepB .pvA{opacity:0;transform:translateY(-30px)}
+#proven.pinned .in>.k{transition:opacity .5s ease}#proven.pinned.stepB .in>.k{opacity:0}
+#proven.pinned.stepB .pvB{opacity:1;transform:translateY(-50%);pointer-events:auto}
+#proven.pinned .pc>.in{position:relative}
+.pinned{padding-top:0!important;padding-bottom:0!important}
+.pinned .pc{padding:0 24px}
+.rules .e{border:0!important;padding:0!important;background:none!important;border-radius:0!important}
+#hero.hold .hbg{animation:none!important;transform:none!important}
+#intro .dev .scr2{background:#05080a}
 </style>
-<!--seo-->
-<link rel="canonical" href="https://mybrandium.com/brief/">
-<meta name="robots" content="noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<style id="lux">
+/* 2026-12-17 대표님 "고급져 보이게" — 고화질 첫 화면 사진(나노바나나 4K) · 유리 칩 · 필름 결 · 절제된 빛과 글자 무게 · 스크롤하면 유리 머리줄 */
+:root{--hair:rgba(255,248,230,.1);--glass:rgba(16,12,14,.42)}
+::selection{background:#E5137E;color:#fff}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+/* 필름 결 — 화면 전체에 아주 옅은 입자 */
+body:after{content:'';position:fixed;inset:0;z-index:150;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* 첫 화면 */
+#hero .hbg{background-image:url(/story/img/hero_lux3.jpg)!important}   /* 12/17 대표님: 정면 노트북(오프닝이 화면 속으로 반듯하게 들어가게) */
+#hero .hshade{background:linear-gradient(#07040bf0 0%,#07040b8c 22%,transparent 44%,transparent 64%,#07040be6 93%)!important}
+#hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 115% 95% at 50% 42%,transparent 58%,#000000b3 100%)}
+#hero .htop .k{font-size:12px!important;letter-spacing:.55em!important;font-weight:700;display:flex;align-items:center;justify-content:center;gap:18px}
+#hero .htop .k:before,#hero .htop .k:after{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,currentColor);opacity:.7}
+#hero .htop .k:after{background:linear-gradient(90deg,currentColor,transparent)}
+#hero .htop h1{font-weight:800;letter-spacing:-.045em;color:#fbf4e8;text-shadow:0 12px 50px #000000cc!important}
+#hero .htop h1 em{text-shadow:0 0 26px #e5137e59!important}
+#hero .en{letter-spacing:.7em;font-size:clamp(11px,.95vw,14px);opacity:.7}
+#hero .hbot p{font-weight:700;letter-spacing:-.02em}
+#hero .hbot p span{font-weight:500;color:#cdbfb3;letter-spacing:0}
+.hchip{background:var(--glass)!important;color:#f6eee3!important;border:1px solid rgba(255,248,230,.16);border-radius:999px!important;padding:8px 16px 8px 11px;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.hchip .lg{background:#efe4d6!important}
+.hchip img{filter:grayscale(1) brightness(1.9) contrast(.85);opacity:.9}
+.hchip b{font-weight:600;letter-spacing:.01em}
+/* 버튼 */
+#hero .btns a,#end .btns a{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,background .4s,border-color .4s;letter-spacing:-.01em}
+#hero .btns .a,#end .btns .a{background:linear-gradient(180deg,#ee1d86,#c8035f)!important;color:#fff!important;box-shadow:0 14px 34px -10px rgba(229,19,126,.75),inset 0 1px 0 rgba(255,255,255,.28)!important}
+#hero .btns .b,#end .btns .b{border:1px solid rgba(255,248,230,.3)!important;background:rgba(255,248,230,.05);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+#hero .btns a:hover,#end .btns a:hover{transform:translateY(-2px)}
+#hero .btns .b:hover,#end .btns .b:hover{border-color:rgba(255,248,230,.6)!important;background:rgba(255,248,230,.1)}
+/* 머리줄 — 내리면 유리처럼 */
+header.mn{transition:opacity .8s ease,background .45s ease,border-color .45s ease;border-bottom:1px solid transparent}
+header.mn.sc{background:rgba(10,7,9,.6)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom-color:var(--hair)}
+@media(min-width:761px){header.mn .links{font-size:13.5px;letter-spacing:.14em}}
+/* 제목 글자 — 굵기 한 단계 낮추고 자간 정리 */
+.cap h2,#sum h2,#engine h2,#end h1,#about h2,.pd h2,.abx h3{font-weight:800!important;letter-spacing:-.035em!important}
+.cap .k,.pd .k,.say-it .k,#sum .k,#engine .k,#end .k,#about .k{letter-spacing:.5em!important;font-size:12.5px!important}
+.cap p,#end p,.pd p{letter-spacing:-.01em}
+/* 카드 — 얇은 테두리·위쪽 빛 한 줄·깊은 그림자 */
+.rules div,.ec:not(.co),.dc:not(.hl),.abx.abr{background:linear-gradient(180deg,rgba(255,248,230,.055),rgba(255,248,230,.015)),#15110f!important;border:1px solid rgba(255,248,230,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -40px rgba(0,0,0,.9)!important}
+.ec.co,.dc.hl{box-shadow:inset 0 1px 0 rgba(127,239,189,.18),0 40px 80px -40px rgba(0,0,0,.9),0 0 80px rgba(127,239,189,.1)!important}
+.eq .c{background:linear-gradient(180deg,#fffaf1,#efe5d7)!important;border-radius:22px;box-shadow:inset 0 1px 0 #fff,0 30px 60px -24px rgba(0,0,0,.85)!important}
+.eq .c.r{background:linear-gradient(180deg,#9ff5cf,#6fe2b0)!important}
+/* 장면 속 AI 칩도 같은 유리 */
+.aic{background:var(--glass)!important;border:1px solid rgba(255,248,230,.16)!important;-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);box-shadow:0 14px 34px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.09)!important}
+.aic b{color:#f6eee3!important;font-weight:700}.aic small{color:#a99a8f!important}
+.aic .lg:not(.lgi){background:#efe4d6!important}
+.aic img.lgi{filter:grayscale(1) brightness(1.9) contrast(.85)}
+.win{box-shadow:0 22px 44px -14px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.5) inset!important}
+/* 구역 사이 경계 — 가는 빛 한 줄 */
+#truth:before,#about:before,#end:before{content:'';position:absolute;left:50%;top:0;width:min(70vw,900px);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(255,248,230,.16),transparent);pointer-events:none}
+#truth{position:relative}
+@media(max-width:760px){.cap .k,.pd .k,.say-it .k,#sum .k,#engine .k,#end .k,#about .k{letter-spacing:.28em!important;font-size:11.5px!important}.hchip{padding:5px 11px 5px 7px}#hero .htop .k{gap:10px;letter-spacing:.4em!important}#hero .htop .k:before,#hero .htop .k:after{width:20px}}
+@media(max-width:760px){ /* 12/17 정면 노트북: 휴대폰에선 노트북 위 하늘 쪽으로 칩을 올림 */
+#hero>div.hchip:nth-of-type(3){left:21%!important;top:36.5%!important}#hero>div.hchip:nth-of-type(6){left:79%!important;top:36.5%!important}
+#hero>div.hchip:nth-of-type(9){left:31%!important;top:42.5%!important}#hero>div.hchip:nth-of-type(10){left:70%!important;top:42.5%!important}#hero>div.hchip:nth-of-type(11){display:none!important}}
+@media(max-width:760px) and (max-height:740px){ /* 짧은 휴대폰: 아래 글이 노트북을 덮지 않게 */
+#hero .hbot{bottom:28px!important}#hero .hbot p span{display:none}#hero .hbot .btns{flex-wrap:nowrap;gap:8px;margin-top:14px}#hero .btns a{padding:12px 16px!important;font-size:14px!important}}
+/* 12/17 대표님: 첫 화면 노트북 속 화면 = 오프닝에서 빨려 들어간 그 로고 화면 */
+#hero .hbg{position:absolute}
+.hscr{position:absolute;z-index:1;background:#04070a;overflow:hidden;display:flex;align-items:center;justify-content:center;border-radius:2px;box-shadow:0 0 38px rgba(127,239,189,.13),0 0 90px rgba(127,239,189,.06)}
+.hscr .in{display:flex;flex-direction:column;align-items:center;transform-origin:50% 50%;flex:none}
+.hscr img{display:block;width:320px;filter:brightness(0) invert(1)}
+.hscr .ln{display:block;width:340px;height:2px;margin-top:12px;background:linear-gradient(90deg,transparent,#7FEFBD,transparent);box-shadow:0 0 18px #7fefbd99;animation:scrln 4.5s ease-in-out infinite}
+@keyframes scrln{0%,100%{opacity:.55;transform:scaleX(.82)}50%{opacity:1;transform:scaleX(1)}}
+.hscr .sb{margin-top:14px;font:700 12px 'Josefin Sans',sans-serif;letter-spacing:.5em;color:#8f7d75;white-space:nowrap}
+.hscr .gl{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 47%,rgba(255,255,255,.07) 47.5%,rgba(255,255,255,.02) 66%,transparent 66.5%),radial-gradient(ellipse at 50% 120%,rgba(127,239,189,.07),transparent 60%)}
+/* 12/17 대표님: ABOUT 모션 — 카드가 차례로 떠오르고, ?가 갸웃하다 !가 떨어지며 빛나고, keda 로고는 펜으로 쓰듯, 마우스 따라 살짝 기울고 빛이 지나감 */
+#about .abx{opacity:0;transform:translateY(46px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#about.on .abx{opacity:1;transform:none}#about.on .abx.akd{transition-delay:.18s}
+#about .abx .lgw,#about .abx .lgk{transition:clip-path 1.5s cubic-bezier(.65,0,.35,1) .35s,opacity .6s ease .35s}
+#about .abx .lgk{clip-path:inset(0 100% 0 0)}#about.on .abx .lgk{clip-path:inset(0 0 0 0);transition-delay:.7s}
+#about .abx .lgw{clip-path:inset(0 0 100% 0)}#about.on .abx .lgw{clip-path:inset(0 0 0 0)}
+#about h3 .q{display:inline-block;transform-origin:50% 85%}
+#about.on h3 .q{animation:qtilt 1.3s ease-in-out .9s 2}
+@keyframes qtilt{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(14deg)}}
+#about h3 em.x{display:inline-block;opacity:0;transform:translateY(-70px) scale(.6)}
+#about.on h3 em.x{animation:xdrop .9s cubic-bezier(.3,1.6,.5,1) 2.6s forwards,xglow 2.4s ease-in-out 3.5s infinite}
+@keyframes xdrop{0%{opacity:0;transform:translateY(-70px) scale(.6)}60%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes xglow{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 22px #e5137eaa,0 0 4px #e5137e}}
+#about .ax span{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+#about.on .ax span{opacity:1;transform:none}#about.on .ax span:nth-child(1){transition-delay:1.6s}#about.on .ax span:nth-child(2){transition-delay:1.85s}#about.on .ax span:nth-child(3){transition-delay:2.1s}
+#about .ab2{perspective:1200px}
+#about .abx{position:relative;overflow:hidden;will-change:transform}
+#about .abx .shn{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 60%)}
+#about .abx:hover .shn{opacity:1}
+@media(prefers-reduced-motion:reduce){#about .abx,#about .abx .lgk,#about .abx .lgw,#about h3 em.x,#about .ax span{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}}
+@media(prefers-reduced-transparency:reduce){.hchip,.aic{-webkit-backdrop-filter:none;backdrop-filter:none;background:#1a1517!important}}
+</style>
+<meta name="naver-site-verification" content="aecfe5edab176758e8719dbd2ecf23cebaef1b66" />
+<style id="hero1217b">/* 12/17 대표님: 노트북 아래가 글에 가려짐 → 사진(노트북)을 위로, 글은 조금 아래로 · 위 'BRAND!UM · PERSONAL OS' 줄은 반복이라 뺌. 오프닝은 사진 위치를 따라 자동으로 맞음(HSCR) */
+#hero .htop{margin-top:max(10vh,92px)}
+@media(min-width:761px){#hero .hbg{top:calc(-3% - 8vh)!important;bottom:calc(-3% + 8vh)!important;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+ #hero .hbot{bottom:max(26px,4vh)!important}}
+@media(min-width:761px) and (max-height:840px){#hero .htop{margin-top:max(8vh,78px)}#hero .hbg{top:calc(-3% - 2vh)!important;bottom:calc(-3% + 2vh)!important}}
+@media(max-width:760px){#hero .hbot{bottom:max(34px,5vh)!important}}
+</style><style id="show1217">/* 12/17 대표님: 그림이 위 글(대표님은 →)을 가림 → 글과 그림을 위아래로 쌓아 겹치지 않게 */@media(min-width:761px){.lay{justify-content:center!important}.lay .dcap{position:static!important}.lay svg{margin-top:26px!important;width:min(24vw,290px)!important}.lay .dcap .you{margin-top:14px}}@media(min-width:761px) and (max-height:760px){.lay svg{width:min(19vw,220px)!important;margin-top:18px!important}}</style><!--seo-->
+<link rel="canonical" href="https://mybrandium.com/">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://mybrandium.com/brief/">
-<meta property="og:site_name" content="브랜디움 BRAND!UM">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mybrandium.com/og.jpg?v=1218b">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mybrandium.com/#org", "name": "브랜디움", "alternateName": ["BRAND!UM", "brandium", "브랜디움 BRAND!UM"], "url": "https://mybrandium.com/", "logo": "https://mybrandium.com/icon.png", "image": "https://mybrandium.com/og.jpg?v=1218b", "description": "내 일에 맞춘 AI 업무 시스템 '퍼스널 OS'를 세팅해 주는 서비스. Brand·Premium·Stadium을 담은 이름으로, 물음표(?)를 느낌표(!)로 바꿉니다.", "parentOrganization": {"@type": "Organization", "@id": "https://kedakorea.com/#org", "name": "캐다", "legalName": "주식회사 캐다", "alternateName": "keda Co., Ltd.", "url": "https://kedakorea.com/"}, "location": {"@type": "Place", "name": "브랜디움 라운지", "address": {"@type": "PostalAddress", "streetAddress": "신흥로 140", "addressLocality": "원미구", "addressRegion": "경기도 부천시", "addressCountry": "KR"}}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://pf.kakao.com/_gMxogd", "availableLanguage": ["Korean"]}, "sameAs": ["https://www.instagram.com/brandium__official/", "https://pf.kakao.com/_gMxogd", "https://litt.ly/brandium", "https://kedakorea.com/"]}, {"@type": "WebSite", "@id": "https://mybrandium.com/#website", "url": "https://mybrandium.com/", "name": "브랜디움 BRAND!UM", "alternateName": ["브랜디움", "brandium", "퍼스널 OS"], "inLanguage": "ko-KR", "publisher": {"@id": "https://mybrandium.com/#org"}}, {"@type": "WebPage", "@id": "https://mybrandium.com/brief/#webpage", "url": "https://mybrandium.com/brief/", "name": "퍼스널 OS 설치 당일 안내 — 브랜디움 BRAND!UM", "description": "퍼스널 OS가 무엇인지, 시작 전에 알아 둘 것, 설치 당일 순서까지 한 번에 보는 안내 자료", "inLanguage": "ko-KR", "isPartOf": {"@id": "https://mybrandium.com/#website"}, "about": {"@id": "https://mybrandium.com/#org"}, "dateModified": "2026-12-17", "breadcrumb": {"@id": "https://mybrandium.com/brief/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://mybrandium.com/brief/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "브랜디움", "item": "https://mybrandium.com/"}, {"@type": "ListItem", "position": 2, "name": "퍼스널 OS 소개·설치 안내", "item": "https://mybrandium.com/brief/"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mybrandium.com/#org", "name": "브랜디움", "alternateName": ["BRAND!UM", "brandium", "브랜디움 BRAND!UM"], "url": "https://mybrandium.com/", "logo": "https://mybrandium.com/icon.png", "image": "https://mybrandium.com/og.jpg?v=1218b", "description": "내 일에 맞춘 AI 업무 시스템 '퍼스널 OS'를 세팅해 주는 서비스. Brand·Premium·Stadium을 담은 이름으로, 물음표(?)를 느낌표(!)로 바꿉니다.", "parentOrganization": {"@type": "Organization", "@id": "https://kedakorea.com/#org", "name": "캐다", "legalName": "주식회사 캐다", "alternateName": "keda Co., Ltd.", "url": "https://kedakorea.com/"}, "location": {"@type": "Place", "name": "브랜디움 라운지", "address": {"@type": "PostalAddress", "streetAddress": "신흥로 140", "addressLocality": "원미구", "addressRegion": "경기도 부천시", "addressCountry": "KR"}}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://pf.kakao.com/_gMxogd", "availableLanguage": ["Korean"]}, "sameAs": ["https://www.instagram.com/brandium__official/", "https://pf.kakao.com/_gMxogd", "https://litt.ly/brandium", "https://kedakorea.com/"]}, {"@type": "WebSite", "@id": "https://mybrandium.com/#website", "url": "https://mybrandium.com/", "name": "브랜디움 BRAND!UM", "alternateName": ["브랜디움", "brandium", "퍼스널 OS"], "inLanguage": "ko-KR", "publisher": {"@id": "https://mybrandium.com/#org"}}, {"@type": "WebPage", "@id": "https://mybrandium.com/#webpage", "url": "https://mybrandium.com/", "name": "브랜디움 BRAND!UM — 퍼스널 OS · AI 위의 OS", "description": "AI를 배우는 사람 말고, AI에게 맡기는 사람으로. 퍼스널 OS는 내 컴퓨터에 설치되는 AI 위의 OS예요.", "inLanguage": "ko-KR", "isPartOf": {"@id": "https://mybrandium.com/#website"}, "about": {"@id": "https://mybrandium.com/#org"}, "dateModified": "2026-12-17"}]}</script>
 <!--/seo-->
+<style id="term1218">/* 2026-12-18 대표님: 터미널은 일부러 어렵게 — 실제 Claude Code 화면처럼 영어 코드 */
+.tbody .tc,.tw .tc{font-size:13px;color:#e9dfd6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tbody .tc i,.tw .tc i{font-style:normal;color:#D97757}
+.tbody .tc .fn,.tw .tc .fn{color:#D97757;font-weight:700}.tbody .tc .ar,.tw .tc .ar{color:#9fb7ff}
+.tbody .rs,.tw .rs{font-size:12.5px;color:#8f817a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap}.tbody .rs b,.tw .rs b{color:#7FEFBD}
+.tbody .df u,.tw .df u{text-decoration:none;color:#5fd38d}.tbody .df s,.tw .df s{text-decoration:none;color:#ff6b6b}
+.tbody p{margin:2px 0}
+</style><style id="engarr1218">/* 2026-12-18 대표님: 엔진→회사 '퍼스널 OS 설치' 화살표를 가운데·눈에 띄게 */
+#engine .arr span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;font-size:17px;font-weight:900;color:#0d0a09;background:#7FEFBD;padding:9px 18px;border-radius:99px;box-shadow:0 0 0 6px #0d0a09,0 0 28px #7fefbd99;animation:engpulse 1.8s ease-in-out infinite;white-space:nowrap}
+#engine .arr span:before{content:"⚙️ "}
+@media(min-width:761px){#engine .arr{flex:0 0 260px}#engine .arr span{font-size:15px;padding:8px 14px}}
+#engine .arr i{height:4px}
+#engine .arr i:after{border-left-width:18px;border-width:11px;border-left:18px solid var(--mint);top:-9px;right:-20px}
+@keyframes engpulse{50%{box-shadow:0 0 0 6px #0d0a09,0 0 44px #7fefbdcc;transform:translate(-50%,-50%) scale(1.06)}}
+@media(max-width:760px){
+ #engine .arr{flex:0 0 auto;width:100%;height:150px}
+ #engine .arr i{width:4px;height:auto;top:6px;bottom:24px}
+ #engine .arr i:after{left:-10px;bottom:-20px;top:auto;right:auto;border:12px solid transparent;border-top:18px solid var(--mint)}
+ #engine .arr span{left:50%;top:46%;font-size:18px;padding:11px 22px}
+}
+@media(prefers-reduced-motion:reduce){#engine .arr span{animation:none}}
+</style>
+<style id="hq1218">/* 2026-12-18 대표님: 본사 개념 */
+#hq{position:relative;padding:14vh 24px 12vh;background:radial-gradient(70% 60% at 50% 45%,#7fefbd14,transparent 70%),#0d0a09;color:#f7f4ef;overflow:hidden}
+#hq .k{text-align:center;font:700 11.5px 'Josefin Sans',Pretendard;letter-spacing:.28em;color:var(--mint,#7FEFBD)}
+#hq h2{text-align:center;font-size:clamp(30px,4.2vw,58px);font-weight:800;letter-spacing:-.035em;line-height:1.2;margin-top:14px;color:#fff}#hq h2 em{font-style:normal;color:#7FEFBD}
+.hql{text-align:center;max-width:760px;margin:18px auto 0;font-size:18px;line-height:1.8;color:#cbbbad}.hql b{color:#fff}
+.hqs{position:relative;max-width:980px;margin:48px auto 0;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:0;min-height:330px}
+.hqd{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:2}
+.hqd .hqdv{width:92px;height:92px;border-radius:26px;display:grid;place-items:center;font-size:46px;background:#1a1514;border:1px solid #2e2725;box-shadow:0 14px 30px #0009}
+.hqd b{font-size:17px;color:#fff;margin-top:8px}.hqd small{font-size:13px;color:#8f817a}
+.hqd .hqln{position:absolute;top:46px;height:4px;width:calc(100% - 60px);background:repeating-linear-gradient(90deg,#7FEFBD 0 10px,transparent 10px 18px);background-size:18px 4px;opacity:.85;transition:opacity .4s,filter .4s}
+.hqd.hql2 .hqln{left:calc(50% + 46px);animation:hqflow .7s linear infinite}
+.hqd.hqp2 .hqln{right:calc(50% + 46px);animation:hqflowr .7s linear infinite}
+@keyframes hqflow{to{background-position:18px 0}}@keyframes hqflowr{to{background-position:-18px 0}}
+.hqc{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative;z-index:3}
+.hqpc{position:relative;width:min(330px,100%)}
+.hqpc .hqscr{aspect-ratio:16/10;border:12px solid #2a2321;border-radius:20px;background:#0f1a15;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 0 0 1px #3a322f,0 0 60px #7fefbd33,0 24px 50px #000b;transition:background .5s,box-shadow .5s}
+.hqpc .hqstn{display:block;width:80px;height:28px;margin:0 auto;background:linear-gradient(#2a2321,#1a1514);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.hqpc .hqpw{position:absolute;right:16px;bottom:36px;width:10px;height:10px;border-radius:50%;background:#7FEFBD;box-shadow:0 0 10px #7FEFBD}
+.hqst{font-size:14px;font-weight:900;color:#7FEFBD}.hqst.hqof{display:none;color:#8f817a}
+#hqLog{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+#hqLog li{font-size:12.5px;font-weight:700;color:#e9dfd6;background:#ffffff0d;border-radius:8px;padding:5px 9px;animation:hqin .4s ease both}
+@keyframes hqin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hqc>b{font-size:19px;color:#fff;margin-top:10px}.hqc>small{font-size:13px;color:#8f817a}
+.hqmsg{position:absolute;left:0;top:0;z-index:4;font-size:13.5px;font-weight:800;border-radius:16px;padding:8px 12px;white-space:nowrap;opacity:0;pointer-events:none}
+.hqmsg.hqm1{background:#0a84ff;color:#fff;border-radius:16px 16px 4px 16px}
+.hqmsg.hqm2{background:#fff;color:#0d6b47;border-radius:16px 16px 16px 4px}
+.hqs.hqoff .hqpc .hqscr{background:#0d0a09;box-shadow:0 0 0 1px #3a322f,0 24px 50px #000b}.hqs.hqoff .hqpw{background:#3a322f;box-shadow:none}
+.hqs.hqoff .hqst.hqon,.hqs.hqoff #hqLog{display:none}.hqs.hqoff .hqst.hqof{display:block}
+.hqs.hqoff .hqln{opacity:.15;filter:grayscale(1);animation-play-state:paused}
+.hqr{max-width:1060px;margin:44px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hqr>div{background:#1a1514;border:1px solid #2e2725;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.hqr .e{font-size:28px}.hqr b{font-size:18px;color:#fff}.hqr span{font-size:14.5px;line-height:1.65;color:#b3a49b}
+.hqn{text-align:center;margin:18px auto 0;font-size:14px;color:#8f817a}
+@media(max-width:760px){
+ .hql{font-size:15.5px}.hql br{display:none}
+ .hqs{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "l p";row-gap:30px;min-height:0;margin-top:34px}
+ .hqc{grid-area:c}.hqd.hql2{grid-area:l}.hqd.hqp2{grid-area:p}
+ .hqd .hqdv{width:72px;height:72px;font-size:36px;border-radius:20px}
+ .hqd .hqln{width:4px;height:34px;top:-34px;left:calc(50% - 2px)!important;right:auto!important;background:repeating-linear-gradient(0deg,#7FEFBD 0 8px,transparent 8px 14px);background-size:4px 14px;animation:hqflowv .7s linear infinite!important}
+ @keyframes hqflowv{to{background-position:0 -14px}}
+ .hqpc{width:min(300px,86vw)}
+ .hqr{grid-template-columns:1fr}
+ .hqmsg{font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){.hqd .hqln{animation:none!important}}
+</style>
+<script>/* 본사 장면 — 스크롤하면 멈춘 채로: 휴대폰 지시 → 본사 → 결과, 노트북 지시 → 결과, 전원 OFF(퇴근) → ON(출근) (2026-12-18 대표님) */
+addEventListener('DOMContentLoaded',()=>{const P=document.getElementById('hqPin'),S=document.getElementById('hqS');if(!P||!S)return;
+ const L=document.getElementById('hqLog'),m1=S.querySelector('.hqm1'),m2=S.querySelector('.hqm2'),lap=S.querySelector('.hql2 .hqdv'),ph=S.querySelector('.hqp2 .hqdv'),pc=S.querySelector('.hqpc .hqscr');
+ const cl=(x,a,b)=>Math.max(0,Math.min(1,(x-a)/(b-a))),ez=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ const pos=el=>{const a=el.getBoundingClientRect(),b=S.getBoundingClientRect();return{x:a.left-b.left+a.width/2,t:a.top-b.top,bt:a.bottom-b.top}};
+ const place=(m,from,to,k,text)=>{if(k<=0||k>=1){m.style.opacity=0;return}m.textContent=text;const a=pos(from),b=pos(to),h=m.offsetHeight||34,w=m.offsetWidth;
+  const y0=from===pc?a.bt-h-14:a.t-h-8,y1=to===pc?b.bt-h-14:b.t-h-8,e=ez(k);
+  m.style.transition='none';m.style.opacity=Math.min(1,k*6,(1-k)*6);m.style.transform=`translate(${a.x+(b.x-a.x)*e-w/2}px,${y0+(y1-y0)*e}px)`};
+ let last='';const setLog=arr=>{const key=arr.join('|');if(key===last)return;last=key;L.innerHTML=arr.map(t=>`<li>${t}</li>`).join('')};
+ const big=()=>innerHeight>=520;
+ const setup=()=>{const on=big();P.classList.toggle('hqon2',on);if(on){const h=S.offsetHeight,nv=document.querySelector('nav'),top=Math.max((nv?nv.offsetHeight:60)+10,(innerHeight-h)/2+20);P.style.setProperty('--hqt',top+'px');P.style.setProperty('--hqh',h+'px');P._t=top}tick()};
+ const tick=()=>{let p;if(P.classList.contains('hqon2')){const r=P.getBoundingClientRect(),span=P.offsetHeight-S.offsetHeight;p=Math.max(0,Math.min(1,((P._t||0)-r.top)/Math.max(1,span)))}else{const r=S.getBoundingClientRect();p=cl(innerHeight*.8-r.top,0,innerHeight*.9)}
+  const D1='✅ 다 됐어요 — 견적서.pdf',D2='✅ 이번 주 일정 5건 정리했어요';
+  place(m1,ph,pc,cl(p,.08,.2),'"견적서 만들어 줘"');
+  place(m2,pc,ph,cl(p,.28,.38),'✅ 다 됐어요 · 견적서.pdf');
+  const off=p>=.74&&p<.86;S.classList.toggle('hqoff',off);
+  if(m1.style.opacity==0) place(m1,lap,pc,cl(p,.42,.54),'"이번 주 일정 정리해 줘"');
+  if(m2.style.opacity==0) place(m2,pc,lap,cl(p,.6,.7),'✅ 일정 5건 정리했어요');
+  let log=[];if(p>=.2)log.push(p<.28?'📄 견적서 작성 중…':D1);if(p>=.54)log.push(p<.6?'📅 일정 정리 중…':D2);if(p>=.86)log=['🟢 전원 켜짐 · 매니저 다시 출근',D1,D2].slice(0,3);
+  setLog(log)};
+ addEventListener('scroll',tick,{passive:true});addEventListener('resize',setup);setup();document.fonts&&document.fonts.ready.then(setup);
+});</script>
+<style id="hq1218b">/* 2026-12-18 대표님: 본사 그림 한눈에 — 판 위로 올리고 간판·크게·전원 알약 */
+.hqs{background:linear-gradient(160deg,#16241d,#120e0d 70%);border:1px solid #2f6b53;border-radius:32px;padding:36px 26px 30px;box-shadow:0 30px 80px #000c,inset 0 0 80px #7fefbd10}
+.hqsign{font-size:22px;font-weight:900;color:#0d0a09;background:#7FEFBD;border-radius:14px;padding:8px 22px;margin-bottom:12px;box-shadow:0 0 0 4px #7fefbd33,0 10px 26px #7fefbd44;letter-spacing:-.02em}
+.hqs.hqoff .hqsign{background:#3a322f;color:#8f817a;box-shadow:none}
+.hqpc{width:min(380px,100%)}
+.hqscr{border-color:#3a3330!important;position:relative}
+.hqman{position:absolute;right:14px;top:12px;display:flex;flex-direction:column;align-items:center;font-size:30px;line-height:1;transition:opacity .4s,transform .4s}
+.hqman i{font-style:normal;font-size:10.5px;font-weight:800;color:#7FEFBD;margin-top:3px}
+.hqs.hqoff .hqman{opacity:.25;transform:translateY(6px) scale(.9);filter:grayscale(1)}
+.hqst{font-size:17px!important}
+#hqLog li{font-size:13.5px!important}
+.hqpow{margin-top:14px;display:flex;flex-direction:column;align-items:center}
+.hqpow span{font-size:15px;font-weight:900;border-radius:99px;padding:8px 16px}
+.hqpow .a{background:#7FEFBD;color:#0d0a09;box-shadow:0 0 22px #7fefbd66}.hqpow .b{display:none;background:#2a2321;color:#cbbbad}
+.hqs.hqoff .hqpow .a{display:none}.hqs.hqoff .hqpow .b{display:inline-block}
+.hqd .hqdv{width:104px!important;height:104px!important;font-size:52px!important;border-color:#2f6b53!important;background:#16201b!important}
+.hqd b{font-size:19px!important}
+.hqln{height:6px!important;opacity:1!important;filter:drop-shadow(0 0 6px #7fefbdaa)}
+@media(max-width:760px){
+ .hqs{padding:24px 14px 22px;border-radius:24px}
+ .hqsign{font-size:19px}
+ .hqd .hqdv{width:78px!important;height:78px!important;font-size:38px!important}
+ .hqln{width:6px!important;height:30px!important}
+ .hqst{font-size:15px!important}.hqman{font-size:24px}
+}
+</style>
+<style id="hq1218c">/* 2026-12-18 대표님: 노트북도 OK · 출근할 때만 켜도 OK */
+.hqfx{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:18px auto 0;max-width:820px}
+.hqfx span{font-size:15px;font-weight:800;color:#e9fbf2;background:#13201b;border:1px solid #2f6b53;border-radius:99px;padding:8px 15px}
+@media(max-width:760px){.hqfx span{font-size:13.5px;padding:7px 12px}}
+</style>
+<style id="hq1218d">/* 본사 장면 멈춤 */
+#hq{overflow:clip!important}
+.hqpin.hqon2{height:calc(var(--hqh,640px) + 170vh);position:relative;margin-top:30px}
+.hqpin.hqon2 .hqs{position:sticky;top:var(--hqt,90px);margin-top:0}
+.hqpin .hqs{will-change:auto}
+.hqpin .hqmsg{transition:none}
+</style>
+<style id="brf">
+.brfbar{position:fixed;top:14px;right:18px;z-index:9999;display:flex;gap:6px;font:700 12px/1 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.14em}
+.brfbar a{color:#CBBBAD;text-decoration:none;border:1px solid rgba(255,248,230,.16);background:rgba(13,10,9,.7);backdrop-filter:blur(8px);padding:8px 11px 7px;border-radius:99px}
+.brfbar a.on{color:#0d0a09;background:#7FEFBD;border-color:#7FEFBD}
+@media(max-width:760px){.brfbar{top:auto;bottom:12px;right:50%;transform:translateX(50%)}}
+.brfnx{background:#0d0a09;color:#fff8e6;text-align:center;padding:120px 24px 140px;font-family:Pretendard,sans-serif}
+.brfnx .k{font:700 14px 'Josefin Sans',sans-serif;letter-spacing:.42em;color:#7FEFBD}
+.brfnx h2{font-size:clamp(34px,4.2vw,58px);font-weight:900;letter-spacing:-.03em;line-height:1.2;margin:18px 0 34px}
+.brfnx h2 em{font-style:normal;color:#7FEFBD}
+.brfnx a.go{display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#0d0a09;background:#7FEFBD;border-radius:99px;padding:18px 34px;text-decoration:none;box-shadow:0 0 40px rgba(127,239,189,.35)}
+.brfnx a.go:hover{transform:translateY(-2px)}
+</style>
+<style>#outputs,#end,#about,footer.sf{display:none!important}</style>
 </head>
 <body>
-<div id="bar"></div>
-<div id="stage"><div id="deck">
+<header class="mn"><a class="logo" href="/"><img src="/logo_butter.png" alt="BRAND!UM"><small>PERSONAL OS</small></a><div class="links"><a href="/os/">PERSONAL OS</a><a href="/setup/">SETUP</a><div class="dd"><a href="/chips/" class="ddt">UPGRADE <i>▾</i></a><div class="ddm up"><span class="hd">내 퍼스널 OS 키워 쓰기</span><a href="/chips/"><span class="ic">🧩</span><span class="t">OS 확장 상점</span><span class="b">고객용</span><span class="s">세팅 후에도 내 OS에 기능 더하기</span></a><a href="/pinset/"><span class="ic">📌</span><span class="t">P<em>!</em>NSET 핀셋</span><span class="b free">FREE</span><span class="s">고칠 곳만 콕, 수정 요청 메모판</span></a><span class="soon"><span class="ic">💬</span><span class="t">컨설팅</span><span class="b">준비 중</span><span class="s">업무 진단 · 확장 설계 1:1</span></span></div></div><div class="dd r"><a href="/class/" class="ddt">CLASS <i>▾</i></a><div class="ddm"><a href="/class/">2급 자격과정 · 1기 진행 중</a><a href="/class/#7d">7D 프로세스</a><a href="/class/#levels">2급 vs 1급</a><a href="/class/#price">수강료 안내</a><a href="/class/room/">내 강의실</a></div></div><a href="#apply">APPLY</a></div><div class="navr"><a id="navAcc" class="pill" href="/account/">로그인</a></div></header><script>(function(){try{if(localStorage.getItem("sb-ergkmihtllkpuiaevvcv-auth-token")){var a=document.getElementById("navAcc");if(a){a.textContent="마이페이지";a.title="내 주문·칩·설치 진행"}}}catch(e){}})()</script>
 
-<!-- ───────── 표지 ───────── -->
-<section class="s dark" data-t="표지">
-  <div class="lab">BRAND!UM · PERSONAL OS</div>
-  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <h1>오늘, 대표님의<br><em>AI 매니저</em>를 세팅합니다.</h1>
-    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">퍼스널 OS 설치 안내 · 서비스 소개 · 오늘 순서 · 미리 알아 둘 것</p>
-  </div>
-  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>mybrandium.com</span></div>
+<nav class="brfbar"><a href="/brief/" class=on>1 퍼스널 OS는 무엇인가요</a><a href="/brief/2/">2 </a><a href="/brief/3/">3 </a><a href="/brief/3/#p4">4 </a></nav><section id="brfIntro">
+<style>
+#brfIntro{background:radial-gradient(ellipse at 50% 0%,#14251d 0%,#0d0a09 60%);color:#fff8e6;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:110px 24px 90px;font-family:Pretendard,sans-serif;word-break:keep-all}
+#brfIntro .w{max-width:1080px;width:100%}
+#brfIntro .k{font:700 14px 'Josefin Sans',sans-serif;letter-spacing:.42em;color:#7FEFBD}
+#brfIntro h1{font-size:clamp(40px,5.4vw,78px);font-weight:900;letter-spacing:-.035em;line-height:1.16;margin:22px 0 26px}
+#brfIntro h1 em{font-style:normal;color:#7FEFBD}
+#brfIntro p.l{font-size:clamp(17px,1.5vw,21px);line-height:1.75;color:#CBBBAD;max-width:820px}
+#brfIntro p.l b{color:#fff8e6}
+#brfIntro .pt{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px}
+#brfIntro .pt a{display:block;text-decoration:none;color:#fff8e6;background:#24201E;border:1px solid rgba(255,248,230,.1);border-radius:18px;padding:22px 22px 24px;transition:border-color .3s,transform .3s;opacity:0;transform:translateY(18px);animation:brfUp .7s ease forwards}
+#brfIntro .pt a:hover{border-color:#7FEFBD;transform:translateY(-3px)}
+#brfIntro .pt i{font:700 13px 'Josefin Sans',sans-serif;letter-spacing:.3em;color:#7FEFBD;font-style:normal}
+#brfIntro .pt b{display:block;font-size:20px;font-weight:800;margin:10px 0 6px;letter-spacing:-.02em}
+#brfIntro .pt span{font-size:14.5px;color:#8F7D75;line-height:1.5}
+#brfIntro .pt a.hl{background:#13201b;border-color:#2f6b53}
+#brfIntro .down{margin-top:46px;font-size:15px;color:#8F7D75;display:flex;align-items:center;gap:10px}
+#brfIntro .down:before{content:'';width:1px;height:34px;background:linear-gradient(#7FEFBD,transparent);animation:brfDn 1.6s ease-in-out infinite}
+@keyframes brfUp{to{opacity:1;transform:none}}@keyframes brfDn{0%,100%{transform:scaleY(.4);transform-origin:top}50%{transform:scaleY(1)}}
+@media(max-width:820px){#brfIntro .pt{grid-template-columns:1fr 1fr}}
+</style>
+<div class="w">
+ <div class="k">BEFORE WE START · 설치 전에 5분</div>
+ <h1>오늘 이 컴퓨터에<br><em>무엇을 설치하는지</em><br>먼저 보여드릴게요</h1>
+ <p class="l">설치를 시작하기 전에, 지금부터 이 컴퓨터에 들어갈 <b>퍼스널 OS가 무엇이고 어떻게 일하는지</b> 짧게 같이 볼게요.<br>알고 시작하면 설치하는 동안 <b>무엇이 생기는지 하나씩 보이고</b>, 끝나자마자 바로 일을 맡기실 수 있어요.</p>
+ <div class="pt">
+  <a class="hl" href="#hero" style="animation-delay:.15s"><i>PART 1</i><b>퍼스널 OS는<br>무엇인가요</b><span>AI 위의 OS · 채팅 AI와 다른 점</span></a>
+  <a href="/brief/2/" style="animation-delay:.3s"><i>PART 2</i><b>왜<br>퍼스널 OS인가요</b><span>계단 · 부서 · 쓸수록 나를 아는 매니저</span></a>
+  <a href="/brief/3/" style="animation-delay:.45s"><i>PART 3</i><b>오늘<br>진행 순서</b><span>설계도 확인 → 설치 → 연결 → 첫 대화</span></a>
+  <a href="/brief/3/#p4" style="animation-delay:.6s"><i>PART 4</i><b>미리<br>알아 두세요</b><span>설치가 돌아가는 동안 같이 봐요</span></a>
+ </div>
+ <div class="down">아래로 내리면 그림이 움직이며 설명돼요</div>
+</div>
 </section>
-
-<section class="s" data-t="이 자료의 순서">
-  <div class="lab">CONTENTS</div>
-  <h2>이 순서로 <em>안내드릴게요</em></h2>
-  <div class="cards c3">
-    <div class="card"><div class="ic">🧠</div><h3>PART 1 · 5분</h3><p><b>퍼스널 OS는 무엇인가요</b><br>AI 위의 OS · 채팅 AI와 다른 점 · 실제 사례</p></div>
-    <div class="card"><div class="ic">🗺</div><h3>PART 2 · 3분</h3><p><b>오늘 진행 순서</b><br>설계도 확인 → 설치 → 연결 → 첫 대화 → 마무리</p></div>
-    <div class="card"><div class="ic">💡</div><h3>PART 3 · 설치하는 동안</h3><p><b>미리 알아 두세요</b><br>헷갈리는 점 · Claude 구독 · 처음 2주</p></div>
+<div id="heroWrap"><section id="hero"><a id="top"></a>
+  <div class="hbg"></div><div class="hshade"></div>
+  <div class="hchip m" style="left:10%;top:66%;animation-delay:-0.0s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#111"></i><b>ChatGPT</b></div><div class="hchip" style="left:15%;top:74%;animation-delay:-0.7s"><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude</b></div><div class="hchip" style="left:8%;top:83%;animation-delay:-1.4s"><i class="lg" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini</b></div><div class="hchip m" style="left:90%;top:68%;animation-delay:-2.1s"><img src="/story/logo/pickle.png" alt=""><b>피클</b></div><div class="hchip" style="left:92%;top:83%;animation-delay:-2.8s"><i class="lg" style="--m:url(/story/logo/meta.svg);--c:#0467DF"></i><b>뮤즈</b></div><div class="hchip" style="left:85%;top:77%;animation-delay:-3.5s"><i class="lg" style="--m:url(/story/logo/openai.svg);--c:#10A37F"></i><b>닷츠</b></div><div class="hchip m" style="left:24%;top:62%;animation-delay:-4.2s"><i class="lg" style="--m:url(/story/logo/canva.svg);--c:#00C4CC"></i><b>Canva</b></div><div class="hchip m" style="left:76%;top:62%;animation-delay:-4.9s"><i class="lg" style="--m:url(/story/logo/perplexity.svg);--c:#1FB8CD"></i><b>Perplexity</b></div><div class="hchip m" style="left:86%;top:52%;animation-delay:-5.6s"><i class="lg" style="--m:url(/story/logo/anthropic.svg);--c:#D4A27F"></i><b>MCP</b></div>
+  <div class="htop">
+    <h1>AI 위의 <em>OS</em></h1>
+    <div class="en">THE OS ABOVE ALL AI</div>
   </div>
-  <div class="box">PART 3은 <b>설치가 돌아가는 동안</b> 같이 봐요. 기다리는 시간 없이 딱 맞게 끝나요.</div>
-</section>
-
-<section class="s dark" data-t="PART 1 · 퍼스널 OS는 무엇인가요" data-part="1">
-  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="lab">PART 1</div><h1>퍼스널 OS는<br><em>무엇인가요</em></h1>
+  <div class="hbot">
+    <p>AI를 하나하나 배우지 마세요. <b>위에서 맡기세요.</b><span>여러 AI를 골라 지휘하는 <i class="term">AI 오케스트레이션</i> — 새 AI는 아래에서 계속 생겨나고, 퍼스널 OS가 골라서 대신 씁니다.</span></p>
+    <p class="osnote">※ 컴퓨터 운영체제가 아니라, Claude를 엔진으로 내 일을 부서·지침·자동 업무로 굴러가게 세팅한 '일의 운영 체계'예요. 다른 AI는 연결해 두면 매니저가 골라 씁니다(일부 유료).</p>
+    <div class="btns"><a class="a" href="#track">▼ 1분 만에 보기</a><a class="b" href="/mini/">30초 미니 설계도</a></div>
   </div>
-</section>
+</section></div>
 
-<section class="s" data-t="AI는 계속 생겨나요">
-  <div class="lab"><b>1</b>요즘 AI</div>
-  <h2>AI는 계속 생겨나고,<br><em>배워야 할 것도 계속 늘어요</em></h2>
-  <div class="ai-line">
-    <div class="yr"><b>2022</b><span>ChatGPT</span><span>미드저니</span></div>
-    <div class="yr"><b>2023</b><span>Claude</span><span>Gemini</span></div>
-    <div class="yr"><b>2024</b><span>AI 에이전트</span><span>MCP</span></div>
-    <div class="yr"><b>2025</b><span>Claude Code</span><span>자동화 도구들</span></div>
-    <div class="yr"><b>2026</b><span>피클</span><span>메타 뮤즈</span><span>오픈AI 닷츠</span></div>
-    <div class="yr next"><b>다음 달</b><span>또 새 AI…</span></div>
+
+<section id="outputs" class="say-it"><div class="say-in"><div class="k">SAY IT · IT'S DONE</div><p class="big"><span>say it.</span><span>it&rsquo;s done.</span></p><p class="ko2">말 한마디면, 결과물이 됩니다.</p></div></section>
+<section id="truth" class="pd pinsec" data-h="300">
+  <div class="in"><div class="k">THE TRUTH · CHATBOT → AGENT</div>
+  <div class="tr2"><div><h2 data-at="0">채팅창에 묻고,<br>답을 받아 내가<br>옮겨 쓰고 있다면</h2>
+   <p class="big5" data-at=".12">AI에게 <mark>겨우 40%</mark>만 일을 시키고 있는 셈이에요.</p>
+   <p class="lead" data-at=".22">요즘 채팅창 AI는 기억도 하고 파일도 만들어 줘요. 그런데 실제 대화를 보면 <b>절반은 묻고 답 듣기</b>, 일을 시키는 건 <b>40%</b>뿐이에요. 그마저도 <b>내려받고, 고치고, 옮기고, 보내는 건 여전히 내 몫</b>이죠.</p>
+   <p class="cnote" data-at=".62">같은 AI라도 채팅창에서는 업무의 약 <b>50%</b>만 통째로 맡기지만, <b>터미널로 연결해 쓰면 79%</b>를 맡겨요. <span>Anthropic · 2025.4 (Claude.ai 49% · Claude Code 79%)</span></p></div>
+   <div class="ring" id="ring"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92" class="rb"/><circle cx="110" cy="110" r="92" class="rf" id="rf"/><circle cx="110" cy="110" r="92" class="r5"/></svg>
+    <div class="rt"><b id="rn">40<small>%</small></b><span id="rl">채팅창 AI 대화 중<br>일을 '시키는' 대화</span><em class="src">OpenAI·NBER · 2025 · 150만 대화</em></div></div></div>
+  <p class="close" data-at=".78"><b class="p100">100%</b> 다 쓰려면, AI에게 <mark>일할 자리 — 내 일의 운영체제(OS)</mark>를 만들어 줘야 해요.</p></div>
+</section>
+<section id="proven" class="pd pinsec" data-h="360">
+  <div class="in"><div class="k">ALREADY PROVEN · AI IN THE TERMINAL</div>
+  <div class="pvA"><div class="pv2"><div>
+   <h2>AI를 잘 쓰는 사람들은<br>이미 <em>이렇게</em> 쓰고 있어요</h2>
+   <p class="lead">채팅창에 묻는 대신, 컴퓨터의 <b>'터미널'</b>에 AI를 연결해 파일을 읽고, 만들고, 고치고, 프로그램까지 직접 돌리게 하는 방식. 개발자들 사이에서 먼저 자리 잡은 <i class="term">에이전틱 워크플로(Agentic Workflow)</i>예요.</p>
+   <p class="lead">대답만 하는 AI가 아니라 <b>내 컴퓨터에서 손을 움직이는 AI</b> — 퍼스널 OS가 이 방식 위에서 일합니다.</p>
   </div>
-  <p class="lead" style="margin-top:26px">문서는 Claude, 글은 ChatGPT, 이미지는 Gemini, 전화·예약은 피클… <b>하나하나 가입하고, 익히고, 앱마다 따로 써요.</b></p>
-  <div class="box">"이거 할 땐 이거, 저거 할 땐 저거" — <b>이제 이건 누구나 하는 방식</b>이에요.</div>
+  <div class="term-w" id="termW"><div class="tb"><i></i><i></i><i></i><span>Terminal — ~/우리회사</span></div>
+   <div class="tbody"><p class="cmd"><span class="ps">~/우리회사 $</span> claude</p>
+   <p class="tu">› OO상사 견적서, 지난번 단가로 만들어서 PDF로 저장해 줘</p>
+   <p class="tc"><i>⏺</i> <span class="fn">Read</span>(<span class="ar">부서/04_총무팀/단가표.xlsx</span>)</p><p class="rs">  ⎿  Read 48 rows · 3 sheets</p><p class="tc"><i>⏺</i> <span class="fn">Bash</span>(<span class="ar">python3 quote.py --client "OO상사" --vat 0.1</span>)</p><p class="rs">  ⎿  saved 견적서_OO상사.xlsx <b>✓</b></p><p class="tc"><i>⏺</i> <span class="fn">Bash</span>(<span class="ar">soffice --headless --convert-to pdf 견적서_OO상사.xlsx</span>)</p><p class="rs">  ⎿  견적서_OO상사.pdf <b>✓</b></p><p class="tc"><i>⏺</i> <span class="fn">Edit</span>(<span class="ar">stamp.py</span>) <span class="df"><u>+12</u> <s>−3</s></span></p><p class="tc"><i>⏺</i> <span class="fn">gmail.create_draft</span>(<span class="ar">to="buyer@oo-corp.kr", attach=1</span>)</p><p class="rs">  ⎿  draft saved <b>✓</b></p>
+   <p class="tfin">✻ Done — 보내기만 눌러 주세요<span class="cur"></span></p></div></div></div>
+  </div><div class="pvB"><div class="vend"><p class="vh" data-at=".56">AI 회사 3곳이 모두 내놓은 <b>'일하는 AI'</b></p>
+   <div class="vg"><div class="vc" data-at=".6"><i class="lgx" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i><b>Claude Code</b><span>Anthropic</span></div>
+   <div class="vc" data-at=".64"><i class="lgx" style="--m:url(/story/logo/openai.svg);--c:#fff8e6"></i><b>Codex CLI</b><span>OpenAI</span></div>
+   <div class="vc" data-at=".68"><i class="lgx" style="--m:url(/story/logo/googlegemini.svg);--c:#8E75B2"></i><b>Gemini CLI</b><span>Google</span></div></div>
+   <p class="vs" data-at=".72">대답만 하던 AI가, 이제 <b>직접 일하는 AI</b>로 가고 있다는 뜻이에요.</p></div>
+  <div class="ladder lad2"><div class="st" data-at=".78"><i class="no">1</i><em>채팅창 AI</em><b>답만 줘요</b><span>옮기고, 고치고, 보내는 건 <u>내가</u></span></div><i>→</i>
+   <div class="st" data-at=".84"><i class="no">2</i><em>터미널 AI</em><b>파일까지 만들어요</b><span>단, 검은 화면·명령어를 <u>알아야</u> 해요</span></div><i>→</i>
+   <div class="st hl" data-at=".9"><i class="no">3</i><em>퍼스널 OS</em><b>파일까지, 말로만</b><span>명령어 몰라도 <b>대화창·휴대폰에서 한마디</b></span></div></div>
+  <p class="pvn" data-at=".94">퍼스널 OS의 엔진은 Anthropic의 <b>Claude Code</b>. 그 위에 대표님 업무에 맞춘 <b>부서·지침·자동 업무</b>를 세팅해 드려요.</p></div></div>
 </section>
-
-<section class="s" data-t="새 AI가 나와도 조급하지 않은 이유 (계층 그림)">
-  <div class="lab"><b>2</b>구조가 달라요</div>
-  <h2 style="margin-bottom:22px">새 AI가 나와도 <em>조급하지 않은 사람들</em></h2>
-  <div class="stack">
-    <div class="lv top"><span class="ic">🙋</span><div><b>나</b><p>하고 싶은 것(TO-BE)과 이유만 말하고, 결과를 보고 판단</p></div></div>
-    <div class="ar">▼ 말 한마디</div>
-    <div class="lv mid"><span class="ic">🏢</span><div><b>퍼스널 OS — 나 대신 일하는 매니저</b><p>터미널 + Claude Code + 내 회사 지침 · 연결해 둔 AI를 골라 <u>매니저가</u> 써요</p></div></div>
-    <div class="ar">▼ 골라서 시킴</div>
-    <div class="lv bot"><div class="chips"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Canva</span><span>웹사이트</span><span>내 파일</span><span>메일·캘린더</span><span>노션</span><span>MCP 도구</span><span class="nw">+ 내일 나올 AI</span></div></div>
-  </div>
-  <p class="lead" style="margin-top:18px">아래층 AI가 늘어날수록 내가 바빠지는 게 아니라, <b>매니저가 쓸 수 있는 도구가 늘어날 뿐</b>이에요.</p>
-</section>
-
-<section class="s" data-t="퍼스널 OS는 AI 위의 OS">
-  <div class="lab"><b>3</b>퍼스널 OS가 하는 일</div>
-  <div class="row grow">
-    <div style="flex:1">
-      <h2>퍼스널 OS는<br><em>AI 위의 OS</em>예요</h2>
-      <p class="lead">ChatGPT·피클·뮤즈·닷츠를 하나하나 배우는 대신 — 퍼스널 OS가 여러 AI를 <b>지휘하는 AI(AI 오케스트레이터)</b>예요. 컴퓨터 OS 덕분에 앱마다 원리를 몰라도 쓰는 것처럼요.<br><br>말은 한 곳에서, 일은 매니저가 각 창을 대신 열어서 하고, 대표님은 결과를 보고 <b>판단</b>만 하시면 돼요.</p>
+<section id="engine" class="pinsec" data-h="280">
+  <div class="k">ENGINE → COMPANY</div>
+  <h2>Claude(LLM)는 <em>엔진</em>이고,<br>퍼스널 OS 설치는 그 엔진으로<br><em>대표님 회사를 차려 드리는 일</em>이에요</h2>
+  <div class="eg">
+    <div class="ec en" data-at=".12">
+      <div class="gear"><i class="ring"></i><i class="lg" style="--m:url(/story/logo/claude.svg);--c:#D97757"></i></div>
+      <b>엔진</b><span class="tag">= 매니저 월급</span>
+      <p>Claude 구독 · 대표님 명의<br>똑똑하지만, 혼자서는 <u>우리 회사 일을 몰라요</u></p>
     </div>
-    <div style="flex:.9;display:flex;flex-direction:column;gap:16px">
-      <div class="card"><div class="ic">💬</div><h3>창구는 하나</h3><p>메일·일정·파일·채널 — 다 매니저에게 한마디</p></div>
-      <div class="card"><div class="ic">🧠</div><h3>코딩 몰라도 돼요</h3><p>한국말이 곧 명령이에요. 코드로 바꾸는 건 Claude 몫</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="s" data-t="여기서만 되는 6가지">
-  <div class="lab"><b>4</b>여기서만 되는 일</div>
-  <h2>내 컴퓨터에 '붙어 있어서'<br><em>되는 6가지</em></h2>
-  <div class="cards c3">
-    <div class="card"><div class="ic">📁</div><h3>내 파일</h3><p>컴퓨터 속 파일을 찾고 고치고 만들어요</p></div>
-    <div class="card"><div class="ic">⏰</div><h3>시간 되면 혼자</h3><p>아침 브리핑·밤 백업</p></div>
-    <div class="card"><div class="ic">📱</div><h3>밖에서 한마디</h3><p>휴대폰으로 말하면 컴퓨터가 일해요</p></div>
-    <div class="card"><div class="ic">🧠</div><h3>지침으로 기억</h3><p>새 대화에서도 설명을 다시 안 해요</p></div>
-    <div class="card"><div class="ic">🏢</div><h3>부서와 매니저</h3><p>한 명에게만 말하면 나눠서 처리</p></div>
-    <div class="card"><div class="ic">📬</div><h3>내 계정에 직접</h3><p>메일함·캘린더·노션에 바로 (연결했을 때)</p></div>
-  </div>
-</section>
-
-<section class="s" data-t="실제 사례 — 발주·서류·자동 업무">
-  <div class="lab"><b>5</b>실제로, 이번 주</div>
-  <h2>발주도, 서류도,<br><em>매니저에게 말로 맡겼어요</em></h2>
-  <div class="cards c3">
-    <div class="card"><div class="ic">🧾</div><h3>현수막 2장 인쇄 발주</h3><p>인쇄소 사이트 주문서·옵션·파일 업로드까지 매니저. <b>결제만 대표님</b></p></div>
-    <div class="card"><div class="ic">📑</div><h3>실비 청구서</h3><p>세금계산서 확인 → 청구서 PDF·엑셀 → 받을 돈 장부에 기록</p></div>
-    <div class="card"><div class="ic">📢</div><h3>인스타 · 블로그</h3><p>평일 아침 9시 예약 게시, 올라간 글은 블로그에 자동 기록</p></div>
-    <div class="card"><div class="ic">💰</div><h3>입금 확인</h3><p>통장 입금 문자 → 받을 돈과 맞춰 보고 알림</p></div>
-    <div class="card"><div class="ic">🔎</div><h3>지원사업 공고</h3><p>하루 두 번 새 공고 확인 → 맞는 것만 알림·할 일로</p></div>
-    <div class="card"><div class="ic">📬</div><h3>메일</h3><p>답장 초안은 임시보관함까지 — 보내기는 대표님</p></div>
-  </div>
-</section>
-
-<section class="s" data-t="왜 Claude 위에서 만드나요">
-  <div class="lab"><b>6</b>믿을 수 있는 바탕</div>
-  <h2>AI 회사가 많아질수록,<br><em>어디에 맡기는지</em>가 중요해요</h2>
-  <div class="cards c4">
-    <div class="card"><div class="ic">🇺🇸</div><h3>Claude Code 위에서</h3><p>미국 Anthropic이 만든, 전 세계 기업과 개발자가 일에 쓰는 도구</p></div>
-    <div class="card"><div class="ic">📁</div><h3>파일은 내 컴퓨터에</h3><p>결과물·지침·업무일지는 대표님 폴더에, 밤마다 대표님 백업에 보관</p></div>
-    <div class="card"><div class="ic">🔑</div><h3>로그인은 본인이</h3><p>사이트 로그인·인증은 대표님이 직접. 브랜디움이 비밀번호를 받아 두지 않아요</p></div>
-    <div class="card"><div class="ic">✋</div><h3>마지막 단추는 사람이</h3><p>보내기·결제·제출은 늘 대표님이</p></div>
-  </div>
-  <p class="small" style="margin-top:22px">AI가 글을 읽고 답을 만들 때는 Claude(Anthropic)를 거쳐요. 매니저의 '두뇌'가 Claude라서 Claude 구독이 필요해요(PART 3).</p>
-</section>
-
-<section class="s dark" data-t="PART 2 · 오늘 진행 순서" data-part="2">
-  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="lab">PART 2</div><h1>오늘<br><em>진행 순서</em></h1>
-    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">로그인·결제·비밀번호는 대표님이 직접 넣어 주세요.<br>그동안 담당자는 화면을 보지 않아요.</p>
-  </div>
-</section>
-
-<section class="s" data-t="오늘 이렇게 진행해요">
-  <style>.s[data-t="오늘 이렇게 진행해요"] .trL .t{min-height:200px}</style>
-  <div class="lab"><b>7</b>오늘 순서</div>
-  <h2>인터뷰는 미리 해 주셨으니,<br>오늘은 <em>설치부터</em> 해요</h2>
-  <div class="trL">
-    <div class="t"><div class="k">1 · 10분</div><h3>시작</h3><p>서비스 소개 · 오늘 순서 · 직접 입력 원칙</p></div>
-    <div class="t"><div class="k">2 · 10분</div><h3>설계도 확인</h3><p>미리 답해 주신 인터뷰로 만든 부서·매니저 이름 → "네"</p></div>
-    <div class="t"><div class="k">3 · 25분</div><h3>설치</h3><p>Claude Max 결제·로그인 → 설치 한 줄 → 앱이 열려요</p></div>
-    <div class="t hl"><div class="k">설치하는 동안</div><h3>미리 알아 두기</h3><p>이 자료 PART 3</p></div>
-    <div class="t"><div class="k">4 · 20분</div><h3>연결</h3><p>메일·캘린더·드라이브·노션 · 휴대폰</p></div>
-    <div class="t"><div class="k">5 · 15분</div><h3>첫 대화 3단계</h3><p>연결 확인 · 나 소개 · 화면 바꾸기</p></div>
-    <div class="t"><div class="k">🎉</div><h3>COMPLETE</h3><p>설치 완료 화면이 저절로 떠요</p></div>
-    <div class="t"><div class="k">6 · 10분</div><h3>마무리</h3><p>마무리 안내 · 문의처 · 30일 작동 문의</p></div>
-  </div>
-  <div class="box" style="margin-top:22px">대표님 손으로 하실 건 <b>Claude 결제·로그인 · 구글 로그인 · 휴대폰 홈 화면 추가</b> — 나머지는 담당자가 옆에서 해요.</div>
-</section>
-
-<section class="s" data-t="설계도 확인">
-  <div class="lab"><b>8</b>설계도 확인</div>
-  <div class="row grow">
-    <div style="flex:1">
-      <h2>미리 해 주신 인터뷰로<br><em>대표님 회사가 설계돼 있어요</em></h2>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div><h3>설계도 읽기</h3><p>부서 이름 · 맡길 일 · 매니저 이름을 직접 읽어 봐요</p></div></div>
-        <div class="step"><div class="n">2</div><div><h3>고칠 곳은 바로</h3><p>"이 부서 이름은 ○○로" — 그 자리에서 고쳐요</p></div></div>
-        <div class="step"><div class="n">3</div><div><h3>"네" 하면 확정</h3><p>확정한 설계도대로 설치 키트가 만들어져요</p></div></div>
+    <div class="arr" data-at=".3"><i></i><span>퍼스널 OS 설치</span></div>
+    <div class="ec co" data-at=".4">
+      <div class="org">
+        <div class="o1" data-at=".5">🙋 대표님 <small>무엇을 · 왜</small></div>
+        <div class="o2" data-at=".58">💬 매니저 <small>골라서 대신</small></div>
+        <div class="o3" data-at=".66"><span>🎨 디자인</span><span>🧾 총무</span><span>📅 일정</span><span>📣 채널</span></div>
+        <div class="o4" data-at=".74"><em>📌 지침</em><em>⏰ 자동 업무</em><em>🗂 기록</em></div>
       </div>
+      <b>대표님 회사</b><span class="tag">= 차려 드리는 것</span>
+      <p>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</p>
     </div>
-    <div style="flex:.7;display:flex;justify-content:center;height:640px">
-      <img class="shot" src="../guide/img/08_prop.jpg" style="height:640px" alt="설계도(제안서) 화면">
+  </div>
+  <p class="sub" data-at=".84">엔진만 있으면 <b>채팅창 AI</b>, 그 엔진으로 회사를 차리면 <em>퍼스널 OS</em>.</p>
+</section>
+<div id="track"><div id="stage">
+  <div class="stars"></div><div class="floor"></div><div class="glow" id="glow"></div><div class="spill" id="spill"></div>
+  <div class="word" id="word">BUSY</div>
+  <div id="wins"></div>
+  <div id="ais"></div>
+  <div id="outs"></div>
+  <div class="you" id="you">🙋 나 — '무엇을, 왜'만 말해요</div>
+  <div class="mgr" id="mgr">🏢 퍼스널 OS · 매니저가 골라 써요</div>
+  <div class="gpt" id="gpt">
+    <div class="t" id="gptT"></div>
+    <div class="r">견적서 엑셀 만들었어요 👍</div>
+    <div class="left">남은 일은 다 내 몫</div>
+    <ul><li>내려받기</li><li>직인 찍기</li><li>메일에 첨부</li><li>답장 챙기기</li></ul>
+    <div class="vs">VS</div>
+  </div>
+  <div class="phone" id="phone"><div class="sc">
+    <div class="st"><span>14:20</span><span>📶 🔋</span></div>
+    <div class="nm">💬 매니저</div>
+    <div class="msg me">밖이에요. OO상사 견적서, 지난번처럼 메일 써 둬</div>
+    <div class="msg ai hide" id="phR">임시보관함에 넣어 뒀어요 ✓<br>보내기만 눌러 주세요</div>
+    <div class="loc">📍 카페 — 컴퓨터는 사무실에서 일하는 중</div>
+  </div></div>
+  <div class="lap" id="lap">
+    <div class="scr">
+      <!-- 0 BUSY -->
+      <div class="view on" id="v0"><div class="mbar"><i></i><i></i><i></i><span>월요일 오전 9:12</span></div><div class="desk" id="desk"></div></div>
+      <!-- 1 MORE AI -->
+      <div class="view" id="v1"><div class="brow"><div class="tabs" id="tabs"></div><div class="url">🔍 이건 어디서 하더라…</div>
+        <div class="q"><b>이건 어디서 하더라?</b><span><i>새로 가입</i><i>새로 구독</i><i>새 사용법</i><i>또 로그인</i></span></div></div></div>
+      <!-- 2·3 ONE / OS -->
+      <div class="view" id="v2"><div class="chat"><div class="hd">💬 매니저 <small>내 컴퓨터에서 일하는 중</small></div>
+        <div class="bd"><div class="msg me">이번 주 영상 수정 3건이랑 현수막 발주 처리해 줘</div>
+        <div class="msg ai hide" id="c2">네. 영상 3편 고쳐서 다시 뽑고, 현수막 주문서는 결제 직전까지 채워 둘게요. 끝나면 휴대폰으로 알려 드릴게요.</div></div>
+        <div class="in">매니저에게 한마디… <b>창구는 여기 하나</b></div></div></div>
+      <!-- 4 NEXT -->
+      <div class="view" id="v4"><div class="chat"><div class="hd">💬 매니저 <small>일하는 중</small></div>
+        <div class="bd" style="justify-content:flex-start;gap:.7em"><div class="msg me">OO상사, 지난번처럼 견적서 보내 줘</div>
+        <ul class="ck" id="ck"><li>지난 단가 찾기 <small>단가표.xlsx</small></li><li>견적서 만들고 직인 PDF <small>견적서.pdf</small></li><li>메일 써서 첨부까지 <small>임시보관함</small></li><li>'답장 확인' 할 일 추가 <small>할일</small></li><li>거래처 기록 남기기 <small>업무일지</small></li><li>끝나면 휴대폰으로 알림 <small>📱</small></li></ul></div>
+        <div class="sendbar" id="send">한마디에 6가지 일, 한 번에 끝 <i>확인 ▶</i></div></div></div>
+      <!-- 5 MINE -->
+      <div class="view" id="v5"><div class="mine"><h4>💻 내 컴퓨터 <small>● 매니저 근무 중</small></h4>
+        <div class="pane"><b>📁 내 파일</b><p>견적서_OO상사.pdf <span>방금</span></p><p>단가표.xlsx <span>찾음</span></p><p>회사소개서.pptx <span>고침</span></p><p>업무일지.md <span>기록</span></p></div>
+        <div class="pane"><b>⏰ 시간 되면 혼자</b><p>아침 브리핑 <span>먼저 보냄</span></p><p>오늘·내일 마감 <span>알림</span></p><p>일 끝나면 <span>휴대폰 알림</span></p><p>기록 백업 <span>하루 한 번</span></p></div>
+        <div class="rule">📌 지침에 남은 것 — <b>견적은 부가세 별도 · 말투는 존댓말 · 거래처 담당자</b> · 새 대화에서도 다시 설명 안 해요</div></div></div>
+      <!-- 6 DONE -->
+      <div class="view" id="v6"><div class="chat"><div class="hd">💬 매니저 <small>만드는 중</small></div><div class="bd" style="justify-content:center;gap:.7em"><div class="msg me">다음 주 행사 홍보 영상 30초짜리 필요해</div><div class="msg ai">완성했어요 🎬 <b style="color:var(--mint)">홍보영상_30초.mp4</b><br>자막·배경음악까지 넣었어요</div><div class="nt" style="opacity:.75"><span>🏢 브랜디움 본사 실제 사례</span></div><div class="nt"><span>🎞 편집 프로그램 <b>0번</b></span><span>🎨 디자인 툴 <b>0번</b></span><span>📚 새로 배운 것 <b>0개</b></span></div></div></div></div>
+      <!-- 7 TO-BE -->
+      <div class="view" id="v7"><div class="tobe"><b><i>✓</i> 오늘 맡긴 일 끝</b><span>남은 건 대표님의 한마디</span><div class="go">좋아, 보내자</div></div></div>
     </div>
+    <div class="base"></div>
   </div>
-</section>
-
-<section class="s" data-t="준비물 · 시작 전 체크">
-  <div class="lab"><b>9</b>준비물</div>
-  <h2>준비되셨으면 <em>시작할게요</em></h2>
-  <div class="chk">
-    <div>설치할 컴퓨터 + 충전기 (중간에 자리 비우지 않을 시간)</div>
-    <div>컴퓨터 로그인 비밀번호</div>
-    <div>구글 계정 비밀번호</div>
-    <div>Claude Max 결제할 카드 (본인 명의 · 해외 결제 되는 카드)</div>
-    <div>휴대폰 (로그인·결제 인증 · 마지막에 휴대폰 연결)</div>
-    <div>안정된 와이파이 · 마이크 확인(말로 답하면 빨라요)</div>
-    <div>자주 쓰는 양식·로고 파일 (있으면)</div>
-    <div>'이것부터 맡기고 싶다' 한 가지</div>
-    <div>(ChatGPT를 쓰신다면) 붙여 넣을 ChatGPT 기억 정리</div>
-    <div>새로 산 윈도우 PC면 전날 윈도우 업데이트</div>
-  </div>
-</section>
-
-<section class="s dark" data-t="PART 3 · 미리 알아 두세요" data-part="3">
-  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="lab">PART 3</div><h1>설치하는 동안,<br><em>미리 알아 두세요</em></h1>
-    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">자주 헷갈리시는 것부터 정리했어요.</p>
-  </div>
-</section>
-
-<section class="s" data-t="자주 헷갈리시는 것">
-  <style>.s[data-t="자주 헷갈리시는 것"] .card{min-height:268px}</style>
-  <div class="lab"><b>10</b>자주 묻는 것</div>
-  <h2>이것, <em>자주 헷갈리세요</em></h2>
-  <div class="cards c3" style="gap:18px">
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">💳 Claude 요금도 포함인가요?</h3><p style="font-size:25px">아니요. 설치비와 별개로 <b>대표님 카드로 Claude에 직접</b> 결제해요(Max 월 $100).</p></div>
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🔑 비밀번호를 알려 드려야 하나요?</h3><p style="font-size:25px">아니요. 로그인·결제는 <b>대표님이 직접</b> 넣고, 그동안 담당자는 화면을 보지 않아요.</p></div>
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">💻 컴퓨터를 꺼도 되나요?</h3><p style="font-size:25px">휴대폰으로 맡기기·자동 업무는 <b>컴퓨터가 켜져 있을 때</b> 돌아요. 노트북은 덮으면 퇴근이에요.</p></div>
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">📬 메일을 매니저가 보내나요?</h3><p style="font-size:25px">매니저는 <b>임시보관함까지</b> 써 둬요. 보내기는 대표님이 직접 눌러요.</p></div>
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🌱 설치하면 바로 다 잘하나요?</h3><p style="font-size:25px">처음 몇 주는 <b>가르치는 시간</b>이에요. 고쳐 줄수록 대표님 일에 맞게 자라요.</p></div>
-    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🙋 설치 뒤 문제가 생기면요?</h3><p style="font-size:25px">설치 후 30일 동안 <b>안 켜짐·오류 같은 작동 문제</b>는 카카오 채널로 답해 드려요.</p></div>
-  </div>
-</section>
-
-<section class="s" data-t="왜 Claude Max로 쓰나요 (구독료 별도)">
-  <div class="lab"><b>11</b>Claude 구독 · 별도</div>
-  <h2>왜 <em>Claude Max</em>로 쓰나요?</h2>
-  <p class="lead" style="margin-bottom:22px">매니저는 Claude가 일하는 거예요. 구독은 <b>대표님 명의로 Claude에 직접</b> 결제하고, 브랜디움 설치비와는 별개예요.</p>
-  <div class="cmp">
-    <div class="col a"><h3>Pro · 월 약 3만 원</h3><p class="lead" style="font-size:24px">대화하며 쓰기엔 충분해요. 하지만 일을 통째로 맡기면 사용 한도가 금방 차서, <b>일하던 중에 몇 시간씩 멈춰요</b></p></div>
-    <div class="col b"><h3>Max · 월 $100 (약 15만 원) ✅</h3><p class="lead" style="font-size:24px">Pro보다 5배 넉넉해서 하루 종일 맡겨도 멈추지 않아요. 파일·메일·캘린더처럼 실제로 일하고, 브리핑·백업처럼 혼자 도는 일도 있어요</p></div>
-  </div>
-  <div class="box">하루 종일 일하는 매니저 한 명의 한 달 비용이에요. <b>결제는 설치 당일 대표님 카드로 직접</b> 해요. (원화 금액은 환율에 따라 조금 달라요)</div>
-</section>
-
-<section class="s" data-t="일하는 방식 4가지">
-  <div class="lab"><b>12</b>일하는 방식</div>
-  <h2>이 네 가지만<br><em>기억해 주세요</em></h2>
-  <div class="cards c2">
-    <div class="card"><div class="ic">✋</div><h3>판단만 사람이</h3><p>보내기·결제·제출 같은 마지막 단추는 늘 대표님이</p></div>
-    <div class="card"><div class="ic">📌</div><h3>기억보다 지침</h3><p>'기억해'보다 '지침에 넣어 줘' — 사라지지 않아요</p></div>
-    <div class="card"><div class="ic">🚪</div><h3>창구는 하나</h3><p>무슨 일이든 매니저에게 먼저 말하기</p></div>
-    <div class="card"><div class="ic">🌱</div><h3>처음 2주는 키우는 기간</h3><p>쓸수록 내 일에 꼭 맞게 자라요</p></div>
-  </div>
-</section>
-
-<section class="s" data-t="버티는 요령">
-  <div class="lab"><b>13</b>처음 몇 주 요령</div>
-  <h2>처음 2주, <em>이렇게 해 주세요</em></h2>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><div><h3>같은 일은 같은 말로</h3><p>"견적서 만들어 줘" — 매번 같은 말이면 더 빨리 익혀요</p></div></div>
-    <div class="step"><div class="n">2</div><div><h3>틀리면 고쳐서 말하기</h3><p>"이건 이렇게 해 줘" 한마디가 지침으로 남아요</p></div></div>
-    <div class="step"><div class="n">3</div><div><h3>하루 한 번 "브리핑"</h3><p>쓸수록 나를 더 잘 알게 돼요</p></div></div>
-    <div class="step"><div class="n">4</div><div><h3>사소한 질문에도 답해 주세요</h3><p>"이것까지 물어보나?" 싶어도, 답해 주시는 만큼 대표님 방식을 정확히 배워요</p></div></div>
-    <div class="step"><div class="n">5</div><div><h3>간단한 일도 맡겨 주세요</h3><p>직접 처리하시면 그만큼 매니저가 배울 기회가 줄어들어요</p></div></div>
-  </div>
-</section>
-
-<section class="s" data-t="가끔 멈출 수 있어요 · 완성도">
-  <div class="lab"><b>14</b>꼭 알아 두세요</div>
-  <div class="cmp grow" style="align-content:center">
-    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">가끔 멈출 수 있어요</h3>
-      <ul><li style="padding-left:0">☁️ Claude 장애</li><li style="padding-left:0">💤 컴퓨터 꺼짐·절전</li><li style="padding-left:0">📶 인터넷 문제</li></ul>
-      <p class="lead" style="margin-top:14px">문제가 풀리면 다시 정상이에요. <b>컴퓨터는 켜 두세요.</b></p></div>
-    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">완성도는 쓰는 방법에 따라</h3>
-      <p class="lead">지시하고 고쳐 줄수록 좋아져요. 설치만으로 전문가 수준을 보장하진 않아요.<br><br>그래서 <b>처음 몇 주의 가르침</b>이 중요해요.</p></div>
-  </div>
-</section>
-
-<section class="s" data-t="설치 그 다음">
-  <div class="lab"><b>15</b>설치 그 다음</div>
-  <h2>설치까지는 브랜디움이,<br><em>키우는 건 대표님이</em></h2>
-  <div class="cards c2">
-    <div class="card"><div class="ic">🛠</div><h3>브랜디움이 하는 일</h3><p>대표님 컴퓨터에 Claude Code를 붙이고, 대표님 일에 맞춘 화면·부서·매니저를 세팅해 드리는 설치 서비스</p></div>
-    <div class="card"><div class="ic">🙋</div><h3>설치 후 30일 도움</h3><p>퍼스널 OS가 제대로 작동하지 않는 문제(안 켜짐·오류 등)가 생기면 해결하시도록 답변해 드려요</p></div>
-    <div class="card"><div class="ic">🚀</div><h3>어떻게 활용할지는</h3><p>어떤 일에 맡기고 어디까지 넓힐지는 대표님의 몫. 쓸수록 대표님 일에 맞게 자라요</p></div>
-    <div class="card"><div class="ic">🎓</div><h3>더 잘 쓰고 싶다면</h3><p>활용법·확장 노하우는 AI퍼스널브랜딩연구소의 원데이클래스·자격과정에서</p></div>
-  </div>
-</section>
-
-<section class="s dark" data-t="궁금한 점 있으세요?">
-  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
-    <div class="lab">THANK YOU</div>
-    <h1>궁금한 점<br><em>있으세요?</em></h1>
-    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:28px">브랜디움 카카오 채널 · mybrandium.com · 010-8225-6242</p>
-  </div>
-  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>AI에게 맡기는 사람으로</span></div>
-</section>
-
+  <div class="cap" id="cap"></div>
+  <div class="meter" id="meter">OPEN WINDOWS<b id="mv">99+</b><small id="mvk">지금 열려 있는 창</small></div>
+  <div class="dots" id="dots"></div>
+  <div class="hint" id="hint">SCROLL ↓</div>
 </div></div>
 
-<div id="ui"><button id="pv">← 이전</button><span id="pn">1 / 1</span><button id="nx">다음 →</button><button id="tb">☰ 목차</button><button id="fs">⛶ 전체 화면</button></div>
-<div id="toc"><div class="in" id="tocin"></div></div>
+
+
+
+
+
+
+<section class="show" id="show"><div class="pin"><p class="scroll-hint">SCROLL<i></i></p></div></section>
+
+<!-- 2026-12-17 대표님: "AI를 잘 쓰는 사람들은 이미 이렇게 쓴다" — 터미널에 AI를 연결하는 검증된 방식 -->
+
+
+
+<section id="sum" class="pinsec" data-h="300">
+  <div class="k">IN ONE PAGE</div>
+  <h2>퍼스널 OS는 새 AI가 아니라,<br><em>내 컴퓨터에 설치된 우리 회사</em>예요</h2>
+  <div class="eq">
+    <div class="c" data-at=".1"><div class="e">🧠</div><b>Claude</b><span>엔진 · 매니저 월급<br>(대표님 명의 구독)</span></div>
+    <div class="op" data-at=".15">+</div>
+    <div class="c" data-at=".2"><div class="e">💻</div><b>내 컴퓨터</b><span>내 파일 · 내 계정으로<br>직접 일해요</span></div>
+    <div class="op" data-at=".15">+</div>
+    <div class="c" data-at=".3"><div class="e">🏢</div><b>우리 회사 세팅</b><span>업무 인터뷰로 설계한<br>부서 · 매니저 · 지침 · 자동 업무</span></div>
+    <div class="op eqs" data-at=".15">=</div>
+    <div class="c r" data-at=".42"><div class="e">✨</div><b>퍼스널 OS</b><span>말은 한 곳에서,<br>일은 매니저가</span></div>
+  </div>
+  <div class="rules">
+    <div data-at=".55"><div class="e">✋</div><b>마지막 단추는 사람이</b><span>보내기 · 결제 · 제출, 로그인은 늘 대표님이 직접 해요</span></div>
+    <div data-at=".63"><div class="e">🗂</div><b>기록은 내 컴퓨터에</b><span>결과물 · 지침 · 업무일지는 대표님 폴더에, 하루 한 번 백업</span></div>
+    <div data-at=".71"><div class="e">🌱</div><b>처음 2주는 키우는 기간</b><span>가르친 건 지침으로 남아서, 다음부터는 말 한마디로 끝나요</span></div>
+    <div data-at=".79"><div class="e">🔍</div><b>새 AI가 나와도, 알려만 주세요</b><span>이름만 알려 주시면 매니저가 무엇인지 알아보고, 우리 일에 쓸 만한 점을 정리해 드려요. 쓰기로 하면 설치·연결·시험까지 해요</span><small>컴퓨터 사양에 따라 안 되는 도구도 있고, 유료 가입은 대표님이 정해요</small></div>
+  </div>
+</section>
+
+
+
+
+
+
+
+<!-- 2026-12-18 대표님: '본사' 개념 — 켜 둔 컴퓨터가 본사, 노트북·휴대폰은 본사에 연결해 일 시키기 -->
+<section id="hq">
+  <div class="k">HEADQUARTERS</div>
+  <h2>퍼스널 OS를 설치한 내 컴퓨터가<br><em>우리 회사 본사</em>예요</h2>
+  <p class="hql">퍼스널 OS는 대표님 컴퓨터에 설치돼요. 그 컴퓨터가 <b>본사</b>예요.<br><b>본사 컴퓨터를 켜면 매니저가 출근</b>하고, 끄면 퇴근해요. 켜져 있는 동안은 휴대폰·다른 기기로 어디서든 일을 시킬 수 있어요.</p>
+  <div class="hqfx"><span>💻 노트북에 설치해도 OK</span><span>☀️ 출근할 때만 켜서 써도 OK</span><span>🌙 늘 켜 두면 24시간 출근</span></div>
+  <div class="hqpin" id="hqPin"><div class="hqs" id="hqS">
+    <div class="hqd hql2"><div class="hqdv">💻</div><b>노트북</b><small>집 · 카페에서</small><i class="hqln"><em></em></i></div>
+    <div class="hqc">
+      <div class="hqsign">🏢 본사</div><div class="hqpc"><div class="hqscr"><div class="hqman">🙋<i>매니저</i></div><span class="hqst hqon">🟢 매니저 출근 중</span><span class="hqst hqof">😴 본사 불 꺼짐 · 매니저 퇴근</span><ul id="hqLog"></ul></div><i class="hqstn"></i><i class="hqpw" title="전원"></i></div>
+      <div class="hqpow"><span class="a">⚡ 전원 ON = 매니저 출근</span><span class="b">💤 전원 OFF = 매니저 퇴근</span></div><small>퍼스널 OS를 설치한 컴퓨터 (노트북도 OK)</small>
+    </div>
+    <div class="hqd hqp2"><div class="hqdv">📱</div><b>휴대폰</b><small>외출 · 출장 중에</small><i class="hqln"><em></em></i></div>
+    <div class="hqmsg hqm1">"견적서 만들어 줘"</div>
+    <div class="hqmsg hqm2">✅ 다 됐어요 · 견적서.pdf</div>
+  </div></div>
+  <div class="hqr">
+    <div><div class="e">🏢</div><b>켜는 시간은 내 방식대로</b><span>노트북이면 출근할 때 켜서 쓰고 퇴근할 때 덮으면 돼요. 밤에도 일을 맡기고 싶으면 켜 두세요 — 그동안 24시간 일해요.</span></div>
+    <div><div class="e">📲</div><b>켜져 있으면 어디서든 연결</b><span>본사 컴퓨터가 켜져 있는 동안엔 밖에서 휴대폰으로 말만 하세요. 일은 본사 컴퓨터가 하고, 끝나면 휴대폰으로 알려 드려요.</span></div>
+    <div><div class="e">🗂</div><b>자료도 본사에 그대로</b><span>견적서 양식·직인·파일은 본사 컴퓨터에 두고, 매니저가 거기서 꺼내 써요.</span></div>
+  </div>
+</section>
+
+<section class="brfnx"><div class="k">NEXT · PART 2</div><h2>다음은,<br><em>왜 퍼스널 OS인가요</em></h2><a class="go" href="/brief/2/">PART 2 보기 →</a></section>
+<section id="end" class="apply"><a id="apply"></a>
+  <div class="k">PERSONAL OS · BRAND!UM</div>
+  <h1>AI를 배우는 사람 말고,<br><em>AI에게 맡기는 사람</em>으로.</h1>
+  <p>퍼스널 OS는 대표님 컴퓨터에 설치되는 AI 위의 OS예요.<br>업무 인터뷰로 부서와 매니저를 설계하고, 그대로 세팅해 드려요.</p>
+  <div class="btns"><a class="a" href="/mini/">30초 만에 내 OS 미리 보기 →</a><a class="b" href="/setup/">세팅 상품 보기</a></div>
+  <p class="note">각 AI·서비스 로고와 이름은 해당 회사의 상표예요. 퍼스널 OS는 Anthropic의 Claude Code 위에서 동작하며, 로그인·결제·최종 제출은 대표님이 직접 해요.<br>메일은 지메일을 연결했을 때 임시보관함까지, 휴대폰 지시는 컴퓨터가 켜져 있을 때 돼요. 영상·발주 사례는 브랜디움 대표의 퍼스널 OS 실제 기록이에요.</p>
+</section>
+
+
+<!-- 2026-12-17 대표님: 메인처럼 맨 아래에 '브랜디움과 캐다' + 사업자 정보 (베리 × 민트 톤) -->
+<section id="about">
+  <div class="k">ABOUT US</div>
+  <h2>브랜디움과 캐다</h2>
+  <div class="ab2">
+    <div class="abx abr">
+      <img src="/logo_butter.png" alt="BRAND!UM" class="lgw">
+      <h3>From <span class="q">?</span> to <em class="x">!</em><br>물음표를 느낌표로 바꾸는 브랜디움</h3>
+      <p>브랜디움(BRAND!UM)은 Brand와 Premium, Stadium을 하나로 담은 이름입니다. "이걸 어떻게 하지?"라는 물음표를 "이렇게 되는구나!"라는 느낌표로 바꾸는 일을 합니다. 디자인·콘텐츠 현장에서 직접 써 보고 효과를 본 방식만 골라 서비스로 만듭니다.</p>
+      <p><b>퍼스널 OS는 브랜디움의 첫 번째 서비스입니다.</b></p>
+      <div class="abbs"><a class="abtn" href="#top" onclick="scrollTo({top:0,behavior:'smooth'});return false">브랜디움 홈으로 ↑</a><a class="abtn ig" href="https://www.instagram.com/brandium__official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px;margin-right:7px" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>인스타그램 보기 ↗</a></div>
+    </div>
+    <div class="abx akd">
+      <img src="/keda_choco.png" alt="keda" class="lgk">
+      <h3>We Dig Your Brand<br>And Make It Work</h3>
+      <p class="sl"><b>숨은 가치를 캐내는<br>크리에이티브 브랜드 웍스</b></p>
+      <p>브랜드가 보이고, 움직이게 하는 크리에이티브 브랜드 웍스 캐다는 숨은 가치를 캐내 디자인하고, 퍼스널 OS로 일하게 합니다. 공공기관·교육·지역 브랜드와 일하며 쌓은 방식을 브랜디움을 통해 더 많은 대표님께 전합니다.</p>
+      <p class="ax"><span>BRAND DESIGN ·</span> <span>VISUAL CONTENT ·</span> <span>AI WORK SYSTEM</span></p>
+      <p><b>브랜디움은 주식회사 캐다가 운영합니다.</b></p>
+      <a class="abtn" href="https://kedakorea.com/" target="_blank" rel="noopener">캐다 홈페이지 보기 ↗</a>
+    </div>
+  </div>
+</section>
+<footer class="sf"><b>BRANDiUM</b> · 퍼스널 OS<br>운영 <a href="https://kedakorea.com/" target="_blank" rel="noopener">주식회사 캐다</a> · 대표 최유정 · 사업자등록번호 118-86-03525 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=1188603525" target="_blank" rel="noopener" style="opacity:.7">[사업자정보확인]</a><br>통신판매업신고 제2026-인천부평-1769호 · 개인정보 보호책임자 최유정 · 호스팅 서비스 GitHub<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="/terms/">이용약관</a> · <a href="/privacy/"><b>개인정보처리방침</b></a> · <a href="/refund/">환불 규정</a><br><a href="https://www.instagram.com/brandium__official/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="13" height="13" style="vertical-align:-2px;margin-right:5px" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>Instagram @brandium__official</a> · <a href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">카카오톡 채널 문의</a> · <a href="/start/">고객 전용 시작하기</a> · <a href="/admin/" style="opacity:.5">관리자</a></footer>
 <script>
-const S=[...document.querySelectorAll('.s')], deck=document.getElementById('deck');
-let i=0;
-function fit(){const k=Math.min(innerWidth/1600,(innerHeight-8)/900);deck.style.transform='scale('+k+')';}
-function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
-  document.getElementById('pn').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
-  history.replaceState(null,'','#'+(i+1));}
-addEventListener('resize',fit);fit();
-go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
-addEventListener('keydown',e=>{if(document.getElementById('toc').style.display==='block'){if(e.key==='Escape')toc(false);return}
-  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
-  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
-  if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='m'||e.key==='M')toc(true);if(e.key==='f'||e.key==='F')full();});
-document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
-document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth*0.3?go(i+1):go(i-1));});
-let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
-function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
-document.getElementById('fs').onclick=full;
-function toc(on){const t=document.getElementById('toc');t.style.display=on?'block':'none';}
-document.getElementById('tb').onclick=()=>toc(true);document.getElementById('toc').onclick=e=>{if(e.target.id==='toc')toc(false)};
-(function(){let h='',part='시작';S.forEach((s,k)=>{if(s.dataset.part)h+='<h4>'+s.dataset.t+'</h4>';else if(k===0)h+='<h4>시작</h4>';
-  if(!s.dataset.part)h+='<a href="#'+(k+1)+'" data-k="'+k+'"><i>'+(k+1)+'</i>'+s.dataset.t+'</a>';});
-  const tin=document.getElementById('tocin');tin.innerHTML=h;tin.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.k);toc(false);});})();
+const $=id=>document.getElementById(id);
+const L=(s,c)=>s.endsWith(".png")?`<img class="lg lgi" src="/story/logo/${s}" alt="">`:`<i class="lg" style="--m:url(/story/logo/${s}.svg);--c:${c}"></i>`;
+/* 장면 0: 노트북 안 — 창 난장판 */
+const DESK=[["gmail","#EA4335","메일","23",3,6],["kakaotalk","#3A1D1D","카톡","41",38,3],["microsoftexcel","#21A366","견적서.xlsx","",70,8],["googlecalendar","#4285F4","일정","7",12,36],["notion","#111","회의록","",46,30],["instagram","#E4405F","인스타 DM","5",73,38],["naver","#03C75A","블로그","",4,66],["googlesheets","#34A853","정산 시트","",33,60],["youtube","#FF0000","영상 업로드","",62,66],["canva","#00C4CC","카드뉴스","2",22,18],["slack","#E01E5A","팀 채팅","9",55,16],["googledrive","#4285F4","공유 폴더","",40,80]];
+DESK.forEach(([s,c,n,b,x,y])=>{const d=document.createElement("div");d.className="mw";d.style.cssText=`left:${x}%;top:${y}%;--h:${c}`;
+  d.innerHTML=`<div class="tb">${L(s,c)}${n}</div><div class="bd"><i></i><i></i><i></i></div>`+(b?`<em>${b}</em>`:"");$("desk").appendChild(d);});
+/* 장면 1: 노트북 안 — AI 탭 */
+[["openai","#111","ChatGPT"],["claude","#D97757","Claude"],["googlegemini","#8E75B2","Gemini"],["perplexity","#1FB8CD","Perplexity"],["meta","#0467DF","뮤즈"],["notion","#111","Notion AI"],["canva","#00C4CC","Canva"],["openai","#1f9d6a","닷츠"]].forEach(([s,c,n],k)=>{
+  const d=document.createElement("div");d.className="tab"+(k===2?" on":"");d.innerHTML=L(s,c)+n;$("tabs").appendChild(d);});
+/* 바깥: 일하는 창들 */
+const WINS=[["gmail","#EA4335","메일","23"],["kakaotalk","#3A1D1D","카톡","41"],["microsoftexcel","#21A366","견적서.xlsx",""],["googledrive","#4285F4","공유 폴더",""],["googlecalendar","#4285F4","일정","7"],["notion","#111","회의록",""],["instagram","#E4405F","인스타 DM","5"],["naver","#03C75A","블로그 글쓰기",""],["microsoftword","#2B579A","보고서.docx",""],["googlesheets","#34A853","정산 시트",""],["slack","#E01E5A","팀 채팅","9"],["zoom","#0B5CFF","화상 회의",""],["youtube","#FF0000","영상 업로드",""],["canva","#00C4CC","카드뉴스",""],["figma","#F24E1E","시안","3"],["threads","#111","스레드",""],["x","#111","알림","12"],["gmail","#EA4335","답장 대기",""],["kakaotalk","#3A1D1D","단톡방","3"],["microsoftexcel","#21A366","입금 확인",""],["googledrive","#0F9D58","계약서.pdf",""],["notion","#111","할 일",""],["instagram","#E4405F","릴스 편집",""],["naver","#03C75A","예약 확인","2"],["openai","#111","ChatGPT 탭",""]];
+const W=[];
+WINS.forEach(([s,c,n,b],k)=>{const d=document.createElement("div");d.className="win";d.dataset.n=b;d.innerHTML=L(s,c)+`<b>${n}</b>`;$("wins").appendChild(d);
+  const a=k/WINS.length*Math.PI*2+(k%3)*.4, r=0.30+((k*37)%100)/100*0.22;
+  W.push({el:d,x:Math.cos(a)*r,y:Math.sin(a)*r*0.78,rot:((k*53)%30)-15,dl:(k%8)/8});});
+/* 바깥: AI 비 → 아래층 */
+const AIS=[["openai","#111","ChatGPT","글·대화"],["claude","#D97757","Claude","문서·코드"],["googlegemini","#8E75B2","Gemini","이미지"],["perplexity","#1FB8CD","Perplexity","검색"],["pickle.png","","피클","전화·예약"],["meta","#0467DF","뮤즈","메타 · 생활 비서"],["openai","#1f9d6a","닷츠","오픈AI · 늘 켜진 비서"],["figma","#111","Figma","디자인 파일"],["anthropic","#b07a4f","MCP","도구 연결"],["notion","#111","Notion AI","노트"],["canva","#00C4CC","Canva AI","디자인"],[null,"#ff6a4d","+ 다음 달 새 AI","링크 하나면 붙여요","?"]];
+const A=[];
+AIS.forEach(([s,c,n,sub,t],k)=>{const d=document.createElement("div");d.className="aic"+(s?"":" txt");
+  d.innerHTML=(s?L(s,c):`<span class="dot" style="background:${c}">${t}</span>`)+`<div><b>${n}</b><small>${sub}</small></div>`;$("ais").appendChild(d);
+  A.push({el:d,row:Math.floor(k/4),x:[-.36,-.12,.12,.36][k%4]+((k*7)%5-2)/100,sp:.8+((k*13)%7)/10,dl:(k%4)*.08+Math.floor(k/4)*.18});});
+$("gptT").innerHTML=L("openai","#b9a99c")+"채팅창 AI — 같은 부탁";
+/* 바깥: 결과물 */
+const OUTS=[["🎬","공공기관 성과영상","4분 48초 · 수정 10번, 말로만"],["🎥","벤처기업 홍보영상 2편","편집 프로그램 0번"],["🧾","현수막 2장 발주","결제만 대표님"],["🎨","행사 포스터 시안","디자인 툴 0번"],["📷","인스타 · 블로그","평일 9시 예약 게시"],["💳","\"크레딧 충전해 주세요\"","매니저가 가끔 하는 부탁"]];
+const O=[];
+OUTS.forEach(([k2,b,p],k)=>{const d=document.createElement("div");d.className="out";d.innerHTML=`<div class="k">${k2}</div><b>${b}</b><p>${p}</p>`;$("outs").appendChild(d);
+  const a=-Math.PI/2+(k-2.5)*0.62; O.push({el:d,x:Math.cos(a)*.36,y:Math.sin(a)*.30-.02,rot:(k-2.5)*4});});
+
+const SC=[
+ {w:"BUSY",cls:"",v:"v0",k:"01 · BUSY",h:"일이 많아서 바쁜 게 아니라,<br>창 사이를 오가느라 바빠요",p:"메일 · 카톡 · 엑셀 · 드라이브 · 홈택스 · 인스타 · AI 탭… 지금 화면에 떠 있는 창을 세어 보면 <b>99+</b>. 창을 옮길 때마다 \"어디까지 했더라\""},
+ {w:"MORE AI",cls:"",v:"v1",k:"02 · MORE AI",h:"AI는 매달 새로 나오고,<br>배울 것도 매달 늘어요",p:"문서는 Claude, 글은 ChatGPT, 이미지는 Gemini, 전화·예약은 피클… <b>이건 이제 누구나 하는 방식</b>"},
+ {w:"ONE",cls:"fill",v:"v2",k:"03 · ONE — SINGLE INTERFACE",h:"셀 수 없이 오가던 창을,<br>대화창 하나로",p:"방금 떠 있던 메일·카톡·엑셀·드라이브·AI 탭 99+. 이제 말은 한 곳에서만 하고, <b>각 창은 매니저가 대신 열어서</b> 일해요"},
+ {w:"OS",cls:"",v:"v2",k:"04 · AI ORCHESTRATION",h:"새 AI가 나와도<br>조급하지 않은 이유",p:"이걸 <b>AI 오케스트레이션</b>이라고 해요. 나는 위에서 말하고, 매니저가 아래층 AI를 골라 지휘해요. 새 AI가 나오면? 매니저에게 링크 하나"},
+ {w:"NEXT",cls:"",v:"v4",k:"05 · AI AGENT",h:"AI, 이미 잘 쓰고 계시죠.<br>차이는 그 <span style='color:var(--mint)'>다음</span>이에요",p:"대답에서 멈추지 않고 실행까지 — <b>AI 에이전트</b>예요. 채팅창 AI는 답을 주고 끝나지만, 매니저는 <b>자료 찾기 → 파일 → 메일 → 할 일 → 기록</b>까지 이어서 하고 끝나면 휴대폰으로 알려 드려요"},
+ {w:"MINE",cls:"",v:"v5",k:"06 · LOCAL AGENT · MEMORY",h:"채팅창이 아니라,<br>내 컴퓨터에 사는 매니저",p:"내 파일을 찾아 고치고, 아침 브리핑은 먼저 보내고, 밖에선 휴대폰으로 한마디. 한 번 알려 준 건 <b>지침(컨텍스트 메모리)</b>으로 남아요 <small>(휴대폰 지시는 컴퓨터가 켜져 있을 때)</small>"},
+ {w:"DONE",cls:"fill",v:"v6",k:"07 · OUTCOME, NOT TOOLS",h:"어떤 작업이든,<br><span style='color:var(--mint)'>배우지 말고 시키세요</span>",p:"영상·디자인·문서·엑셀… 새 프로그램을 깔고 배우는 대신 <b>원하는 결과물을 말하면</b> 매니저가 만들어 와요. 이제 익힐 건 툴 사용법이 아니라 '무엇이 필요한지' 하나예요 — 가끔 \"크레딧 충전해 주세요\" 부탁은 하지만요 😉 <small>(브랜디움 대표의 실제 한 주: 영상 3편 납품, 편집 프로그램 0번)</small>"}
+];
+const N=SC.length; let cur=-1;
+$("dots").innerHTML=SC.map(()=>"<i></i>").join("");
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, seg=(t,a,b)=>cl((t-a)/(b-a));
+function setScene(i){ if(i===cur) return; cur=i; const s=SC[i];
+  const w=$("word"); w.textContent=s.w; w.className="word "+s.cls;
+  $("cap").innerHTML=`<div class="k">${s.k}</div><h2>${s.h}</h2><p>${s.p}</p>`;
+  [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===i));
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===s.v));
+}
+/* 2026-12-17 대표님: 화면이 작아도 노트북·자막이 붙지 않게 — 자막 칸(가장 긴 장면) 높이를 재서 그 위 빈 곳에 노트북을 맞춤 */
+let LY={k:""};
+function layout(vw,vh,m){
+  const key=vw+"x"+vh; if(LY.k===key) return LY;
+  const c=$("cap"), probe=c.cloneNode(); probe.style.visibility="hidden"; probe.id=""; $("stage").appendChild(probe);
+  let capH=0; SC.forEach(s=>{probe.innerHTML=`<div class="k">${s.k}</div><h2>${s.h}</h2><p>${s.p}</p>`; capH=Math.max(capH,probe.offsetHeight);}); probe.remove();
+  // 휴대폰은 자막 자리를 예전 기준(아래 13%)으로 계산 — 노트북 위치는 그대로 두고 자막만 옮김(2026-12-17 대표님)
+  const capB=m?vh*.13:(parseFloat(getComputedStyle(c).bottom)||40), capTop=vh-capB-capH;
+  const top0=m?78:Math.max(92,vh*.11), avail=capTop-top0-(m?18:30);
+  const w=Math.max(m?200:300,Math.min(m?vw*.84:vw*.44,640,(avail-36)/.625));
+  $("lap").style.width=w+"px";
+  const H=w*.625+36, cy=top0+Math.max(H,avail)/2;
+  LY={k:key,capTop,top0,H,base:cy/vh*100};
+  // 2026-12-17 대표님: 휴대폰은 자막을 노트북 바로 아래로
+  if(m){const ct=Math.round(Math.min(capTop,cy+H/2+Math.max(44,vh*.06)));c.style.top=ct+'px';c.style.bottom='auto';LY.capTop=ct-6}else{c.style.top='';c.style.bottom=''}
+  $("glow").style.top=LY.base+"%"; $("word").style.top=LY.base+"%"; $("spill").style.top=(cy+H*.55)/vh*100+"%";
+  return LY;
+}
+function frame(){
+  const tr=$("track"), max=tr.offsetHeight-innerHeight, P=cl((scrollY-tr.offsetTop)/max), vw=innerWidth, vh=innerHeight, m=vw<760;
+  const Y=layout(vw,vh,m); const hd=(document.querySelector('header')||{offsetHeight:70}).offsetHeight;
+  const f=P*N, i=Math.min(N-1,Math.floor(f)), t=P>=1?1:f-i; setScene(i);
+  $("hint").style.opacity=P<.02?1:0;
+  // 큰 단어
+  const wo=seg(t,0,.18)*(1-seg(t,.86,1)); $("word").style.opacity=wo; $("word").style.transform=`translate(-50%,-50%) scale(${.86+.14*ease(seg(t,0,.3))+.06*t})`;
+  // 노트북
+  let ly=Y.base, ls=1;
+  // 04 AI 위의 OS: 노트북을 줄여 올리고, 그 아래 두 줄 AI 칩이 자막에 닿지 않게
+  const rowG=m?40:58, chipsH=(m?52:58)+rowG+(m?34:44);
+  const ls3=Math.min(.72,Math.max(m?.3:.42,(Y.capTop-Math.max(Y.top0,hd+8)-(m?44:58)-chipsH-16)/Y.H));
+  const cy3=Math.max(Y.top0,hd+8)+(m?44:58)+Y.H*ls3/2;
+  if(i===3){const a=ease(seg(t,0,.3))*(1-ease(seg(t,.88,1))); ly=Y.base+(cy3/vh*100-Y.base)*a; ls=1-(1-ls3)*a;}
+  if(i===7){ls=1+.08*ease(t);}
+  const lap=$("lap"); lap.style.top=ly+"%"; lap.style.transform=`translate(-50%,-50%) scale(${ls}) rotateX(${i===0?6*(1-t):0}deg)`;
+  $("glow").style.opacity=i===0?.7:1;
+  const R=lap.getBoundingClientRect();
+  // 창 37개
+  W.forEach(o=>{let x=o.x,y=o.y,op=0,sc=1,rot=o.rot;
+    if(i===0){const a=ease(seg(t,o.dl*.4,o.dl*.4+.35)); op=a; sc=.6+.4*a; x*=1+.15*t; y*=1+.15*t;}
+    else if(i===1){op=.3; x*=1.15; y*=1.15;}
+    else if(i===2){const a=ease(seg(t,.05+o.dl*.3,.55+o.dl*.3)); op=1-a; x*=1.15*(1-a); y=(y*1.15)*(1-a)+.02*a; sc=1-.85*a; rot*=1-a;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(-50%,-50%) translate(${x*vw}px,${y*vh}px) rotate(${rot}deg) scale(${sc})`;});
+  // 대화창: 답이 따라 나옴
+  $("c2").classList.toggle("hide",i===2&&t<.55);
+  // 계기판
+  let n=99; if(i===2) n=Math.round(99-98*ease(seg(t,.1,.85))); if(i>2) n=1;
+  $("mv").innerHTML=i>=6?`<em>✓</em> ${i===6?6:"DONE"}`:(n>=99?"99+":n);
+  $("meter").firstChild.textContent=i>=6?"TASKS DONE":"OPEN WINDOWS"; $("mvk").textContent=i>=6?"이번 주 끝낸 일":(i===2?"창이 하나씩 닫히는 중":"지금 열려 있는 창");
+  // AI 비 → 아래층
+  A.forEach((o,k)=>{let op=0,x=o.x*vw,y=0,sc=1;
+    if(i===1){const a=seg(t,o.dl,o.dl+.5); y=(-.55+1.0*a*o.sp+.1*o.row)*vh; op=a>0&&a<1?Math.min(1,a*4,(1-a)*4):0; if(t>.6&&o.row<3){y=(-.2+.13*o.row)*vh; op=1;} x=o.x*vw*1.1;}
+    else if(i===3){const a=ease(seg(t,.15+k*.02,.5+k*.02))*(1-ease(seg(t,.9,1))); const C=m?4:6, col=k%C,row=Math.floor(k/C); x=m?(-.345+col*.23)*vw:(-.38+col*.152)*Math.min(vw,1400); y=R.bottom-vh/2+(m?44:52)+row*rowG; op=a; sc=.86;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(${vw/2+x}px,${vh/2+y}px) translate(-50%,-50%) scale(${sc})`;});
+  // 층 이름
+  const lv=i===3?ease(seg(t,.3,.55))*(1-ease(seg(t,.9,1))):0;
+  $("you").style.opacity=lv; $("you").style.transform=`translate(-50%,${Math.max(hd+8,R.top-(m?44:58))}px)`;
+  $("mgr").style.opacity=lv; $("mgr").style.transform=`translate(-50%,${R.bottom-(m?14:20)}px)`;
+  // 05 NEXT: 체크리스트 · 채팅창 AI 카드
+  const ck=[...$("ck").children]; ck.forEach((li,k)=>li.classList.toggle("ok",i>4||(i===4&&t>.22+k*.1)));
+  $("send").classList.toggle("on",i>4||(i===4&&t>.74));
+  const g=$("gpt"), go=i===4?ease(seg(t,.02,.2))*(1-ease(seg(t,.9,1))):0; g.style.opacity=go;
+  if(m){g.style.transform=`translate(${vw/2-g.offsetWidth/2}px,${Math.max(hd+10,R.top-g.offsetHeight-14)+(1-go)*20}px)`;}
+  else{g.style.transform=`translate(${Math.max(16,R.left-g.offsetWidth-70+(1-go)*-40)}px,${R.top+R.height*.5-g.offsetHeight/2}px) rotate(-3deg)`;}
+  // 06 MINE: 휴대폰
+  const ph=$("phone"), po=i===5?ease(seg(t,.05,.25))*(1-ease(seg(t,.9,1))):0; ph.style.opacity=po;
+  $("phR").classList.toggle("hide",!(i===5&&t>.5));
+  if(m){ph.style.transform=`translate(${vw-ph.offsetWidth-14}px,${Math.max(hd+10,R.top-ph.offsetHeight+30)+(1-po)*30}px) rotate(4deg)`;}
+  else{ph.style.transform=`translate(${Math.min(vw-ph.offsetWidth-60,R.right+50)}px,${R.top+R.height*.5-ph.offsetHeight/2+(1-po)*60}px) rotate(5deg)`;}
+  // 07 DONE: 결과물
+  O.forEach((o,k)=>{let op=0,x=0,y=0,sc=.4;
+    if(i===6){const a=ease(seg(t,.08+k*.07,.45+k*.07)); op=a; x=o.x*vw*a; y=o.y*vh*a; sc=.4+.6*a;}
+    o.el.style.opacity=op; o.el.style.transform=`translate(-50%,-50%) translate(${x}px,${y}px) rotate(${o.rot}deg) scale(${sc})`;});
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* 2026-12-17 새 메인 — 결과물 그림(예전 DONE 그림을 스타일 기준 A 색으로) + 좌우로 흐르는 큰 글자 */
+(function(){
+const P={C:'#1a1614',B2:'#D90368',BL:'#7FEFBD',DB:'#FAD6E6',LT:'#FFF8E6',WH:'#FFF8E6',MC:'#E5137E'};
+let C=P.C,W=7,B2=P.B2,BL=P.BL,DB=P.DB,LT=P.LT,WH=P.WH,MC=P.MC;
+const st=`stroke="${C}" stroke-width="${W}" stroke-linejoin="miter"`,ln=`fill="none" ${st}`;
+function stripes(){let o='';for(const y of [-112,-90,-68,-46,-24]){const x=122+98*Math.sqrt(1-(y/130)**2)-16;o+=`<path d="M138 ${y}H${x.toFixed(0)}" ${ln}/>`}return o}
+const EM=[
+ {w:['QUOTE','DONE'],roof:B2,blk:BL,draw:f=>`<path d="M24 0V-130H164L200-94V0Z" fill="${f}" ${st}/><path d="M164-130V-94H200" ${ln}/><path d="M48-104H134M48-82H170M48-60H150M48-38H110" ${ln}/><circle cx="166" cy="-34" r="24" fill="${C}"/><circle cx="166" cy="-34" r="14" fill="none" stroke="${f}" stroke-width="5"/>`},
+ {w:['REPORT','DONE'],roof:DB,blk:LT,draw:f=>`<path d="M122 0V-130A98 130 0 0 1 220 0Z" fill="${f}" ${st}/>${stripes()}<path d="M10 0V-42H48V-78H86V-114H122V0Z" fill="${f}" ${st}/><path d="M48 0V-42M86 0V-78" ${ln}/><path d="M20-30h18v18H20zM58-64h18v18H58zM58-34h18v18H58zM96-100h16v26H96zM96-62h16v26H96z" ${ln} stroke-width="5"/>`},
+ {w:['FIX','DONE'],roof:BL,blk:B2,draw:f=>`<path d="M30 0V-132H140L176-96V0Z" fill="${f}" ${st}/><path d="M140-132V-96H176" ${ln}/><path d="M52-104H120M52-80H150M52-56H110" ${ln}/><path d="M118-14L186-112L204-99L136-1Z" fill="${WH}" ${st} stroke-width="6"/><path d="M118-14L112 6L136-1" fill="${C}"/><path d="M178-100L196-87" ${ln} stroke-width="5"/>`},
+ {w:['VIDEO','DONE'],roof:MC,blk:BL,draw:f=>`<path d="M8-138H212V-14H8Z" fill="${f}" ${st}/><path d="M8-118H212M8-34H212" ${ln} stroke-width="5"/><path d="M24-132h14v8H24zM58-132h14v8H58zM92-132h14v8H92zM126-132h14v8h-14zM160-132h14v8h-14zM24-28h14v8H24zM58-28h14v8H58zM92-28h14v8H92zM126-28h14v8h-14zM160-28h14v8h-14z" fill="${C}"/><circle cx="110" cy="-76" r="30" fill="${WH}" ${st} stroke-width="6"/><path d="M100-92L126-76L100-60Z" fill="${C}"/>`},
+ {w:['TEXT','DONE'],roof:B2,blk:DB,draw:f=>`<path d="M40-132H180Q206-132 206-106V-58Q206-32 180-32H88L46 0 58-32H40Q14-32 14-58V-106Q14-132 40-132Z" fill="${f}" ${st}/><circle cx="70" cy="-82" r="11" fill="${C}"/><circle cx="110" cy="-82" r="11" fill="${C}"/><circle cx="150" cy="-82" r="11" fill="${C}"/>`},
+ {w:['YOUR','CALL'],roof:BL,blk:LT,draw:f=>`<rect x="18" y="-118" width="184" height="78" rx="39" fill="${f}" ${st}/><path d="M96-96L132-79L96-62Z" fill="${C}"/><path d="M152-58V-6L164-18L174 4L186-1L176-23H194Z" fill="${WH}" ${st} stroke-width="5"/>`}
+];
+function em(i,cls){const e=EM[i];return `<g class="${cls||''}"><g class="roof">${e.draw(e.roof)}</g><rect class="blk" x="0" y="0" width="220" height="150" fill="${e.blk}"/><g class="lab"><text x="6" y="68" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[0]}</text><text x="6" y="142" font-size="74" textLength="208" lengthAdjust="spacingAndGlyphs">${e.w[1]}</text><path d="M60 148H160" stroke="${C}" stroke-width="5"/></g></g>`}
+
+const em2=i=>{const g=em(i);return EM[i].blk===B2?g.replace('<g class="lab">','<g class="lab onb">'):g};
+const CAP=[['밤 9시, 견적 요청 카톡','"지난번이랑 똑같이, 수량만 50개로 바꿔서"','단가표를 찾아 견적서·비교견적서를 PDF로. 첨부한 메일은 임시보관함에 넣어 둬요.'],
+['월말, 결과 보고 앞두고','"이번 달 한 일, 보고서로 정리해 줘"','업무일지에 쌓인 기록으로 발행 수·예산 집행표·다음 달 제안까지 6쪽.'],
+['퇴근 후, 최종 수정 요청 연락','"여기 두 군데만 고쳐서 다시 보내 줘"','파일을 고쳐 최종본으로 저장하고, 고친 파일을 첨부한 답장 메일까지 써 둬요.'],
+['"자료가 이것뿐인데, 영상 되나요?"','"이 사진 몇 장이랑 글로 홍보 영상 만들어 줘"','편집 프로그램 한 번 안 켜고, 자막·음악까지 넣은 영상 파일로 받아요.'],
+['행사 장소가 바뀐 날','"신청자분들께 장소 변경 안내 써 줘"','명단을 읽어 한 분씩 이름을 넣은 안내 문구로. 보내는 건 대표님이.'],
+['대표님 몫','"좋아, 보내자"','어떤 프로그램을 어떤 순서로 쓸지는 매니저가. 대표님은 무엇을·왜만 말하고, 메일 보내기·결제처럼 밖으로 나가는 마지막 버튼만 눌러요.']];
+const YOU=['보내기만 누르기','읽고 "좋아" 한마디','휴대폰으로 보고 보내기','완성본 보고 "좋아"','"보내도 돼" 한마디',''];
+const BG=['#120d0b','#0f1a15','#1a0c13','#120f0d','#0f1a15','#1a0c13'];
+const pin=document.querySelector('.pin'),show=document.querySelector('.show');
+const lays=EM.map((e,i)=>{const d=document.createElement('div');d.className='lay';
+ d.innerHTML=`<div class="dcap"><b>${e.w.join(' ')}</b><p>${CAP[i][0]} · ${CAP[i][1]}</p><small>${CAP[i][2]}</small>${YOU[i]?`<div class="you">대표님은 → <b>${YOU[i]}</b></div>`:''}</div><div class="dword">( ${e.w[0]} ${e.w[1]} )</div><svg viewBox="-10 -160 240 320">${em2(i)}</svg>`;pin.appendChild(d);return d});
+const sayIn=document.querySelector('.say-it');let cur=-1,mTimer=null,mk=0;
+const dots=document.createElement('div');dots.className='mdots';dots.innerHTML=EM.map(()=>'<i></i>').join('');pin.appendChild(dots);
+function mShow(n){lays.forEach((l,k)=>l.classList.toggle('on',k===n));mk=n;pin.style.background=BG[n];[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===n))}
+function onScroll(){const vh=innerHeight;
+ const r=sayIn.getBoundingClientRect();sayIn.style.setProperty('--p',Math.max(0,Math.min(1,(vh-r.top)/(vh*.75))).toFixed(3));
+ if(innerWidth<=760){if(!mTimer){mShow(0);mTimer=setInterval(()=>mShow((mk+1)%lays.length),2600)}return}
+ const sr=show.getBoundingClientRect(),span=sr.height-vh,pr=Math.max(0,Math.min(.999,-sr.top/span))*EM.length;
+ const i=Math.floor(pr),t=pr-i;
+ if(i!==cur){cur=i;lays.forEach((l,k)=>l.classList.toggle('on',k===i));pin.style.background=BG[i]}
+ lays[i].querySelector('.dword').style.setProperty('--x',(40-t*95).toFixed(1)+'vw')}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;onScroll()})}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+/* 메뉴 드롭다운 — 휴대폰은 눌러서 열기 */
+document.querySelectorAll('header.mn .dd>.ddt').forEach(a=>a.addEventListener('click',e=>{if(matchMedia('(hover:hover)').matches)return;e.preventDefault();const d=a.parentNode;const o=d.classList.contains('open');document.querySelectorAll('header.mn .dd').forEach(x=>x.classList.remove('open'));if(!o)d.classList.add('open')}));
+})();
+
+/* 터미널 — 화면에 들어오면 한 줄씩 */
+(()=>{const w=document.getElementById('termW');if(!w||(innerWidth>=900&&innerHeight>=600))return;const ps=[...w.querySelectorAll('.tbody p')];
+ const run=()=>{ps.forEach((p,k)=>setTimeout(()=>p.classList.add('on'),300+k*650))};
+ if(!("IntersectionObserver" in window)){run();return}
+ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){run();o.disconnect()}}),{threshold:.35}).observe(w)})();
+
+/* THE TRUTH — 고리가 5%에서 100%로 차오름, 비교 줄이 차례로 */
+(()=>{const r=document.getElementById('ring'),v=document.querySelector('.vsx');if(!r||(innerWidth>=900&&innerHeight>=600))return;
+ const go=()=>{r.classList.add('on')};
+ if(!("IntersectionObserver" in window)){go();return}
+ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){go();o.disconnect()}}),{threshold:.5}).observe(r);
+ if(v)new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){v.classList.add('on');o.disconnect()}}),{threshold:.15}).observe(v)})();
+/* 엔진 → 회사: 화면에 들어오면 차례로 켜짐 */
+(()=>{const e=$("engine");if(!("IntersectionObserver" in window)){e.classList.add("on");return}
+ new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){e.classList.add("on");o.disconnect()}}),{threshold:.25}).observe(e)})();
+</script>
+
+<script>
+/* 12/17 대표님: 첫 화면 사진 속 노트북 화면에 브랜디움 로고 화면을 띄움(오프닝이 빨려 들어간 그 화면) — 사진이 천천히 줌돼도 같이 움직이게 .hbg 안에 둠 */
+window.HSCR=(()=>{const hero=document.getElementById('hero'),hbg=hero.querySelector('.hbg');
+ const IW=2880,IH=1777,S=[1188,806,504,322];   // 사진(hero_lux3) 속 화면 x·y·너비·높이
+ const el=document.createElement('div');el.className='hscr';el.innerHTML='<div class="in"><img src="/logo_butter.png" alt=""><i class="ln"></i><div class="sb">PERSONAL OS</div></div><i class="gl"></i>';hbg.appendChild(el);
+ const rect=()=>{const W=hbg.offsetWidth,H=hbg.offsetHeight,cs=getComputedStyle(hbg),sc=Math.max(W/IW,H/IH),pos=cs.backgroundPosition.split(' ').map(x=>parseFloat(x)/100);
+   const ox=(W-IW*sc)*(isNaN(pos[0])?.5:pos[0]),oy=(H-IH*sc)*(isNaN(pos[1])?.5:pos[1]);return {x:ox+S[0]*sc,y:oy+S[1]*sc,w:S[2]*sc,h:S[3]*sc}};
+ const lay=()=>{const r=rect();Object.assign(el.style,{left:r.x+'px',top:r.y+'px',width:r.w+'px',height:r.h+'px'});el.querySelector('.in').style.transform='scale('+(r.w*.44/320)+')'};
+ lay();addEventListener('resize',lay);if(document.fonts)document.fonts.ready.then(lay);
+ return {rect,el,lay}})();
+</script>
+<script>
+/* 2026-12-17 첫 화면 오프닝 시안 — 주소 끝 ?v=2 / ?v=14 / ?v=15 (화면을 누르면 건너뜀) */
+(()=>{const v=new URLSearchParams(location.search).get('v')||'15';if(v==='0'||window.__skipIntro)return;try{sessionStorage.setItem('brdIntro','1')}catch(e){}   // 12/17 대표님: 오프닝 ⑤를 기본으로 (?v=0 이면 건너뜀)
+ const hero=document.getElementById('hero'),h1=hero.querySelector('.htop h1');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.remove('pre');return}
+ scrollTo(0,0);document.documentElement.style.overflow='hidden';
+ // 제목 글자 하나씩
+ const split=()=>{const em=h1.querySelector('em');const t1=h1.firstChild.textContent;h1.firstChild.replaceWith(...[...t1].map(c=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?'\u00a0':c;return sp}));const t2=em.textContent;em.innerHTML=[...t2].map(c=>'<span class="ch">'+(c===' '?'&nbsp;':c)+'</span>').join('');[...h1.querySelectorAll('.ch')].forEach((c,k)=>c.style.transitionDelay=(k*70)+'ms')};
+ split();
+ const I=document.createElement('div');I.id='intro';document.body.appendChild(I);document.documentElement.classList.remove('pre');
+ let done=false;const finish=()=>{if(done)return;done=true;offAll();document.documentElement.style.overflow='';h1.classList.add('pop');hero.classList.remove('cl');setTimeout(()=>I.remove(),1000)};
+ /* 12/18 대표님: 오프닝 중에 누르기·터치·스크롤·키를 누르면 기다리지 않고 바로 첫 화면.
+    예전엔 화면을 누르면 끝내기는 했지만 뒤에서 오프닝이 계속 돌다가 스크롤을 다시 잠가(overflow hidden) 메인이 안 내려가던 오류 → 건너뛰면 남은 오프닝을 멈춤(cut) */
+ let cut=false;const junk=[];
+ const EV=['pointerdown','touchstart','wheel','keydown'],onAny=()=>skip(),offAll=()=>EV.forEach(t=>removeEventListener(t,onAny,{capture:true}));
+ const skip=()=>{if(done||cut)return;cut=true;junk.forEach(e=>e.remove());
+  Object.assign(I.style,{pointerEvents:'none',filter:'none',transition:'opacity .3s ease',opacity:'0'});
+  h1.querySelectorAll('.ch').forEach((c,k)=>c.style.transitionDelay=(k*18)+'ms');
+  hero.classList.remove('cl','quiet','zi');document.documentElement.classList.remove('quiet');finish();setTimeout(()=>hero.classList.remove('hold'),300)};
+ EV.forEach(t=>addEventListener(t,onAny,{capture:true,passive:true}));
+ const W=ms=>new Promise((r,j)=>setTimeout(()=>cut?j('cut'):r(),ms));
+ const logo=async()=>{ // ① (12/17 다시) 어지러운 글자 바뀜 없이 — 가는 민트 선이 그어지고, 로고가 그 선 위로 차분히 떠오름
+  I.innerHTML='<div class="lg2"><i class="ln"></i><div class="lmask"><img src="/logo_butter.png" alt=""></div><div class="sub0">PERSONAL OS</div></div>';
+  const L=I.querySelector('.lg2');await W(60);L.classList.add('s1');await W(520);L.classList.add('s2');await W(700);I.querySelector('.sub0').style.opacity=1;await W(560)};
+ (async()=>{try{
+  if(v==='2'){ // ② 미니멀 — 작은 로고만 잠깐, 바로 첫 화면(사진은 살짝 다가오며)
+   hero.classList.add('zi');I.innerHTML='<img class="mini" src="/logo_butter.png" alt="" style="filter:brightness(0) invert(1)">';await W(80);I.querySelector('.mini').classList.add('on');await W(1000);
+   I.classList.add('fade');hero.classList.add('zo');await W(250);finish();
+  }else if(v==='14'){ // ① 로고 → 막이 위로 걷힘, 스크롤하면 첫 화면이 줄어듦(④)
+   document.body.classList.add('v14');await logo();I.classList.add('up');await W(350);h1.classList.add('pop');await W(150);finish();
+  }else if(v==='15'){ // ① 로고 → 그 검은 화면이 노트북 화면 속으로 빨려 들어감 → 노트북 화면에 그 로고 화면이 그대로 남음 (12/17 대표님)
+   hero.classList.add('hold','quiet');document.documentElement.classList.add('quiet');await logo();
+   const vw=innerWidth,vh=innerHeight,hbg=hero.querySelector('.hbg'),hb=hbg.getBoundingClientRect();HSCR.lay();const rr=HSCR.rect();
+   const T={x:hb.left+rr.x,y:hb.top+rr.y,w:rr.w,h:rr.h},cx=T.x+T.w/2,cy=T.y+T.h/2;
+   const lg=I.querySelector('.lg2'),imgW=lg.querySelector('img').getBoundingClientRect().width||320,sEnd=T.w*.44/imgW;
+   // 끌려가는 빛줄기 — 화면 가장자리에서 노트북 화면 한가운데로
+   const cv=document.createElement('canvas'),dpr=Math.min(2,devicePixelRatio||1);cv.width=vw*dpr;cv.height=vh*dpr;
+   cv.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:199;pointer-events:none';document.body.appendChild(cv);junk.push(cv);
+   const g2=cv.getContext('2d');g2.scale(dpr,dpr);
+   const R=Math.hypot(vw,vh)*.62,L=[...Array(70)].map(()=>({a:Math.random()*Math.PI*2,r:R*(.75+Math.random()*.6),sp:.55+Math.random()*.7,w:.8+Math.random()*1.8,c:Math.random()<.3?'127,239,189':'255,248,230'}));
+   // 잔상 두 겹
+   const G=[1,2].map(()=>{const g=document.createElement('div');g.style.cssText='position:fixed;z-index:199;pointer-events:none;background:#05080a;opacity:0';document.body.appendChild(g);junk.push(g);return g});
+   Object.assign(I.style,{inset:'auto',left:'0px',top:'0px',width:vw+'px',height:vh+'px',zIndex:'201',overflow:'hidden'});lg.style.transition='none';lg.style.transformOrigin='50% 50%';
+   const at=(k)=>({x:T.x*k,y:T.y*k,w:vw+(T.w-vw)*k,h:vh+(T.h-vh)*k});
+   const put=(e,k)=>{const r=at(k);e.style.left=r.x+'px';e.style.top=r.y+'px';e.style.width=r.w+'px';e.style.height=r.h+'px';e.style.borderRadius=(2+24*Math.sin(Math.PI*Math.min(1,k*1.04)))+'px'};
+   const D=1250,ease=t=>t<.18?Math.pow(t/.18,2)*.03:.03+.97*Math.pow((t-.18)/.82,2.4);   // 처음엔 머뭇, 끝으로 갈수록 확 빨려 듦
+   document.documentElement.style.overflow='hidden';
+   await new Promise(res=>{const t0=performance.now();let last=0;const st=(n)=>{if(cut){res();return}const t=Math.min(1,(n-t0)/D),k=ease(t),v=Math.max(0,k-last);last=k;
+     put(I,k);lg.style.transform='scale('+(1+(sEnd-1)*k)+')';
+     I.style.filter=t<1?'blur('+Math.min(5,v*240).toFixed(2)+'px)':'none';
+     G.forEach((g,i)=>{const kk=Math.max(0,k-(i+1)*.06);put(g,kk);g.style.opacity=(t>.15&&t<.98)?(.3/(i+1)):'0';g.style.filter='blur('+(3+i*3)+'px)'});
+     g2.clearRect(0,0,vw,vh);g2.globalCompositeOperation='lighter';
+     L.forEach(l=>{const pr=Math.min(1,t*l.sp*1.4),r1=l.r*(1-pr),r2=Math.max(0,r1-(60+260*pr)*l.sp);if(r1<=2)return;
+       const x1=cx+Math.cos(l.a)*r1,y1=cy+Math.sin(l.a)*r1,x2=cx+Math.cos(l.a)*r2,y2=cy+Math.sin(l.a)*r2;
+       const gr=g2.createLinearGradient(x1,y1,x2,y2);gr.addColorStop(0,'rgba('+l.c+',0)');gr.addColorStop(1,'rgba('+l.c+','+(.85*Math.sin(Math.PI*Math.min(1,t*1.1))).toFixed(3)+')');
+       g2.strokeStyle=gr;g2.lineWidth=l.w;g2.beginPath();g2.moveTo(x1,y1);g2.lineTo(x2,y2);g2.stroke()});
+     if(t<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
+   G.forEach(g=>g.remove());cv.remove();if(cut)throw 'cut';I.style.filter='none';put(I,1);I.style.borderRadius='2px';
+   // 화면 속에 '쏙' 들어간 순간 — 노트북 화면이 한 번 환하게 숨 쉼
+   const fl=document.createElement('div');fl.style.cssText=`position:fixed;left:${T.x}px;top:${T.y}px;width:${T.w}px;height:${T.h}px;z-index:202;pointer-events:none;border-radius:3px;background:radial-gradient(closest-side,#ffffffcc 0%,#e6fff588 45%,#7FEFBD00 100%);box-shadow:0 0 40px 6px #7fefbd55;opacity:0;transition:opacity .16s ease-out`;document.body.appendChild(fl);junk.push(fl);
+   await W(20);fl.style.opacity='.8';hbg.animate([{transform:'scale(1.018)'},{transform:'scale(1)'}],{duration:700,easing:'cubic-bezier(.2,.8,.2,1)'});
+   await W(170);I.style.transition='opacity .45s ease';I.style.opacity='0';fl.style.transition='opacity .9s ease';fl.style.opacity='0';
+   h1.classList.add('pop');hero.classList.remove('quiet');document.documentElement.classList.remove('quiet');await W(700);fl.remove();finish();setTimeout(()=>hero.classList.remove('hold'),400);
+  }else finish();
+ }catch(e){if(e!=='cut')throw e}})();
+ // ④ 줄어드는 첫 화면 — 스크롤하면 사진이 작아지며 다음 장면으로
+ if(v==='14'){const wrap=document.getElementById('heroWrap');const sc=()=>{const r=wrap.getBoundingClientRect(),span=wrap.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));
+   hero.style.transform=`scale(${1-.3*p})`;hero.style.borderRadius=(36*p)+'px';hero.style.overflow='hidden';
+   const hb=hero.querySelector('.hbot');if(hb)hb.style.opacity=String(1-p*1.6)};addEventListener('scroll',sc,{passive:true});sc()}
+})();
+</script>
+
+<script>
+/* 2026-12-17 대표님: 고정 칸 — 스크롤하면 화면이 멈춘 채 안의 요소만 차례로 움직임(넓은 화면). 휴대폰은 보통 스크롤 + 보이면 차례로 */
+(()=>{const big=()=>innerWidth>=900&&innerHeight>=600;
+ const secs=[...document.querySelectorAll('section.pinsec')];
+ if(!big()){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-at]').forEach(x=>x.classList.add('on'));e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.15});secs.forEach(x=>io.observe(x));return}
+ document.body.classList.add('pinon');
+ const P=secs.map(sec=>{const w=document.createElement('div');w.className='pinwrap';w.style.height=(+sec.dataset.h||300)+'vh';
+  const pin=document.createElement('div');pin.className='pinin';const pc=document.createElement('div');pc.className='pc';
+  while(sec.firstChild)pc.appendChild(sec.firstChild);pin.appendChild(pc);w.appendChild(pin);sec.appendChild(w);sec.classList.add('pinned','on');
+  return {sec,w,pc,items:[...sec.querySelectorAll('[data-at]')]}});
+ const hd=()=>(document.querySelector('header')||{offsetHeight:70}).offsetHeight;
+ const fit=()=>P.forEach(o=>{o.pc.style.transform='';const avail=innerHeight-hd()-30,h=o.pc.scrollHeight;const k=h>avail?avail/h:1;o.pc.style.transform=`translateY(${hd()/2}px) scale(${k})`});
+ const ring=document.getElementById('ring'),r5=ring&&ring.querySelector('.r5'),rn=document.getElementById('rn');
+ const term=[...document.querySelectorAll('#termW .tbody p')];
+ const tick=()=>{P.forEach(o=>{const r=o.w.getBoundingClientRect(),span=o.w.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/span));
+   o.items.forEach(x=>x.classList.toggle('on',p>=+x.dataset.at));
+   if(o.sec.id==='truth'&&r5){const q=Math.max(0,Math.min(1,(p-.3)/.28));r5.style.transition='none';r5.style.strokeDasharray=(231*q)+' 578';rn.innerHTML=Math.round(40*q)+'<small>%</small>'}
+   if(o.sec.id==='proven'){term.forEach((t,k)=>t.classList.toggle('on',p>=.05+k*.034));o.sec.classList.toggle('stepB',p>=.5)}
+ })};
+ fit();addEventListener('resize',()=>{fit();tick()});addEventListener('scroll',tick,{passive:true});tick();
+})();
+</script>
+<script>
+/* 12/17 ABOUT 모션 — 보이면 시작, 컴퓨터에선 마우스 따라 카드가 살짝 기울고 빛이 지나감 */
+(()=>{const ab=document.getElementById('about');if(!ab)return;
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){ab.classList.add('on');o.disconnect()}}),{threshold:.22}).observe(ab);
+ if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ ab.querySelectorAll('.abx').forEach(c=>{const sh=document.createElement('i');sh.className='shn';c.appendChild(sh);
+  c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+   c.style.transition='transform .15s ease-out';c.style.transform=`rotateX(${(.5-y)*5}deg) rotateY(${(x-.5)*6}deg) translateY(-4px)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+  c.addEventListener('mouseleave',()=>{c.style.transition='transform .6s cubic-bezier(.2,.8,.2,1)';c.style.transform=''})})})();
+</script>
+<script>(function(){var h=document.querySelector("header.mn");if(!h)return;var f=function(){h.classList.toggle("sc",scrollY>40)};addEventListener("scroll",f,{passive:true});f()})()</script>
+<script>/* 브리프: 사이트 메뉴·카톡 문의·APPLY·마이페이지는 숨김(설명 화면만) */
+(function(){const T=['카톡 문의','상담 신청','마이페이지','로그인'];
+function hide(){document.querySelectorAll('header .links,header nav,.links').forEach(e=>e.style.display='none');
+document.querySelectorAll('a,button').forEach(e=>{const t=(e.textContent||'').trim();if(T.some(w=>t.includes(w))&&!e.closest('.brfbar,.brfnx,#brfIntro'))e.style.display='none'});}
+document.addEventListener('DOMContentLoaded',hide);let n=0;const iv=setInterval(()=>{hide();if(++n>12)clearInterval(iv)},400);})();
 </script>
 </body>
 </html>

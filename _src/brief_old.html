@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퍼스널 OS 설치 당일 안내 — 브랜디움 BRAND!UM</title>
+<meta name="description" content="퍼스널 OS가 무엇인지, 시작 전에 알아 둘 것, 설치 당일 순서까지 한 번에 보는 안내 자료">
+<meta property="og:title" content="퍼스널 OS 설치 당일 안내 — 브랜디움">
+<meta property="og:description" content="AI를 배우는 사람 말고, AI에게 맡기는 사람으로.">
+<meta property="og:image" content="https://mybrandium.com/og.jpg?v=1218b">
+<link rel="icon" type="image/png" href="/favicon.png?v=3">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0a09;--paper:#fff8e6;--cream:#f7f4ef;--sand:#e7e1da;--butter:#7FEFBD;--mint:#7FEFBD;--green:#2f9a6a;--red:#c8372d;--mute:#8a7a72}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0d0a09;font-family:Pretendard,-apple-system,sans-serif;color:var(--ink);overflow:hidden;word-break:keep-all}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#deck{width:1600px;height:900px;position:relative;transform-origin:center center}
+.s{position:absolute;inset:0;background:var(--paper);padding:60px 96px 70px;display:none;flex-direction:column;justify-content:center;overflow:hidden;border-radius:6px}
+.s.on{display:flex}
+.s.dark{background:var(--ink);color:var(--paper)}
+.lab{font:700 18px 'Josefin Sans',Pretendard;letter-spacing:4px;color:var(--mute);text-transform:uppercase;margin-bottom:18px}
+.lab b{color:var(--ink);background:var(--butter);padding:4px 10px 2px;border-radius:6px;margin-right:12px;letter-spacing:2px}
+.dark .lab{color:#c9b8ad}
+h1{font-size:84px;font-weight:900;letter-spacing:-3px;line-height:1.12}
+h2{font-size:58px;font-weight:900;letter-spacing:-2px;line-height:1.2;margin-bottom:34px}
+h2 em,h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--butter) 62%)}
+.dark h1 em,.dark h2 em{background:none;color:var(--mint)}
+p.lead{font-size:27px;line-height:1.65;color:#5a4744;font-weight:500}
+p.lead b{color:var(--ink);font-weight:800}
+.small{font-size:20px;color:var(--mute);line-height:1.6}
+.grow{flex:1}
+.cards{display:grid;gap:22px}
+.c2{grid-template-columns:repeat(2,1fr)}.c3{grid-template-columns:repeat(3,1fr)}.c4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:34px 32px 32px}
+.card .ic{font-size:54px;line-height:1;margin-bottom:14px}
+.card h3{font-size:32px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.card p{font-size:23px;line-height:1.55;color:#5c5552}
+.box{background:var(--ink);color:var(--paper);border-radius:20px;padding:30px 36px;font-size:28px;font-weight:600;line-height:1.55;margin-top:26px}
+.box b{color:var(--butter)}
+.dark .box{background:var(--paper);color:var(--ink)}.dark .box b{color:var(--red)}
+.foot{position:absolute;left:96px;right:96px;bottom:26px;display:flex;justify-content:space-between;font:700 15px 'Josefin Sans',Pretendard;letter-spacing:2px;color:#b8a79c}
+.dark .foot{color:#8f7d75}
+.steps{display:flex;flex-direction:column;gap:16px}
+.step{display:flex;gap:24px;align-items:flex-start;background:#fff;border:2px solid var(--sand);border-radius:18px;padding:22px 28px}
+.step .n{flex:none;width:50px;height:50px;border-radius:50%;background:var(--ink);color:var(--butter);font:800 25px Pretendard;display:flex;align-items:center;justify-content:center}
+.step h3{font-size:30px;font-weight:800;letter-spacing:-.6px}
+.step p{font-size:22px;color:#5c5552;line-height:1.5;margin-top:3px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.cmp .col{border-radius:22px;padding:30px 34px}
+.cmp .a{background:#efe5da}.cmp .b{background:#fff;border:3px solid var(--ink)}
+.cmp h3{font-size:30px;font-weight:900;margin-bottom:18px}
+.cmp li{list-style:none;font-size:29px;line-height:1.5;padding:10px 0 10px 40px;position:relative;border-top:1px dashed #d8c7b8}
+.cmp li:first-child{border-top:none}
+.cmp .a li:before{content:'✕';position:absolute;left:4px;color:#b19c90;font-weight:800}
+.cmp .b li:before{content:'✓';position:absolute;left:4px;color:var(--green);font-weight:900}
+.shot{border-radius:14px;border:2px solid var(--sand);box-shadow:0 8px 24px rgba(13,10,9,.12);background:#fff;object-fit:contain;max-width:100%}
+.row{display:flex;gap:40px;align-items:center}
+.tag{display:inline-block;font-size:18px;font-weight:800;padding:5px 14px;border-radius:99px;background:var(--mint);color:var(--ink);margin-right:8px}
+.tag.y{background:var(--butter)}.tag.r{background:#ffd9d2;color:var(--red)}
+.layer{border-radius:20px;padding:22px 30px;display:flex;align-items:center;gap:22px;font-size:26px}
+.layer b{font-size:30px;font-weight:900;white-space:nowrap}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tl .t{background:#fff;border:2px solid var(--sand);border-radius:18px;padding:26px 26px;min-height:200px;position:relative}
+.tl .t .k{font:800 18px Pretendard;color:var(--mute);letter-spacing:1px}
+.tl .t h3{font-size:30px;font-weight:800;margin:6px 0 6px;letter-spacing:-.5px}
+.tl .t p{font-size:21px;color:#5c5552;line-height:1.45}
+.tl .t.hl{background:var(--butter);border-color:var(--butter)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.chk div{font-size:27px;padding:18px 0 18px 50px;position:relative;border-bottom:1px dashed #d8c7b8}
+.chk div:before{content:'';position:absolute;left:0;top:20px;width:28px;height:28px;border:3px solid var(--ink);border-radius:8px}
+.big{font-size:120px;font-weight:900;letter-spacing:-4px;line-height:1}
+
+.win-cloud{display:flex;flex-wrap:wrap;gap:12px;transform:rotate(-1.5deg)}
+.win-cloud span{background:#fff;border:2px solid var(--sand);border-radius:12px;padding:12px 18px;font-size:23px;font-weight:700;box-shadow:0 4px 0 #e6d6c4}
+.win-cloud span:nth-child(3n){transform:translateY(8px) rotate(2deg)}.win-cloud span:nth-child(4n){transform:translateY(-6px) rotate(-2deg)}
+.morning{display:flex;flex-direction:column;gap:10px}
+.morning div{display:flex;align-items:center;gap:22px;background:#fff;border:2px solid var(--sand);border-radius:14px;padding:13px 24px}
+.morning i{font-style:normal;font:800 22px Pretendard;color:var(--mute);width:74px}
+.morning b{flex:1;font-size:25px;font-weight:700}
+.morning s{text-decoration:none;font-weight:800;font-size:22px;color:var(--red)}
+.morning .end{background:var(--ink);border-color:var(--ink)}.morning .end b,.morning .end i{color:var(--butter)}
+.ai-line{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative}
+.ai-line:before{content:'';position:absolute;left:0;right:0;top:27px;height:4px;background:var(--sand)}
+.ai-line .yr{position:relative;display:flex;flex-direction:column;gap:10px}
+.ai-line .yr b{align-self:flex-start;background:var(--ink);color:var(--butter);font:800 20px Pretendard;border-radius:99px;padding:12px 18px;margin-bottom:6px}
+.ai-line .yr span{background:#fff;border:2px solid var(--sand);border-radius:12px;padding:12px 14px;font-size:22px;font-weight:700}
+.ai-line .next b{background:var(--red)}.ai-line .next span{border-style:dashed;color:var(--mute)}
+.feel{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:stretch;margin-top:6px}
+.feel .news{display:inline-flex;align-items:center;gap:12px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:10px 22px;font-size:22px;font-weight:800;margin-bottom:18px}
+.feel .news i{font-style:normal;background:var(--red);color:#fff;border-radius:8px;padding:3px 10px;font-size:17px;letter-spacing:.06em}
+.feel .rx{border-radius:20px;padding:20px 26px;margin-bottom:14px}
+.feel .rx small{display:block;font-size:18px;font-weight:800;letter-spacing:.04em;opacity:.7;margin-bottom:6px}
+.feel .rx p{font-size:27px;font-weight:700;line-height:1.45}
+.feel .rx.a{background:#efe7dc;color:#6f5d58}.feel .rx.a p{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#b9a89f}
+.feel .rx.b{background:var(--ink);color:var(--paper)}.feel .rx.b p b{color:var(--mint)}
+.feel .qt{background:var(--butter);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;gap:16px}
+.feel .qt p{font-size:26px;font-weight:700;line-height:1.5}.feel .qt p:before{content:'“';font-size:40px;line-height:0;vertical-align:-12px;margin-right:4px;opacity:.5}
+.feel .qt span{font-size:18px;font-weight:700;opacity:.65;margin-top:auto}
+.stack{display:flex;flex-direction:column;gap:8px}
+.stack .lv{display:flex;gap:22px;align-items:center;border-radius:20px;padding:20px 30px}
+.stack .lv .ic{font-size:46px}.stack .lv b{font-size:30px;font-weight:900}.stack .lv p{font-size:22px;margin-top:4px}
+.stack .top{background:var(--butter)}
+.stack .mid{background:var(--ink);color:var(--paper)}.stack .mid b{color:var(--mint)}.stack .mid p{color:#e8d9c9}
+.stack .bot{background:#fff;border:2px dashed var(--sand)}
+.stack .ar{text-align:center;font:800 18px Pretendard;color:var(--mute)}
+.stack .chips{display:flex;flex-wrap:wrap;gap:10px}
+.stack .chips span{background:#f4ebe1;border-radius:99px;padding:9px 18px;font-size:21px;font-weight:700}
+.stack .chips .nw{background:#fff;border:2px dashed var(--red);color:var(--red)}
+.lvl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lvl span{background:#efe5da;border-radius:12px;padding:16px;text-align:center;font-size:22px;font-weight:800;color:var(--mute)}
+.lvl .on{background:var(--ink);color:var(--butter)}
+/* 컨트롤 */
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:12px;z-index:5;opacity:.25;transition:opacity .2s}
+#ui:hover{opacity:1}
+#ui button{font:700 15px Pretendard;border:0;border-radius:99px;padding:9px 16px;background:#fff8e6;color:var(--ink);cursor:pointer}
+#ui span{color:#fff8e6;font:700 15px Pretendard;align-self:center;min-width:70px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:5px;background:var(--butter);z-index:6;transition:width .2s}
+#toc{position:fixed;inset:0;background:rgba(42,30,29,.92);z-index:9;display:none;overflow:auto;padding:50px}
+#toc .in{max-width:1100px;margin:0 auto;color:#fff8e6}
+#toc h4{font:700 16px 'Josefin Sans';letter-spacing:4px;color:var(--butter);margin:26px 0 10px}
+#toc a{display:block;color:#fff8e6;text-decoration:none;font-size:20px;padding:8px 12px;border-radius:10px}
+#toc a:hover{background:rgba(255,248,230,.1)}
+#toc a i{font-style:normal;color:#b8a79c;margin-right:12px;font-size:16px}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #stage{position:static;display:block}#deck{transform:none!important;width:1600px;height:auto}
+  .s{position:relative;display:flex!important;width:1600px;height:900px;page-break-after:always;break-after:page;border-radius:0}
+  #ui,#bar,#toc{display:none!important}
+  @page{size:1600px 900px;margin:0}
+}
+
+/* 2026-12-17 대표님: 믿고 다 맡기기 */
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:30px;align-items:stretch}
+.trust .trL{background:#fff;border:2px solid var(--sand);border-radius:22px;padding:28px 30px}
+.trust .tq{font-weight:800;color:var(--mute);font-size:20px}
+.dbt{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.dbt span{align-self:flex-start;background:#f3ece4;border-radius:18px 18px 18px 6px;padding:12px 18px;font-size:22px;font-weight:700;color:#5c5552}
+.dbt span:nth-child(2){align-self:center}.dbt span:nth-child(3){align-self:flex-end;border-radius:18px 18px 6px 18px}
+.tres{margin-top:18px;font-size:21px;line-height:1.5}.tres b{color:var(--red)}.tres small{font-size:15px;color:var(--mute)}
+.rule1{height:100%;background:var(--ink);color:var(--paper);border-radius:22px;padding:30px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rule1 .ic{font-size:40px}.rule1 h3{font-size:30px;line-height:1.35;font-weight:900}.rule1 h3 em{font-style:normal;color:var(--mint)}
+.rule1 p{font-size:18px;line-height:1.6;color:#e8d9c9}
+.cyc{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cyc span{background:var(--cream);border:2px solid var(--ink);border-radius:99px;padding:12px 20px;font-weight:800;font-size:20px}
+.cyc span.me{background:var(--mint)}.cyc i{font-style:normal;font-weight:900;font-size:24px;color:var(--mute)}
+.tmoment{text-align:center;margin-top:20px;font-size:22px;font-weight:700}.tmoment b{background:linear-gradient(transparent 60%,var(--butter) 60%)}
+@media(max-width:800px){.trust{grid-template-columns:1fr}.cyc span{font-size:16px;padding:9px 14px}.dbt span{font-size:18px}.rule1 h3{font-size:24px}}
+.trL{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.trL .t{background:#fff;border:2px solid var(--sand);border-radius:20px;padding:28px 28px 26px;min-height:236px}
+.trL .t .k{font:800 20px 'Josefin Sans',Pretendard;letter-spacing:1px;color:var(--mute);margin-bottom:10px}
+.trL .t h3{font-size:31px;font-weight:900;letter-spacing:-.6px;margin-bottom:8px}
+.trL .t p{font-size:21px;line-height:1.5;color:#5c5552}
+.trL .t.hl{background:var(--mint);border-color:var(--ink)}
+.trL .t.hl .k{color:var(--ink)}
+</style>
+<!--seo-->
+<link rel="canonical" href="https://mybrandium.com/brief/">
+<meta name="robots" content="noindex,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://mybrandium.com/brief/">
+<meta property="og:site_name" content="브랜디움 BRAND!UM">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://mybrandium.com/og.jpg?v=1218b">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mybrandium.com/#org", "name": "브랜디움", "alternateName": ["BRAND!UM", "brandium", "브랜디움 BRAND!UM"], "url": "https://mybrandium.com/", "logo": "https://mybrandium.com/icon.png", "image": "https://mybrandium.com/og.jpg?v=1218b", "description": "내 일에 맞춘 AI 업무 시스템 '퍼스널 OS'를 세팅해 주는 서비스. Brand·Premium·Stadium을 담은 이름으로, 물음표(?)를 느낌표(!)로 바꿉니다.", "parentOrganization": {"@type": "Organization", "@id": "https://kedakorea.com/#org", "name": "캐다", "legalName": "주식회사 캐다", "alternateName": "keda Co., Ltd.", "url": "https://kedakorea.com/"}, "location": {"@type": "Place", "name": "브랜디움 라운지", "address": {"@type": "PostalAddress", "streetAddress": "신흥로 140", "addressLocality": "원미구", "addressRegion": "경기도 부천시", "addressCountry": "KR"}}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "url": "https://pf.kakao.com/_gMxogd", "availableLanguage": ["Korean"]}, "sameAs": ["https://www.instagram.com/brandium__official/", "https://pf.kakao.com/_gMxogd", "https://litt.ly/brandium", "https://kedakorea.com/"]}, {"@type": "WebSite", "@id": "https://mybrandium.com/#website", "url": "https://mybrandium.com/", "name": "브랜디움 BRAND!UM", "alternateName": ["브랜디움", "brandium", "퍼스널 OS"], "inLanguage": "ko-KR", "publisher": {"@id": "https://mybrandium.com/#org"}}, {"@type": "WebPage", "@id": "https://mybrandium.com/brief/#webpage", "url": "https://mybrandium.com/brief/", "name": "퍼스널 OS 설치 당일 안내 — 브랜디움 BRAND!UM", "description": "퍼스널 OS가 무엇인지, 시작 전에 알아 둘 것, 설치 당일 순서까지 한 번에 보는 안내 자료", "inLanguage": "ko-KR", "isPartOf": {"@id": "https://mybrandium.com/#website"}, "about": {"@id": "https://mybrandium.com/#org"}, "dateModified": "2026-12-17", "breadcrumb": {"@id": "https://mybrandium.com/brief/#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://mybrandium.com/brief/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "브랜디움", "item": "https://mybrandium.com/"}, {"@type": "ListItem", "position": 2, "name": "퍼스널 OS 소개·설치 안내", "item": "https://mybrandium.com/brief/"}]}]}</script>
+<!--/seo-->
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage"><div id="deck">
+
+<!-- ───────── 표지 ───────── -->
+<section class="s dark" data-t="표지">
+  <div class="lab">BRAND!UM · PERSONAL OS</div>
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <h1>오늘, 대표님의<br><em>AI 매니저</em>를 세팅합니다.</h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">퍼스널 OS 설치 안내 · 서비스 소개 · 오늘 순서 · 미리 알아 둘 것</p>
+  </div>
+  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>mybrandium.com</span></div>
+</section>
+
+<section class="s" data-t="이 자료의 순서">
+  <div class="lab">CONTENTS</div>
+  <h2>이 순서로 <em>안내드릴게요</em></h2>
+  <div class="cards c3">
+    <div class="card"><div class="ic">🧠</div><h3>PART 1 · 5분</h3><p><b>퍼스널 OS는 무엇인가요</b><br>AI 위의 OS · 채팅 AI와 다른 점 · 실제 사례</p></div>
+    <div class="card"><div class="ic">🗺</div><h3>PART 2 · 3분</h3><p><b>오늘 진행 순서</b><br>설계도 확인 → 설치 → 연결 → 첫 대화 → 마무리</p></div>
+    <div class="card"><div class="ic">💡</div><h3>PART 3 · 설치하는 동안</h3><p><b>미리 알아 두세요</b><br>헷갈리는 점 · Claude 구독 · 처음 2주</p></div>
+  </div>
+  <div class="box">PART 3은 <b>설치가 돌아가는 동안</b> 같이 봐요. 기다리는 시간 없이 딱 맞게 끝나요.</div>
+</section>
+
+<section class="s dark" data-t="PART 1 · 퍼스널 OS는 무엇인가요" data-part="1">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 1</div><h1>퍼스널 OS는<br><em>무엇인가요</em></h1>
+  </div>
+</section>
+
+<section class="s" data-t="AI는 계속 생겨나요">
+  <div class="lab"><b>1</b>요즘 AI</div>
+  <h2>AI는 계속 생겨나고,<br><em>배워야 할 것도 계속 늘어요</em></h2>
+  <div class="ai-line">
+    <div class="yr"><b>2022</b><span>ChatGPT</span><span>미드저니</span></div>
+    <div class="yr"><b>2023</b><span>Claude</span><span>Gemini</span></div>
+    <div class="yr"><b>2024</b><span>AI 에이전트</span><span>MCP</span></div>
+    <div class="yr"><b>2025</b><span>Claude Code</span><span>자동화 도구들</span></div>
+    <div class="yr"><b>2026</b><span>피클</span><span>메타 뮤즈</span><span>오픈AI 닷츠</span></div>
+    <div class="yr next"><b>다음 달</b><span>또 새 AI…</span></div>
+  </div>
+  <p class="lead" style="margin-top:26px">문서는 Claude, 글은 ChatGPT, 이미지는 Gemini, 전화·예약은 피클… <b>하나하나 가입하고, 익히고, 앱마다 따로 써요.</b></p>
+  <div class="box">"이거 할 땐 이거, 저거 할 땐 저거" — <b>이제 이건 누구나 하는 방식</b>이에요.</div>
+</section>
+
+<section class="s" data-t="새 AI가 나와도 조급하지 않은 이유 (계층 그림)">
+  <div class="lab"><b>2</b>구조가 달라요</div>
+  <h2 style="margin-bottom:22px">새 AI가 나와도 <em>조급하지 않은 사람들</em></h2>
+  <div class="stack">
+    <div class="lv top"><span class="ic">🙋</span><div><b>나</b><p>하고 싶은 것(TO-BE)과 이유만 말하고, 결과를 보고 판단</p></div></div>
+    <div class="ar">▼ 말 한마디</div>
+    <div class="lv mid"><span class="ic">🏢</span><div><b>퍼스널 OS — 나 대신 일하는 매니저</b><p>터미널 + Claude Code + 내 회사 지침 · 연결해 둔 AI를 골라 <u>매니저가</u> 써요</p></div></div>
+    <div class="ar">▼ 골라서 시킴</div>
+    <div class="lv bot"><div class="chips"><span>Claude</span><span>ChatGPT</span><span>Gemini</span><span>Canva</span><span>웹사이트</span><span>내 파일</span><span>메일·캘린더</span><span>노션</span><span>MCP 도구</span><span class="nw">+ 내일 나올 AI</span></div></div>
+  </div>
+  <p class="lead" style="margin-top:18px">아래층 AI가 늘어날수록 내가 바빠지는 게 아니라, <b>매니저가 쓸 수 있는 도구가 늘어날 뿐</b>이에요.</p>
+</section>
+
+<section class="s" data-t="퍼스널 OS는 AI 위의 OS">
+  <div class="lab"><b>3</b>퍼스널 OS가 하는 일</div>
+  <div class="row grow">
+    <div style="flex:1">
+      <h2>퍼스널 OS는<br><em>AI 위의 OS</em>예요</h2>
+      <p class="lead">ChatGPT·피클·뮤즈·닷츠를 하나하나 배우는 대신 — 퍼스널 OS가 여러 AI를 <b>지휘하는 AI(AI 오케스트레이터)</b>예요. 컴퓨터 OS 덕분에 앱마다 원리를 몰라도 쓰는 것처럼요.<br><br>말은 한 곳에서, 일은 매니저가 각 창을 대신 열어서 하고, 대표님은 결과를 보고 <b>판단</b>만 하시면 돼요.</p>
+    </div>
+    <div style="flex:.9;display:flex;flex-direction:column;gap:16px">
+      <div class="card"><div class="ic">💬</div><h3>창구는 하나</h3><p>메일·일정·파일·채널 — 다 매니저에게 한마디</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>코딩 몰라도 돼요</h3><p>한국말이 곧 명령이에요. 코드로 바꾸는 건 Claude 몫</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="여기서만 되는 6가지">
+  <div class="lab"><b>4</b>여기서만 되는 일</div>
+  <h2>내 컴퓨터에 '붙어 있어서'<br><em>되는 6가지</em></h2>
+  <div class="cards c3">
+    <div class="card"><div class="ic">📁</div><h3>내 파일</h3><p>컴퓨터 속 파일을 찾고 고치고 만들어요</p></div>
+    <div class="card"><div class="ic">⏰</div><h3>시간 되면 혼자</h3><p>아침 브리핑·밤 백업</p></div>
+    <div class="card"><div class="ic">📱</div><h3>밖에서 한마디</h3><p>휴대폰으로 말하면 컴퓨터가 일해요</p></div>
+    <div class="card"><div class="ic">🧠</div><h3>지침으로 기억</h3><p>새 대화에서도 설명을 다시 안 해요</p></div>
+    <div class="card"><div class="ic">🏢</div><h3>부서와 매니저</h3><p>한 명에게만 말하면 나눠서 처리</p></div>
+    <div class="card"><div class="ic">📬</div><h3>내 계정에 직접</h3><p>메일함·캘린더·노션에 바로 (연결했을 때)</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="실제 사례 — 발주·서류·자동 업무">
+  <div class="lab"><b>5</b>실제로, 이번 주</div>
+  <h2>발주도, 서류도,<br><em>매니저에게 말로 맡겼어요</em></h2>
+  <div class="cards c3">
+    <div class="card"><div class="ic">🧾</div><h3>현수막 2장 인쇄 발주</h3><p>인쇄소 사이트 주문서·옵션·파일 업로드까지 매니저. <b>결제만 대표님</b></p></div>
+    <div class="card"><div class="ic">📑</div><h3>실비 청구서</h3><p>세금계산서 확인 → 청구서 PDF·엑셀 → 받을 돈 장부에 기록</p></div>
+    <div class="card"><div class="ic">📢</div><h3>인스타 · 블로그</h3><p>평일 아침 9시 예약 게시, 올라간 글은 블로그에 자동 기록</p></div>
+    <div class="card"><div class="ic">💰</div><h3>입금 확인</h3><p>통장 입금 문자 → 받을 돈과 맞춰 보고 알림</p></div>
+    <div class="card"><div class="ic">🔎</div><h3>지원사업 공고</h3><p>하루 두 번 새 공고 확인 → 맞는 것만 알림·할 일로</p></div>
+    <div class="card"><div class="ic">📬</div><h3>메일</h3><p>답장 초안은 임시보관함까지 — 보내기는 대표님</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="왜 Claude 위에서 만드나요">
+  <div class="lab"><b>6</b>믿을 수 있는 바탕</div>
+  <h2>AI 회사가 많아질수록,<br><em>어디에 맡기는지</em>가 중요해요</h2>
+  <div class="cards c4">
+    <div class="card"><div class="ic">🇺🇸</div><h3>Claude Code 위에서</h3><p>미국 Anthropic이 만든, 전 세계 기업과 개발자가 일에 쓰는 도구</p></div>
+    <div class="card"><div class="ic">📁</div><h3>파일은 내 컴퓨터에</h3><p>결과물·지침·업무일지는 대표님 폴더에, 밤마다 대표님 백업에 보관</p></div>
+    <div class="card"><div class="ic">🔑</div><h3>로그인은 본인이</h3><p>사이트 로그인·인증은 대표님이 직접. 브랜디움이 비밀번호를 받아 두지 않아요</p></div>
+    <div class="card"><div class="ic">✋</div><h3>마지막 단추는 사람이</h3><p>보내기·결제·제출은 늘 대표님이</p></div>
+  </div>
+  <p class="small" style="margin-top:22px">AI가 글을 읽고 답을 만들 때는 Claude(Anthropic)를 거쳐요. 매니저의 '두뇌'가 Claude라서 Claude 구독이 필요해요(PART 3).</p>
+</section>
+
+<section class="s dark" data-t="PART 2 · 오늘 진행 순서" data-part="2">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 2</div><h1>오늘<br><em>진행 순서</em></h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">로그인·결제·비밀번호는 대표님이 직접 넣어 주세요.<br>그동안 담당자는 화면을 보지 않아요.</p>
+  </div>
+</section>
+
+<section class="s" data-t="오늘 이렇게 진행해요">
+  <style>.s[data-t="오늘 이렇게 진행해요"] .trL .t{min-height:200px}</style>
+  <div class="lab"><b>7</b>오늘 순서</div>
+  <h2>인터뷰는 미리 해 주셨으니,<br>오늘은 <em>설치부터</em> 해요</h2>
+  <div class="trL">
+    <div class="t"><div class="k">1 · 10분</div><h3>시작</h3><p>서비스 소개 · 오늘 순서 · 직접 입력 원칙</p></div>
+    <div class="t"><div class="k">2 · 10분</div><h3>설계도 확인</h3><p>미리 답해 주신 인터뷰로 만든 부서·매니저 이름 → "네"</p></div>
+    <div class="t"><div class="k">3 · 25분</div><h3>설치</h3><p>Claude Max 결제·로그인 → 설치 한 줄 → 앱이 열려요</p></div>
+    <div class="t hl"><div class="k">설치하는 동안</div><h3>미리 알아 두기</h3><p>이 자료 PART 3</p></div>
+    <div class="t"><div class="k">4 · 20분</div><h3>연결</h3><p>메일·캘린더·드라이브·노션 · 휴대폰</p></div>
+    <div class="t"><div class="k">5 · 15분</div><h3>첫 대화 3단계</h3><p>연결 확인 · 나 소개 · 화면 바꾸기</p></div>
+    <div class="t"><div class="k">🎉</div><h3>COMPLETE</h3><p>설치 완료 화면이 저절로 떠요</p></div>
+    <div class="t"><div class="k">6 · 10분</div><h3>마무리</h3><p>마무리 안내 · 문의처 · 30일 작동 문의</p></div>
+  </div>
+  <div class="box" style="margin-top:22px">대표님 손으로 하실 건 <b>Claude 결제·로그인 · 구글 로그인 · 휴대폰 홈 화면 추가</b> — 나머지는 담당자가 옆에서 해요.</div>
+</section>
+
+<section class="s" data-t="설계도 확인">
+  <div class="lab"><b>8</b>설계도 확인</div>
+  <div class="row grow">
+    <div style="flex:1">
+      <h2>미리 해 주신 인터뷰로<br><em>대표님 회사가 설계돼 있어요</em></h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div><h3>설계도 읽기</h3><p>부서 이름 · 맡길 일 · 매니저 이름을 직접 읽어 봐요</p></div></div>
+        <div class="step"><div class="n">2</div><div><h3>고칠 곳은 바로</h3><p>"이 부서 이름은 ○○로" — 그 자리에서 고쳐요</p></div></div>
+        <div class="step"><div class="n">3</div><div><h3>"네" 하면 확정</h3><p>확정한 설계도대로 설치 키트가 만들어져요</p></div></div>
+      </div>
+    </div>
+    <div style="flex:.7;display:flex;justify-content:center;height:640px">
+      <img class="shot" src="../guide/img/08_prop.jpg" style="height:640px" alt="설계도(제안서) 화면">
+    </div>
+  </div>
+</section>
+
+<section class="s" data-t="준비물 · 시작 전 체크">
+  <div class="lab"><b>9</b>준비물</div>
+  <h2>준비되셨으면 <em>시작할게요</em></h2>
+  <div class="chk">
+    <div>설치할 컴퓨터 + 충전기 (중간에 자리 비우지 않을 시간)</div>
+    <div>컴퓨터 로그인 비밀번호</div>
+    <div>구글 계정 비밀번호</div>
+    <div>Claude Max 결제할 카드 (본인 명의 · 해외 결제 되는 카드)</div>
+    <div>휴대폰 (로그인·결제 인증 · 마지막에 휴대폰 연결)</div>
+    <div>안정된 와이파이 · 마이크 확인(말로 답하면 빨라요)</div>
+    <div>자주 쓰는 양식·로고 파일 (있으면)</div>
+    <div>'이것부터 맡기고 싶다' 한 가지</div>
+    <div>(ChatGPT를 쓰신다면) 붙여 넣을 ChatGPT 기억 정리</div>
+    <div>새로 산 윈도우 PC면 전날 윈도우 업데이트</div>
+  </div>
+</section>
+
+<section class="s dark" data-t="PART 3 · 미리 알아 두세요" data-part="3">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">PART 3</div><h1>설치하는 동안,<br><em>미리 알아 두세요</em></h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:30px">자주 헷갈리시는 것부터 정리했어요.</p>
+  </div>
+</section>
+
+<section class="s" data-t="자주 헷갈리시는 것">
+  <style>.s[data-t="자주 헷갈리시는 것"] .card{min-height:268px}</style>
+  <div class="lab"><b>10</b>자주 묻는 것</div>
+  <h2>이것, <em>자주 헷갈리세요</em></h2>
+  <div class="cards c3" style="gap:18px">
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">💳 Claude 요금도 포함인가요?</h3><p style="font-size:25px">아니요. 설치비와 별개로 <b>대표님 카드로 Claude에 직접</b> 결제해요(Max 월 $100).</p></div>
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🔑 비밀번호를 알려 드려야 하나요?</h3><p style="font-size:25px">아니요. 로그인·결제는 <b>대표님이 직접</b> 넣고, 그동안 담당자는 화면을 보지 않아요.</p></div>
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">💻 컴퓨터를 꺼도 되나요?</h3><p style="font-size:25px">휴대폰으로 맡기기·자동 업무는 <b>컴퓨터가 켜져 있을 때</b> 돌아요. 노트북은 덮으면 퇴근이에요.</p></div>
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">📬 메일을 매니저가 보내나요?</h3><p style="font-size:25px">매니저는 <b>임시보관함까지</b> 써 둬요. 보내기는 대표님이 직접 눌러요.</p></div>
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🌱 설치하면 바로 다 잘하나요?</h3><p style="font-size:25px">처음 몇 주는 <b>가르치는 시간</b>이에요. 고쳐 줄수록 대표님 일에 맞게 자라요.</p></div>
+    <div class="card" style="padding:40px 34px 38px"><h3 style="font-size:32px;margin-bottom:14px">🙋 설치 뒤 문제가 생기면요?</h3><p style="font-size:25px">설치 후 30일 동안 <b>안 켜짐·오류 같은 작동 문제</b>는 카카오 채널로 답해 드려요.</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="왜 Claude Max로 쓰나요 (구독료 별도)">
+  <div class="lab"><b>11</b>Claude 구독 · 별도</div>
+  <h2>왜 <em>Claude Max</em>로 쓰나요?</h2>
+  <p class="lead" style="margin-bottom:22px">매니저는 Claude가 일하는 거예요. 구독은 <b>대표님 명의로 Claude에 직접</b> 결제하고, 브랜디움 설치비와는 별개예요.</p>
+  <div class="cmp">
+    <div class="col a"><h3>Pro · 월 약 3만 원</h3><p class="lead" style="font-size:24px">대화하며 쓰기엔 충분해요. 하지만 일을 통째로 맡기면 사용 한도가 금방 차서, <b>일하던 중에 몇 시간씩 멈춰요</b></p></div>
+    <div class="col b"><h3>Max · 월 $100 (약 15만 원) ✅</h3><p class="lead" style="font-size:24px">Pro보다 5배 넉넉해서 하루 종일 맡겨도 멈추지 않아요. 파일·메일·캘린더처럼 실제로 일하고, 브리핑·백업처럼 혼자 도는 일도 있어요</p></div>
+  </div>
+  <div class="box">하루 종일 일하는 매니저 한 명의 한 달 비용이에요. <b>결제는 설치 당일 대표님 카드로 직접</b> 해요. (원화 금액은 환율에 따라 조금 달라요)</div>
+</section>
+
+<section class="s" data-t="일하는 방식 4가지">
+  <div class="lab"><b>12</b>일하는 방식</div>
+  <h2>이 네 가지만<br><em>기억해 주세요</em></h2>
+  <div class="cards c2">
+    <div class="card"><div class="ic">✋</div><h3>판단만 사람이</h3><p>보내기·결제·제출 같은 마지막 단추는 늘 대표님이</p></div>
+    <div class="card"><div class="ic">📌</div><h3>기억보다 지침</h3><p>'기억해'보다 '지침에 넣어 줘' — 사라지지 않아요</p></div>
+    <div class="card"><div class="ic">🚪</div><h3>창구는 하나</h3><p>무슨 일이든 매니저에게 먼저 말하기</p></div>
+    <div class="card"><div class="ic">🌱</div><h3>처음 2주는 키우는 기간</h3><p>쓸수록 내 일에 꼭 맞게 자라요</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="버티는 요령">
+  <div class="lab"><b>13</b>처음 몇 주 요령</div>
+  <h2>처음 2주, <em>이렇게 해 주세요</em></h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><div><h3>같은 일은 같은 말로</h3><p>"견적서 만들어 줘" — 매번 같은 말이면 더 빨리 익혀요</p></div></div>
+    <div class="step"><div class="n">2</div><div><h3>틀리면 고쳐서 말하기</h3><p>"이건 이렇게 해 줘" 한마디가 지침으로 남아요</p></div></div>
+    <div class="step"><div class="n">3</div><div><h3>하루 한 번 "브리핑"</h3><p>쓸수록 나를 더 잘 알게 돼요</p></div></div>
+    <div class="step"><div class="n">4</div><div><h3>사소한 질문에도 답해 주세요</h3><p>"이것까지 물어보나?" 싶어도, 답해 주시는 만큼 대표님 방식을 정확히 배워요</p></div></div>
+    <div class="step"><div class="n">5</div><div><h3>간단한 일도 맡겨 주세요</h3><p>직접 처리하시면 그만큼 매니저가 배울 기회가 줄어들어요</p></div></div>
+  </div>
+</section>
+
+<section class="s" data-t="가끔 멈출 수 있어요 · 완성도">
+  <div class="lab"><b>14</b>꼭 알아 두세요</div>
+  <div class="cmp grow" style="align-content:center">
+    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">가끔 멈출 수 있어요</h3>
+      <ul><li style="padding-left:0">☁️ Claude 장애</li><li style="padding-left:0">💤 컴퓨터 꺼짐·절전</li><li style="padding-left:0">📶 인터넷 문제</li></ul>
+      <p class="lead" style="margin-top:14px">문제가 풀리면 다시 정상이에요. <b>컴퓨터는 켜 두세요.</b></p></div>
+    <div class="col b" style="border-color:var(--sand)"><h3 style="font-size:40px;margin-bottom:12px">완성도는 쓰는 방법에 따라</h3>
+      <p class="lead">지시하고 고쳐 줄수록 좋아져요. 설치만으로 전문가 수준을 보장하진 않아요.<br><br>그래서 <b>처음 몇 주의 가르침</b>이 중요해요.</p></div>
+  </div>
+</section>
+
+<section class="s" data-t="설치 그 다음">
+  <div class="lab"><b>15</b>설치 그 다음</div>
+  <h2>설치까지는 브랜디움이,<br><em>키우는 건 대표님이</em></h2>
+  <div class="cards c2">
+    <div class="card"><div class="ic">🛠</div><h3>브랜디움이 하는 일</h3><p>대표님 컴퓨터에 Claude Code를 붙이고, 대표님 일에 맞춘 화면·부서·매니저를 세팅해 드리는 설치 서비스</p></div>
+    <div class="card"><div class="ic">🙋</div><h3>설치 후 30일 도움</h3><p>퍼스널 OS가 제대로 작동하지 않는 문제(안 켜짐·오류 등)가 생기면 해결하시도록 답변해 드려요</p></div>
+    <div class="card"><div class="ic">🚀</div><h3>어떻게 활용할지는</h3><p>어떤 일에 맡기고 어디까지 넓힐지는 대표님의 몫. 쓸수록 대표님 일에 맞게 자라요</p></div>
+    <div class="card"><div class="ic">🎓</div><h3>더 잘 쓰고 싶다면</h3><p>활용법·확장 노하우는 AI퍼스널브랜딩연구소의 원데이클래스·자격과정에서</p></div>
+  </div>
+</section>
+
+<section class="s dark" data-t="궁금한 점 있으세요?">
+  <div class="grow" style="display:flex;flex-direction:column;justify-content:center">
+    <div class="lab">THANK YOU</div>
+    <h1>궁금한 점<br><em>있으세요?</em></h1>
+    <p class="lead" style="color:#e8d9c9;margin-top:34px;font-size:28px">브랜디움 카카오 채널 · mybrandium.com · 010-8225-6242</p>
+  </div>
+  <div class="foot"><span>BRAND!UM 퍼스널 OS · 주식회사 캐다</span><span>AI에게 맡기는 사람으로</span></div>
+</section>
+
+</div></div>
+
+<div id="ui"><button id="pv">← 이전</button><span id="pn">1 / 1</span><button id="nx">다음 →</button><button id="tb">☰ 목차</button><button id="fs">⛶ 전체 화면</button></div>
+<div id="toc"><div class="in" id="tocin"></div></div>
+<script>
+const S=[...document.querySelectorAll('.s')], deck=document.getElementById('deck');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1600,(innerHeight-8)/900);deck.style.transform='scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pn').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  history.replaceState(null,'','#'+(i+1));}
+addEventListener('resize',fit);fit();
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+addEventListener('keydown',e=>{if(document.getElementById('toc').style.display==='block'){if(e.key==='Escape')toc(false);return}
+  if(['ArrowRight',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}
+  if(e.key==='Home')go(0);if(e.key==='End')go(S.length-1);if(e.key==='m'||e.key==='M')toc(true);if(e.key==='f'||e.key==='F')full();});
+document.getElementById('nx').onclick=()=>go(i+1);document.getElementById('pv').onclick=()=>go(i-1);
+document.getElementById('stage').addEventListener('click',e=>{if(e.target.closest('a,button'))return;(e.clientX>innerWidth*0.3?go(i+1):go(i-1));});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)go(i+(d<0?1:-1));tx=null;});
+function full(){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+document.getElementById('fs').onclick=full;
+function toc(on){const t=document.getElementById('toc');t.style.display=on?'block':'none';}
+document.getElementById('tb').onclick=()=>toc(true);document.getElementById('toc').onclick=e=>{if(e.target.id==='toc')toc(false)};
+(function(){let h='',part='시작';S.forEach((s,k)=>{if(s.dataset.part)h+='<h4>'+s.dataset.t+'</h4>';else if(k===0)h+='<h4>시작</h4>';
+  if(!s.dataset.part)h+='<a href="#'+(k+1)+'" data-k="'+k+'"><i>'+(k+1)+'</i>'+s.dataset.t+'</a>';});
+  const tin=document.getElementById('tocin');tin.innerHTML=h;tin.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.k);toc(false);});})();
+</script>
+</body>
+</html>
