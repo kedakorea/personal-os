@@ -430,9 +430,9 @@ function draw() {
   document.querySelectorAll(".resbadge").forEach((x) => x.remove());
   $("resBtn").classList.toggle("on", VIEWRES); $("resBtn").textContent = VIEWRES ? "↩ 원본 보기" : "🔍 수정본 보기";
   if (VIEWRES) { drawRes(); return; }
-  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => p.page === n && !p.done).length; t.classList.toggle("on", n === PAGE); t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => !p.rv && p.page === n && !p.done).length; t.classList.toggle("on", n === PAGE); t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
   document.querySelectorAll(".pin,.box").forEach((x) => x.remove());
-  const here = PINS.filter((p) => p.page === PAGE && vis(p));
+  const here = PINS.filter((p) => !p.rv && p.page === PAGE && vis(p));
   here.forEach((p, i) => {
     const e = document.createElement("div"), col = colorOf(p.author);
     if (isBox(p)) {
@@ -450,9 +450,10 @@ function draw() {
   });
   const people = [...new Set(PINS.map((p) => p.author))];
   const left = PINS.filter((p) => !p.done).length;
+  const rleft = PINS.filter((p) => p.rv && !p.done).length;
   let h = `<h3>${PAGE}쪽 메모 ${here.length}개</h3><div class="legend">${people.map((n) => `<span style="background:${colorOf(n)}">${esc(n)}</span>`).join("")}</div>`;
   h += here.length ? here.map((p, i) => memoHtml(p, i + 1)).join("") : `<p class="hint" style="text-align:left">이 장에는 아직 메모가 없어요.</p>`;
-  const others = PINS.filter((p) => p.page !== PAGE && vis(p));
+  const others = PINS.filter((p) => !p.rv && p.page !== PAGE && vis(p));
   h += `<h3 style="margin-top:22px">다른 장 메모 ${others.length}개 <small style="font-weight:500;color:#777">· 남은 것 전체 ${left}개</small></h3>`;
   h += others.map((p) => `<div class="memo${p.done ? " done" : ""}" style="cursor:pointer" onclick="PAGE=${p.page};SEL='${p.id}';draw()"><div class="hd"><b>${p.page}쪽</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${isBox(p) ? "▭" : "📍"}${p.done ? '<span class="ok">✓ 반영</span>' : ""}</div><div class="tx">${esc(p.note)}</div></div>`).join("");
   $("side").innerHTML = h;
@@ -483,15 +484,27 @@ function drawRes() {
   const R = D.result || {}, NP = RURLS.length;
   document.querySelectorAll(".pin,.box").forEach((x) => x.remove());
   const bd = document.createElement("div"); bd.className = "resbadge"; bd.textContent = "수정본 " + (R.ver ? "v" + R.ver : ""); $("wrap").appendChild(bd);
-  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.classList.toggle("on", n === PAGE); t.style.opacity = n <= NP ? "" : ".35"; t.querySelector("img").src = n <= NP ? RURLS[n - 1] : URLS[n - 1]; t.querySelector("i").style.display = "none"; });
-  const here = PINS.filter((p) => p.page === PAGE);
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.classList.toggle("on", n === PAGE); t.style.opacity = n <= NP ? "" : ".35"; t.querySelector("img").src = n <= NP ? RURLS[n - 1] : URLS[n - 1]; });
+  const RV = R.ver, mine = PINS.filter((p) => p.rv === RV && p.page === PAGE && vis(p));
+  mine.forEach((p, i) => {
+    const e = document.createElement("div"), col = colorOf(p.author);
+    if (isBox(p)) { e.className = "box" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : ""); Object.assign(e.style, { left: p.x + "%", top: p.y + "%", width: p.w + "%", height: p.h + "%", borderColor: col, background: col + "22" }); e.innerHTML = `<span style="background:${col}">${i + 1} ${esc(p.author)}</span>`; }
+    else { e.className = "pin" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : ""); e.style.left = p.x + "%"; e.style.top = p.y + "%"; e.style.background = col; e.innerHTML = `<span>${i + 1}</span>`; }
+    e.title = p.author + ": " + p.note; e.onpointerdown = (ev) => ev.stopPropagation();
+    e.onclick = (ev) => { ev.stopPropagation(); SEL = p.id; draw(); const m = document.querySelector(`[data-id="${p.id}"]`); m && m.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+    $("wrap").appendChild(e);
+  });
+  document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p, c = PINS.filter((p) => p.rv === RV && p.page === n && !p.done).length; t.querySelector("i").style.display = c ? "" : "none"; t.querySelector("i").textContent = c; });
+  const here = PINS.filter((p) => !p.rv && p.page === PAGE);
   let h = `<div class="rescard"><b>✨ 수정본 ${R.ver ? "v" + R.ver : ""}</b><p>${fmt(R.at)}${R.by ? " · " + esc(R.by) + " 올림" : ""}${R.note ? "<br>" + esc(R.note) : ""}</p>
     <div class="bts2"><button class="hb" onclick="showRes(false)">↩ 원본·메모 보기</button><button class="hb" onclick="$('resFile').click()">⬆ 다시 올리기</button><a class="hb" href="./#new" style="text-decoration:none">＋ 새 파일 올리기</a></div></div>`;
-  h += `<h3>${PAGE}쪽에 있던 메모 ${here.length}개</h3>`;
+  h += `<h3>✏️ 수정본 ${PAGE}쪽에 다시 요청 ${mine.length}개</h3>`;
+  h += mine.length ? mine.map((p, i) => memoHtml(p, i + 1)).join("") : `<p class="hint" style="text-align:left">더 고칠 곳이 있으면 수정본 위를 <b>네모로 긋거나 콕</b> 눌러 바로 요청하세요.</p>`;
+  h += `<h3 style="margin-top:22px">원본 ${PAGE}쪽에 있던 메모 ${here.length}개</h3>`;
   h += here.length ? here.map((p, i) => `<div class="memo${p.done ? " done" : ""}"><div class="hd"><b>${i + 1}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : '<span style="color:#b5483a;font-weight:700">아직</span>'}</div><div class="tx">${esc(p.note)}</div></div>`).join("") : `<p class="hint" style="text-align:left">이 쪽엔 메모가 없었어요.</p>`;
   $("side").innerHTML = h;
-  $("wrap").classList.add("locked");
-  $("hint").innerHTML = "수정본을 보고 있어요 · <b>↩ 원본 보기</b>로 메모와 비교 · 키보드 ← → 로 넘기기";
+  $("wrap").classList.remove("locked");
+  $("hint").innerHTML = "수정본에서도 <b>네모로 끌어 긋거나</b> 콕 눌러 <b>추가 수정 요청</b>을 남겨요 · <b>↩ 원본 보기</b>로 비교 · ← → 넘기기";
 }
 window.showRes = (on) => { VIEWRES = !!on && RURLS.length > 0; if (!VIEWRES) document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.style.opacity = ""; t.querySelector("img").src = URLS[n - 1]; }); SEL = null; draw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("resBtn").onclick = () => showRes(!VIEWRES);
@@ -540,7 +553,7 @@ function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 �
 let DR = null;
 const rel = (e) => { const r = $("img").getBoundingClientRect(); return { x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) }; };
 $("wrap").addEventListener("pointerdown", (e) => {
-  if (!D || D.finished_at || VIEWRES || e.button > 0) return;
+  if (!D || (D.finished_at && !VIEWRES) || e.button > 0) return;
   DR = { s: rel(e), el: null }; $("wrap").setPointerCapture(e.pointerId);
 });
 $("wrap").addEventListener("pointermove", (e) => {
@@ -554,7 +567,7 @@ $("wrap").addEventListener("pointerup", (e) => {
   const n = needName(); if (!n) { d.el && d.el.remove(); return; }
   NEW = d.el && d.c && d.c.w > 1.2 && d.c.h > 1.2 ? d.c : { ...rel(e), w: 0, h: 0 };
   NEW._el = d.el; EDIT = null;
-  $("popT").textContent = `${PAGE}쪽 · ${NEW.w ? "이 영역" : "이 자리"}에 메모 남기기`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
+  $("popT").textContent = `${VIEWRES ? "수정본 " : ""}${PAGE}쪽 · ${NEW.w ? "이 영역" : "이 자리"}에 ${VIEWRES ? "다시 수정 요청" : "메모 남기기"}`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
 });
 window.editMemo = (id) => { const p = PINS.find((x) => x.id === id); EDIT = id; NEW = null; $("popT").textContent = "메모 고치기"; $("note").value = p.note; $("pop").classList.add("on"); $("note").focus(); };
 window.delMemo = async (id) => { if (!confirm("이 메모를 지울까요?")) return; const r = await api({ action: "del", id }); if (r.ok) { PINS = r.pins; draw(); } };
@@ -564,10 +577,10 @@ $("cancel").onclick = closePop;
 $("save").onclick = async () => {
   const note = $("note").value.trim(); if (!note) return;
   $("save").disabled = true;
-  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: PAGE, x: NEW.x, y: NEW.y, w: NEW.w, h: NEW.h, note, author: $("me").value.trim() });
+  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: PAGE, x: NEW.x, y: NEW.y, w: NEW.w, h: NEW.h, note, author: $("me").value.trim(), rv: VIEWRES && D.result ? D.result.ver : undefined });
   $("save").disabled = false;
   if (!r.ok) { alert(r.error || "저장 못 했어요"); return; }
-  PINS = r.pins; closePop(); draw();
+  PINS = r.pins; if (r.doc) { D = r.doc; bar(); } closePop(); draw();
 };
 $("prev").onclick = () => { PAGE--; SEL = null; draw(); }; $("next").onclick = () => { PAGE++; SEL = null; draw(); };
 document.addEventListener("keydown", (e) => { if ($("pop").classList.contains("on") || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return; if (e.key === "ArrowLeft") { PAGE--; draw(); } if (e.key === "ArrowRight") { PAGE++; draw(); } });
@@ -584,8 +597,10 @@ window.removeDoc = async () => { if (!confirm("이 핀셋을 그림·메모까�
 
 /* ───────── 정리본: PDF · AI 요청 글 · 매니저 요청 글 ───────── */
 const expPins = () => PINS.filter((p) => $("expAll").checked || !p.done);
+const groupsOf = (ps) => [...new Set(ps.map((p) => (p.rv || 0) + ":" + p.page))].map((k) => k.split(":").map(Number)).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+const gLabel = (rv, pg) => (rv ? `수정본 v${rv} · ` : "") + `${pg}쪽`;
 window.openExp = () => {
-  const ps = expPins(), pg = new Set(ps.map((p) => p.page)).size, ppl = [...new Set(ps.map((p) => p.author))].join("·");
+  const ps = expPins(), pg = groupsOf(ps).length, ppl = [...new Set(ps.map((p) => p.author))].join("·");
   $("expInfo").innerHTML = `<b>${esc(D.title)}</b> · ${pg}장에 메모 ${ps.length}개${ppl ? " (" + esc(ppl) + ")" : ""}`; $("expMsg").textContent = ""; $("expPop").classList.add("on");
 };
 $("expAll").onchange = openExp;
@@ -593,11 +608,11 @@ $("exp").onclick = openExp;
 const SITE_NOTE = () => D && D.src ? `원본 사이트: ${D.src}\n(${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면으로 맨 위부터 스크롤하며 찍은 ${D.pages}장 — N쪽 = 위에서 N번째 화면. 움직임·효과는 그림에 안 보이니 사이트를 직접 열어 확인해 주세요.)\n` : "";
 const scrollAt = (pg) => D && D.shots && D.shots.y && D.shots.y[pg - 1] != null ? ` · 스크롤 ${D.shots.y[pg - 1]}px 지점` : "";
 function memoText(withUrl) {
-  const ps = expPins(), pages = [...new Set(ps.map((p) => p.page))].sort((a, b) => a - b);
+  const ps = expPins(), pages = groupsOf(ps);
   let t = "";
-  for (const pg of pages) {
-    t += `\n[${pg}쪽${scrollAt(pg)}]\n`;
-    ps.filter((p) => p.page === pg).forEach((p, i) => {
+  for (const [rv, pg] of pages) {
+    t += `\n[${gLabel(rv, pg)}${rv ? "" : scrollAt(pg)}]\n`;
+    ps.filter((p) => (p.rv || 0) === rv && p.page === pg).forEach((p, i) => {
       const area = isBox(p) ? `▭ 영역 ${where(p.x + p.w / 2, p.y + p.h / 2)} (가로 ${p.x.toFixed(0)}~${(p.x + p.w).toFixed(0)}%, 세로 ${p.y.toFixed(0)}~${(p.y + p.h).toFixed(0)}%)` : `📍 ${where(p.x, p.y)} (가로 ${p.x.toFixed(0)}%, 세로 ${p.y.toFixed(0)}%)`;
       t += `${i + 1}. ${p.note.replace(/\n+/g, " / ")} — ${p.author}\n   ${area}\n`;
     });
@@ -606,7 +621,7 @@ function memoText(withUrl) {
 }
 $("exAi").onclick = () => {
   const m = memoText();
-  copy(`'${D.title}' 수정 요청이에요. 첨부한 'PDF 수정 요청서'에 장마다 고칠 곳을 번호 네모(▭)·핀(📍)으로 표시하고 메모를 적어 뒀어요.\n${SITE_NOTE()}${D.src ? "아래 메모대로 만들어 주세요(내 사이트면 그 부분을 고치고, 참고 사이트면 메모에 적은 효과·디자인을 제 작업물에 옮겨 주세요)." : "원본 파일에서 아래 메모대로 고쳐 주세요."} 번호는 그림 위 표시 번호와 같아요. 위치 %는 그 장 왼쪽 위를 0으로 잰 값이에요. 애매한 건 고치기 전에 먼저 물어봐 주세요.\n${m.t}\n총 ${m.pages.length}장 · ${m.n}개`, null);
+  copy(`'${D.title}' 수정 요청이에요. 첨부한 'PDF 수정 요청서'에 장마다 고칠 곳을 번호 네모(▭)·핀(📍)으로 표시하고 메모를 적어 뒀어요.\n${SITE_NOTE()}${D.src ? "아래 메모대로 만들어 주세요(내 사이트면 그 부분을 고치고, 참고 사이트면 메모에 적은 효과·디자인을 제 작업물에 옮겨 주세요)." : "원본 파일에서 아래 메모대로 고쳐 주세요."}${m.pages.some((g) => g[0]) ? " '수정본 vN'이라고 적힌 장은 지난번 고친 결과물 위에 남긴 추가 요청이니, 그 수정본을 기준으로 고쳐 주세요." : ""} 번호는 그림 위 표시 번호와 같아요. 위치 %는 그 장 왼쪽 위를 0으로 잰 값이에요. 애매한 건 고치기 전에 먼저 물어봐 주세요.\n${m.t}\n총 ${m.pages.length}장 · ${m.n}개`, null);
   $("expMsg").textContent = "📋 복사됐어요 — AI 채팅에 붙여 넣고, PDF 수정 요청서를 같이 첨부하세요.";
 };
 $("exMgr").onclick = () => {
@@ -620,7 +635,7 @@ function wrapLines(ctx, text, maxW) {
 }
 $("exPdf").onclick = async () => {
   if (!window.jspdf) return alert("잠시 뒤 다시 눌러 주세요(PDF 도구 불러오는 중)");
-  const ps = expPins(), pages = [...new Set(ps.map((p) => p.page))].sort((a, b) => a - b);
+  const ps = expPins(), pages = groupsOf(ps);
   if (!pages.length) return alert("정리할 메모가 없어요");
   $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard"); try { await document.fonts.load('700 40px "Josefin Sans"'); } catch (e) {}
   const W = 1600, F = "Pretendard, -apple-system, sans-serif"; let pdf = null;
@@ -629,16 +644,18 @@ $("exPdf").onclick = async () => {
   { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#feefb8"; c.fillRect(0, 0, W, 900); c.fillStyle = "#432f2e"; c.fillRect(0, 0, W, 90); c.fillStyle = "#fffaf0"; c.font = `700 40px "Josefin Sans", ${F}`; c.fillText("P!NSET", 100, 60);
     c.fillStyle = "#432f2e"; c.font = `700 30px ${F}`; c.fillText("핀셋 수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
     c.font = `400 34px ${F}`; c.fillStyle = "#5a4442";
-    [`메모 ${ps.length}개 · ${pages.length}장 (원본 ${D.pages}장)`, `남긴 사람: ${[...new Set(ps.map((p) => p.author))].join(", ")}`, `정리한 때: ${fmt(new Date().toISOString())}`, "그림 위 번호 = 아래 메모 번호 · ▭ 네모는 고칠 영역, 📍 핀은 고칠 자리", ...(D.src ? ["원본 사이트: " + D.src.slice(0, 70)] : [])].forEach((l, i) => c.fillText(l, 100, 520 + i * 60));
+    [`메모 ${ps.length}개 · ${pages.length}장 (원본 ${D.pages}장${pages.some((g) => g[0]) ? " · 수정본 위 추가 요청 포함" : ""})`, `남긴 사람: ${[...new Set(ps.map((p) => p.author))].join(", ")}`, `정리한 때: ${fmt(new Date().toISOString())}`, "그림 위 번호 = 아래 메모 번호 · ▭ 네모는 고칠 영역, 📍 핀은 고칠 자리", ...(D.src ? ["원본 사이트: " + D.src.slice(0, 70)] : [])].forEach((l, i) => c.fillText(l, 100, 520 + i * 60));
     addPage(cv); }
-  for (const pg of pages) {
-    $("expMsg").textContent = `📄 만드는 중… ${pg}쪽`;
-    const img = await loadImg(URLS[pg - 1]), ih = Math.round(img.height * W / img.width), here = ps.filter((p) => p.page === pg);
+  for (const [rv, pg] of pages) {
+    $("expMsg").textContent = `📄 만드는 중… ${gLabel(rv, pg)}`;
+    const src = rv ? (D.result && D.result.ver === rv ? RURLS[pg - 1] : null) : URLS[pg - 1];
+    let img = null; try { if (src) img = await loadImg(src); } catch (e) {}
+    const ih = img ? Math.round(img.height * W / img.width) : 0, here = ps.filter((p) => (p.rv || 0) === rv && p.page === pg);
     const mc = document.createElement("canvas").getContext("2d"); mc.font = `400 34px ${F}`;
     const items = here.map((p, i) => ({ p, n: i + 1, lines: wrapLines(mc, p.note, W - 260) }));
     const memoH = 120 + items.reduce((s, it) => s + 56 + it.lines.length * 46 + 24, 0);
     const cv = document.createElement("canvas"); cv.width = W; cv.height = ih + memoH; const c = cv.getContext("2d");
-    c.fillStyle = "#fff"; c.fillRect(0, 0, W, cv.height); c.drawImage(img, 0, 0, W, ih);
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, cv.height); if (img) c.drawImage(img, 0, 0, W, ih);
     items.forEach(({ p, n }) => {
       const col = colorOf(p.author), x = p.x / 100 * W, y = p.y / 100 * ih;
       c.lineWidth = 6; c.strokeStyle = col; c.fillStyle = col + "22";
@@ -648,7 +665,7 @@ $("exPdf").onclick = async () => {
       c.font = `800 30px ${F}`; const tw = c.measureText(String(n)).width + 26; const bx = Math.min(Math.max(lx - 3, 0), W - tw), by = Math.max(ly - 44, 0);
       c.fillStyle = col; c.beginPath(); c.roundRect ? c.roundRect(bx, by, tw, 44, 8) : c.rect(bx, by, tw, 44); c.fill(); c.fillStyle = "#fff"; c.fillText(String(n), bx + 13, by + 33);
     });
-    let y = ih + 30; c.fillStyle = "#432f2e"; c.fillRect(0, ih, W, 6); c.font = `800 40px ${F}`; c.fillText(`${pg}쪽 · 메모 ${items.length}개${scrollAt(pg)}`, 60, y + 46); y += 90;
+    let y = ih + 30; c.fillStyle = "#432f2e"; c.fillRect(0, ih, W, 6); c.font = `800 40px ${F}`; c.fillText(`${gLabel(rv, pg)} · 메모 ${items.length}개${rv ? " (수정본 위 추가 요청)" : scrollAt(pg)}`, 60, y + 46); y += 90;
     items.forEach(({ p, n, lines }) => {
       const col = colorOf(p.author); c.fillStyle = col; c.beginPath(); c.arc(90, y + 20, 26, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = `800 28px ${F}`; c.textAlign = "center"; c.fillText(String(n), 90, y + 30); c.textAlign = "left";
       c.fillStyle = "#777"; c.font = `600 26px ${F}`; c.fillText(`${p.author}${p.done ? " · ✓ 반영됨" : ""} · ${isBox(p) ? "▭ 영역 " + where(p.x + p.w / 2, p.y + p.h / 2) : "📍 " + where(p.x, p.y)}`, 140, y + 30);
