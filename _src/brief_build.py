@@ -48,6 +48,10 @@ def nxt(k, title, url):
     return f'<section class="brfnx"><div class="k">NEXT · PART {k}</div><h2>다음은,<br><em>{title}</em></h2><a class="go" href="{url}">PART {k} 보기 →</a></section>'
 
 
+FRAME = """<style id="frm">/* 브리프 덱 안에 끼워 보는 화면(iframe) — 메뉴·머리줄·스크롤바 숨김 */
+.brfbar{display:none!important}header,header.mn,body>nav,nav:has(img[src*=logo]){visibility:hidden!important}::-webkit-scrollbar{display:none}html{scrollbar-width:none;scroll-behavior:auto!important}
+</style><script>if(window!==top){addEventListener('wheel',e=>e.preventDefault(),{passive:false});addEventListener('keydown',e=>{if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight',' ','PageDown','PageUp','Home','End'].includes(e.key))e.preventDefault()});}</script>"""
+
 # ── 1부: 메인 페이지 ──
 INTRO = """<section id="brfIntro">
 <style>
@@ -93,8 +97,8 @@ m = m.replace('</head>', COMMON_CSS + '\n<style>#outputs,#end,#about,footer.sf{d
 m = m.replace('<div id="heroWrap">', bar('1') + INTRO + '<div id="heroWrap">', 1)
 i = m.index('<section id="end"')
 m = m[:i] + nxt('2', '왜 퍼스널 OS인가요', '/brief/2/') + '\n' + m[i:]
-m = m.replace('</body>', HIDE_JS + '\n</body>', 1)
-wr('brief/index.html', m)
+m = m.replace('</body>', HIDE_JS + '\n</body>', 1).replace('</head>', FRAME + '\n</head>', 1)
+wr('brief/p1/index.html', m)
 
 # ── 2부: 소개 페이지 ──
 KEEP = ['pain', 'why', 'screen', 'team', 'grow']   # 대표님 캡처 12~19
@@ -109,8 +113,8 @@ k0 = o.index('<section data-pg="os" class="o1" id="pain">')
 o = o[:k0] + top + o[k0:]
 j = o.index('<footer')
 o = o[:j] + nxt('3', '오늘 진행 순서', '/brief/3/') + '\n' + o[j:]
-o = o.replace('</body>', HIDE_JS + '\n</body>', 1)
-wr('brief/2/index.html', o)
+o = o.replace('</body>', HIDE_JS + '\n</body>', 1).replace('</head>', FRAME + '\n</head>', 1)
+wr('brief/p2/index.html', o)
 
 # ── 3부: 예전 brief 의 PART 2·3 을 새 톤으로 ──
 b = rd('_src/brief_old.html')
@@ -167,10 +171,4 @@ table td,table th{border-color:rgba(255,248,230,.12)!important;color:#fff8e6}
 .s [style*="background:#fff"],.s [style*="background: #fff"]{background:#24201E!important;color:#fff8e6!important}
 .s [style*="background:#efe"],.s [style*="background:#f7f"],.s [style*="background:#fff8"],.s [style*="background:var(--paper)"]{background:#24201E!important;color:#fff8e6!important}
 </style>"""
-b = b.replace('</head>', NEWTONE + '\n' + COMMON_CSS + '\n<meta name="robots" content="noindex">\n</head>', 1)
-b = re.sub(r'(<body[^>]*>)', lambda mm: mm.group(1) + bar('3').replace('>3 오늘 진행 순서<', '>3·4 오늘 진행 · 미리 알아 두세요<'), b, 1)
-# #p4 주소로 들어오면 PART 4 첫 장으로
-b = b.replace('go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1));',
-              "go(location.hash==='#p4'?Math.max(0,S.findIndex(s=>s.id==='p4')):Math.max(0,(parseInt(location.hash.slice(1))||1)-1));")
-wr('brief/3/index.html', b)
-print('ok', len(m), len(o), len(b), 'slides', len(keep))
+exec(open(os.path.join(R, '_src/brief_deck.py'), encoding='utf-8').read())
