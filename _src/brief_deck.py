@@ -120,6 +120,32 @@ LEARN = f'''<section class="s" data-t="쓸수록 매니저가 더 많이 해요"
  <div class="box">쌓인 기록이 곧 매니저의 실력이에요 — 그래서 <b>처음 몇 주는 일부러 많이 맡기고, 고쳐서 말해 주세요.</b> <span style="opacity:.6;font-size:.8em">(예시 그림)</span></div>
 </section>'''
 
+# ── PART 4 새 장(12/24 대표님): 채팅 AI가 아니라 일을 하는 거라, 일의 양만큼 시간이 걸리는 게 당연하다는 것 ──
+WT = [('💬', '간단한 질문 · 일정 확인', '몇 초 ~ 1분', 4),
+      ('📨', '메일 답장 초안 · 할 일 정리', '1 ~ 5분', 14),
+      ('📄', '견적서 · 기획안 같은 문서', '10 ~ 30분', 36),
+      ('🎨', '카드뉴스 · 포스터 시안', '30분 ~ 1시간', 62),
+      ('🌐', '홈페이지 한 채 만들기', '1 ~ 2시간 이상', 100)]
+WAIT = '''<section class="s" data-t="일의 양만큼 시간이 걸려요" id="wait">
+ <div class="lab">IT WORKS, NOT CHATS · 기다림도 일의 일부</div>
+ <div class="ww">
+  <div class="wl">
+   <h2>답이 늦는 건<br><em>일하는 중</em>이라서예요</h2>
+   <p class="lead">매니저는 채팅 AI처럼 <b>말로만 대답하지 않아요.</b> 직접 자료를 찾고, 파일을 만들고, 열어서 확인하고 고친 다음에 보고해요. 그래서 <b>맡긴 일의 양만큼 시간이 걸리는 게 정상</b>이에요.</p>
+   <div class="wv">
+    <div class="a"><em>💬</em><div><b>채팅 AI</b><span>말로 답해요 → <u>몇 초</u></span></div></div>
+    <div class="b"><em>🧑‍💼</em><div><b>퍼스널 OS 매니저</b><span>결과물을 만들어요 → <u>일의 양만큼</u></span></div></div>
+   </div>
+   <div class="wf"><span>🔎 찾기</span><i>→</i><span>🛠 만들기</span><i>→</i><span>👀 확인</span><i>→</i><span>✏️ 고치기</span><i>→</i><span class="ok">✅ 보고</span></div>
+  </div>
+  <div class="wr">
+   <p class="wt">이 정도 걸려요 <small>(예시)</small></p>
+''' + ''.join(f'''   <div class="wb" style="--w:{w}%;--d:{.25 + k * .18:.2f}s"><div class="wn"><span><em>{ic}</em>{t}</span><b>{tm}</b></div><div class="wtr"><div class="wfl"></div></div></div>
+''' for k, (ic, t, tm, w) in enumerate(WT)) + '''  </div>
+ </div>
+ <div class="box">맡겨 두고 대표님은 다른 일 보세요 — <b>2분 넘게 걸린 일은 끝나면 휴대폰으로 알려 드려요.</b> 그동안 <b>컴퓨터는 켜 두세요.</b> <span style="opacity:.6;font-size:.8em">(시간은 예시 · 일의 양과 자료에 따라 달라요)</span></div>
+</section>'''
+
 S1 = [dv('1'),
       fr(1, 1, 'AI 위의 OS', 'hero'),
       fr(1, 1, '채팅창 AI엔 겨우 40%', 4200, y0=2600),
@@ -147,7 +173,8 @@ t3 = ['오늘 이렇게 진행해요', '설계도 확인']   # 12/22 밤 대표�
 S3 = [dv('3')] + [OLD[k] for k in t3]
 r4 = [x for x in p3 if re.search(r'data-t="([^"]*)"', x).group(1) not in t3 + ['준비물 · 시작 전 체크']]
 k2 = next(k for k, x in enumerate(r4) if '버티는 요령' in x)
-S4 = [dv('4')] + r4[:k2] + [LEARN] + r4[k2:]
+k1 = next(k for k, x in enumerate(r4) if 'data-t="일하는 방식 4가지"' in x) + 1   # 12/24 '일의 양만큼 시간' 장은 일하는 방식 바로 뒤
+S4 = [dv('4')] + r4[:k1] + [WAIT] + r4[k1:k2] + [LEARN] + r4[k2:]
 SL = [COVER] + S1 + S2 + S3 + S4
 
 DECK_CSS = '''<style id="deckx">
@@ -240,6 +267,27 @@ DECK_CSS = '''<style id="deckx">
 .s.on .lc .ln{animation:lcDraw 1s .1s cubic-bezier(.4,.1,.2,1) forwards}.s.on .lc .lmg{animation-delay:.25s}
 .s.on .lc .ar{animation:lcFade .8s .6s forwards}.s.on .lc .pt{animation:lcPop .4s forwards}.s.on .lc .cx{animation:lcPop .4s 1.4s forwards}
 @keyframes lcDraw{to{stroke-dashoffset:0}}@keyframes lcFade{to{opacity:1}}@keyframes lcPop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#wait .ww{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:center;flex:1}
+#wait h2{font-size:58px;line-height:1.16;margin-bottom:22px}#wait h2 em{color:#7FEFBD;font-style:normal}
+#wait .lead{font-size:21px;line-height:1.62;margin-bottom:24px}
+#wait .wv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+#wait .wv>div{display:flex;gap:12px;align-items:center;border-radius:16px;padding:14px 16px;background:#1c1615;border:1px solid #2e2523}
+#wait .wv .b{background:#13201b;border-color:#2f6b53}
+#wait .wv em{font-style:normal;font-size:28px}#wait .wv b{display:block;font-size:19px;margin-bottom:3px}
+#wait .wv span{font-size:16px;color:#CBBBAD}#wait .wv u{text-decoration:none;font-weight:800;color:#fff8e6}#wait .wv .b u{color:#7FEFBD}
+#wait .wf{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#wait .wf span{font-size:16px;font-weight:700;background:#1c1615;border:1px solid #2e2523;border-radius:99px;padding:8px 13px}
+#wait .wf span.ok{background:#7FEFBD;color:#0d0a09;border-color:#7FEFBD}#wait .wf i{font-style:normal;color:#8F7D75}
+#wait .wr{background:#161211;border:1px solid #2e2523;border-radius:24px;padding:30px 32px 26px}
+#wait .wt{font-size:20px;font-weight:800;color:#7FEFBD;margin:0 0 18px}#wait .wt small{font-size:15px;color:#8F7D75;font-weight:600}
+#wait .wb{margin-bottom:22px}#wait .wb:last-child{margin-bottom:0}
+#wait .wn{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font-size:21px;font-weight:700;margin-bottom:10px}#wait .wn em{font-style:normal;margin-right:10px}
+#wait .wtr{height:18px;border-radius:99px;background:#2a2321;overflow:hidden}
+#wait .wfl{height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#2f6b53,#7FEFBD);transform-origin:0 50%}
+#wait .wb:last-child .wfl{background:linear-gradient(90deg,#7FEFBD,#E5137E)}
+#wait .wb b{font-size:21px;color:#7FEFBD;white-space:nowrap}#wait .wb:last-child b{color:#ff5aa8}
+.s.on#wait .wfl{animation:wGrow .9s var(--d) cubic-bezier(.2,.8,.2,1) both}
+@keyframes wGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 #ui{z-index:7}
 </style>'''
 
