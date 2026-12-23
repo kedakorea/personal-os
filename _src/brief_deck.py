@@ -20,10 +20,10 @@ def dv(n):
             f'<div class="dvp">{row}</div></section>')
 
 
-def fr(f, p, t, y, g='', cap='', dy=0, m='', y0=None, sc=None):
+def fr(f, p, t, y, g='', cap='', dy=0, m='', y0=None, sc=None, nb=False):
     # y = 1920×1080 화면 기준 '모션이 다 끝난' 위치 · g = 같은 묶음이면 클릭 때 제자리에서 펼쳐짐 · cap = 제목이 위로 밀려나는 장은 제목을 따로 띄움
     return (f'<section class="s fr" data-t="{t}" data-f="{f}" data-p="{p}" data-y="{y}"' + (f' data-g="{g}"' if g else '') +
-            (f' data-cap="{cap}"' if cap else '') + (f' data-dy="{dy}"' if dy else '') + (f' data-m="{m}"' if m else '') + (f' data-y0="{y0}"' if y0 else '') + (f' data-sc="{sc}"' if sc else '') + '></section>')
+            (f' data-cap="{cap}"' if cap else '') + (f' data-dy="{dy}"' if dy else '') + (f' data-m="{m}"' if m else '') + (f' data-y0="{y0}"' if y0 else '') + (f' data-sc="{sc}"' if sc else '') + (' data-nb="1"' if nb else '') + '></section>')
 
 
 COVER = '''<section class="s dark cv" data-t="시작 · 이 자료를 먼저 보는 이유">
@@ -50,6 +50,52 @@ dots = ''.join(f'<g class="pt" style="animation-delay:{.7 + k * .15:.2f}s"><circ
                for k, (t, w) in enumerate(((.13, '+지침'), (.24, '+단가'), (.5, '+말투'), (.72, '+거래처'))))
 xl = ''.join(f'<text x="{P(t, 0)[0]:.1f}" y="{YB + 30}" text-anchor="middle" class="ax">{w}</text>'
              for t, w in ((0, '설치 날'), (.15, '1주'), (.3, '2주'), (.6, '1달'), (.97, '3달~')))
+DASH = """<section class="s" data-t="대시보드는 내 업무에 맞게" id="dash">
+ <div class="dw">
+  <div class="dl">
+   <div class="lab">YOUR DASHBOARD</div>
+   <h2>대시보드는<br><em>내 업무에 맞게</em><br>직접 키워요</h2>
+   <p class="lead">처음엔 기본 화면으로 드려요 — 왼쪽 할 일 · 가운데 오늘 한눈에 · 오른쪽 매니저와 대화. 쓰다가 <b>"이것도 화면에 붙여 줘"</b> 한마디면 필요한 칸이 늘어나 <b>나만의 업무 대시보드</b>가 돼요.</p>
+   <p class="wt">이런 칸을 붙일 수 있어요</p>
+   <div class="wg"><span>📋 할 일</span><span>📅 일정·달력</span><span>🔔 마감 알림</span><span>☀️ 아침 브리핑</span><span>📌 메모판</span><span>📁 최근 만든 파일</span><span>💰 받을 돈 장부</span><span>📊 콘텐츠 일정표</span><span>🗂 거래처 목록</span><span>📨 메일 요약</span><span>✅ 체크리스트</span><span>➕ 필요한 건 뭐든</span></div>
+  </div>
+  <div class="dr"><img class="pc" src="../img/os_page_pc.jpg" alt="퍼스널 OS 실제 화면 — 컴퓨터"><img class="ph" src="../img/os_page_phone.jpg" alt="퍼스널 OS 실제 화면 — 휴대폰"><p>컴퓨터·휴대폰 같은 화면 · 예시 데이터</p></div>
+ </div>
+</section>"""
+FOUND = """<section class="s" data-t="AI를 어떻게 잘 쓰지? 고민하지 마세요" id="found">
+ <div class="fw">
+  <div class="fl2">
+   <div class="lab">TIP · 매니저와 일하는 법</div>
+   <h2>AI를 어떻게 잘 쓰지?<br><em>고민하지 마세요</em></h2>
+   <p class="lead">내 매니저가 다른 사람 AI보다 덜 똑똑해 보여도 괜찮아요. 믿고 계속 <b>나에 대해 알려 주고</b>, 단순한 일이라도 <b>꾸준히 맡겨</b> 보세요. 고민이 생기면 친구에게 말하듯 매니저와 상담하세요.</p>
+   <ol class="ftips">
+    <li><i>1</i><div><b>처음 몇 주는 일부러 많이</b><span>매니저가 대표님을 알아 가는 시간이에요</span></div></li>
+    <li><i>2</i><div><b>컴퓨터로 하던 일이면 먼저 매니저에게</b><span>설마 싶은 일도 한 번 맡겨 보세요</span></div></li>
+    <li><i>3</i><div><b>막히면 "어떻게 하면 돼?"</b><span>방법부터 찾아 와요 · 로그인·결제·인증 같은 마지막 단추만 대표님이</span></div></li>
+   </ol>
+  </div>
+  <div class="fr2">
+   <div class="fst">
+    <p class="sk">FOUNDER'S NOTE · 브랜디움 대표의 실제 이야기</p>
+    <ol>
+     <li><em>🤔</em><b>의심</b><span>"설마 이것도<br>해 주겠어?"</span></li>
+     <li><em>💡</em><b>확신</b><span>끝까지 해 주는 걸<br>한 번 보고 나니</span></li>
+     <li class="hl"><em>🚀</em><b>도전</b><span>매니저와 둘이<br>해냈어요</span><u>🌐 지금 보시는 이 사이트</u><u>📄 특허 출원</u></li>
+     <li><em>😌</em><b>지금</b><span>처음 해 보는 일도<br>무섭지 않아요</span></li>
+    </ol>
+   </div>
+   <div class="fduo">
+    <p class="sk">HUMAN &amp; MANAGER · 역할을 나눠요</p>
+    <div class="dg">
+     <div class="d me"><em>🙋</em><b>대표님</b><small>방향 · 판단</small><div><span>💬 하고 싶은 일 말하기</span><span>👀 결과 보고 고르기</span><span>🔑 로그인·결제·제출</span></div></div>
+     <div class="dx">+</div>
+     <div class="d mg"><em>🧑‍💼</em><b>매니저</b><small>방법 · 실행</small><div><span>🔎 방법 찾기</span><span>🛠 문서·화면 만들기</span><span>📒 연결·기록</span></div></div>
+    </div>
+    <div class="dgo">🎯 하고 싶은 일, 끝까지</div>
+   </div>
+  </div>
+ </div>
+</section>"""
 LEARN = f'''<section class="s" data-t="쓸수록 매니저가 더 많이 해요" id="learn">
  <div class="lab">LEARNING CURVE · 쓸수록</div>
  <div class="lw">
@@ -86,16 +132,16 @@ S1 = [dv('1'),
       fr(1, 1, '한 장 요약 — 내 컴퓨터에 설치된 우리 회사', 31200, y0=29600),
       fr(1, 1, '내 컴퓨터가 우리 회사 본사', 32400)]
 S2 = [dv('2'),
-      fr(2, 2, '이런 장면, 익숙하시죠?', 'pain', dy=150, m='0,725'),
+      fr(2, 2, '이런 장면, 익숙하시죠?', 'pain'),
       fr(2, 2, 'AI도 계단이 있어요', 1030, m='40,0'),
       fr(2, 2, '이유 1 · 쓸수록 나를 아는 매니저', 2150, 'why', y0=1800),
       fr(2, 2, '이유 2 · 배우는 게 아니라 맡기는 것', 2850, 'why'),
       fr(2, 2, '이유 3 · 엔진은 누구나, 회사는 지어야', 4100, 'why'),
-      fr(2, 2, '대시보드는 내 업무에 맞게', 5150),
+      DASH,
       fr(2, 2, '말은 한 사람에게, 일은 부서가', 7500, 'team', y0=6900),
       fr(2, 2, '부서로 나누면', 8150, 'team'),
       fr(2, 2, '같은 AI도 키우는 사람이 차이', 11750, '', 'IT GROWS WITH YOU|같은 AI도, <em>키우는 사람</em>이 차이를 만들어요', 175, '200,860', y0=10200),
-      fr(2, 2, 'AI를 어떻게 잘 쓰지? 고민하지 마세요', 12620, '', 'TIP · 매니저와 일하는 법|AI를 어떻게 잘 쓰지? <em>고민하지 마세요</em>|내 매니저가 다른 사람 AI보다 덜 똑똑해 보여도 괜찮아요. 믿고 계속 나에 대해 알려 주고, 단순한 일이라도 꾸준히 맡겨 보세요.<br>고민이 생기면 친구에게 말하듯 매니저와 상담하세요 — 쓸수록 나를 아는 매니저가 돼요.', 300, '0,885', sc=.6)]
+      FOUND]
 p3 = [OLD[k] for k in OLD if 'data-part' not in OLD[k]]
 t3 = ['오늘 이렇게 진행해요', '설계도 확인']   # 12/22 밤 대표님: 준비물 장 뺌(안내 끝난 뒤 설명)
 S3 = [dv('3')] + [OLD[k] for k in t3]
@@ -128,6 +174,57 @@ DECK_CSS = '''<style id="deckx">
 .dv .dvp span.on{border-color:#7FEFBD;color:#fff8e6}.dv .dvp span.on i{color:#7FEFBD}
 .s.on.dv .dvn{animation:dvIn 1s cubic-bezier(.2,.8,.2,1) both}.s.on.dv .dvw{animation:dvUp .8s .1s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dvIn{from{opacity:0;transform:translate(60px,-54%)}to{opacity:1;transform:translate(0,-54%)}}@keyframes dvUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#dash{padding:56px 64px 92px}
+#dash .dw{display:grid;grid-template-columns:470px 1fr;gap:44px;align-items:center;flex:1}
+#dash .lab{margin-bottom:18px}
+#dash h2{font-size:56px;line-height:1.16;margin-bottom:22px}
+#dash h2 em{color:#7FEFBD;font-style:normal}
+#dash .lead{font-size:19px;line-height:1.62;opacity:.86;margin-bottom:24px}
+#dash .wt{font-size:15px;font-weight:700;color:#7FEFBD;margin:0 0 10px}
+#dash .wg{display:flex;flex-wrap:wrap;gap:8px}
+#dash .wg span{font-size:15px;font-weight:600;background:#1c1615;border:1px solid #2e2523;border-radius:99px;padding:7px 13px}
+#dash .dr{position:relative;padding:0 70px 30px 0}
+#dash .dr .pc{display:block;width:100%;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+#dash .dr .ph{position:absolute;right:0;bottom:0;width:27%;border-radius:22px;border:5px solid #1a1a1a;box-shadow:0 24px 60px rgba(0,0,0,.65)}
+#dash .dr p{position:absolute;left:0;bottom:-6px;font-size:14px;opacity:.5;margin:0}
+#found{padding:56px 70px 92px}
+#found .fw{display:grid;grid-template-columns:1fr 1.12fr;gap:52px;align-items:center;flex:1}
+#found .lab{margin-bottom:18px}
+#found h2{font-size:58px;line-height:1.16;margin-bottom:22px}
+#found h2 em{color:#7FEFBD;font-style:normal}
+#found .lead{font-size:20px;line-height:1.6;opacity:.86;margin-bottom:28px}
+#found .ftips{list-style:none;display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
+#found .ftips li{display:flex;gap:16px;align-items:center;background:#1c1615;border:1px solid #2e2523;border-radius:16px;padding:15px 20px}
+#found .ftips i{flex:none;width:36px;height:36px;border-radius:50%;background:#7FEFBD;color:#0d0a09;font:800 19px/36px Pretendard;text-align:center;font-style:normal}
+#found .ftips b{display:block;font-size:20px;margin-bottom:3px}
+#found .ftips span{font-size:16px;opacity:.7}
+#found .sk{font:700 13px 'Josefin Sans',Pretendard;letter-spacing:.18em;color:#7FEFBD;margin:0 0 16px}
+#found .fst{background:linear-gradient(135deg,#1c1615,#22141a);border:1px solid #2e2523;border-radius:22px;padding:24px 26px 22px;margin-bottom:16px}
+#found .fst ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0;margin:0;position:relative}
+#found .fst ol:before{content:'';position:absolute;left:28px;right:28px;top:27px;height:2px;background:linear-gradient(90deg,#7FEFBD,#E5137E)}
+#found .fst li{position:relative;display:flex;flex-direction:column;gap:6px}
+#found .fst li em{width:56px;height:56px;border-radius:50%;background:#0d0a09;border:2px solid #7FEFBD;display:grid;place-items:center;font-size:27px;font-style:normal;margin-bottom:6px}
+#found .fst li b{font-size:23px}
+#found .fst li span{font-size:15px;line-height:1.45;opacity:.75}
+#found .fst li.hl em{border-color:#E5137E;background:#E5137E}
+#found .fst li.hl b{color:#ff5aa8}
+#found .fst li u{text-decoration:none;font-size:13px;font-weight:700;border-radius:99px;padding:5px 10px;margin-top:2px;width:max-content;background:#7FEFBD;color:#0d0a09}
+#found .fst li u+u{background:#E5137E;color:#fff}
+#found .fduo{background:#fff;color:#1d1715;border-radius:22px;padding:22px 24px 20px;text-align:center}
+#found .fduo .sk{color:#1a9e66;text-align:left}
+#found .dg{display:grid;grid-template-columns:1fr 44px 1fr;gap:12px;align-items:center}
+#found .d{border-radius:16px;padding:16px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px}
+#found .d.me{background:#fbe1ec}#found .d.mg{background:#0d0a09;color:#fff8e6}
+#found .d em{font-style:normal;font-size:30px;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#fff;margin-bottom:6px}
+#found .d.mg em{background:#7FEFBD}
+#found .d b{font-size:24px}
+#found .d small{font-size:14px;font-weight:700;color:#E5137E;margin-bottom:10px}
+#found .d.mg small{color:#7FEFBD}
+#found .d div{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#found .d span{font-size:14.5px;font-weight:600;background:#fff;color:#1d1715;border-radius:99px;padding:6px 11px}
+#found .d.mg span{background:#2a2321;color:#fff8e6}
+#found .dx{width:44px;height:44px;border-radius:50%;background:#0d0a09;color:#fff;font:700 26px/42px Pretendard}
+#found .dgo{display:inline-block;margin-top:14px;background:#E5137E;color:#fff;font-size:19px;font-weight:800;border-radius:99px;padding:12px 30px}
 #learn .lw{display:grid;grid-template-columns:.95fr 1.25fr;gap:40px;align-items:center;flex:1}
 #learn h2{font-size:52px;margin-bottom:24px}#learn .lead{font-size:22px}
 #learn .lg{display:flex;gap:22px;margin-top:28px;font-size:19px;font-weight:700}
@@ -158,8 +255,8 @@ const win=c=>{try{return c.fr.contentWindow}catch(e){return null}};
 function yOf(s,c){const v=s.dataset.y;if(/^\\d+$/.test(v))return +v;const w=win(c),e=w&&w.document.getElementById(v);return e?Math.round(e.getBoundingClientRect().top+w.scrollY)-(v==='hero'?0:40):0;}
 function ready(c){const w=win(c);return w&&w.document.readyState==='complete';}
 /* 12/23 대표님 '파트1-2 작게 보여 → 꽉 차게': 그 장 내용(글·그림·카드) 테두리를 재서 화면에 맞게 확대 */
-function bbox(w,y){const d=w.document;let sec=null,best=1e9;d.querySelectorAll('section').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<=540&&r.bottom>=540&&r.height<best){best=r.height;sec=e}});sec=sec||d.body;
- let L=1e9,T=1e9,Rr=-1e9,B=-1e9;const add=r=>{if(r.width<2||r.height<2||r.bottom<8||r.top>1072||r.right<0||r.left>1920||(r.width>1700&&r.height>860))return;L=Math.min(L,Math.max(0,r.left));T=Math.min(T,Math.max(0,r.top));Rr=Math.max(Rr,Math.min(1920,r.right));B=Math.max(B,Math.min(1080,r.bottom));};
+function bbox(w,y,nb){const d=w.document;let sec=null,best=1e9;d.querySelectorAll('section').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<=540&&r.bottom>=540&&r.height<best){best=r.height;sec=e}});sec=sec||d.body;if(!sec)return null;
+ let L=1e9,T=1e9,Rr=-1e9,B=-1e9;const add=r=>{if(r.width<2||r.height<2||r.bottom<8||r.top>1072||r.right<0||r.left>1920||(r.width>1700&&r.height>860))return;L=Math.min(L,Math.max(0,r.left));T=Math.min(T,Math.max(0,r.top));Rr=Math.max(Rr,Math.min(1920,r.right));B=Math.max(B,nb?r.bottom:Math.min(1080,r.bottom));};
  const hid=e=>{for(let n=e,j=0;n&&n.nodeType===1&&j<12;n=n.parentElement,j++){const cs=w.getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden')return true;}return false;};
  const tw=d.createTreeWalker(sec,NodeFilter.SHOW_TEXT),rg=d.createRange();let n;while(n=tw.nextNode()){if(!n.nodeValue.trim()||hid(n.parentElement))continue;rg.selectNodeContents(n);for(const r of rg.getClientRects())add(r);}
  sec.querySelectorAll('img,svg,canvas,video,picture,*').forEach(e=>{const tg=e.tagName;let m=/^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(tg);if(!m){const cs=w.getComputedStyle(e);m=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0&&cs.borderStyle!=='none';}
@@ -167,9 +264,9 @@ function bbox(w,y){const d=w.document;let sec=null,best=1e9;d.querySelectorAll('
  const bg=w.getComputedStyle(sec).backgroundColor;return L<Rr?{L,T,R:Rr,B,bg}:null;}
 const SC0=.833333,TOP=84,BOT=846;
 function fitAt(s,c,y){if(s.dataset.sc||s.dataset.dy||s.dataset.cap||s.dataset.nofit)return {t:tf(s)};const w=win(c);if(!w)return {t:tf(s)};
- const was=w.scrollY;if(Math.abs(was-y)>1)w.scrollTo({top:y,behavior:'instant'});const b=bbox(w,y);if(Math.abs(was-y)>1)w.scrollTo({top:was,behavior:'instant'});if(!b)return {t:tf(s)};
- const P=34,bw=b.R-b.L+P*2,bh=b.B-b.T+P*2;let S=Math.min(1500/bw,(BOT-TOP)/bh);S=Math.max(SC0,Math.min(SC0*1.8,S));
- let tx=800-(b.L+b.R)/2*S,ty=(TOP+BOT)/2-(b.T+b.B)/2*S;tx=Math.min(0,Math.max(1600-1920*S,tx));ty=Math.min(0,Math.max(900-1080*S,ty));
+ const was=w.scrollY;if(Math.abs(was-y)>1)w.scrollTo({top:y,behavior:'instant'});const b=bbox(w,y,!!s.dataset.nb);if(Math.abs(was-y)>1)w.scrollTo({top:was,behavior:'instant'});if(!b)return {t:tf(s)};
+ const P=34,bw=b.R-b.L+P*2,bh=b.B-b.T+P*2;let S=Math.min(1500/bw,(BOT-TOP)/bh);S=Math.max(.5,Math.min(SC0*1.8,S));
+ let tx=800-(b.L+b.R)/2*S,ty=(TOP+BOT)/2-(b.T+b.B)/2*S;if(1920*S>=1600)tx=Math.min(0,Math.max(1600-1920*S,tx));if(1080*S>=900)ty=Math.min(0,Math.max(900-1080*S,ty));
  return {t:'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+S.toFixed(4)+')',m:[Math.round(ty+(b.T-P)*S),Math.round(ty+(b.B+P)*S)]};}
 function mask(b){const MT=document.getElementById('mt'),MB=document.getElementById('mb');let mm=(b.dataset.m||'0,0').split(',').map(Number);
  if(!b.dataset.m&&b._fm){mm=[b._fm[0]>70?b._fm[0]:0,b._fm[1]<880?b._fm[1]:0];}
