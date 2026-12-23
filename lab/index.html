@@ -8,6 +8,7 @@
 <meta name="robots" content="noindex">
 <link rel="icon" type="image/png" href="../favicon.png">
 <style>
+
 @font-face{font-family:"PT";font-weight:100 499;src:url(fonts/pt400.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"PT";font-weight:500 649;src:url(fonts/pt600.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"PT";font-weight:650 749;src:url(fonts/pt700.woff2) format("woff2");font-display:swap}
@@ -121,25 +122,6 @@ p{margin:0}
 .sum td:first-child{border-left:1px solid var(--line);border-radius:.45em 0 0 .45em;font-weight:800}
 .sum td:last-child{border-right:1px solid var(--line);border-radius:0 .45em .45em 0;color:var(--mint);font-weight:900}
 
-/* ── 원래는 이렇게 (긴 모션) ── */
-.s.mv{padding:34px 60px 30px;justify-content:flex-start;font-size:30px}
-.mvhead{display:flex;align-items:flex-end;justify-content:space-between;gap:1em}
-.mvhead h2{margin:0;font-size:1.6em}
-.mvhead .lab{margin-bottom:.55em}
-.chs{display:flex;gap:.3em;margin:.6em 0 .55em}
-.chs div{flex:1;background:#1a1614;border:1px solid #2e2724;border-radius:.45em;padding:.32em .55em .34em;font-size:.56em;font-weight:800;color:#8f7d75;line-height:1.35;transition:all .3s;white-space:nowrap;overflow:hidden}
-.chs div small{display:block;font-weight:700;font-size:.9em;color:#6d5f58}
-.chs div.cur{background:#3b2a22;border-color:var(--coral);color:var(--cream)}
-.chs div.cur small{color:#f0c7b9}
-.chs div.done{background:#241d1a;color:#cbbcb2}
-.chs div.done small{color:var(--coral)}
-.mvbody{display:grid;grid-template-columns:1fr 8.4em;gap:.6em;flex:1;min-height:0}
-.desk{position:relative;border-radius:.55em;overflow:hidden;background:#cfc4b6;background-image:radial-gradient(#bfb2a2 1.2px,transparent 1.3px);background-size:18px 18px;border:2px solid #bdb0a0}
-.desk .dockbar{position:absolute;left:0;right:0;bottom:0;height:1.25em;background:rgba(67,47,46,.88);display:flex;align-items:center;gap:.35em;padding:0 .6em;z-index:5}
-.desk .dockbar i{width:.72em;height:.72em;border-radius:.2em;background:#8f7d75;display:block}
-.chlabel{position:absolute;left:.5em;top:.5em;z-index:70;background:var(--brown);color:var(--cream);font-weight:900;font-size:.62em;padding:.4em .8em;border-radius:.45em;box-shadow:0 .3em .8em rgba(0,0,0,.3);transition:opacity .3s}
-.chlabel span{color:var(--coral);margin-left:.5em;font-weight:800}
-.act{position:absolute;left:50%;bottom:1.6em;transform:translateX(-50%);z-index:70;background:rgba(13,10,9,.88);color:var(--cream);font-size:.62em;font-weight:700;padding:.45em 1em;border-radius:99px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .win{position:absolute;width:44%;height:52%;background:#fff;border-radius:.32em;box-shadow:0 .35em 1.1em rgba(30,20,15,.35);overflow:hidden;border:1px solid #a99c8d;animation:pop .32s cubic-bezier(.2,1.35,.45,1) both;transition:transform .35s ease,opacity .35s ease}
 .win.bye{transform:scale(.4) translateY(60%);opacity:0}
 @keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
@@ -195,28 +177,67 @@ p{margin:0}
 .cursor svg{width:100%;height:100%;display:block}
 .cursor.clk:after{content:"";position:absolute;left:-.45em;top:-.45em;width:.9em;height:.9em;border-radius:50%;border:3px solid #ff6b57;animation:rip .45s ease-out forwards}
 @keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.8);opacity:0}}
+/* ── 원래는 이렇게 (일마다 한 장씩) ── */
+.s.mv{padding:32px 60px 26px;justify-content:flex-start;font-size:30px}
+.mvtop{display:flex;align-items:center;justify-content:space-between;gap:1em;margin-bottom:.45em}
+.mvtop .lab{margin:0}
+.tchips{display:flex;gap:.25em}
+.tchips div{font-size:.52em;font-weight:800;color:#8f7d75;background:#1a1614;border:1px solid #2e2724;border-radius:99px;padding:.3em .8em;white-space:nowrap}
+.tchips div.cur{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.tchips div.done{color:#cbbcb2;border-color:#4a3a33}
+.sumline{display:flex;gap:.8em;align-items:center;background:#1f1916;border:1px solid #3b2d27;border-radius:.6em;padding:.55em .9em;margin-bottom:.55em}
+.sumline .tn{flex:none;font-size:1.05em;font-weight:900;color:var(--coral);white-space:nowrap}
+.sumline p{font-size:.8em;font-weight:700;line-height:1.45;color:var(--cream)}
+.mvbody{display:grid;grid-template-columns:1fr 8.2em;gap:.6em;flex:1;min-height:0}
+.desk{position:relative;border-radius:.55em;overflow:hidden;background:#cfc4b6;background-image:radial-gradient(#bfb2a2 1.2px,transparent 1.3px);background-size:18px 18px;border:2px solid #bdb0a0}
+.desk .dockbar{position:absolute;left:0;right:0;bottom:0;height:1.2em;background:rgba(67,47,46,.88);display:flex;align-items:center;gap:.35em;padding:0 .6em;z-index:5}
+.desk .dockbar i{width:.7em;height:.7em;border-radius:.2em;background:#8f7d75;display:block}
+.donebadge{position:absolute;right:.6em;top:.6em;z-index:90;background:#a8402f;color:#fff;font-weight:900;font-size:.62em;padding:.45em .9em;border-radius:.5em;transform:rotate(3deg) scale(.6);opacity:0;transition:all .35s cubic-bezier(.2,1.4,.4,1)}
+.mv.fin .donebadge{display:none}
+.capbar{display:flex;align-items:center;gap:.7em;margin-top:.5em;background:var(--cream);color:var(--ink);border-radius:.6em;padding:.5em .9em;min-height:2.3em}
+.capbar .no{flex:none;width:1.55em;height:1.55em;border-radius:50%;background:var(--ink);color:var(--cream);font-weight:900;font-size:.72em;display:flex;align-items:center;justify-content:center}
+.capbar p{flex:1;font-size:.82em;font-weight:800;line-height:1.4}
+.capbar .mvbtn{flex:none}
+.mvbtn{all:unset;cursor:pointer;font-size:.54em;font-weight:800;color:var(--ink);padding:.5em 1em;border:1.5px solid #c8b8a6;border-radius:99px;white-space:nowrap}
+.mvbtn:hover{background:#fff}
 .meter{display:flex;flex-direction:column;gap:.4em}
-.meter .m{flex:1;background:var(--brown);color:var(--cream);border-radius:.55em;padding:.35em .7em;display:flex;flex-direction:column;justify-content:center}
-.meter .m small{font-size:.56em;color:#e0cfc3;font-weight:700}
-.meter .m b{font-size:1.5em;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.meter .m{flex:1;background:var(--brown);color:var(--cream);border-radius:.55em;padding:.3em .7em;display:flex;flex-direction:column;justify-content:center}
+.meter .m small{font-size:.54em;color:#e0cfc3;font-weight:700}
+.meter .m b{font-size:1.45em;font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .meter .m b u{text-decoration:none;font-size:.46em;margin-left:.12em;color:#e0cfc3;font-weight:800}
 .meter .m.t{background:#a8402f}
-.mvfoot{display:flex;align-items:center;gap:.6em;margin-top:.5em}
-.mvfoot .note{flex:1}
-.mvbtn{all:unset;cursor:pointer;font-size:.56em;font-weight:800;color:var(--cream);padding:.5em 1em;border:1.5px solid #4a403b;border-radius:99px;white-space:nowrap}
-.mvbtn:hover{border-color:var(--mint)}
-.mvbtn.mint{background:var(--mint);color:var(--ink);border-color:var(--mint)}
-.total{position:absolute;inset:0;z-index:90;background:rgba(13,10,9,.86);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s}
-.total.show{opacity:1}
-.total .k{font-size:.66em;font-weight:800;letter-spacing:.3em;color:var(--coral);margin-bottom:.6em}
-.total .big{font-size:1.75em;font-weight:900;line-height:1.3;letter-spacing:-.02em;color:var(--cream)}
-.total .big b{color:var(--coral)}
-.total .sm{font-size:.62em;color:#cbbcb2;margin-top:.9em}
-.bigtotal{display:flex;gap:.7em;margin-top:1.2em}
+.bigtotal{display:flex;gap:.7em;margin-top:1.1em}
 .bigtotal div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:.7em;padding:.8em 1em}
 .bigtotal small{display:block;font-size:.58em;color:var(--mute);font-weight:800;letter-spacing:.06em}
-.bigtotal b{font-size:1.8em;font-weight:900;color:var(--coral);letter-spacing:-.02em}
+.bigtotal b{font-size:1.8em;font-weight:900;color:var(--coral);letter-spacing:-.02em;white-space:nowrap}
+.tsum{display:grid;grid-template-columns:repeat(5,1fr);gap:.45em;margin-top:.9em}
+.tsum div{background:#1a1614;border:1px solid #2e2724;border-radius:.55em;padding:.5em .7em;font-size:.62em;color:#cbbcb2;line-height:1.45}
+.tsum div b{display:block;color:var(--cream);font-size:1.2em}
 
+/* ── 실습 칸: 지금 할 일 → 문장 → 설명 ── */
+.s.step{font-size:31px;padding:48px 96px}
+.s.step h2{font-size:1.6em;margin-bottom:.5em}
+.now{background:var(--cream);color:var(--ink);border-radius:.7em;padding:.6em 1em .65em;margin-bottom:.55em;display:flex;gap:.9em;align-items:center}
+.now .nt{flex:none;font-size:.82em;font-weight:900;background:var(--ink);color:var(--cream);border-radius:.45em;padding:.35em .7em;white-space:nowrap}
+.now p{font-size:.86em;font-weight:800;line-height:1.42}
+.now p small{display:block;font-size:.8em;font-weight:700;color:#6a5a53;margin-top:.12em}
+.why{display:grid;grid-template-columns:1fr 11.2em;gap:.9em;margin-top:.8em;padding-top:.7em;border-top:2px dashed #3a332f}
+.why .wt{font-size:.58em;font-weight:800;letter-spacing:.2em;color:var(--mute);margin-bottom:.35em}
+.why .seelist li{font-size:.76em}
+.why .timebox .big{font-size:1.6em}
+.flow3.sm .f{padding:.45em .75em}
+.flow3.sm .f b{font-size:.76em}
+.flow3.sm .f span{font-size:.62em}
+.howgrid{display:grid;grid-template-columns:1fr 11em;gap:1em;align-items:start}
+.hsteps{display:flex;flex-direction:column;gap:.45em}
+.hsteps div{display:flex;gap:.75em;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:.6em;padding:.55em .9em;font-size:.92em;font-weight:800}
+.hsteps div i{font-style:normal;flex:none;width:1.6em;height:1.6em;border-radius:50%;background:var(--mint);color:var(--ink);font-weight:900;font-size:.8em;display:flex;align-items:center;justify-content:center}
+.side{display:flex;flex-direction:column;gap:.45em}
+.side div{background:#1a1614;border:1px dashed #3a332f;border-radius:.55em;padding:.55em .75em;font-size:.6em;color:#cbbcb2;line-height:1.5}
+.side div b{color:var(--cream);display:block;font-size:1.05em}
+.order4{display:flex;gap:.4em;margin-top:.8em;align-items:center;flex-wrap:wrap}
+.order4 span{background:#13221b;border:1px solid #2f5a48;border-radius:99px;padding:.3em .85em;font-size:.66em;font-weight:800;color:var(--mint);white-space:nowrap}
+.order4 em{font-style:normal;color:var(--mute2);font-size:.66em}
 /* ── 진행판 ── */
 .s.board{padding:40px 72px;justify-content:flex-start;font-size:30px}
 .bhead{display:flex;gap:1em;align-items:stretch}
@@ -280,35 +301,34 @@ table.bd{width:100%;border-collapse:separate;border-spacing:.28em;margin-top:.55
 .blanks div span{color:#b7a99f;font-weight:600;margin-left:auto;font-size:9pt}
 .start{margin-top:4mm;background:#1d1715;color:#fff;border-radius:3mm;padding:3mm 4.5mm;display:flex;align-items:center;gap:4mm}
 .start small{font-size:8.5pt;color:#c9bbb0;font-weight:700;white-space:nowrap}
-.start b{font-size:15pt;font-weight:900;color:#7FEFBD;letter-spacing:-.01em}
+.start b{font-size:17pt;font-weight:900;color:#7FEFBD;letter-spacing:-.01em}
 .start span{margin-left:auto;font-size:8pt;color:#c9bbb0;text-align:right;line-height:1.4}
-.st{display:flex;gap:3.5mm;padding:2.6mm 0;border-bottom:.8pt dashed #cbbfb4;align-items:flex-start}
+.st{display:flex;gap:3.5mm;padding:3.8mm 0;border-bottom:.8pt dashed #cbbfb4;align-items:flex-start}
 .st:last-of-type{border-bottom:0}
 .st .cb{flex:none;width:6mm;height:6mm;border:1.6pt solid #1d1715;border-radius:1.4mm;margin-top:.6mm}
 .st .bdy{flex:1}
 .st .tt{font-size:9pt;font-weight:800;color:#2f9a6a;letter-spacing:.02em}
 .st .tt span{color:#9a8a80;font-weight:700;margin-left:1.5mm}
-.st .sx{font-size:11.6pt;font-weight:800;line-height:1.42;margin-top:.6mm;letter-spacing:-.01em}
-.st .rs{font-size:8.6pt;color:#6f5f58;margin-top:.6mm}
+.st .sx{font-size:13.2pt;font-weight:800;line-height:1.42;margin-top:.6mm;letter-spacing:-.01em}
+.st .rs{font-size:9.4pt;color:#6f5f58;margin-top:.6mm}
 .steps5{margin-top:3mm}
 .bonus{margin-top:1.5mm;background:#f3fbf6;border:1pt solid #7FEFBD;border-radius:2.5mm;padding:2.4mm 3.5mm;display:flex;gap:3.5mm;align-items:flex-start}
 .bonus .bdy b{font-size:9pt;color:#2f9a6a}
-.bonus .bdy p{font-size:10.4pt;font-weight:800;line-height:1.42;margin-top:.5mm}
+.bonus .bdy p{font-size:11.6pt;font-weight:800;line-height:1.42;margin-top:.5mm}
 .with{margin-top:2.4mm;font-size:9.4pt;display:flex;gap:3.5mm;align-items:center;padding:0 3.5mm}
 .with b{font-weight:800}
 .sheetfoot{display:grid;grid-template-columns:1.08fr 1fr;gap:4mm;margin-top:3.5mm}
 .tips{background:#f6efe3;border-radius:2.5mm;padding:3mm 4mm}
 .tips h4,.home h4{margin:0 0 1.5mm;font-size:10pt;font-weight:900}
 .tips ul,.home ul{margin:0;padding:0;list-style:none}
-.tips li{font-size:8.8pt;line-height:1.45;padding:.9mm 0 .9mm 4mm;position:relative}
+.tips li{font-size:9.4pt;line-height:1.45;padding:.9mm 0 .9mm 4mm;position:relative}
 .tips li:before{content:"•";position:absolute;left:.5mm;color:#2f9a6a;font-weight:900}
 .tips li b{font-weight:800}
 .home{border:1pt solid #d9ccbb;border-radius:2.5mm;padding:3mm 4mm}
-.home li{font-size:8.8pt;line-height:1.4;padding:.8mm 0 .8mm 5.5mm;position:relative}
+.home li{font-size:9.6pt;line-height:1.4;padding:.8mm 0 .8mm 5.5mm;position:relative}
 .home li:before{content:"";position:absolute;left:0;top:1.6mm;width:3mm;height:3mm;border:1pt solid #1d1715;border-radius:.8mm}
 .home p{font-size:8pt;color:#7a6a62;margin-top:1.2mm;line-height:1.4}
 .paperA4 .end{margin-top:auto;padding-top:3mm;font-size:7.8pt;color:#9a8a80;display:flex;justify-content:space-between}
-
 
 /* ── 좁은 화면: 막대만 작게 (장은 16:9 그대로 맞춰 보임) ── */
 @media (max-width:820px){
@@ -340,6 +360,7 @@ body.export .s{border-radius:0;border:0}
   .paperA4{box-shadow:none;margin:0;width:210mm;height:297mm;min-height:0;padding:13mm 14mm 11mm;font-size:10.6pt;overflow:hidden}
   .blanks{grid-template-columns:1.25fr 1fr}.sheetfoot{grid-template-columns:1.08fr 1fr}
 }
+
 </style>
 </head>
 <body>
@@ -359,205 +380,165 @@ body.export .s{border-radius:0;border:0}
 <section class="s" data-part="1" data-g="시작" id="start">
   <div class="lab">BRAND!UM · 퍼스널 OS</div>
   <h1>오늘의 실습 —<br><em>새해 설명회 준비</em></h1>
-  <p class="lead">1월에 설명회를 연다고 생각하고, <b>말 다섯 마디</b>로 준비를 끝내 봐요.</p>
-  <div class="cards c5 n5 mt3">
+  <p class="lead">1월에 설명회를 연다고 생각하고, <b>말 네 마디</b>로 준비를 끝내 봐요.</p>
+  <div class="cards c4 n5 mt3">
     <div class="card"><div class="num">1</div><h3>🔍 동네 조사</h3><p>근처 비슷한 곳 3곳 비교표</p><div class="min">10분</div></div>
     <div class="card"><div class="num">2</div><h3>📝 신청폼</h3><p>구글 신청폼과 신청 링크</p><div class="min">12분</div></div>
     <div class="card"><div class="num">3</div><h3>🔳 QR 포스터</h3><p>신청 QR 넣은 안내 포스터</p><div class="min">10분</div></div>
-    <div class="card"><div class="num">4</div><h3>🛒 최저가</h3><p>다과 준비물 가격 비교표</p><div class="min">8분</div></div>
-    <div class="card"><div class="num">5</div><h3>📅 챙기기</h3><p>할 일과 전날 알림</p><div class="min">5분</div></div>
+    <div class="card"><div class="num">4</div><h3>📅 챙기기</h3><p>할 일과 전날 알림</p><div class="min">5분</div></div>
   </div>
 </section>
 
-<!-- ═════════ 2 · 원래는 이렇게 ═════════ -->
-<section class="s mv" data-part="2" data-g="원래는" id="before">
-  <div class="mvhead">
-    <div>
-      <div class="lab">원래는 이렇게 · 손으로 하면 (대략)</div>
-      <h2>설명회 하나 준비하려면, <em>이만큼</em> 열고 눌러요</h2>
-    </div>
-  </div>
-  <div class="chs" id="chs"></div>
-  <div class="mvbody">
-    <div class="desk" id="desk">
-      <div class="chlabel" id="chlabel">준비</div>
-      <div class="act" id="act">설명회 준비를 시작해요</div>
-      <div class="dockbar"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="total" id="total">
-        <div class="k">합쳐서 (대략)</div>
-        <div class="big">창 <b id="tw">34</b>개 · 클릭 <b id="tc">208</b>번 · <b id="tt">약 2시간 40분</b></div>
-        <div class="sm">사이트를 오가며 손으로 할 때 · 사람마다 달라요</div>
-      </div>
-    </div>
-    <div class="meter">
-      <div class="m"><small>단계</small><b id="ms">0<u>/ 6</u></b></div>
-      <div class="m"><small>열린 창·탭</small><b id="mw">0<u>개</u></b></div>
-      <div class="m"><small>클릭</small><b id="mc">0<u>번</u></b></div>
-      <div class="m t"><small>걸린 시간</small><b id="mt">0<u>분</u></b></div>
-    </div>
-  </div>
-  <div class="mvfoot noadv">
-    <p class="note">숫자는 손으로 할 때의 대략치예요. → 를 누르면 끝 화면으로, 한 번 더 누르면 다음 장으로 가요.</p>
-    <button class="mvbtn" id="mvReplay">▶ 다시 보기</button>
-    <button class="mvbtn mint" id="mvEnd">⏭ 끝으로</button>
-  </div>
-</section>
+<!-- ═════════ 2 · 원래는 이렇게 (일마다 한 장) ═════════ -->
+<section class="s mv" data-part="2" data-g="조사" data-task="0" id="old-1"></section>
+<section class="s mv" data-part="2" data-g="신청폼" data-task="1" id="old-2"></section>
+<section class="s mv" data-part="2" data-g="QR" data-task="2" id="old-3"></section>
+<section class="s mv" data-part="2" data-g="포스터" data-task="3" id="old-4"></section>
+<section class="s mv" data-part="2" data-g="일정" data-task="4" id="old-5"></section>
 
-<section class="s" data-part="2" data-g="원래는" id="turn">
-  <div class="lab">그래서 오늘은</div>
+<section class="s" data-part="2" data-g="합계" id="old-total">
+  <div class="lab">원래는 이렇게 · 합쳐서 (대략)</div>
   <h1>오늘은 이걸<br><em>말 한마디씩</em>, 실습으로 해 봐요</h1>
   <div class="bigtotal">
-    <div><small>원래는 (대략)</small><b>창 34개</b></div>
-    <div><small>원래는 (대략)</small><b>클릭 208번</b></div>
-    <div><small>원래는 (대략)</small><b>약 2시간 40분</b></div>
+    <div><small>원래는 (대략)</small><b id="bt-w">창 29개</b></div>
+    <div><small>원래는 (대략)</small><b id="bt-c">클릭 175번</b></div>
+    <div><small>원래는 (대략)</small><b id="bt-t">약 2시간 15분</b></div>
   </div>
-  <p class="lead mt2">오늘은 <b>문장 다섯 개</b>를 말하고, 매니저 크롬이 혼자 움직이는 걸 지켜봐요.</p>
+  <div class="tsum" id="tsum"></div>
+  <p class="note mt1">손으로 사이트를 오가며 할 때의 대략치예요. 사람마다 달라요.</p>
 </section>
 
 <!-- ═════════ 3 · 오늘의 실습 ═════════ -->
-<section class="s" data-part="3" data-g="시작" id="lab-start">
-  <div class="lab">오늘의 실습 · 새해 설명회 준비</div>
-  <h2>먼저, 매니저에게 <em>이렇게</em> 말해요</h2>
-  <div class="say big"><q>오늘의 실습 시작해줘</q><button class="cp">📋 복사</button></div>
-  <p class="lead mt2">내 노트북 첫 화면에 다섯 칸 진행바가 뜨고, 첫 문장을 알려 줘요.</p>
+<section class="s" data-part="3" data-g="진행 방법" id="lab-how">
+  <div class="lab">오늘의 실습 · 진행 방법</div>
+  <h2>지금부터 <em>4칸을 차례로</em> 해요 — 이렇게 진행돼요</h2>
+  <div class="howgrid">
+    <div class="hsteps">
+      <div><i>1</i>화면의 문장을 📋 복사해요</div>
+      <div><i>2</i>내 매니저 채팅창에 붙여 넣고 보내요</div>
+      <div><i>3</i>매니저가 일하는 동안 화면을 지켜봐요</div>
+      <div><i>4</i>끝나면 진행바가 한 칸 차고, 매니저가 다음 문장을 알려 줘요</div>
+    </div>
+    <div class="side">
+      <div><b>‘우리 원(회사)’이라고만</b>매니저가 인터뷰를 보고 알아서 맞춰요</div>
+      <div><b>결과는 모두 달라요</b>지역이 달라서 같은 문장이어도 달라요</div>
+      <div><b>막히면 넘어가도 돼요</b>“넘어가”라고 하고 앞 화면을 같이 봐요</div>
+    </div>
+  </div>
+  <div class="order4"><span>시작 말</span><em>→</em><span>1 동네 조사</span><em>→</em><span>2 신청폼</span><em>→</em><span>3 QR·포스터</span><em>→</em><span>4 챙기기</span><em>· 다음 장부터 한 칸씩</em></div>
 </section>
 
-<section class="s" data-part="3" data-g="시작" id="lab-how">
-  <div class="lab">오늘의 실습 · 하는 법</div>
-  <h2>모두 <em>같은 문장</em>을 말해요</h2>
-  <div class="row" style="align-items:flex-start;gap:1.2em">
-    <div style="flex:1">
-      <div class="flow3">
-        <div class="f"><div class="n">1</div><div><b>“우리 원(회사)”이라고만 말해요</b><span>매니저가 인터뷰를 보고 맞춰요 — 원장님은 학부모님 설명회, 대표님은 손님 설명회로.</span></div></div>
-        <div class="f"><div class="n">2</div><div><b>“우리 근처”는 각자 동네로</b><span>지역이 다 달라서, 같은 말이어도 결과는 모두 달라요.</span></div></div>
-        <div class="f"><div class="n">3</div><div><b>한 칸 끝나면 진행바가 한 칸 차요</b><span>매니저가 스스로 체크하고, 다음 문장을 알려 줘요.</span></div></div>
-        <div class="f"><div class="n">4</div><div><b>시간이 넘으면 앞 화면으로 같이 봐요</b><span>못 한 칸은 ‘집에서 이어 하기’ 맨 위로 가요.</span></div></div>
-      </div>
-    </div>
-    <div style="width:12.6em;flex:none">
-      <img class="shot" src="img/card_progress.jpg" alt="대시보드의 실습 진행바 — 2/5 완료" style="width:100%">
-      <p class="cap">내 노트북 첫 화면의 진행바 (리허설 화면)</p>
-    </div>
+<section class="s step" data-part="3" data-g="시작 말" id="lab-start">
+  <div class="lab">오늘의 실습 <span class="tag">시작 말</span></div>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>아래 문장을 복사해서 매니저 채팅창에 붙여 넣고 보내세요<small>📋 복사 누르기 → 채팅창에 붙여넣기 → 보내기</small></p></div>
+  <div class="say big"><q>오늘의 실습 시작해줘</q><button class="cp">📋 복사</button></div>
+  <div class="why" style="grid-template-columns:1fr">
+    <div><div class="wt">이렇게 돼요</div>
+    <ul class="seelist"><li>내 노트북 첫 화면에 네 칸 진행바가 떠요</li><li>매니저가 1칸 문장을 알려 줘요 — 다음 장의 문장과 같아요</li></ul></div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="1 조사" id="s1">
+<section class="s step" data-part="3" data-g="1 조사" id="s1">
   <div class="lab">오늘의 실습 <span class="tag">1칸 · 🔍 동네 조사</span></div>
-  <h2>매니저 크롬이 <em>대신 조사해요</em></h2>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>아래 문장을 복사해서 매니저 채팅창에 붙여 넣고 보내세요<small>📋 복사 누르기 → 채팅창에 붙여넣기 → 보내기</small></p></div>
   <div class="say"><q>1월에 우리 원(회사)에서 고객 대상 설명회를 열 거야. 먼저 우리 근처 비슷한 곳 3곳 찾아서 어떤 프로그램·가격·특징으로 홍보하는지 비교표로 정리해 줘</q><button class="cp">📋 복사</button></div>
-  <div class="today">
+  <div class="why">
+    <div><div class="wt">이렇게 돼요</div>
     <ul class="seelist">
-      <li>크롬이 혼자 열려 검색하고, 블로그·공개 자료를 하나씩 읽어요</li>
-      <li>비교표 파일이 내 폴더에 생겨요<small>어디서 본 내용인지 주소까지 적고, 못 찾은 칸은 ‘확인 못 함’으로 둬요</small></li>
-      <li class="me">지켜보기만 하면 돼요</li>
-    </ul>
+      <li>매니저 크롬이 혼자 열려 검색하고, 다른 원 블로그·공개 자료를 하나씩 읽어요</li>
+      <li>내가 찾아다니지 않아도 비교표 파일이 생겨요<small>어디서 본 내용인지 주소까지 적고, 못 찾은 칸은 ‘확인 못 함’으로 둬요</small></li>
+      <li class="me">화면을 지켜보기만 하면 돼요</li>
+    </ul></div>
     <div class="timebox"><small>리허설에서 걸린 시간</small><div class="big">약 2분 30초</div><hr><div class="cls">실습 시간 10분</div></div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="2 신청폼" id="s2">
+<section class="s step" data-part="3" data-g="2 신청폼" id="s2">
   <div class="lab">오늘의 실습 <span class="tag">2칸 · 📝 신청폼</span></div>
-  <h2>질문이 <em>저절로 입력</em>돼요</h2>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>아래 문장을 복사해서 채팅창에 붙여 넣고 보내세요<small>구글 로그인 창이 뜨면, 그때만 직접 로그인해요</small></p></div>
   <div class="say"><q>우리 원(회사)에서 하는 설명회 참가 신청폼 만들어 줘. 이름·연락처·참석 인원·궁금한 점 받게.</q><button class="cp">📋 복사</button></div>
-  <div class="today">
+  <div class="why">
+    <div><div class="wt">이렇게 돼요</div>
     <ul class="seelist">
       <li>구글폼이 열리고 제목·질문이 저절로 채워져요</li>
-      <li>게시까지 끝나고, 부모님(손님)께 보낼 <b>신청 링크</b>가 나와요</li>
-      <li class="me">처음 한 번, 크롬 창에서 구글 로그인만 직접<small>비밀번호는 매니저에게 알려 주지 않아요</small></li>
-    </ul>
+      <li>게시까지 끝나면 부모님(손님)께 보낼 <b>신청 링크</b>가 나와요</li>
+      <li class="me">비밀번호는 매니저에게 알려 주지 않아요 — 직접 넣어요</li>
+    </ul></div>
     <div class="timebox"><small>리허설에서 걸린 시간</small><div class="big">약 1분 30초</div><hr><div class="cls">실습 시간 12분</div></div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="3 포스터" id="s3">
+<section class="s step" data-part="3" data-g="3 포스터" id="s3">
   <div class="lab">오늘의 실습 <span class="tag">3칸 · 🔳 QR·포스터</span></div>
-  <h2>고르고, 말로 <em>다듬기만</em> 해요</h2>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>아래 문장을 복사해서 채팅창에 붙여 넣고 보내세요<small>버튼이 뜨면 눌러서 고르기만 하면 돼요 (다음 장)</small></p></div>
   <div class="say"><q>조사한 것 보고 우리 강점 3가지 뽑아서, 신청 링크 QR 넣은 설명회 안내 포스터 디자인이 필요해</q><button class="cp">📋 복사</button></div>
-  <div class="today">
-    <div class="flow3">
-      <div class="f"><div class="n">1</div><div><b>📝 내용 초안 + 버튼이 떠요</b><span>제목 추천은 버튼으로, 분위기·색·말투·사진도 눌러서 골라요</span></div></div>
-      <div class="f"><div class="n">2</div><div><b>배치가 다른 시안 3장</b><span>QR은 아까 만든 신청폼으로 연결돼요</span></div></div>
-      <div class="f"><div class="n">3</div><div><b>번호 고르고 말로 다듬기</b><span>“2번이 좋아. 제목 더 크게 해 줘”처럼</span></div></div>
-    </div>
+  <div class="why">
+    <div><div class="wt">이렇게 돼요</div>
+    <div class="flow3 sm">
+      <div class="f"><div class="n">1</div><div><b>내용 초안과 버튼이 떠요</b><span>분위기·색·말투·사진을 눌러서 골라요</span></div></div>
+      <div class="f"><div class="n">2</div><div><b>배치가 다른 시안 3장이 나와요</b><span>QR은 2칸에서 만든 신청폼으로 연결돼요</span></div></div>
+      <div class="f"><div class="n">3</div><div><b>번호 고르고 말로 다듬어요</b><span>“2번이 좋아. 제목 더 크게 해 줘”처럼</span></div></div>
+    </div></div>
     <div class="timebox"><small>리허설에서 걸린 시간</small><div class="big">약 1~2분</div><hr><div class="cls">시안 3장까지 · 실습 시간 10분</div></div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="3 포스터" id="s3-buttons">
-  <div class="lab">3칸 · 포스터 ① 누르기만</div>
-  <div class="row" style="gap:1.6em">
+<section class="s step" data-part="3" data-g="3 포스터" id="s3-buttons">
+  <div class="lab">3칸 · 포스터 ① 버튼 고르기</div>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>채팅창에 뜬 버튼을 눌러 고르고, ‘이대로 만들어 줘’를 누르세요<small>고칠 글이 있으면 입력칸에 적고 누르면 같이 가요</small></p></div>
+  <div class="row" style="gap:1.4em;align-items:flex-start">
     <div style="flex:1">
-      <h2>글 대신 <em>버튼</em>으로 골라요</h2>
+      <div class="wt" style="font-size:.58em;font-weight:800;letter-spacing:.2em;color:var(--mute);margin:.4em 0 .35em">이렇게 돼요</div>
       <ul class="seelist">
-        <li>포스터에 들어갈 내용 초안이 먼저 떠요<small>모르는 칸은 ‘?’로 비워 두고, 고칠 글은 입력칸에 적어요</small></li>
+        <li>포스터에 들어갈 내용 초안이 먼저 떠요<small>모르는 칸은 ‘?’로 비워 둬요</small></li>
         <li>어디에 쓰나 · 분위기 · 색 · 말투를 눌러요</li>
-        <li>“이대로 만들어 줘”를 누르면 시안이 시작돼요</li>
+        <li>마음에 드는 포스터 사진을 보내면 <b>분위기·색만</b> 참고해요<small>그 사진·로고·문구는 가져오지 않아요</small></li>
       </ul>
-      <p class="note mt2">마음에 드는 포스터 사진이 있으면 보내 주세요. <b>분위기·색만</b> 참고하고, 그 사진·로고·문구는 가져오지 않아요.</p>
     </div>
-    <div style="width:17.5em;flex:none">
-      <img class="shot" src="img/poster_buttons.jpg" alt="포스터 디자인 인터뷰 — 분위기·색·말투 버튼" style="width:100%;max-height:19.5em;object-fit:contain">
+    <div style="width:13.5em;flex:none">
+      <img class="shot" src="img/poster_buttons.jpg" alt="포스터 디자인 인터뷰 — 분위기·색·말투 버튼" style="width:100%;max-height:15.5em;object-fit:contain">
       <p class="cap">리허설 화면 — 포스터 디자인 인터뷰</p>
     </div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="3 포스터" id="s3-drafts">
+<section class="s step" data-part="3" data-g="3 포스터" id="s3-drafts">
   <div class="lab">3칸 · 포스터 ② 시안 3장 → ③ 말로 다듬기</div>
-  <h2 style="margin-bottom:.5em">배치가 다른 <em>시안 3장</em>이 한 번에</h2>
-  <img class="shot" src="img/poster_3drafts.jpg" alt="포스터 시안 3장 — 사진형, 카드형, 팝형" style="width:100%;max-height:16.6em;object-fit:contain;background:#ecebef">
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>마음에 드는 번호를 말하고, 고칠 곳은 말로 하세요<small>예: “2번이 좋아. 제목 더 크게 해 줘”</small></p></div>
+  <img class="shot" src="img/poster_3drafts.jpg" alt="포스터 시안 3장 — 사진형, 카드형, 팝형" style="width:100%;max-height:14.2em;object-fit:contain;background:#ecebef">
   <div class="row mt1" style="justify-content:space-between;gap:1em">
     <p class="note">리허설 시안(가상의 유치원) · 휴대폰으로 QR을 찍으면 신청폼이 열려요</p>
     <p class="note">인쇄 전 최종 확인은 <b>직접</b> 해요</p>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="4 최저가" id="s4">
-  <div class="lab">오늘의 실습 <span class="tag">4칸 · 🛒 준비물 최저가</span></div>
-  <h2>가격·배송비를 <em>표로 비교</em>해요</h2>
-  <div class="say"><q>설명회 다과용 생수 500ml 20병이랑 일회용 컵 최저가 3곳씩 비교해 줘</q><button class="cp">📋 복사</button></div>
-  <div class="today">
-    <ul class="seelist">
-      <li>쇼핑 검색을 낮은 가격순으로 보고, 같은 수량끼리 비교해요</li>
-      <li>가격·배송비 비교표가 생겨요<small>로그인해야 보이는 배송비는 ‘확인 못 함’으로 남을 수 있어요</small></li>
-      <li class="me">사지는 않아요 — 주문·결제는 직접</li>
-    </ul>
-    <div class="timebox"><small>리허설에서 걸린 시간</small><div class="big">약 2분</div><hr><div class="cls">실습 시간 8분</div></div>
-  </div>
-</section>
-
-<section class="s" data-part="3" data-g="5 챙기기" id="s5">
-  <div class="lab">오늘의 실습 <span class="tag">5칸 · 📅 챙기기</span></div>
-  <h2>전날 아침에 <em>먼저 알려 줘요</em></h2>
+<section class="s step" data-part="3" data-g="4 챙기기" id="s4">
+  <div class="lab">오늘의 실습 <span class="tag">4칸 · 📅 챙기기</span></div>
+  <div class="now"><div class="nt">👉 지금 할 일</div><p>아래 문장을 복사해서 채팅창에 붙여 넣고 보내세요<small>날짜를 물어보면 생각해 둔 설명회 날짜를 말해 주세요</small></p></div>
   <div class="say"><q>설명회 날짜 할 일에 넣고, 신청 마감 전날이랑 설명회 전날 알려 줘</q><button class="cp">📋 복사</button></div>
-  <div class="today">
+  <div class="why">
+    <div><div class="wt">이렇게 돼요</div>
     <ul class="seelist">
       <li>대시보드 할 일에 두 줄이 생겨요 — 신청 마감, 설명회 당일</li>
       <li>각각 <b>전날 아침 9시</b>에 휴대폰으로 알림이 가요</li>
       <li class="me">날짜가 바뀌면 말로 고쳐요<small>휴대폰 알림은 컴퓨터가 켜져 있을 때 가요</small></li>
-    </ul>
+    </ul></div>
     <div class="timebox"><small>리허설에서 걸린 시간</small><div class="big">약 20초</div><hr><div class="cls">실습 시간 5분</div></div>
   </div>
 </section>
 
-<section class="s" data-part="3" data-g="다섯 칸 끝" id="lab-done">
-  <div class="lab">오늘의 실습 · 다섯 칸 끝</div>
-  <div class="row" style="align-items:center;gap:1.4em">
-    <div style="flex:1">
-      <h2 style="margin-bottom:.45em">다섯 칸 다 하면 <em>축하 화면</em>이 떠요</h2>
-      <table class="sum">
-        <tr><th>칸</th><th>리허설에서 걸린 시간</th></tr>
-        <tr><td>🔍 동네 조사</td><td>약 2분 30초</td></tr>
-        <tr><td>📝 신청폼</td><td>약 1분 30초</td></tr>
-        <tr><td>🔳 QR·포스터</td><td>약 1~2분</td></tr>
-        <tr><td>🛒 준비물 최저가</td><td>약 2분</td></tr>
-        <tr><td>📅 챙기기</td><td>약 20초</td></tr>
-      </table>
-    </div>
-    <div style="width:17em;flex:none">
-      <img class="shot" src="img/card_done.jpg" alt="다섯 칸을 다 끝내면 뜨는 축하 화면" style="width:100%">
-      <p class="cap">휴대폰으로 찍어 두세요 (리허설 화면)</p>
-    </div>
+<section class="s" data-part="3" data-g="네 칸 끝" id="lab-done">
+  <div class="lab">오늘의 실습 · 네 칸 끝</div>
+  <h2 style="margin-bottom:.5em">네 칸 다 하면 <em>축하 화면</em>이 떠요 🎉</h2>
+  <div class="row" style="align-items:flex-start;gap:1.2em">
+    <table class="sum" style="flex:1">
+      <tr><th>칸</th><th>리허설에서 걸린 시간</th></tr>
+      <tr><td>🔍 동네 조사</td><td>약 2분 30초</td></tr>
+      <tr><td>📝 신청폼</td><td>약 1분 30초</td></tr>
+      <tr><td>🔳 QR·포스터</td><td>약 1~2분</td></tr>
+      <tr><td>📅 챙기기</td><td>약 20초</td></tr>
+    </table>
+    <div class="card hl" style="width:11em;flex:none"><div class="ic">📸</div><h3>휴대폰으로 찍어 두세요</h3><p>축하 화면이 뜨면 기념으로 한 장!</p></div>
   </div>
 </section>
 
@@ -595,7 +576,7 @@ body.export .s{border-radius:0;border:0}
 
 <section class="s" data-part="5" data-g="보너스" id="bonus">
   <div class="lab">⭐ 보너스 <span class="tag d">해도 되고, 안 해도 돼요</span></div>
-  <h2>다섯 칸 다 끝난 분부터 — <em>체험학습 장소 찾기</em></h2>
+  <h2>네 칸 다 끝난 분부터 — <em>체험학습 장소 찾기</em></h2>
   <div class="say"><q>우리 원(회사) 근처에서 아이들(또는 고객) 체험학습·견학 갈 만한 곳 5곳 찾아서 주소·거리·요금·예약 방법 표로 정리해 줘</q><button class="cp">📋 복사</button></div>
   <ul class="seelist mt2">
     <li>크롬이 지역 관광·체험 사이트를 돌며 표로 정리해요</li>
@@ -626,7 +607,7 @@ body.export .s{border-radius:0;border:0}
   <div class="cards c2">
     <div class="card"><div class="k">설명회 날짜가 정해지면</div><h3>포스터·신청폼 고치기</h3><p>“설명회 1월 ○일로 정했어. 포스터랑 신청폼 고쳐 줘”</p></div>
     <div class="card"><div class="k">신청이 들어오면</div><h3>인원 확인</h3><p>“신청 몇 명이야?” — 궁금한 점 적은 분도 같이 물어봐요</p></div>
-    <div class="card"><div class="k">마감 전날 아침</div><h3>휴대폰 알림을 보고</h3><p>“다과 최저가 다시 비교해 줘”</p></div>
+    <div class="card"><div class="k">마감 전날 아침</div><h3>휴대폰 알림을 보고</h3><p>“신청한 분들 명단 표로 정리해 줘”</p></div>
     <div class="card"><div class="k">매일 아침</div><h3>하루 한 번 물어보기</h3><p>“오늘 할 일 알려 줘”로 하루를 시작해요</p></div>
   </div>
 </section>
@@ -634,11 +615,10 @@ body.export .s{border-radius:0;border:0}
 <section class="s" data-part="6" data-g="끝" id="end">
   <div class="lab">오늘의 실습 · 끝</div>
   <h1>수고하셨어요!<br><em>오늘 만든 것</em></h1>
-  <div class="cards c5 n5 mt3">
+  <div class="cards c4 n5 mt3">
     <div class="card"><h3>🔍 비교표</h3></div>
     <div class="card"><h3>📝 신청폼</h3></div>
     <div class="card"><h3>🔳 QR 포스터</h3></div>
-    <div class="card"><h3>🛒 가격표</h3></div>
     <div class="card"><h3>📅 할 일 두 줄</h3></div>
   </div>
   <p class="lead mt2">모두 내 컴퓨터에 남아 있어요. 이제 질문 받고, 다 같이 단체 사진 찍어요 📸</p>
@@ -665,8 +645,7 @@ body.export .s{border-radius:0;border:0}
       <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">1 · 🔍 동네 조사 <span>10분</span></div><div class="sx">1월에 우리 원(회사)에서 고객 대상 설명회를 열 거야. 먼저 우리 근처 비슷한 곳 3곳 찾아서 어떤 프로그램·가격·특징으로 홍보하는지 비교표로 정리해 줘</div><div class="rs">→ 크롬이 혼자 검색하고 읽어요 · 비교표 파일</div></div></div>
       <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">2 · 📝 신청폼 <span>12분</span></div><div class="sx">우리 원(회사)에서 하는 설명회 참가 신청폼 만들어 줘. 이름·연락처·참석 인원·궁금한 점 받게.</div><div class="rs">→ 구글폼이 저절로 · 신청 링크 (구글 로그인 한 번은 직접)</div></div></div>
       <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">3 · 🔳 QR·포스터 <span>10분</span></div><div class="sx">조사한 것 보고 우리 강점 3가지 뽑아서, 신청 링크 QR 넣은 설명회 안내 포스터 디자인이 필요해</div><div class="rs">→ 버튼으로 분위기·색·말투 고르기 → 시안 3장 → 번호 고르고 말로 다듬기</div></div></div>
-      <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">4 · 🛒 준비물 최저가 <span>8분</span></div><div class="sx">설명회 다과용 생수 500ml 20병이랑 일회용 컵 최저가 3곳씩 비교해 줘</div><div class="rs">→ 가격·배송비 비교표 (사지는 않아요)</div></div></div>
-      <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">5 · 📅 챙기기 <span>5분</span></div><div class="sx">설명회 날짜 할 일에 넣고, 신청 마감 전날이랑 설명회 전날 알려 줘</div><div class="rs">→ 할 일 두 줄 + 전날 아침 휴대폰 알림</div></div></div>
+      <div class="st"><div class="cb"></div><div class="bdy"><div class="tt">4 · 📅 챙기기 <span>5분</span></div><div class="sx">설명회 날짜 할 일에 넣고, 신청 마감 전날이랑 설명회 전날 알려 줘</div><div class="rs">→ 할 일 두 줄 + 전날 아침 휴대폰 알림</div></div></div>
     </div>
     <div class="bonus"><div class="st" style="padding:0;border:0"><div class="cb"></div></div><div class="bdy"><b>⭐ 보너스 — 다 끝난 분부터, 해도 되고 안 해도 돼요</b><p>우리 원(회사) 근처에서 아이들(또는 고객) 체험학습·견학 갈 만한 곳 5곳 찾아서 주소·거리·요금·예약 방법 표로 정리해 줘</p></div></div>
     <div class="with"><b>🤝 함께</b> 서로 QR 찍어 신청해 보고 → 내 매니저에게 <b>“신청 몇 명이야?”</b></div>
@@ -693,6 +672,7 @@ body.export .s{border-radius:0;border:0}
 </div>
 
 
+
 <script>
 (function(){
 "use strict";
@@ -701,10 +681,10 @@ var STEPS=[
  {ic:"🔍",t:"동네 조사",m:10,say:"1월에 우리 원(회사)에서 고객 대상 설명회를 열 거야. 먼저 우리 근처 비슷한 곳 3곳 찾아서 어떤 프로그램·가격·특징으로 홍보하는지 비교표로 정리해 줘"},
  {ic:"📝",t:"신청폼",m:12,say:"우리 원(회사)에서 하는 설명회 참가 신청폼 만들어 줘. 이름·연락처·참석 인원·궁금한 점 받게."},
  {ic:"🔳",t:"QR·포스터",m:10,say:"조사한 것 보고 우리 강점 3가지 뽑아서, 신청 링크 QR 넣은 설명회 안내 포스터 디자인이 필요해"},
- {ic:"🛒",t:"최저가",m:8,say:"설명회 다과용 생수 500ml 20병이랑 일회용 컵 최저가 3곳씩 비교해 줘"},
  {ic:"📅",t:"챙기기",m:5,say:"설명회 날짜 할 일에 넣고, 신청 마감 전날이랑 설명회 전날 알려 줘"},
  {ic:"⭐",t:"보너스",m:10,say:"우리 원(회사) 근처에서 아이들(또는 고객) 체험학습·견학 갈 만한 곳 5곳 찾아서 주소·거리·요금·예약 방법 표로 정리해 줘"}
 ];
+var NS=4;
 var qs=new URLSearchParams(location.search);
 var EXPORT=qs.has("export");
 if(EXPORT) document.body.classList.add("export");
@@ -735,10 +715,8 @@ var OUT=function(d){return [{transform:"none",opacity:1},{transform:"translateX(
 function go(n,inst){
   n=Math.max(0,Math.min(slides.length-1,n));
   if(n===cur) return;
-  /* 긴 모션이 도는 중에 → 를 누르면 먼저 끝 화면으로 */
-  if(!inst && cur>=0 && slides[cur].id==="before" && n===cur+1 && MV.running){ MV.finish(); return; }
   var d=n>cur?1:-1, a=cur>=0?slides[cur]:null, b=slides[n];
-  if(a && a.id==="before") MV.stop();
+  if(a) leave(a);
   cur=n;
   if(a){
     if(inst||EXPORT){a.classList.remove("on");}
@@ -796,6 +774,7 @@ stage.addEventListener("touchend",function(e){
   if(tx===null) return; var dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; tx=null;
   if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){ if(dx<0) next(); else prev(); }
 });
+stage.addEventListener("click",function(){},true);
 /* 휠·트랙패드 */
 var lock=0;
 stage.addEventListener("wheel",function(e){
@@ -823,51 +802,47 @@ function copyText(txt,btn){
   b.addEventListener("click",function(e){e.stopPropagation();copyText(b.parentNode.querySelector("q").textContent.trim(),b);});
 });
 
-/* ═════ 원래는 이렇게 — 긴 모션 ═════ */
-var CH=[
- {n:"조사",w:8,c:45,m:40,ev:[
-  ["search","네이버 검색 — 우리 동네 유치원","검색창에 ‘우리 동네 유치원’ 입력하고 결과 훑기",4],
-  ["blog","○○유치원 블로그 — 설명회 후기","블로그를 열어 설명회 글 찾기",6],
-  ["blog","△△유치원 홈페이지 — 프로그램","홈페이지 메뉴를 뒤져 프로그램 안내 찾기",6],
-  ["map","지도 — 근처 유치원","지도에서 근처 원 위치 확인",5],
-  ["sheet","공개 자료 — 원비·운영시간","원비·운영시간 표 찾아보기",6],
-  ["blog","□□유치원 블로그 — 특별활동","특별활동 글을 하나씩 읽기",6],
-  ["memo","메모장 — 베껴 적기","본 내용을 메모장에 베껴 적기",6],
-  ["sheet","엑셀 — 비교표 만들기","엑셀에 표를 만들고 하나씩 옮겨 적기",6]]},
- {n:"신청폼",w:6,c:35,m:20,ev:[
-  ["login","구글 로그인","구글 로그인 — 아이디·비밀번호 입력",4],
-  ["folder","구글 드라이브 — 새로 만들기","새로 만들기 → 구글 설문지",3],
-  ["form","제목 없는 설문지","제목·설명 입력",4],
-  ["form","질문 1~4 입력","질문마다 입력 — 이름·연락처·참석 인원·궁금한 점",12],
-  ["form","질문 유형 바꾸기","유형 바꾸기 — 단답형·객관식, 필수 켜기",8],
-  ["chat","게시 → 링크 복사","게시하고 신청 링크 복사",4]]},
- {n:"QR",w:3,c:10,m:10,ev:[
-  ["search","검색 — QR 코드 만들기","QR 만드는 사이트 찾기",3],
-  ["qr","QR 만들기 사이트","신청 링크 붙여 넣고 QR 만들기",4],
-  ["folder","다운로드 폴더 — QR 그림","QR 그림 저장하고 다시 찾기",3]]},
- {n:"포스터",w:6,c:60,m:50,ev:[
-  ["design","디자인 툴 — 템플릿 찾기","디자인 툴에서 템플릿 고르기",10],
-  ["design","템플릿 — 글자 바꾸기","제목·날짜·장소 글자 하나씩 바꾸기",14],
-  ["blog","무료 사진 사이트","어울리는 사진 찾고 내려받기",10],
-  ["font","글꼴 찾기","글꼴 바꿔 보고 크기 맞추기",10],
-  ["poster","QR 붙이기","QR 그림 올려 크기·자리 맞추기",10],
-  ["folder","저장 — PNG·PDF","파일로 저장하기",6]]},
- {n:"최저가",w:7,c:40,m:30,ev:[
-  ["shop","쇼핑 검색 — 생수 500ml 20병","쇼핑 검색 — 생수 500ml 20병",6],
-  ["shop","쇼핑몰 ① — 상품 보기","새 탭 — 쇼핑몰 ① 상품 보기",6],
-  ["shop","쇼핑몰 ② — 상품 보기","새 탭 — 쇼핑몰 ② 상품 보기",6],
-  ["shop","쇼핑몰 ③ — 배송비 확인","새 탭 — 배송비 하나씩 확인",6],
-  ["shop","쇼핑 검색 — 일회용 컵","일회용 컵도 처음부터 다시",6],
-  ["sheet","계산기 — 배송비 더하기","가격에 배송비 더하기",5],
-  ["memo","메모 — 가격·배송비","가격·배송비 메모해 두기",5]]},
- {n:"일정",w:4,c:18,m:10,ev:[
-  ["cal","캘린더 — 설명회 날짜","캘린더에 설명회 날짜 등록",5],
-  ["cal","캘린더 — 신청 마감일","신청 마감일 따로 등록",5],
-  ["memo","알람 ① — 마감 전날","알람 따로 — 마감 전날",4],
-  ["memo","알람 ② — 설명회 전날","알람 따로 — 설명회 전날",4]]}
+/* ═════ 원래는 이렇게 — 일마다 한 장, 장마다 자기 모션만 ═════ */
+var TASKS=[
+ {n:"조사",ic:"🔍",w:8,c:45,m:40,sum:"검색창에 검색해 보며 우리 동네 다른 원은 설명회를 어떻게 하는지 하나하나 찾아봐요",ev:[
+  ["search","네이버 검색 — 우리 동네 유치원","먼저 네이버 검색창에 ‘우리 동네 유치원’을 쳐 봐요",4],
+  ["blog","○○유치원 블로그 — 설명회 후기","검색 결과를 하나씩 눌러, 블로그에 설명회 글이 있나 봐요",6],
+  ["blog","△△유치원 홈페이지 — 프로그램","홈페이지 메뉴를 이리저리 눌러 프로그램 안내를 찾아요",6],
+  ["map","지도 — 근처 유치원","지도에서 우리 원과 얼마나 가까운지도 확인하고요",5],
+  ["sheet","공개 자료 — 원비·운영시간","원비·운영시간은 공개 자료 사이트에서 또 찾아봐요",6],
+  ["blog","□□유치원 블로그 — 특별활동","세 번째 원 블로그도 처음부터 다시 훑어요",6],
+  ["memo","메모장 — 베껴 적기","본 내용을 잊기 전에 메모장에 베껴 적고",6],
+  ["sheet","엑셀 — 비교표 만들기","마지막으로 엑셀을 열어 표로 하나씩 옮겨 적어요",6]]},
+ {n:"신청폼",ic:"📝",w:8,c:42,m:25,sum:"구글 설문지를 새로 만들어 빈 창에서부터 항목을 하나하나 채우고, 개인정보 수집 동의 글도 넣어야 하는데 문구를 잘 모르니 AI한테 물어봐 가며 한 땀 한 땀 복사해 넣어 신청폼 링크를 만들어요",ev:[
+  ["login","구글 로그인","구글에 로그인하고",4],
+  ["folder","구글 드라이브 — 새로 만들기","드라이브에서 ‘새로 만들기 → 구글 설문지’를 눌러요",3],
+  ["form","제목 없는 설문지","텅 빈 설문지에 제목과 설명부터 적고",4],
+  ["form","질문 하나씩 입력","이름·연락처·참석 인원·궁금한 점, 질문을 하나씩 만들어요",12],
+  ["form","질문 유형 바꾸기","질문마다 단답형·객관식을 바꾸고 ‘필수’도 켜요",8],
+  ["chat","AI 채팅 — 개인정보 동의 문구","개인정보 수집 동의 글은 잘 모르니 AI한테 물어보고",3],
+  ["form","동의 문구 붙여넣기","받은 문구를 한 땀 한 땀 복사해 붙여 넣어요",4],
+  ["chat","게시 → 링크 복사","드디어 게시! 신청폼 링크를 복사해 둬요",4]]},
+ {n:"QR",ic:"🔳",w:3,c:10,m:10,sum:"이제 신청폼으로 연결되는 QR도 만들어야겠죠! QR 만드는 사이트에서 링크 붙여넣기 → 만들기 → 저장 순서로 QR 그림을 저장해요",ev:[
+  ["search","검색 — QR 코드 만들기","QR 만드는 사이트부터 검색해서 찾고",3],
+  ["qr","QR 만들기 사이트","신청폼 링크를 붙여 넣고 ‘만들기’를 눌러요",4],
+  ["folder","다운로드 폴더 — QR 그림","QR 그림을 저장하고, 어디 저장됐는지 폴더에서 찾아요",3]]},
+ {n:"포스터",ic:"🎨",w:6,c:60,m:50,sum:"저장한 QR을 설명회 포스터에 붙여요 — 디자인 툴 열기, 템플릿 찾기, 글 바꾸기, 사진 찾기, QR 붙이기, 저장…",ev:[
+  ["design","디자인 툴 열기","디자인 툴을 열고 로그인해요",6],
+  ["design","템플릿 찾기","설명회에 어울리는 템플릿을 한참 골라요",10],
+  ["font","글 바꾸기","제목·날짜·장소 글자를 하나씩 바꾸고 크기도 맞춰요",16],
+  ["blog","무료 사진 사이트","어울리는 사진을 찾아 내려받아 넣고",10],
+  ["poster","QR 붙이기","아까 저장한 QR 그림을 올려 자리·크기를 맞춰요",10],
+  ["folder","저장 — PNG·PDF","마지막으로 파일로 저장해요",8]]},
+ {n:"일정",ic:"📅",w:4,c:18,m:10,sum:"설명회 날짜와 신청 마감일을 캘린더에 따로 적고, 잊지 않게 알람도 하나씩 맞춰요",ev:[
+  ["cal","캘린더 — 설명회 날짜","캘린더를 열어 설명회 날짜를 적고",5],
+  ["cal","캘린더 — 신청 마감일","신청 마감일도 따로 하나 더 적어요",5],
+  ["memo","알람 ① — 마감 전날","휴대폰 알람을 마감 전날로 맞추고",4],
+  ["memo","알람 ② — 설명회 전날","설명회 전날 알람도 하나 더 맞춰요",4]]}
 ];
-var TOT={w:0,c:0,m:0}; CH.forEach(function(c){TOT.w+=c.w;TOT.c+=c.c;TOT.m+=c.m;});
+var TOT={w:0,c:0,m:0}, BEFORE=[];
+TASKS.forEach(function(t){BEFORE.push({w:TOT.w,c:TOT.c,m:TOT.m});TOT.w+=t.w;TOT.c+=t.c;TOT.m+=t.m;});
 function hm(m){m=Math.round(m); if(m<60) return [m,"분"]; var h=Math.floor(m/60),r=m%60; return [h+"시간"+(r?" "+r:""),r?"분":""];}
+function hmText(m){var t=hm(m);return t[0]+t[1];}
 var CUR_SVG='<svg viewBox="0 0 24 24"><path d="M4 2l15 11-7 1.2 4 7.3-3 1.5-4-7.4L4 20z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>';
 function body(kind){
   var L=function(c){return '<div class="ln'+(c?' l'+c:'')+'"></div>';};
@@ -890,87 +865,76 @@ function body(kind){
   }
   return L()+L();
 }
-var POS=[[3,14],[38,17],[14,32],[50,34],[6,42],[30,24],[52,12],[22,40]];
-var MV=(function(){
-  var desk=document.getElementById("desk"), chs=document.getElementById("chs"), lab=document.getElementById("chlabel"), act=document.getElementById("act"), total=document.getElementById("total");
-  var ms=document.getElementById("ms"),mw=document.getElementById("mw"),mc=document.getElementById("mc"),mt=document.getElementById("mt");
-  var timers=[], cursor=null, st={w:0,c:0,m:0,s:0};
-  var api={running:false};
+
+var POS=[[3,6],[38,9],[14,26],[50,28],[6,38],[30,18],[52,4],[22,34]];
+var CIRC="①②③④⑤⑥⑦⑧";
+function Player(sec){
+  var ti=+sec.dataset.task, T=TASKS[ti], B0=BEFORE[ti];
+  var chips=TASKS.map(function(t,i){return '<div class="'+(i<ti?'done':i===ti?'cur':'')+'">'+(i+1)+' '+t.n+'</div>';}).join("");
+  sec.innerHTML='<div class="mvtop"><div class="lab">원래는 이렇게 · 손으로 하면 (대략)</div><div class="tchips">'+chips+'</div></div>'+
+   '<div class="sumline"><div class="tn">'+(ti+1)+' '+T.n+'</div><p>'+T.sum+'</p></div>'+
+   '<div class="mvbody"><div class="desk"><div class="dockbar"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="donebadge">'+T.n+' 끝 — 창 '+T.w+'개 · 클릭 '+T.c+'번 · 약 '+hmText(T.m)+'</div></div>'+
+   '<div class="meter"><div class="m"><small>단계</small><b class="ms"></b></div><div class="m"><small>지금까지 연 창·탭</small><b class="mw"></b></div><div class="m"><small>지금까지 클릭</small><b class="mc"></b></div><div class="m t"><small>지금까지 걸린 시간</small><b class="mt"></b></div></div></div>'+
+   '<div class="capbar noadv"><div class="no">▶</div><p class="cp2">'+T.sum.split(/[,—!]/)[0]+'…</p><button class="mvbtn">▶ 다시 보기</button></div>';
+  var desk=sec.querySelector(".desk"), cap=sec.querySelector(".cp2"), no=sec.querySelector(".capbar .no");
+  var ms=sec.querySelector(".ms"),mw=sec.querySelector(".mw"),mc=sec.querySelector(".mc"),mt=sec.querySelector(".mt");
+  var timers=[], cursor=null, st;
   function setN(el,v,u){el.innerHTML=v+"<u>"+u+"</u>";}
-  function paint(){setN(ms,st.s,"/ 6");setN(mw,st.w,"개");setN(mc,st.c,"번");var t=hm(st.m);setN(mt,t[0],t[1]);}
-  function chips(active,doneUpTo){
-    var h=""; CH.forEach(function(c,i){
-      var cls=i<doneUpTo?"done":(i===active?"cur":"");
-      h+='<div class="'+cls+'">'+(i+1)+' '+c.n+'<small>'+(i<doneUpTo||i===active?'창 '+c.w+' · '+(c.m<60?c.m+'분':hm(c.m)[0]+hm(c.m)[1]):'')+'</small></div>';
-    }); chs.innerHTML=h;
-  }
-  function clearWins(anim){
-    [].forEach.call(desk.querySelectorAll(".win"),function(w,k){
-      if(anim){setTimeout(function(){w.classList.add("bye");},k*60);setTimeout(function(){w.remove();},k*60+400);} else w.remove();
-    });
-  }
+  function paint(){setN(ms,ti+1,"/ "+TASKS.length);setN(mw,st.w,"개");setN(mc,st.c,"번");var t=hm(st.m);setN(mt,t[0],t[1]);}
   function addWin(e,i,instant){
     var p=POS[i%POS.length], d=document.createElement("div"); d.className="win";
     d.style.left=p[0]+"%";d.style.top=p[1]+"%";d.style.zIndex=10+i;
     if(instant) d.style.animation="none";
     d.innerHTML='<div class="tb"><i></i><i></i><i></i><span>'+e[1]+'</span></div><div class="bd">'+body(e[0])+'</div>';
-    desk.insertBefore(d,lab);
+    desk.appendChild(d);
     cursor.style.left=(p[0]+20)+"%";cursor.style.top=(p[1]+28)+"%";
-    cursor.classList.remove("clk"); void cursor.offsetWidth; cursor.classList.add("clk");
+    if(!instant){cursor.classList.remove("clk"); void cursor.offsetWidth; cursor.classList.add("clk");}
   }
   function reset(){
-    timers.forEach(clearTimeout); timers=[]; api.running=false;
-    clearWins(false); if(cursor) cursor.remove();
+    timers.forEach(clearTimeout); timers=[];
+    [].forEach.call(desk.querySelectorAll(".win,.cursor"),function(n){n.remove();});
     cursor=document.createElement("div");cursor.className="cursor";cursor.innerHTML=CUR_SVG;desk.appendChild(cursor);
-    st={w:0,c:0,m:0,s:0}; paint(); chips(-1,0); total.classList.remove("show");
-    lab.textContent="준비"; act.textContent="설명회 준비를 시작해요";
+    st={w:B0.w,c:B0.c,m:B0.m}; paint(); sec.classList.remove("fin");
   }
-  var EV=1650, CHGAP=1500;
-  api.play=function(){
-    reset(); api.running=true;
-    var t=900;
-    CH.forEach(function(c,ci){
+  var EV=2300;
+  function play(){
+    reset();
+    no.textContent="▶"; cap.textContent=T.n+" — 시작해요";
+    T.ev.forEach(function(e,ei){
       timers.push(setTimeout(function(){
-        st.s=ci+1; paint(); chips(ci,ci);
-        lab.innerHTML=(ci+1)+" "+c.n+"<span>창 "+c.w+"개 · 클릭 "+c.c+"번 · 약 "+(c.m<60?c.m+"분":hm(c.m).join(""))+"</span>";
-      },t));
-      t+=500;
-      c.ev.forEach(function(e,ei){
-        timers.push(setTimeout(function(){
-          addWin(e,ei,false); act.textContent=e[2];
-          st.w++; st.c+=e[3]; st.m+=c.m/c.ev.length; paint();
-        },t));
-        t+=EV;
-      });
-      timers.push(setTimeout(function(){ clearWins(true); chips(ci+1<CH.length?-1:-1,ci+1); act.textContent=(ci+1)+" "+c.n+" 끝 — 다음 일로"; },t));
-      t+=CHGAP;
+        addWin(e,ei,false); no.textContent=CIRC[ei]||ei+1; cap.textContent=e[2];
+        st.w++; st.c+=e[3]; st.m+=T.m/T.ev.length; paint();
+      },600+ei*EV));
     });
-    timers.push(setTimeout(api.finish,t));
-  };
-  api.finish=function(){
-    timers.forEach(clearTimeout); timers=[]; api.running=false;
-    if(!cursor){cursor=document.createElement("div");cursor.className="cursor";cursor.innerHTML=CUR_SVG;desk.appendChild(cursor);}
-    clearWins(false);
-    var last=CH[CH.length-1]; CH[0].ev.slice(0,5).concat(last.ev).forEach(function(e,i){addWin(e,i,true);});
-    st={w:TOT.w,c:TOT.c,m:TOT.m,s:6}; paint(); chips(-1,6);
-    lab.textContent="설명회 준비 — 끝"; act.textContent="사이트를 오가며 손으로 한 일";
-    total.classList.add("show");
-  };
-  api.stop=function(){ timers.forEach(clearTimeout); timers=[]; api.running=false; };
-  api.total=TOT;
-  return api;
+    timers.push(setTimeout(finish,600+T.ev.length*EV));
+  }
+  function finish(){
+    reset();
+    T.ev.forEach(function(e,ei){addWin(e,ei,true);});
+    st={w:B0.w+T.w,c:B0.c+T.c,m:B0.m+T.m}; paint();
+    no.textContent="✓"; cap.textContent=T.n+" 끝 — 이 일에만 창 "+T.w+"개 · 클릭 "+T.c+"번 · 약 "+hmText(T.m)+" (대략)";
+    sec.classList.add("fin");
+  }
+  function stop(){timers.forEach(clearTimeout); timers=[];}
+  sec.querySelector(".mvbtn").addEventListener("click",function(e){e.stopPropagation();play();});
+  return {play:play,finish:finish,stop:stop};
+}
+var PLAYERS={};
+[].forEach.call(document.querySelectorAll("section.mv"),function(s){PLAYERS[s.id]=Player(s);});
+(function(){
+  document.getElementById("bt-w").textContent="창 "+TOT.w+"개";
+  document.getElementById("bt-c").textContent="클릭 "+TOT.c+"번";
+  document.getElementById("bt-t").textContent="약 "+hmText(TOT.m);
+  document.getElementById("tsum").innerHTML=TASKS.map(function(t,i){return '<div><b>'+(i+1)+' '+t.n+'</b>창 '+t.w+' · 클릭 '+t.c+' · '+hmText(t.m)+'</div>';}).join("");
 })();
-(function(){var t=hm(TOT.m);document.getElementById("tw").textContent=TOT.w;document.getElementById("tc").textContent=TOT.c;document.getElementById("tt").textContent="약 "+t[0]+t[1];})();
-document.getElementById("mvReplay").onclick=function(e){e.stopPropagation();MV.play();};
-document.getElementById("mvEnd").onclick=function(e){e.stopPropagation();MV.finish();};
-
+function leave(s){ if(PLAYERS[s.id]) PLAYERS[s.id].stop(); }
 function enter(s){
-  if(s.id==="before"){ if(EXPORT) MV.finish(); else MV.play(); }
+  if(PLAYERS[s.id]){ if(EXPORT) PLAYERS[s.id].finish(); else PLAYERS[s.id].play(); }
   if(s.id==="board") drawBoard();
 }
 
 /* ═════ 진행판 ═════ */
-var KEY="brandium_lab_board_v1";
+var KEY="brandium_lab_board_v2";
 var B;
 try{B=JSON.parse(localStorage.getItem(KEY))||null;}catch(x){B=null;}
 if(!B||!B.cells) B={names:["","","","",""],cells:{},step:0};
@@ -979,24 +943,24 @@ var bd=document.getElementById("bd");
 function esc(t){return (t||"").replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 function drawBoard(){
   var h='<tr><th class="nm"></th>';
-  STEPS.forEach(function(s,c){h+='<th data-c="'+c+'" class="'+(c===B.step?'cur':'')+'">'+s.ic+'<br>'+(c<5?(c+1)+' ':'')+s.t+'</th>';});
+  STEPS.forEach(function(s,c){h+='<th data-c="'+c+'" class="'+(c===B.step?'cur':'')+'">'+s.ic+'<br>'+(c<NS?(c+1)+' ':'')+s.t+'</th>';});
   h+='<th class="tt"></th></tr>';
   var all=0;
   for(var r=0;r<5;r++){
     var n=0;
     h+='<tr><td class="nm"><div contenteditable="true" spellcheck="false" data-r="'+r+'">'+(esc(B.names[r])||String.fromCharCode(65+r)+" 자리")+'</div></td>';
-    for(var c=0;c<6;c++){
-      var v=B.cells[r+"-"+c]||0; if(v===1&&c<5){n++;}
+    for(var c=0;c<=NS;c++){
+      var v=B.cells[r+"-"+c]||0; if(v===1&&c<NS){n++;}
       h+='<td data-r="'+r+'" data-c="'+c+'" class="v'+v+(c===B.step?' cur':'')+'">'+(v===1?'✓':v===2?'넘어감':'')+'</td>';
     }
     all+=n;
-    h+='<td class="tt">'+n+'/5</td></tr>';
+    h+='<td class="tt">'+n+'/'+NS+'</td></tr>';
   }
   bd.innerHTML=h;
-  document.getElementById("allbar").style.width=(all/25*100)+"%";
-  document.getElementById("allnum").innerHTML='다 같이 <b>'+all+'</b> / 25칸';
+  document.getElementById("allbar").style.width=(all/(5*NS)*100)+"%";
+  document.getElementById("allnum").innerHTML='다 같이 <b>'+all+'</b> / '+(5*NS)+'칸';
   var s=STEPS[B.step];
-  document.getElementById("bw").innerHTML='지금 칸<b>'+(B.step<5?(B.step+1)+'칸':'⭐')+'</b>'+s.t;
+  document.getElementById("bw").innerHTML='지금 칸<b>'+(B.step<NS?(B.step+1)+'칸':'⭐')+'</b>'+s.t;
   document.getElementById("bq").textContent=s.say;
   if(!tRun&&!tTouched) setTimer(s.m*60); else paint();
 }
@@ -1017,7 +981,7 @@ var tLeft=600,tRun=false,tEnd=0,tInt=null,tTouched=false;
 var clock=document.getElementById("clock"),timerEl=document.getElementById("timer"),tgo=document.getElementById("tgo");
 function fmt(s){var neg=s<0;s=Math.abs(s);var m=Math.floor(s/60),x=s%60;return (neg?"+":"")+m+":"+(x<10?"0":"")+x;}
 function paint(){clock.textContent=fmt(tLeft);timerEl.classList.toggle("over",tLeft<=0);timerEl.classList.toggle("run",tRun&&tLeft>0);tgo.textContent=tRun?"⏸ 멈춤":"▶ 시작";
-  document.getElementById("tlab").textContent=tLeft<=0?"시간 됐어요 — 앞 화면으로 같이 보고 넘어가요":(B.step<5?(B.step+1)+"칸 · ":"보너스 · ")+STEPS[B.step].m+"분";}
+  document.getElementById("tlab").textContent=tLeft<=0?"시간 됐어요 — 앞 화면으로 같이 보고 넘어가요":(B.step<NS?(B.step+1)+"칸 · ":"보너스 · ")+STEPS[B.step].m+"분";}
 function setTimer(sec){tLeft=sec;paint();}
 function startTimer(){tRun=true;tTouched=true;tEnd=Date.now()+tLeft*1000;clearInterval(tInt);tInt=setInterval(function(){tLeft=Math.round((tEnd-Date.now())/1000);paint();},250);paint();}
 function stopTimer(){tRun=false;clearInterval(tInt);paint();}
@@ -1040,7 +1004,7 @@ if(qs.has("i")) start=+qs.get("i");
 else if(h){ for(var i=0;i<slides.length;i++) if(slides[i].id===h) start=i; }
 fit(); drawBoard(); go(start,true);
 if(h==="sheet") openSheet();
-window.__lab={count:slides.length,go:function(n){go(n,true);},ids:slides.map(function(s){return s.id;}),mv:MV};
+window.__lab={count:slides.length,go:function(n){go(n,true);},ids:slides.map(function(s){return s.id;}),players:PLAYERS};
 })();
 </script>
 </body>
