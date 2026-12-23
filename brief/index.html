@@ -454,7 +454,24 @@ const tf=s=>{const sc=+(s.dataset.sc||.833333);return 'translate('+((1600-1920*s
 const win=c=>{try{return c.fr.contentWindow}catch(e){return null}};
 function yOf(s,c){const v=s.dataset.y;if(/^\d+$/.test(v))return +v;const w=win(c),e=w&&w.document.getElementById(v);return e?Math.round(e.getBoundingClientRect().top+w.scrollY)-(v==='hero'?0:40):0;}
 function ready(c){const w=win(c);return w&&w.document.readyState==='complete';}
-function put(c,k,fin){const w=win(c);if(!w)return;c.at=k;c.t=Date.now();c.fr.style.transition='none';c.fr.style.transform=tf(S[k]);w.scrollTo({top:(!fin&&S[k].dataset.y0)?+S[k].dataset.y0:yOf(S[k],c),behavior:'instant'});c.fin=!!fin||!S[k].dataset.y0;}
+/* 12/23 대표님 '파트1-2 작게 보여 → 꽉 차게': 그 장 내용(글·그림·카드) 테두리를 재서 화면에 맞게 확대 */
+function bbox(w,y){const d=w.document;let sec=null,best=1e9;d.querySelectorAll('section').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<=540&&r.bottom>=540&&r.height<best){best=r.height;sec=e}});sec=sec||d.body;
+ let L=1e9,T=1e9,Rr=-1e9,B=-1e9;const add=r=>{if(r.width<2||r.height<2||r.bottom<8||r.top>1072||r.right<0||r.left>1920||(r.width>1700&&r.height>860))return;L=Math.min(L,Math.max(0,r.left));T=Math.min(T,Math.max(0,r.top));Rr=Math.max(Rr,Math.min(1920,r.right));B=Math.max(B,Math.min(1080,r.bottom));};
+ const hid=e=>{for(let n=e,j=0;n&&n.nodeType===1&&j<12;n=n.parentElement,j++){const cs=w.getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden')return true;}return false;};
+ const tw=d.createTreeWalker(sec,NodeFilter.SHOW_TEXT),rg=d.createRange();let n;while(n=tw.nextNode()){if(!n.nodeValue.trim()||hid(n.parentElement))continue;rg.selectNodeContents(n);for(const r of rg.getClientRects())add(r);}
+ sec.querySelectorAll('img,svg,canvas,video,picture,*').forEach(e=>{const tg=e.tagName;let m=/^(IMG|SVG|CANVAS|VIDEO|PICTURE)$/i.test(tg);if(!m){const cs=w.getComputedStyle(e);m=(cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0&&cs.borderStyle!=='none';}
+  if(m&&!hid(e))add(e.getBoundingClientRect());});
+ const bg=w.getComputedStyle(sec).backgroundColor;return L<Rr?{L,T,R:Rr,B,bg}:null;}
+const SC0=.833333,TOP=84,BOT=846;
+function fitAt(s,c,y){if(s.dataset.sc||s.dataset.dy||s.dataset.cap||s.dataset.nofit)return {t:tf(s)};const w=win(c);if(!w)return {t:tf(s)};
+ const was=w.scrollY;if(Math.abs(was-y)>1)w.scrollTo({top:y,behavior:'instant'});const b=bbox(w,y);if(Math.abs(was-y)>1)w.scrollTo({top:was,behavior:'instant'});if(!b)return {t:tf(s)};
+ const P=34,bw=b.R-b.L+P*2,bh=b.B-b.T+P*2;let S=Math.min(1500/bw,(BOT-TOP)/bh);S=Math.max(SC0,Math.min(SC0*1.8,S));
+ let tx=800-(b.L+b.R)/2*S,ty=(TOP+BOT)/2-(b.T+b.B)/2*S;tx=Math.min(0,Math.max(1600-1920*S,tx));ty=Math.min(0,Math.max(900-1080*S,ty));
+ return {t:'translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+S.toFixed(4)+')',m:[Math.round(ty+(b.T-P)*S),Math.round(ty+(b.B+P)*S)]};}
+function mask(b){const MT=document.getElementById('mt'),MB=document.getElementById('mb');let mm=(b.dataset.m||'0,0').split(',').map(Number);
+ if(!b.dataset.m&&b._fm){mm=[b._fm[0]>70?b._fm[0]:0,b._fm[1]<880?b._fm[1]:0];}
+ MT.style.display=b.dataset.f&&mm[0]?'block':'none';MT.style.height=(mm[0]+40)+'px';MB.style.display=b.dataset.f&&mm[1]?'block':'none';MB.style.height=(900-mm[1]+40)+'px';MB.style.top=(mm[1]-40)+'px';MB.style.bottom='auto';}
+function put(c,k,fin){const w=win(c);if(!w)return;c.at=k;c.t=Date.now();c.fr.style.transition='none';const y=yOf(S[k],c);const F=fitAt(S[k],c,y);c.fr.style.transform=F.t;S[k]._fm=F.m;if(k===i)mask(S[k]);w.scrollTo({top:(!fin&&S[k].dataset.y0)?+S[k].dataset.y0:y,behavior:'instant'});c.fin=!!fin||!S[k].dataset.y0;}
 function slot(k,avoid){const s=S[k];if(!s||!s.dataset.f)return null;const L=FL.filter(c=>c.dataset.pg===s.dataset.f);
  return L.find(c=>c.at===k&&c!==avoid)||L.find(c=>c!==avoid&&c!==cur)||L.find(c=>c!==avoid);}
 function prep(k,fin){const s=S[k];if(!s||!s.dataset.f)return;const c=slot(k,cur);if(c&&(c.at!==k||c.fin!==!!fin)&&ready(c))put(c,k,fin);}
@@ -465,14 +482,14 @@ function finish(){if(!playing)return false;cancelAnimationFrame(raf);const {c,y1
 const IN=d=>[{transform:'translateX('+(70*d)+'px)',opacity:0},{transform:'none',opacity:1}],OUT=d=>[{transform:'none',opacity:1},{transform:'translateX('+(-70*d)+'px)',opacity:0}];
 function ui(b){document.getElementById('pn').textContent=(i+1)+' / '+S.length;document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
  history.replaceState(null,'','#'+(i+1));if(b.dataset.f){PL.textContent=PN[b.dataset.p];PL.style.display='block'}else PL.style.display='none';
- const mm=(b.dataset.m||'0,0').split(',').map(Number),MT=document.getElementById('mt'),MB=document.getElementById('mb');MT.style.display=b.dataset.f&&mm[0]?'block':'none';MT.style.height=(mm[0]+40)+'px';MB.style.display=b.dataset.f&&mm[1]?'block':'none';MB.style.height=(900-mm[1]+40)+'px';MB.style.top=(mm[1]-40)+'px';MB.style.bottom='auto';
+ mask(b);
  const cp=b.dataset.cap;if(cp){const [k,h,pp]=cp.split('|');CAP.innerHTML='<div class="k">'+k+'</div><h2>'+h+'</h2>'+(pp?'<p>'+pp+'</p>':'');CAP.style.display='block'}else CAP.style.display='none';}
 function glide(c,y0,y1,t){cancelAnimationFrame(raf);const w=win(c);let st=0;const D=950;playing={c,y1};
  const f=ts=>{if(t!==tok||!playing)return;if(!st)st=ts;const p=Math.min(1,(ts-st)/D),e=1-Math.pow(1-p,3);w.scrollTo({top:y0+(y1-y0)*e,behavior:'instant'});if(p<1)raf=requestAnimationFrame(f);else playing=null;};raf=requestAnimationFrame(f);}
 function go(n,inst){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;if(!inst&&n===i+1&&finish())return;playing=null;const d=n>i?1:-1,a=S[i],b=S[n],t=++tok;cancelAnimationFrame(raf);
  const prev=i;i=n;ui(b);
  // 같은 묶음 카드: 보이는 화면에서 그대로 펼침
- if(!inst&&a&&b.dataset.f&&a.dataset.g&&a.dataset.g===b.dataset.g&&cur&&cur.at===prev){const c=cur;c.at=n;c.fin=true;c.fr.style.transition='transform .95s cubic-bezier(.2,.8,.2,1)';c.fr.style.transform=tf(b);glide(c,yOf(a,c),yOf(b,c),t);setTimeout(()=>{if(t===tok)prep(n+1)},1000);return;}
+ if(!inst&&a&&b.dataset.f&&a.dataset.g&&a.dataset.g===b.dataset.g&&cur&&cur.at===prev){const c=cur;c.at=n;c.fin=true;c.fr.style.transition='transform .95s cubic-bezier(.2,.8,.2,1)';const F=fitAt(b,c,yOf(b,c));b._fm=F.m;mask(b);c.fr.style.transform=F.t;glide(c,yOf(a,c),yOf(b,c),t);setTimeout(()=>{if(t===tok)prep(n+1)},1000);return;}
  const old=a?(a.dataset.f?cur:a):null;
  const fin=d<0||inst&&false;let nx;if(b.dataset.f){nx=slot(n,null);if(nx.at!==n||nx.fin!==(fin||!b.dataset.y0))put(nx,n,fin);}else nx=b;
  const wait=b.dataset.f?Math.max(0,420-(Date.now()-(nx.t||0))):0;
