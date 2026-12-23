@@ -409,6 +409,7 @@ async function detail(id) {
      <button class="btn g" id="kit" ${c.design ? "" : "disabled"}>📦 내 컴퓨터로 받기</button>
      <button class="btn r" id="del" style="margin-left:auto">삭제</button></div>
      <p class="note" id="pubst">${(c.intake || {}).kit ? `✅ 승인됨 — ${E(new Date(c.intake.kit.at).toLocaleString("ko-KR"))} 고객 페이지에 키트를 올렸습니다 (${E(c.intake.kit.name)}, ${Math.round((c.intake.kit.size || 0) / 1024)}KB) · <a href="#" id="unpub">승인 취소</a>` : (["컨펌", "설치"].includes(c.stage) ? "⏳ 고객이 확정했습니다 — <b>승인</b>을 누르면 고객 전용 페이지에서 각자 설치 키트를 받습니다" : "")}</p>
+     <p class="note">🎯 <b>오늘의 실습</b>(설치 끝나면 대시보드에 바로 뜸) <select id="pack" style="width:auto;margin:0 6px" ${c.design ? "" : "disabled"}>${[["", "없음 — 띄우지 않음"], ["새해설명회_준비", "새해 설명회 준비 (원장님 단체 실습)"], ["튜토리얼", "일반 튜토리얼"]].map(([v, t]) => `<option value="${v}" ${(((c.design || {}).설정 || {}).실습팩 || "") === v ? "selected" : ""}>${t}</option>`).join("")}</select><button class="btn g" type="button" id="svpack" ${c.design ? "" : "disabled"}>실습 저장</button> <span class="note">— 저장 뒤 키트를 다시 올려야 반영돼요</span></p>
      <p class="note">고객 링크: <a href="${E(link)}" target="_blank">${E(link)}</a> — 고객이 이 주소로 들어가면 이어서 인터뷰·제안서·컨펌을 할 수 있습니다.</p>
      <p class="note">📘 <b>사용 가이드</b> — ${(c.intake || {}).guide ? `<a href="${E(c.intake.guide)}" target="_blank" rel="noopener"><b>가이드 열기 ↗</b></a> · <a href="#" id="gcp">고객 안내 문구 복사</a> · 고객 전용 페이지에 '📘 내 사용 가이드 열기' 버튼이 보입니다` : "아직 없음 — 가이드를 만든 뒤 주소를 넣으면 고객 전용 페이지에 버튼이 생깁니다"}<br>
       <input id="gurl" value="${E((c.intake || {}).guide || "")}" placeholder="https://mybrandium.com/g/…" style="width:60%;margin:4px 6px 0 0"><button class="btn g" type="button" id="gsv">가이드 주소 저장</button></p>
@@ -435,6 +436,7 @@ async function detail(id) {
   $("gsv").onclick = async () => { const r = await A({ action: "a_guide", id, url: $("gurl").value }); if (!r.ok) return alert("저장하지 못했습니다: " + (r.error || "")); detail(id); };
   if ($("gcp")) $("gcp").onclick = async (e) => { e.preventDefault(); const gs = (c.design || {}).설정 || {}, gj = gs.직함 || "매니저", gm = (c.chief || "").trim() && c.chief.trim() !== gj ? c.chief.trim() + " " + gj : gj, gh = "대표님";   // 브랜디움이 보내는 글 — 매니저가 부르는 호칭(예: 캡틴) 말고 대표님으로
     await navigator.clipboard.writeText(`[브랜디움] ${c.name} ${gh}, 오늘 퍼스널 OS 설치를 모두 마쳤습니다. 함께해 주셔서 감사합니다 😊\n이제 ${gm}에게 편하게 일을 맡겨 보세요.\n\n📘 사용 가이드\n${c.intake.guide}\n(브랜디움 사이트 → 오른쪽 위 '🔑 고객 전용' → 로그인 → '📘 내 사용 가이드 열기'로도 들어가실 수 있어요.)\n\n설치 후 30일 동안 쓰시다 궁금한 점은 브랜디움 카카오톡 채널로 물어봐 주세요.\nhttps://pf.kakao.com/_gMxogd`); e.target.textContent = "복사됨 ✓"; };
+  if ($("svpack")) $("svpack").onclick = async () => { const d = JSON.parse(JSON.stringify(c.design || {})); d.설정 = d.설정 || {}; const v = $("pack").value; if (v) d.설정.실습팩 = v; else delete d.설정.실습팩; await A({ action: "a_update", id, fields: { design: d } }); say("오늘의 실습 저장 — 키트를 다시 올려 주세요"); detail(id); };
   $("kit").onclick = () => buildKit(c);
   $("pub").onclick = () => buildKit(c, true);
   if ($("unpub")) $("unpub").onclick = async (e) => { e.preventDefault(); if (!confirm("고객 페이지에서 설치 키트를 내릴까요?")) return; await A({ action: "a_kit_revoke", id }); detail(id); };
