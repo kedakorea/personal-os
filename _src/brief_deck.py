@@ -105,6 +105,7 @@ S4 = [dv('4')] + r4[:k2] + [LEARN] + r4[k2:]
 SL = [COVER] + S1 + S2 + S3 + S4
 
 DECK_CSS = '''<style id="deckx">
+#deck{flex:none!important}#stage{overflow:hidden}   /* 12/23 창을 확대(좁게)하면 덱이 줄어들어 오른쪽으로 밀리던 것 */
 .fl{position:absolute;left:0;top:0;width:1600px;height:900px;overflow:hidden;visibility:hidden;pointer-events:none;background:#0d0a09;border-radius:6px;z-index:1}
 .fl.on{visibility:visible;pointer-events:auto;z-index:3}
 .mk{position:absolute;left:0;width:1600px;z-index:4;pointer-events:none;display:none}#mt{top:0;background:linear-gradient(#0d0a09 75%,rgba(13,10,9,0))}#mb{bottom:0;background:linear-gradient(rgba(13,10,9,0),#0d0a09 25%)}
