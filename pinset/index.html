@@ -52,6 +52,27 @@ body.hasbar main{height:calc(100vh - 102px)}
 .rescard b{font-size:15px}.rescard p{font-size:13.5px;line-height:1.6;margin:6px 0 0;color:#333}
 .rescard .bts2{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .wrap img{display:block;max-width:100%;max-height:calc(100vh - 180px);pointer-events:none}
+/* 12/27 영상 핀셋 */
+.wrap video{display:block;max-width:100%;max-height:calc(100vh - 290px);pointer-events:none;background:#111}
+body.hasbar .wrap video{max-height:calc(100vh - 330px)}
+body.isvid #thumbs,body.isvid .nav{display:none}
+body.isvid main,body.isvid.hasbar main{grid-template-columns:1fr 360px}
+.vctl{width:min(100%,980px);display:flex;flex-direction:column;gap:8px;user-select:none;-webkit-user-select:none}
+.vrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700}
+.vrow button{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:5px 11px;cursor:pointer;font-weight:800;font-size:13px;color:var(--ink)}
+.vrow button:hover{background:var(--butter)}.vrow #vplay{background:var(--ink);color:var(--paper);min-width:74px}
+.vrow #vtime{font-variant-numeric:tabular-nums;margin:0 4px;font-size:14px}
+.vsp{display:inline-flex;gap:3px;margin-left:auto}.vsp button{padding:4px 9px}.vsp button.on{background:var(--ink);color:var(--paper)}
+.tl{position:relative;height:16px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;cursor:pointer;margin-top:24px;touch-action:none}
+.tlf{position:absolute;left:0;top:0;bottom:0;background:var(--butter);border-radius:99px 0 0 99px;pointer-events:none}
+.tlh{position:absolute;top:-6px;width:4px;height:24px;background:var(--ink);border-radius:3px;transform:translateX(-50%);pointer-events:none}
+.tlm{position:absolute;top:-27px;transform:translateX(-50%);min-width:20px;height:20px;border-radius:99px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);cursor:pointer;padding:0 4px}
+.tlm.done{opacity:.45}.tlm.sel{outline:2.5px solid var(--ink)}
+.vload{display:none;font-size:14px;font-weight:700;color:#5a4442}
+.memo .tm{background:var(--ink);color:var(--paper);font-weight:800;border-radius:6px;padding:1px 7px;font-variant-numeric:tabular-nums;cursor:pointer}
+.memo .snap{display:block;width:100%;max-height:120px;object-fit:cover;border-radius:6px;margin:4px 0 6px;border:1.5px solid var(--line)}
+.vmemo{cursor:pointer}
+.rescard .hb{border-color:var(--ink);color:var(--ink);background:var(--paper)}.rescard .hb:hover{background:var(--butter)}
 .pin{position:absolute;transform:translate(-50%,-100%);width:28px;height:28px;border-radius:50% 50% 50% 0;rotate:-45deg;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer}
 .pin span{rotate:45deg;color:#fff;font-size:12px;font-weight:800}.pin.done,.box.done{opacity:.45}
 .pin.sel{outline:3px solid var(--ink)}
@@ -129,6 +150,7 @@ body.hasbar main{height:calc(100vh - 102px)}
 .dev{display:flex;gap:8px;margin-top:12px}.dev button{flex:1;border:2px solid var(--ink);background:#fff;border-radius:12px;padding:10px;font-weight:800;cursor:pointer}.dev button.on{background:var(--butter)}
 .unote{font-size:13px;color:#6e5552;line-height:1.65;margin-top:12px;background:var(--paper);border-radius:12px;padding:10px 12px}
 .wait{display:none;text-align:center;padding:80px 20px;font-size:16px;line-height:1.7}
+@media (max-width:900px){body.isvid main,body.isvid.hasbar main{grid-template-columns:1fr}.wrap video,body.hasbar .wrap video{max-height:56vh}.vsp{margin-left:0}}
 @media (max-width:900px){main,body.hasbar main{grid-template-columns:1fr;height:auto}#thumbs{display:flex;gap:8px;overflow-x:auto;border:0;border-bottom:2px solid var(--ink);padding:8px}.th{flex:0 0 90px;margin:0}#side{border:0;border-top:2px solid var(--ink)}.wrap img{max-height:70vh}.wrap{box-shadow:5px 5px 0 var(--ink)}#stage{padding:16px 14px}}
 @media (max-width:860px){.pshow{height:auto}.pstage{position:relative;top:0;height:min(640px,92vh)}.play .word{display:none}.play svg{width:min(56vw,240px);margin-top:16vh}.play .cap{top:6%}.phint{display:none}.pit{padding:80px 18px}}
 @media (max-width:640px){.steps{grid-template-columns:1fr;gap:10px}.mhero{padding:34px 18px 46px}.card{padding:18px;box-shadow:6px 6px 0 var(--ink)}header .sep{display:none}header h1{flex-basis:calc(100% - 120px)}.mhero .big em{-webkit-text-stroke:3px var(--ink)}}
@@ -328,9 +350,9 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
       <div class="unote">🌐 맨 위부터 <b>한 화면씩 스크롤하며 찍어</b> 장으로 만들어요(최대 40장 · 1~3분). 스크롤하면 나오는 효과도 그 순간 화면으로 남아요.<br>"여기 이 효과 넣고 싶어요"처럼 핀을 꽂으면, 정리본에 <b>원본 사이트 주소</b>가 같이 들어가 AI·매니저가 직접 열어 봐요.<br><span style="opacity:.8">로그인해야 보이는 페이지는 화면 캡처를 📎 파일로 올려 주세요.</span></div>
     </div>
     <div class="drop" id="drop"><b>📎 여기에 파일을 끌어 놓거나 눌러서 고르기</b>
-      <small>그림(JPG·PNG·WEBP) 여러 장 · PDF · PPT · 워드 · 한글(HWP) · 엑셀<br>한 번에 50MB까지 · 최대 200장</small>
+      <small>그림(JPG·PNG·WEBP) 여러 장 · PDF · PPT · 워드 · 한글(HWP) · 엑셀 · 🎬 영상(MP4·MOV·M4V·WEBM)<br>한 번에 50MB까지 · 최대 200장 · <b>영상은 최대 200MB</b>(한 개씩)</small>
       <div id="fname" style="margin-top:10px;font-weight:700"></div></div>
-    <input type="file" id="file" multiple hidden accept="image/*,.pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xlsx,.odp,.odt">
+    <input type="file" id="file" multiple hidden accept="image/*,.pdf,.ppt,.pptx,.key,.doc,.docx,.hwp,.hwpx,.xlsx,.odp,.odt,video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm">
     <label class="fld">제목<input id="mtitle" placeholder="예) 12월 행사 포스터 시안"></label>
     <label class="fld">만드는 사람<input id="mowner" placeholder="예) 유정"></label>
     <button class="go" id="go" disabled>핀셋 만들기</button>
@@ -370,7 +392,12 @@ nav .links .ddm.up .soon{opacity:.5;cursor:default}nav .links .ddm.up .soon:hove
   <div id="thumbs"></div>
   <div id="stage">
     <div class="nav"><button id="prev">‹ 이전</button><span id="pno"></span><button id="next">다음 ›</button></div>
-    <div class="wrap" id="wrap"><img id="img" alt="" crossorigin="anonymous"></div>
+    <div class="wrap" id="wrap"><img id="img" alt="" crossorigin="anonymous"><video id="vid" playsinline preload="auto" crossorigin="anonymous" style="display:none"></video></div>
+    <div class="vload" id="vload"></div>
+    <div class="vctl" id="vctl" style="display:none">
+      <div class="vrow"><button id="vplay">▶ 재생</button><button id="vback" title="1초 뒤로 (←)">−1초</button><button id="vfwd" title="1초 앞으로 (→)">+1초</button><button id="vfp" title="한 프레임 뒤로 (,)">‹ 프레임</button><button id="vfn" title="한 프레임 앞으로 (.)">프레임 ›</button><span id="vtime">00:00 / 00:00</span><span class="vsp" id="vsp"><button data-r="0.5">0.5x</button><button data-r="1" class="on">1x</button><button data-r="1.5">1.5x</button></span></div>
+      <div class="tl" id="tl"><div class="tlf" id="tlf"></div><div class="tlh" id="tlh"></div></div>
+    </div>
     <div class="hint" id="hint">고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러 메모를 남겨요 · 키보드 ← → 로 넘기기</div>
   </div>
   <aside id="side"></aside>
@@ -406,6 +433,10 @@ const $ = (i) => document.getElementById(i), esc = (t) => String(t ?? "").replac
 if (DOC && Q.get("o")) { localStorage.setItem("rv_own_" + DOC, Q.get("o")); Q.delete("o"); history.replaceState(null, "", location.pathname + "?" + Q.toString()); }
 const OWN = DOC ? localStorage.getItem("rv_own_" + DOC) || "" : "";
 let RURLS = [], VIEWRES = false;
+// 12/27 영상 핀셋
+const VEXT = ["mp4", "mov", "m4v", "webm"], MB = 1024 * 1024, VMAX = 200 * MB;
+let IS_VID = false, VURLS = [], RVURLS = [], SNAPS = {}; const VCACHE = {};
+const fmtT = (t) => { const s = Math.max(0, Number(t) || 0); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(Math.floor(s % 60)).padStart(2, "0")}`; };
 let D = null, URLS = [], PINS = [], PAGE = +(localStorage.getItem("rv_p_" + DOC) || 1), FILTER = "all", SEL = null, NEW = null, EDIT = null, IS_OWNER = false;
 const COLORS = ["#e8a43a", "#2f7de1", "#d9467a", "#2e9e6b", "#8a5cd6", "#e0662f", "#1a9bb0", "#7a6a2f"];
 const colorOf = (n) => { if (n === "엘빈" || n === "매니저") return "#432f2e"; let h = 0; for (const c of n || "") h = (h * 31 + c.charCodeAt(0)) >>> 0; return COLORS[h % COLORS.length]; };
@@ -422,6 +453,7 @@ const fmt = (s) => { const d = new Date(s); return isNaN(d) ? "" : `${d.getMonth
 function vis(p) { return FILTER === "all" || (FILTER === "open" ? !p.done : p.done); }
 function draw() {
   if (!D || !URLS.length) return;
+  if (IS_VID) return drawVid();
   const NP = VIEWRES ? RURLS.length : D.pages;
   PAGE = Math.max(1, Math.min(NP, PAGE)); if (!VIEWRES) localStorage.setItem("rv_p_" + DOC, PAGE);
   $("pno").textContent = (VIEWRES ? "수정본 " : "") + `${PAGE} / ${NP}`;
@@ -461,8 +493,10 @@ function draw() {
   $("hint").innerHTML = D.finished_at ? "메모가 마감됐어요 · 키보드 ← → 로 넘기기" : "고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러 메모를 남겨요 · 키보드 ← → 로 넘기기";
 }
 function memoHtml(p, n) {
-  return `<div class="memo${p.done ? " done" : ""}${SEL === p.id ? " sel" : ""}" data-id="${p.id}"><div class="hd"><b>${n}</b><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${isBox(p) ? "▭ 영역" : "📍"}<span>${fmt(p.created_at)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : ""}</div>
-  <div class="tx">${esc(p.note)}</div><div class="ac"><a onclick="toggleDone('${p.id}',${!p.done})">${p.done ? "다시 열기" : "✓ 반영함"}</a><a onclick="editMemo('${p.id}')">고치기</a><a onclick="delMemo('${p.id}')">지우기</a></div></div>`;
+  const VC = IS_VID ? ` vmemo" onclick="seekPin('${p.id}')` : "";
+  const tm = IS_VID ? `<span class="tm">${fmtT(p.t)}</span>` : "", sn = IS_VID && SNAPS[p.id] ? `<img class="snap" src="${SNAPS[p.id]}" alt="" loading="lazy">` : "";
+  return `<div class="memo${p.done ? " done" : ""}${SEL === p.id ? " sel" : ""}${VC}" data-id="${p.id}"><div class="hd"><b>${n}</b>${tm}<span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${isBox(p) ? "▭ 영역" : "📍"}<span>${fmt(p.created_at)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : ""}</div>
+  ${sn}<div class="tx">${esc(p.note)}</div><div class="ac"><a onclick="event.stopPropagation();toggleDone('${p.id}',${!p.done})">${p.done ? "다시 열기" : "✓ 반영함"}</a><a onclick="event.stopPropagation();editMemo('${p.id}')">고치기</a><a onclick="event.stopPropagation();delMemo('${p.id}')">지우기</a></div></div>`;
 }
 function bar() {
   const b = $("bar"); let h = "";
@@ -506,7 +540,130 @@ function drawRes() {
   $("wrap").classList.remove("locked");
   $("hint").innerHTML = "수정본에서도 <b>네모로 끌어 긋거나</b> 콕 눌러 <b>추가 수정 요청</b>을 남겨요 · <b>↩ 원본 보기</b>로 비교 · ← → 넘기기";
 }
-window.showRes = (on) => { VIEWRES = !!on && RURLS.length > 0; if (!VIEWRES) document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.style.opacity = ""; t.querySelector("img").src = URLS[n - 1]; }); SEL = null; draw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+/* ───────── 영상 핀셋 (12/27) ───────── */
+const V = () => $("vid");
+const vList = () => { const rv = VIEWRES && D.result ? D.result.ver : 0; return PINS.filter((p) => (p.rv || 0) === rv && vis(p)).sort((a, b) => (a.t || 0) - (b.t || 0)); };
+const vDur = () => { const d = V().duration; return isFinite(d) && d > 0 ? d : (VIEWRES && D.result && D.result.video ? D.result.video.dur : (D.media || {}).dur) || 0; };
+function vOverlay() {
+  document.querySelectorAll(".pin,.box,.resbadge").forEach((x) => x.remove());
+  if (VIEWRES) { const bd = document.createElement("div"); bd.className = "resbadge"; bd.textContent = "수정본 " + (D.result && D.result.ver ? "v" + D.result.ver : ""); $("wrap").appendChild(bd); }
+  const cur = V().currentTime || 0;
+  vList().forEach((p, i) => {
+    if (Math.abs((p.t || 0) - cur) > 1) return;          // 그 시간 ±1초 동안만 보임
+    const e = document.createElement("div"), col = colorOf(p.author);
+    if (isBox(p)) { e.className = "box" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : ""); Object.assign(e.style, { left: p.x + "%", top: p.y + "%", width: p.w + "%", height: p.h + "%", borderColor: col, background: col + "22" }); e.innerHTML = `<span style="background:${col}">${i + 1} ${esc(p.author)}</span>`; }
+    else { e.className = "pin" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : ""); e.style.left = p.x + "%"; e.style.top = p.y + "%"; e.style.background = col; e.innerHTML = `<span>${i + 1}</span>`; }
+    e.title = fmtT(p.t) + " " + p.author + ": " + p.note; e.onpointerdown = (ev) => ev.stopPropagation();
+    e.onclick = (ev) => { ev.stopPropagation(); seekPin(p.id); };
+    $("wrap").appendChild(e);
+  });
+}
+function vTick() {
+  if (!IS_VID) return;
+  const d = vDur(), c = V().currentTime || 0, pc = d ? Math.min(100, (c / d) * 100) : 0;
+  $("vtime").textContent = `${fmtT(c)}.${Math.floor((c % 1) * 10)} / ${fmtT(d)}`;
+  $("tlf").style.width = pc + "%"; $("tlh").style.left = pc + "%";
+  $("vplay").textContent = V().paused ? "▶ 재생" : "❚❚ 멈춤";
+  vOverlay();
+}
+function vMarks() {
+  document.querySelectorAll(".tlm").forEach((x) => x.remove());
+  const d = vDur(); if (!d) return;
+  vList().forEach((p, i) => {
+    const m = document.createElement("div"); m.className = "tlm" + (p.done ? " done" : "") + (SEL === p.id ? " sel" : "");
+    m.style.left = Math.min(100, ((p.t || 0) / d) * 100) + "%"; m.style.background = colorOf(p.author); m.textContent = i + 1; m.title = fmtT(p.t) + " · " + p.note;
+    m.onpointerdown = (e) => e.stopPropagation(); m.onclick = (e) => { e.stopPropagation(); seekPin(p.id); };
+    $("tl").appendChild(m);
+  });
+}
+function drawVid() {
+  $("pno").textContent = "";
+  const L = vList(), people = [...new Set(PINS.map((p) => p.author))], R = D.result || {};
+  let h = "";
+  if (VIEWRES) h += `<div class="rescard"><b>✨ 수정본 ${R.ver ? "v" + R.ver : ""}</b><p>${fmt(R.at)}${R.by ? " · " + esc(R.by) + " 올림" : ""}${R.note ? "<br>" + esc(R.note) : ""}</p>
+    <div class="bts2"><button class="hb" onclick="showRes(false)">↩ 원본·메모 보기</button><button class="hb" onclick="$('resFile').click()">⬆ 다시 올리기</button><a class="hb" href="./#new" style="text-decoration:none">＋ 새 파일 올리기</a></div></div>`;
+  h += `<h3>${VIEWRES ? "✏️ 수정본에 다시 요청" : "🎬 장면 메모"} ${L.length}개 <small style="font-weight:500;color:#777">· 시간순 · 누르면 그 장면으로</small></h3><div class="legend">${people.map((n) => `<span style="background:${colorOf(n)}">${esc(n)}</span>`).join("")}</div>`;
+  h += L.length ? L.map((p, i) => memoHtml(p, i + 1)).join("") : `<p class="hint" style="text-align:left">${VIEWRES ? "더 고칠 곳이 있으면 수정본을 멈추고 <b>네모로 긋거나 콕</b> 눌러 바로 요청하세요." : "영상을 멈추고 고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러 메모를 남겨요."}</p>`;
+  if (VIEWRES) {
+    const o = PINS.filter((p) => !p.rv).sort((a, b) => (a.t || 0) - (b.t || 0));
+    h += `<h3 style="margin-top:22px">원본에 있던 메모 ${o.length}개 <small style="font-weight:500;color:#777">· 누르면 수정본의 같은 시간으로</small></h3>`;
+    h += o.map((p, i) => `<div class="memo vmemo${p.done ? " done" : ""}" onclick="seekT(${p.t || 0})"><div class="hd"><b>${i + 1}</b><span class="tm">${fmtT(p.t)}</span><span class="who" style="background:${colorOf(p.author)}">${esc(p.author)}</span>${p.done ? `<span class="ok">✓ 반영${p.done_by ? " · " + esc(p.done_by) : ""}</span>` : '<span style="color:#b5483a;font-weight:700">아직</span>'}</div><div class="tx">${esc(p.note)}</div></div>`).join("");
+  } else {
+    const r = PINS.filter((p) => p.rv).length; if (r) h += `<p class="hint" style="text-align:left;margin-top:18px">수정본 위 추가 요청 ${r}개는 <b>🔍 수정본 보기</b>에서 보여요.</p>`;
+  }
+  $("side").innerHTML = h;
+  const lock = !!D.finished_at && !VIEWRES; $("wrap").classList.toggle("locked", lock);
+  $("hint").innerHTML = lock ? "메모가 마감됐어요 · 스페이스 재생/멈춤 · ← → 1초" : `${VIEWRES ? "수정본에서도 " : ""}영상을 멈추고 고칠 곳을 <b>네모로 끌어 긋거나</b> 콕 눌러요(재생 중에 누르면 그 장면에서 멈춰요) · 스페이스 재생/멈춤 · ← → 1초 · , . 한 프레임`;
+  vMarks(); vTick();
+}
+window.seekT = (t) => { const v = V(); v.pause(); v.currentTime = Math.max(0, Math.min(vDur() || t, t)); vTick(); };
+window.seekPin = (id) => { const p = PINS.find((x) => x.id === id); if (!p) return; SEL = id; seekT(p.t || 0); vMarks(); document.querySelectorAll("#side .memo").forEach((m) => m.classList.toggle("sel", m.dataset.id === id)); const m = document.querySelector(`#side [data-id="${id}"]`); m && m.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+async function vSource() {
+  const res = VIEWRES && D.result && D.result.video, key = res ? "r" + D.result.ver : "o", v = V();
+  if (v.dataset.k === key) return;
+  const urls = res ? RVURLS : VURLS, mime = (res ? D.result.video : D.media || {}).mime || "video/mp4", t0 = v.currentTime || 0;
+  v.dataset.k = key;
+  let src = VCACHE[key];
+  if (!src && urls.length > 1) {                       // 45MB 조각을 받아 하나로 이어 재생
+    const bufs = [], tot = (res ? D.result.video : D.media).size || 1; let got = 0;
+    v.pause(); v.removeAttribute("src"); v.load(); vTick();       // 받는 동안 이전 영상에 메모가 잘못 달리지 않게 비움
+    $("vload").style.display = "block"; $("vload").textContent = "🎬 영상 불러오는 중… 0%";
+    try {
+      for (const u of urls) {
+        const r = await fetch(u); if (!r.ok) throw new Error(r.status); const rd = r.body.getReader(), ch = [];
+        for (;;) { const { done, value } = await rd.read(); if (done) break; ch.push(value); got += value.length; $("vload").textContent = `🎬 영상 불러오는 중… ${Math.min(99, Math.round(got / tot * 100))}%`; }
+        bufs.push(new Blob(ch));
+      }
+    } catch (e) { $("vload").textContent = "영상을 못 불러왔어요 — 새로고침해 주세요"; v.dataset.k = ""; return; }
+    $("vload").style.display = "none";
+    if (v.dataset.k !== key) return;
+    src = URL.createObjectURL(new Blob(bufs, { type: mime }));
+  }
+  if (!src) src = urls[0];
+  if (!src) { $("vload").style.display = "block"; $("vload").textContent = "영상 주소를 못 받았어요 — 새로고침해 주세요"; v.dataset.k = ""; return; }
+  VCACHE[key] = src;
+  v.onloadedmetadata = () => { if (t0) v.currentTime = Math.min(t0, v.duration || t0); vMarks(); vTick(); };
+  v.src = src;
+}
+function frameJpg() {
+  const v = V(); if (!v.videoWidth) return Promise.resolve(null);
+  const s = Math.min(1, 1280 / v.videoWidth), cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * s); cv.height = Math.round(v.videoHeight * s);
+  try { cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height); return toJpg(cv); } catch (e) { return Promise.resolve(null); }
+}
+function probeVideo(f) {        // 길이·가로세로·표지(1초 지점) — 브라우저에서
+  return new Promise((ok, no) => {
+    const v = document.createElement("video"), u = URL.createObjectURL(f); v.muted = true; v.playsInline = true; v.preload = "auto";
+    const bad = () => no(new Error(f.name + " — 이 브라우저에서 열 수 없는 영상이에요. MP4(H.264)로 내보내 다시 올려 주세요"));
+    const to = setTimeout(bad, 30000);
+    v.onerror = () => { clearTimeout(to); bad(); };
+    v.onloadedmetadata = () => { if (!v.videoWidth) { clearTimeout(to); return bad(); } const d = isFinite(v.duration) ? v.duration : 2; v.currentTime = Math.min(1, d / 2); };
+    v.onseeked = async () => {
+      clearTimeout(to); const s = Math.min(1, 1280 / v.videoWidth), cv = document.createElement("canvas"); cv.width = Math.round(v.videoWidth * s); cv.height = Math.round(v.videoHeight * s);
+      cv.getContext("2d").drawImage(v, 0, 0, cv.width, cv.height); const cover = await toJpg(cv);
+      ok({ dur: Math.round((isFinite(v.duration) ? v.duration : 0) * 10) / 10, w: v.videoWidth, h: v.videoHeight, cover }); setTimeout(() => URL.revokeObjectURL(u), 1000);
+    };
+    v.src = u;
+  });
+}
+const xput = (u, body, type, onp) => new Promise((ok, no) => {
+  const x = new XMLHttpRequest(); x.open("PUT", u); x.setRequestHeader("Content-Type", type); x.setRequestHeader("x-upsert", "true");
+  x.upload.onprogress = (e) => onp && onp(e.loaded);
+  x.onload = () => (x.status < 300 ? ok() : no(new Error("올리기 실패 " + x.status + " " + (x.responseText || "").slice(0, 120))));
+  x.onerror = () => no(new Error("올리기 실패(인터넷 연결 확인)")); x.send(body);
+});
+async function upVideo(f, ups, ps, mime, onp) {          // ups[0]=표지, ups[1..]=45MB 조각
+  let done = 0;
+  for (let i = 0; i * ps < f.size; i++) { const ch = f.slice(i * ps, Math.min(f.size, (i + 1) * ps)); await xput(ups[i + 1], ch, mime, (l) => onp(done + l)); done += ch.size; }
+}
+const mbs = (n) => (n / MB).toFixed(n < 10 * MB ? 1 : 0);
+$("vplay").onclick = () => { const v = V(); if (v.paused) { SEL = null; v.play(); } else v.pause(); };
+$("vback").onclick = () => seekT((V().currentTime || 0) - 1); $("vfwd").onclick = () => seekT((V().currentTime || 0) + 1);
+$("vfp").onclick = () => seekT((V().currentTime || 0) - 1 / 30); $("vfn").onclick = () => seekT((V().currentTime || 0) + 1 / 30);
+document.querySelectorAll("#vsp button").forEach((b) => b.onclick = () => { V().playbackRate = +b.dataset.r; document.querySelectorAll("#vsp button").forEach((x) => x.classList.toggle("on", x === b)); });
+["timeupdate", "seeked", "play", "pause"].forEach((ev) => V().addEventListener(ev, vTick));
+V().addEventListener("loadedmetadata", vMarks);
+$("tl").addEventListener("pointerdown", (e) => { const r = $("tl").getBoundingClientRect(); seekT(((e.clientX - r.left) / r.width) * vDur()); });
+window.showRes = (on) => { VIEWRES = !!on && RURLS.length > 0; if (!VIEWRES) document.querySelectorAll(".th").forEach((t) => { const n = +t.dataset.p; t.style.opacity = ""; t.querySelector("img").src = URLS[n - 1]; }); SEL = null; if (IS_VID) { V().pause(); vSource(); } draw(); window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("resBtn").onclick = () => showRes(!VIEWRES);
 $("resFile").onchange = async (e) => {
   const fs = [...e.target.files]; e.target.value = ""; if (!fs.length) return;
@@ -514,6 +671,21 @@ $("resFile").onchange = async (e) => {
   if (!who) { alert("먼저 위에 '내 이름'을 적어 주세요."); return $("me").focus(); }
   const note = prompt("무엇을 고쳤는지 한 줄 남겨 주세요 (비워도 돼요)", "") ?? null; if (note === null) return;
   const say = (t) => { $("bar").classList.add("on"); $("bar").innerHTML = "⬆ " + esc(t); };
+  if (IS_VID) {                                        // 영상 수정본: 영상 하나 그대로(45MB 조각)
+    const f = fs[0], ext = extOf(f);
+    try {
+      if (!VEXT.includes(ext)) throw new Error("영상 핀셋의 수정본은 영상(MP4·MOV·M4V·WEBM)으로 올려 주세요");
+      if (f.size > VMAX) throw new Error(`영상은 ${VMAX / MB}MB까지 올릴 수 있어요`);
+      say("영상 확인 중…"); const pv = await probeVideo(f);
+      const r = await api({ action: "result_start", by: who, note, video: { ext, size: f.size, dur: pv.dur, w: pv.w, h: pv.h } });
+      if (!r.ok) throw new Error(r.error);
+      await xput(r.uploads[0], pv.cover, "image/jpeg");
+      await upVideo(f, r.uploads, r.part_size, r.mime, (n) => say(`수정본 영상 올리는 중… ${Math.round(n / f.size * 100)}% (${mbs(n)}/${mbs(f.size)}MB)`));
+      const rd = await api(r.ready_body); if (!rd.ok) throw new Error(rd.error);
+      V().dataset.k = ""; VIEWRES = true; await load(true);
+    } catch (err) { alert("수정본을 올리지 못했어요: " + err.message); bar(); }
+    return;
+  }
   try {
     let blobs = []; for (const f of fs) { say(`${f.name} 펼치는 중…`); blobs.push(...(await fileToCanvases(f, say))); }
     blobs = blobs.slice(0, 200);
@@ -526,7 +698,7 @@ $("resFile").onchange = async (e) => {
 };
 let waitT = null;
 async function load(first) {
-  const r = await api({ action: "get", withImages: first || !URLS.length, withResult: true });
+  const r = await api({ action: "get", withImages: first || !URLS.length, withResult: true, withSnaps: first });
   if (!r.ok) { $("ttl").textContent = r.error || "열 수 없어요"; return; }
   D = r.doc; IS_OWNER = r.owner; $("ttl").textContent = D.title; document.title = D.title + " · P!NSET 핀셋";
   if (D.src && /^https?:\/\//.test(D.src)) { $("srcLink").href = D.src; $("srcLink").style.display = ""; $("srcLink").title = D.src; }
@@ -546,15 +718,23 @@ async function load(first) {
   RURLS = r.rurls || []; $("resBtn").style.display = D.result && RURLS.length ? "" : "none";
   if (VIEWRES && !RURLS.length) VIEWRES = false;
   if (first && Q.get("v") === "result" && RURLS.length) VIEWRES = true;
+  IS_VID = D.kind === "video";
+  if (IS_VID) {
+    document.body.classList.add("isvid"); $("img").style.display = "none"; V().style.display = ""; $("vctl").style.display = "";
+    $("resFile").accept = "video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm"; $("resFile").multiple = false;
+    if (r.vurls) VURLS = r.vurls; if (r.rvurls) RVURLS = r.rvurls; if (r.snaps) SNAPS = { ...r.snaps, ...SNAPS };
+  }
   PINS = r.pins; bar(); draw();
+  if (IS_VID) vSource();
 }
 function needName() { const n = $("me").value.trim(); if (!n) { alert("먼저 위에 '내 이름'을 적어 주세요. 누가 남긴 메모인지 보여요."); $("me").focus(); } return n; }
 // 끌어 그으면 네모 영역, 콕 누르면 핀
 let DR = null;
-const rel = (e) => { const r = $("img").getBoundingClientRect(); return { x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) }; };
+const rel = (e) => { const r = (IS_VID ? V() : $("img")).getBoundingClientRect(); return { x: Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)), y: Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100)) }; };
 $("wrap").addEventListener("pointerdown", (e) => {
   if (!D || (D.finished_at && !VIEWRES) || e.button > 0) return;
-  DR = { s: rel(e), el: null }; $("wrap").setPointerCapture(e.pointerId);
+  if (IS_VID) { if (!V().readyState) return; if (!V().paused) V().pause(); }
+  DR = { s: rel(e), el: null, t: IS_VID ? Math.round((V().currentTime || 0) * 10) / 10 : null }; $("wrap").setPointerCapture(e.pointerId);
 });
 $("wrap").addEventListener("pointermove", (e) => {
   if (!DR) return; const c = rel(e), x = Math.min(DR.s.x, c.x), y = Math.min(DR.s.y, c.y), w = Math.abs(c.x - DR.s.x), h = Math.abs(c.y - DR.s.y);
@@ -566,8 +746,8 @@ $("wrap").addEventListener("pointerup", (e) => {
   if (!DR) return; const d = DR; DR = null;
   const n = needName(); if (!n) { d.el && d.el.remove(); return; }
   NEW = d.el && d.c && d.c.w > 1.2 && d.c.h > 1.2 ? d.c : { ...rel(e), w: 0, h: 0 };
-  NEW._el = d.el; EDIT = null;
-  $("popT").textContent = `${VIEWRES ? "수정본 " : ""}${PAGE}쪽 · ${NEW.w ? "이 영역" : "이 자리"}에 ${VIEWRES ? "다시 수정 요청" : "메모 남기기"}`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
+  NEW._el = d.el; NEW.t = d.t; EDIT = null;
+  $("popT").textContent = `${VIEWRES ? "수정본 " : ""}${IS_VID ? "🎬 " + fmtT(d.t) + " 장면" : PAGE + "쪽"} · ${NEW.w ? "이 영역" : "이 자리"}에 ${VIEWRES ? "다시 수정 요청" : "메모 남기기"}`; $("note").value = ""; $("pop").classList.add("on"); $("note").focus();
 });
 window.editMemo = (id) => { const p = PINS.find((x) => x.id === id); EDIT = id; NEW = null; $("popT").textContent = "메모 고치기"; $("note").value = p.note; $("pop").classList.add("on"); $("note").focus(); };
 window.delMemo = async (id) => { if (!confirm("이 메모를 지울까요?")) return; const r = await api({ action: "del", id }); if (r.ok) { PINS = r.pins; draw(); } };
@@ -577,13 +757,16 @@ $("cancel").onclick = closePop;
 $("save").onclick = async () => {
   const note = $("note").value.trim(); if (!note) return;
   $("save").disabled = true;
-  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: PAGE, x: NEW.x, y: NEW.y, w: NEW.w, h: NEW.h, note, author: $("me").value.trim(), rv: VIEWRES && D.result ? D.result.ver : undefined });
+  const r = EDIT ? await api({ action: "edit", id: EDIT, note }) : await api({ action: "add", page: IS_VID ? 1 : PAGE, x: NEW.x, y: NEW.y, w: NEW.w, h: NEW.h, t: IS_VID ? NEW.t : undefined, snap: IS_VID || undefined, note, author: $("me").value.trim(), rv: VIEWRES && D.result ? D.result.ver : undefined });
   $("save").disabled = false;
   if (!r.ok) { alert(r.error || "저장 못 했어요"); return; }
+  if (IS_VID && r.snap_upload && r.id) { const id = r.id, u = r.snap_upload; frameJpg().then((b) => b && xput(u, b, "image/jpeg").then(() => { SNAPS[id] = URL.createObjectURL(b); draw(); })).catch(() => {}); }   // 그 장면 그림(실패해도 메모는 저장됨)
   PINS = r.pins; if (r.doc) { D = r.doc; bar(); } closePop(); draw();
 };
 $("prev").onclick = () => { PAGE--; SEL = null; draw(); }; $("next").onclick = () => { PAGE++; SEL = null; draw(); };
-document.addEventListener("keydown", (e) => { if ($("pop").classList.contains("on") || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return; if (e.key === "ArrowLeft") { PAGE--; draw(); } if (e.key === "ArrowRight") { PAGE++; draw(); } });
+document.addEventListener("keydown", (e) => { if ($("pop").classList.contains("on") || ["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+  if (IS_VID) { const c = V().currentTime || 0; if (e.key === " ") { e.preventDefault(); $("vplay").click(); } else if (e.key === "ArrowLeft") seekT(c - 1); else if (e.key === "ArrowRight") seekT(c + 1); else if (e.key === ",") seekT(c - 1 / 30); else if (e.key === ".") seekT(c + 1 / 30); return; }
+  if (e.key === "ArrowLeft") { PAGE--; draw(); } if (e.key === "ArrowRight") { PAGE++; draw(); } });
 document.querySelectorAll(".tg button").forEach((b) => b.onclick = () => { FILTER = b.dataset.f; document.querySelectorAll(".tg button").forEach((x) => x.classList.toggle("on", x === b)); draw(); });
 const shareLink = () => `${location.origin}${location.pathname}?d=${DOC}&k=${KEY}`;
 $("share").onclick = () => copy(shareLink(), $("share"));
@@ -601,13 +784,24 @@ const groupsOf = (ps) => [...new Set(ps.map((p) => (p.rv || 0) + ":" + p.page))]
 const gLabel = (rv, pg) => (rv ? `수정본 v${rv} · ` : "") + `${pg}쪽`;
 window.openExp = () => {
   const ps = expPins(), pg = groupsOf(ps).length, ppl = [...new Set(ps.map((p) => p.author))].join("·");
-  $("expInfo").innerHTML = `<b>${esc(D.title)}</b> · ${pg}장에 메모 ${ps.length}개${ppl ? " (" + esc(ppl) + ")" : ""}`; $("expMsg").textContent = ""; $("expPop").classList.add("on");
+  $("expInfo").innerHTML = `<b>${esc(D.title)}</b> · ${IS_VID ? "🎬 영상 장면" : pg + "장에"} 메모 ${ps.length}개${ppl ? " (" + esc(ppl) + ")" : ""}`; $("expMsg").textContent = ""; $("expPop").classList.add("on");
 };
 $("expAll").onchange = openExp;
 $("exp").onclick = openExp;
 const SITE_NOTE = () => D && D.src ? `원본 사이트: ${D.src}\n(${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면으로 맨 위부터 스크롤하며 찍은 ${D.pages}장 — N쪽 = 위에서 N번째 화면. 움직임·효과는 그림에 안 보이니 사이트를 직접 열어 확인해 주세요.)\n` : "";
 const scrollAt = (pg) => D && D.shots && D.shots.y && D.shots.y[pg - 1] != null ? ` · 스크롤 ${D.shots.y[pg - 1]}px 지점` : "";
 function memoText(withUrl) {
+  if (IS_VID) {
+    const ps = expPins(), rvs = [...new Set(ps.map((p) => p.rv || 0))].sort((a, b) => a - b); let t = "";
+    for (const rv of rvs) {
+      t += `\n[${rv ? `수정본 v${rv} 위 추가 요청` : "원본 영상"}]\n`;
+      ps.filter((p) => (p.rv || 0) === rv).sort((a, b) => (a.t || 0) - (b.t || 0)).forEach((p, i) => {
+        const area = isBox(p) ? `▭ 영역 ${where(p.x + p.w / 2, p.y + p.h / 2)} (가로 ${p.x.toFixed(0)}~${(p.x + p.w).toFixed(0)}%, 세로 ${p.y.toFixed(0)}~${(p.y + p.h).toFixed(0)}%)` : `📍 ${where(p.x, p.y)} (가로 ${p.x.toFixed(0)}%, 세로 ${p.y.toFixed(0)}%)`;
+        t += `${i + 1}. ${fmtT(p.t)} (${(p.t || 0).toFixed(1)}초) · ${p.note.replace(/\n+/g, " / ")} — ${p.author}\n   ${area}\n`;
+      });
+    }
+    return { t, n: ps.length, pages: rvs.map((rv) => [rv, 1]) };
+  }
   const ps = expPins(), pages = groupsOf(ps);
   let t = "";
   for (const [rv, pg] of pages) {
@@ -621,11 +815,20 @@ function memoText(withUrl) {
 }
 $("exAi").onclick = () => {
   const m = memoText();
+  if (IS_VID) {
+    copy(`'${D.title}' 영상 수정 요청이에요. 첨부한 'PDF 수정 요청서'에 장면(시간)마다 고칠 곳을 번호 네모(▭)·핀(📍)으로 표시하고 메모를 적어 뒀어요. 시간은 영상 처음부터 잰 분:초(괄호 안은 초)예요. 원본 영상에서 그 시간 장면을 아래 메모대로 고쳐 주세요.${m.pages.some((g) => g[0]) ? " '수정본 vN 위 추가 요청'은 지난번 고친 영상 기준이에요." : ""} 위치 %는 그 장면 화면 왼쪽 위를 0으로 잰 값이에요. 애매한 건 고치기 전에 먼저 물어봐 주세요.\n${m.t}\n총 ${m.n}개`, null);
+    $("expMsg").textContent = "📋 복사됐어요 — AI 채팅에 붙여 넣고, PDF 수정 요청서를 같이 첨부하세요."; return;
+  }
   copy(`'${D.title}' 수정 요청이에요. 첨부한 'PDF 수정 요청서'에 장마다 고칠 곳을 번호 네모(▭)·핀(📍)으로 표시하고 메모를 적어 뒀어요.\n${SITE_NOTE()}${D.src ? "아래 메모대로 만들어 주세요(내 사이트면 그 부분을 고치고, 참고 사이트면 메모에 적은 효과·디자인을 제 작업물에 옮겨 주세요)." : "원본 파일에서 아래 메모대로 고쳐 주세요."}${m.pages.some((g) => g[0]) ? " '수정본 vN'이라고 적힌 장은 지난번 고친 결과물 위에 남긴 추가 요청이니, 그 수정본을 기준으로 고쳐 주세요." : ""} 번호는 그림 위 표시 번호와 같아요. 위치 %는 그 장 왼쪽 위를 0으로 잰 값이에요. 애매한 건 고치기 전에 먼저 물어봐 주세요.\n${m.t}\n총 ${m.pages.length}장 · ${m.n}개`, null);
   $("expMsg").textContent = "📋 복사됐어요 — AI 채팅에 붙여 넣고, PDF 수정 요청서를 같이 첨부하세요.";
 };
 $("exMgr").onclick = () => {
   const m = memoText();
+  if (IS_VID) {
+    const M = D.media || {};
+    copy(`핀셋(P!NSET) 영상 메모를 원본 영상에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title} (영상 ${fmtT(M.dur)} · ${M.w}×${M.h})\n- 원본 영상은 내 컴퓨터(편집 프로젝트·원본 파일)에서 찾아서 고쳐 줘. 못 찾으면 아래 export 응답의 '영상 받기' 줄로 받아.\n- 메모 전체(시간·위치·장면 그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(시간순 메모·위치 %·장면 그림 주소)을 보고 고쳐.\n- 그 시간 장면은 ffmpeg -ss 12 -i 영상.mp4 -frames:v 1 장면.jpg 처럼(-ss 뒤에 메모의 초) 직접 떠서 보고 고친다.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 영상을 이 핀셋에 '수정본'으로 올려 줘(export 응답 맨 아래 '고친 영상 올리기' 방법) — 핀셋 화면 🔍 수정본 보기에서 원본과 바꿔 봐.\n- 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
+    $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요."; return;
+  }
   copy(`핀셋(P!NSET) 메모를 원본에 반영해 줘.\n- 핀셋 링크: ${shareLink()}\n- 제목: ${D.title}${D.src ? `\n- 원본 사이트: ${D.src} (${D.kind === "urlm" ? "휴대폰" : "컴퓨터"} 화면을 위에서부터 찍은 장 · N쪽 = N번째 화면)\n  내 사이트면 그 코드를 고치고, 참고 사이트면 메모에 적은 효과·디자인을 내 작업물(사이트·자료)에 옮겨 줘. 움직임·효과는 사이트를 직접 열어(헤드리스 브라우저 등) 스크롤해 보며 확인해.` : D.kind && D.kind !== "images" ? `\n- 원본 파일 종류: ${D.kind} (내 컴퓨터에 있는 원본을 찾아서 고쳐 줘)` : ""}\n- 메모 전체(장별·위치·그림 주소)를 읽는 법:\n  curl -s -X POST ${FN} -H 'Content-Type: application/json' -d '{"action":"export","doc":"${DOC}","key":"${KEY}"}'\n  → 응답의 markdown(장별 메모·위치 %)과 urls(장 그림 주소, 12시간)를 보고, 표시된 영역을 그림에서 확인한 뒤 고쳐.\n- 하나 반영할 때마다 체크: 같은 주소에 {"action":"done","doc":"${DOC}","key":"${KEY}","id":"<핀 id>","done":true,"by":"매니저"}\n- 다 고치면 고친 결과물을 이 핀셋에 '수정본'으로 올려 줘(export 응답 맨 아래 '수정본 올리기' 방법) — 핀셋 화면 🔍 수정본 보기에 원본과 나란히 떠.\n- 고친 파일 위치와 바꾼 내용을 메모 번호별로 알려 줘. 애매한 메모는 고치기 전에 물어봐 줘.\n\n(메모 미리보기 ${m.n}개)\n${m.t}`, null);
   $("expMsg").textContent = "🤖 복사됐어요 — 퍼스널 OS 매니저 채팅에 그대로 붙여 넣으세요.";
 };
@@ -633,13 +836,49 @@ const loadImg = (src) => new Promise((ok, no) => { const i = new Image(); i.cros
 function wrapLines(ctx, text, maxW) {
   const out = []; for (const para of String(text).split("\n")) { let line = ""; for (const ch of para) { if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } out.push(line); } return out;
 }
+async function exPdfVid() {                         // 영상: 메모마다 장면 그림 + 시간 + 메모 한 장씩
+  const ps = expPins(); if (!ps.length) return alert("정리할 메모가 없어요");
+  $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard"); try { await document.fonts.load('700 40px "Josefin Sans"'); } catch (e) {}
+  const W = 1600, F = "Pretendard, -apple-system, sans-serif"; let pdf = null;
+  const addPage = (cv) => { const w = 210, h = (cv.height / cv.width) * 210, o = w > h ? "l" : "p"; if (!pdf) pdf = new jspdf.jsPDF({ unit: "mm", format: [w, h], orientation: o }); else pdf.addPage([w, h], o); pdf.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h); };
+  const M = D.media || {}, rvs = [...new Set(ps.map((p) => p.rv || 0))].sort((a, b) => a - b);
+  { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#feefb8"; c.fillRect(0, 0, W, 900); c.fillStyle = "#432f2e"; c.fillRect(0, 0, W, 90); c.fillStyle = "#fffaf0"; c.font = `700 40px "Josefin Sans", ${F}`; c.fillText("P!NSET", 100, 60);
+    c.fillStyle = "#432f2e"; c.font = `700 30px ${F}`; c.fillText("핀셋 영상 수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
+    c.font = `400 34px ${F}`; c.fillStyle = "#5a4442";
+    [`장면 메모 ${ps.length}개 · 영상 ${fmtT(M.dur)} (${M.w}×${M.h})${rvs.some((x) => x) ? " · 수정본 위 추가 요청 포함" : ""}`, `남긴 사람: ${[...new Set(ps.map((p) => p.author))].join(", ")}`, `정리한 때: ${fmt(new Date().toISOString())}`, "시간 = 영상 처음부터 분:초 · ▭ 네모는 고칠 영역, 📍 핀은 고칠 자리"].forEach((l, i) => c.fillText(l, 100, 520 + i * 60));
+    addPage(cv); }
+  let n = 0;
+  for (const rv of rvs) for (const [i, p] of ps.filter((x) => (x.rv || 0) === rv).sort((a, b) => (a.t || 0) - (b.t || 0)).entries()) {
+    $("expMsg").textContent = `📄 만드는 중… ${++n}/${ps.length}`;
+    let img = null, isSnap = false; try { if (SNAPS[p.id]) { img = await loadImg(SNAPS[p.id]); isSnap = true; } } catch (e) {}
+    if (!img) try { img = await loadImg(rv && D.result && D.result.ver === rv ? RURLS[0] : URLS[0]); } catch (e) {}
+    const ih = img ? Math.round(img.height * W / img.width) : 0, col = colorOf(p.author);
+    const mc = document.createElement("canvas").getContext("2d"); mc.font = `400 38px ${F}`; const lines = wrapLines(mc, p.note, W - 160);
+    const cv = document.createElement("canvas"); cv.width = W; cv.height = ih + 230 + lines.length * 52; const c = cv.getContext("2d");
+    c.fillStyle = "#fff"; c.fillRect(0, 0, W, cv.height); if (img) c.drawImage(img, 0, 0, W, ih);
+    const x = p.x / 100 * W, y = p.y / 100 * ih; c.lineWidth = 6; c.strokeStyle = col; c.fillStyle = col + "22";
+    if (isBox(p)) { c.fillRect(x, y, p.w / 100 * W, p.h / 100 * ih); c.strokeRect(x, y, p.w / 100 * W, p.h / 100 * ih); }
+    else { c.beginPath(); c.arc(x, y, 18, 0, 7); c.fillStyle = col; c.fill(); c.lineWidth = 4; c.strokeStyle = "#fff"; c.stroke(); }
+    c.font = `800 30px ${F}`; const tw = c.measureText(String(i + 1)).width + 26, bx = Math.min(Math.max(x - 3, 0), W - tw), by = Math.max(y - 44, 0);
+    c.fillStyle = col; c.fillRect(bx, by, tw, 44); c.fillStyle = "#fff"; c.fillText(String(i + 1), bx + 13, by + 33);
+    if (img && !isSnap) { c.fillStyle = "rgba(0,0,0,.6)"; c.fillRect(0, 0, W, 50); c.fillStyle = "#fff"; c.font = `600 26px ${F}`; c.fillText("※ 장면 그림이 없어 표지로 대신 — 위치는 % 기준", 20, 34); }
+    c.fillStyle = "#432f2e"; c.fillRect(0, ih, W, 6);
+    c.font = `800 46px ${F}`; c.fillText(`${rv ? `수정본 v${rv} · ` : ""}${i + 1}. ${fmtT(p.t)} (${(p.t || 0).toFixed(1)}초)`, 60, ih + 76);
+    c.fillStyle = "#777"; c.font = `600 28px ${F}`; c.fillText(`${p.author}${p.done ? " · ✓ 반영됨" : ""} · ${isBox(p) ? "▭ 영역 " + where(p.x + p.w / 2, p.y + p.h / 2) : "📍 " + where(p.x, p.y)}`, 60, ih + 124);
+    c.fillStyle = "#432f2e"; c.font = `400 38px ${F}`; lines.forEach((l, k) => c.fillText(l, 60, ih + 186 + k * 52));
+    addPage(cv);
+  }
+  pdf.save(`영상수정요청서_${D.title.replace(/[\\/:*?"<>|]/g, "")}.pdf`);
+  $("expMsg").textContent = "📄 PDF를 받았어요 — AI 채팅에 첨부하고 'AI에게 보낼 말'을 같이 붙여 넣으세요.";
+}
 $("exPdf").onclick = async () => {
   if (!window.jspdf) return alert("잠시 뒤 다시 눌러 주세요(PDF 도구 불러오는 중)");
+  if (IS_VID) return exPdfVid();
   const ps = expPins(), pages = groupsOf(ps);
   if (!pages.length) return alert("정리할 메모가 없어요");
   $("expMsg").textContent = "📄 만드는 중…"; await document.fonts.load("700 30px Pretendard"); await document.fonts.load("400 30px Pretendard"); try { await document.fonts.load('700 40px "Josefin Sans"'); } catch (e) {}
   const W = 1600, F = "Pretendard, -apple-system, sans-serif"; let pdf = null;
-  const addPage = (cv) => { const w = 210, h = (cv.height / cv.width) * 210; if (!pdf) pdf = new jspdf.jsPDF({ unit: "mm", format: [w, h] }); else pdf.addPage([w, h]); pdf.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h); };
+  const addPage = (cv) => { const w = 210, h = (cv.height / cv.width) * 210, o = w > h ? "l" : "p"; if (!pdf) pdf = new jspdf.jsPDF({ unit: "mm", format: [w, h], orientation: o }); else pdf.addPage([w, h], o); pdf.addImage(cv.toDataURL("image/jpeg", 0.88), "JPEG", 0, 0, w, h); };
   // 표지
   { const cv = document.createElement("canvas"); cv.width = W; cv.height = 900; const c = cv.getContext("2d"); c.fillStyle = "#feefb8"; c.fillRect(0, 0, W, 900); c.fillStyle = "#432f2e"; c.fillRect(0, 0, W, 90); c.fillStyle = "#fffaf0"; c.font = `700 40px "Josefin Sans", ${F}`; c.fillText("P!NSET", 100, 60);
     c.fillStyle = "#432f2e"; c.font = `700 30px ${F}`; c.fillText("핀셋 수정 요청서", 100, 150); c.font = `800 68px ${F}`; wrapLines(c, D.title, W - 200).forEach((l, i) => c.fillText(l, 100, 260 + i * 84));
@@ -685,7 +924,10 @@ function pickFiles(list) {
   FILES = [...list]; if (!FILES.length) return;
   const raws = FILES.filter((f) => RAW.includes(extOf(f)));
   if (raws.length && FILES.length > 1) { alert("PPT·워드·한글·엑셀 파일은 한 번에 하나만 올려 주세요."); FILES = []; return; }
-  const big = FILES.reduce((s, f) => s + f.size, 0); if (big > 50 * 1024 * 1024) { alert("50MB까지 올릴 수 있어요. PDF로 저장하거나 그림 크기를 줄여 주세요."); FILES = []; return; }
+  const vids = FILES.filter((f) => VEXT.includes(extOf(f)));
+  if (vids.length && FILES.length > 1) { alert("영상은 한 번에 하나만 올려 주세요."); FILES = []; return; }
+  if (vids.length && vids[0].size > VMAX) { alert(`영상은 ${VMAX / MB}MB까지 올릴 수 있어요(지금 ${mbs(vids[0].size)}MB). 휴대폰·캡컷에서 1080p로 내보내거나 나눠 주세요.`); FILES = []; return; }
+  const big = FILES.reduce((s, f) => s + f.size, 0); if (!vids.length && big > 50 * 1024 * 1024) { alert("50MB까지 올릴 수 있어요. PDF로 저장하거나 그림 크기를 줄여 주세요."); FILES = []; return; }
   $("fname").textContent = FILES.length > 1 ? `${FILES.length}개 파일 · ${FILES[0].name} 외` : FILES[0].name;
   if (!$("mtitle").value) $("mtitle").value = FILES[0].name.replace(/\.[^.]+$/, "");
   $("go").disabled = false;
@@ -743,6 +985,23 @@ $("go").onclick = async () => {
     } catch (e) { say("😢 " + e.message); $("go").disabled = false; }
     return;
   }
+  if (FILES.length === 1 && VEXT.includes(extOf(FILES[0]))) {       // 영상: 표지·길이는 브라우저에서, 영상은 45MB 조각으로 바로 올림
+    const f = FILES[0], ext = extOf(f);
+    try {
+      say("🎬 영상 확인 중…"); const pv = await probeVideo(f);
+      const r = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ action: "create", title: $("mtitle").value.trim() || f.name, owner, name: f.name, ext, size: f.size, dur: pv.dur, w: pv.w, h: pv.h }) }).then((x) => x.json());
+      if (!r.ok) throw new Error(r.error);
+      await xput(r.uploads[0], pv.cover, "image/jpeg");
+      await upVideo(f, r.uploads, r.part_size, r.mime, (n) => { prog((n / f.size) * 100); say(`🎬 영상 올리는 중… ${Math.round(n / f.size * 100)}% (${mbs(n)}/${mbs(f.size)}MB)`); });
+      const rd = await fetch(FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON }, body: JSON.stringify({ action: "ready", doc: r.id, key: r.key, owner_key: r.owner_key }) }).then((x) => x.json());
+      if (!rd.ok) throw new Error(rd.error);
+      localStorage.setItem("rv_own_" + r.id, r.owner_key);
+      say(`🎬 영상 ${fmtT(pv.dur)} · ${mbs(f.size)}MB 올렸어요.`);
+      $("lnkShare").value = r.link; $("lnkAdmin").value = r.admin; $("madeCard").style.display = "block";
+      $("openIt").onclick = () => (location.href = r.link);
+    } catch (e) { say("😢 " + e.message); $("go").disabled = false; }
+    return;
+  }
   try {
     const raw = FILES.length === 1 && RAW.includes(extOf(FILES[0]));
     let blobs = [];
@@ -781,7 +1040,7 @@ $("go").onclick = async () => {
   const S = [
     ["DRAG & PIN", "영역 메모 · “여기 조금 위로”", "끌어 그으면 네모, 콕 누르면 핀.<br>말로 설명하기 어려운 수정을 그 자리에서 짚어요.", "( PIN IT", "#feefb8"],
     ["ONE LINK", "같이 보기 · 링크 하나 보내면 끝", "로그인 없이 이름만 적고 메모해요.<br>누가 남긴 메모인지 색으로 보여요.", "( ONE LINK", "#c4dae8"],
-    ["ANY FILE", "무엇이든 · PDF·PPT·워드·한글·그림", "올리면 장마다 펼쳐져요. 200장까지.<br>휴대폰에서도 그대로 메모해요.", "( ANY FILE", "#ead9c6"],
+    ["ANY FILE", "무엇이든 · PDF·PPT·워드·한글·그림·영상", "올리면 장마다 펼쳐져요. 200장까지.<br>영상은 장면을 멈추고 시간과 함께 메모해요.", "( ANY FILE", "#ead9c6"],
     ["WEB LINK<span class=new>NEW</span>", "사이트 주소 · “이 효과 넣고 싶어요”", "주소만 넣으면 맨 위부터 한 화면씩 찍어 와요.<br>마음에 드는 부분에 핀을 꽂아 매니저에게 보내요.", "( WEB LINK", "#fffbea"],
     ["HAND OFF", "정리본 · AI·매니저에게 바로", "수정 메모 완료 → 번호 붙은 수정 요청서 PDF,<br>AI에게 보낼 말, 퍼스널 OS 매니저 지시문까지.", "( HAND OFF", "#7FEFBD"]];
   const L = S.map((e, i) => { const d = document.createElement("div"); d.className = "play";
