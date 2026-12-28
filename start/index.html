@@ -150,6 +150,8 @@ let TRIAL_INFO = null;
 async function jwt() { try { const { data } = await window.SBC.auth.getSession(); return (data.session && data.session.access_token) || undefined; } catch (e) { return undefined; } }
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 시작 전 안내 맨 끝에 환불 기준 (2026-12-28 대표님 — 교육 PPT에서 뺀 대신 여기서 꼭 읽고 넘어가게)
+const REFUND_LI = `<li><b>환불 기준을 확인해 주세요.</b> 담당자 설치는 설치를 시작하기 전까지 전액 환불, 설치를 시작한 뒤에는 환불되지 않아요(회사 사정으로 설치를 못 하거나 끝내지 못하면 전액 환불). 셀프형은 인터뷰를 시작한 뒤 설치 키트를 받기 전 결제 금액의 70%, 키트를 받은 뒤에는 환불되지 않아요. Claude 구독료는 Anthropic에 직접 결제하는 비용이라 해지·환불은 Anthropic 정책을 따릅니다. 전문은 <a href="../refund/" target="_blank">환불 규정</a>에서 볼 수 있어요.</li>`;
 function save() { S.t = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(S)); $("saved").textContent = "자동 저장됨"; }
 if (new URLSearchParams(location.search).get("mode") === "interview" && !S.mode) S.mode = "interview";
 document.body.classList.toggle("iv", S.mode === "interview");
@@ -202,7 +204,7 @@ function render() {
       <label class="ntck"><input type="checkbox" id="ntok"> 위 안내를 모두 읽고 이해했습니다</label>
       <div class="mode"><button type="button" id="ntgo" disabled><b>다음 →</b>고객 키를 넣고 업무 파악을 시작합니다.</button></div>`;
     window.scrollTo(0, 0);
-    fetch("../").then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, "text/html").querySelector("section.fine ol"); if (d) $("ntc").innerHTML = "<ol>" + d.innerHTML + "</ol>"; else throw 0; })
+    fetch("../").then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, "text/html").querySelector("section.fine ol"); if (d) $("ntc").innerHTML = "<ol>" + d.innerHTML + REFUND_LI + "</ol>"; else throw 0; })
       .catch(() => { $("ntc").innerHTML = `<p class="note"><a href="../#apply" target="_blank">퍼스널 OS 사이트 맨 아래 '이용 안내'</a>를 읽어 주세요.</p>`; });
     $("ntok").onchange = () => { $("ntgo").disabled = !$("ntok").checked; };
     $("ntgo").onclick = () => { S.noticeOk = true; S.noticeAt = new Date().toISOString(); save(); render(); };

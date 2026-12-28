@@ -154,7 +154,7 @@ function myView(u, m, od, cb, cl, en) {
   const roomUrl = "../class/room/" + (en && en.length && en[0].cohort && en[0].cohort !== "cert2-1" ? "?c=" + encodeURIComponent(en[0].cohort) : "");
   const quick = [
     hasClass ? `<a class="cls" href="${roomUrl}"><i>🎓</i><b>내 강의실</b><small>자격과정 강의 이어 보기</small></a>` : "",
-    keyOrd ? `<a href="../start/?k=${encodeURIComponent(keyOrd.key_code)}"><i>🛠</i><b>셀프 설치 이어하기</b><small>내 고객 키로 바로</small></a>` : "",
+    keyOrd ? `<a href="../start/?k=${encodeURIComponent(keyOrd.key_code)}"><i>🛠</i><b>설치 시작하기</b><small>내 고객 키로 바로</small></a>` : "",
     (cl.length || cb > 0) ? `<a href="../chips/"><i>🧩</i><b>확장 상점</b><small>내 칩 ${cb}개 · 기능 더하기</small></a>` : "",
   ].filter(Boolean);
   const stc = (o) => PAID(o) ? "ok" : o.status === "입금대기" ? "wait" : "";
