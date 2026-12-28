@@ -46,6 +46,7 @@ nav button:disabled{opacity:.35}
 .mode{display:grid;gap:14px;margin-top:28px}
 .mode button{text-align:left;font:17px/1.6 Pretendard;padding:22px 22px;border:3px solid var(--ink);border-radius:20px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:5px 5px 0 var(--ink)}
 .mode button b{display:block;font-size:22px;margin-bottom:4px}
+.mode button.go1{text-align:center;background:var(--ink);color:var(--cream)}.mode button.go1 b{font-size:24px}
 .sum{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px 22px;margin-top:24px;font-size:15.5px;line-height:1.75;white-space:pre-wrap}
 .note{font-size:14px;opacity:.65;margin-top:14px;line-height:1.6}
 .saved{font-size:12px;opacity:.55;flex:1;text-align:right}
@@ -102,7 +103,7 @@ const STEPS = [
   { id: "start" },
   { lab: "01 · 기본", h: "먼저, 어떤 분이신지 알려 주세요", qs: [
     { k: "name", t: "성함", type: "text" },
-    { k: "co", t: "회사·브랜드 이름", type: "text", hint: "여러 개면 모두 적어 주세요" },
+    { k: "co", t: "내가 만들 퍼스널 OS의 본사 이름을 정해 주세요", type: "text", hint: "보통 회사·원 이름을 그대로 써요. 예) 해바라기어린이집 · 여러 개면 모두 적어 주세요" },
     { k: "role", t: "직함·하시는 일 한 줄", type: "text", hint: "예) ○○학원 원장, 1인 컨설팅 대표, 대학 겸임교수" },
     { k: "call", t: "매니저가 나를 뭐라고 부르면 좋을까요?", type: "oneplus", opts: ["대표님", "원장님", "교수님"], hint: "고르거나, 아래 칸에 직접 적어 주세요", ph: "직접 적기 (예: 선생님, 연심님)" } ] },
   { lab: "01-2 · 쓰던 AI (선택)", h: "ChatGPT를 이미 잘 쓰고 계신가요?<br>그 기억을 그대로 가져와요", sub: "새로 다 가르칠 필요 없어요. ChatGPT에 아래 글을 보내고, 나온 답을 그대로 붙여 넣어 주세요. 매니저가 처음부터 대표님을 알고 시작합니다. <b>안 쓰시면 비워 두고 다음</b>으로 가셔도 돼요."+ `<div class=\"gptbox\" style=\"margin:12px 0;background:#fff;border:1.5px dashed #b9a98f;border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.6\">지금까지 나와 대화하며 알게 된 것을 하나도 빼지 말고 정리해 줘. 1) 나는 누구고 무슨 일을 하는지 2) 내 회사·브랜드·거래처 3) 내가 좋아하는 말투·형식 4) 내가 자주 시키는 일과 그때 쓰는 방식 5) 하지 말라고 했던 것. 항목별로, 다른 AI에게 그대로 넘겨도 되게 써 줘.<br><button type=\"button\" style=\"margin-top:10px;border:0;border-radius:10px;background:#0d0a09;color:#fff;font:inherit;font-weight:800;padding:9px 14px;cursor:pointer\" onclick=\"navigator.clipboard.writeText(this.parentNode.firstChild.textContent).then(()=>{this.textContent='✅ 복사됐어요 — ChatGPT에 붙여 넣으세요'})\">📋 이 글 복사하기</button></div>`, qs: [
@@ -135,7 +136,7 @@ const STEPS = [
     { k: "tone", t: "말투", type: "one", opts: ["짧게, 핵심만", "친절하고 자세히"] },
     { k: "brief", t: "아침 브리핑에서 듣고 싶은 것", type: "multi", opts: ["오늘 일정", "오늘 할 일", "다가오는 마감", "온 연락 요약", "어제 한 일"] },
     { k: "chief", t: "먼저, 매니저 이름을 지어 주세요 (선택)", type: "text", hint: "사람 이름처럼 부르면 더 정이 가요. 비워 두면 이름 없이 호칭으로만 부릅니다", ph: "이름 (예: 사람 이름이나 별명)" },
-    { k: "chief_title", t: "그다음, 매니저를 어떤 호칭으로 부를까요?", type: "oneplus", opts: ["매니저", "비서실장", "실장", "비서"], hint: "이름 뒤에 붙는 말이에요. 예) OO 매니저 · 기본은 매니저", ph: "직접 적기 (예: 팀장)" } ] },
+    { k: "chief_title", t: "그다음, 매니저를 어떤 호칭으로 부를까요?", type: "oneplus", opts: ["매니저", "비서", "팀장"], hint: "이름 뒤에 붙는 말이에요. 예) OO 매니저 · 기본은 매니저", ph: "직접 적기 (예: 팀장)" } ] },
   { id: "review" },
   { id: "done" },
 ];
@@ -230,9 +231,8 @@ function render() {
   if (st.id === "start") {
     h = `<div class="lab">PERSONAL OS · STEP 1</div><h1>대표님의 일을<br>먼저 알려 주세요</h1>
       <p class="sub">퍼스널 OS의 첫 단계는 <b>업무 파악</b>입니다. 들려주신 내용으로 대표님 대신 일할 매니저와 부서를 설계해 제안서로 보여 드립니다. 중간에 닫아도 이 기기에 저장됩니다.</p>
-      <div class="mode"><button type="button" data-mode="self"><b>✍️ 직접 작성할게요</b>질문을 하나씩 읽고 편하게 답해 주세요.</button>
-      <button type="button" data-mode="interview"><b>🎙 담당자와 인터뷰</b>브랜디움 담당자가 묻고 대신 적습니다. 질문마다 인터뷰 메모 칸이 나옵니다.</button></div>
-      ${S.a.name ? `<p class="note">작성 중인 답(${esc(S.a.name)})이 있습니다. 위에서 방식을 고르면 이어서 합니다. <a href="#" id="reset">처음부터 새로</a></p>` : ""}`;
+      <div class="mode"><button type="button" class="go1" data-mode="${S.mode === "interview" ? "interview" : "self"}"><b>시작합니다 →</b>질문을 하나씩 읽고 편하게 답해 주세요.</button></div>
+      ${S.a.name ? `<p class="note">작성 중인 답(${esc(S.a.name)})이 있습니다. ‘시작합니다’를 누르면 이어서 합니다. <a href="#" id="reset">처음부터 새로</a></p>` : ""}`;
   } else if (st.id === "review") {
     h = `<div class="lab">확인</div><h1>좋습니다! 이제 인터뷰어와<br>조금만 더 이야기해요</h1><p class="sub">적어 주신 내용을 읽은 브랜디움 인터뷰어가 꼭 필요한 것만 몇 가지 더 여쭤봅니다. 끝나면 바로 ${TRIAL ? "<b>내 퍼스널 OS 설계도</b>가" : "제안서가"} 나옵니다.</p><div class="sum">${esc(summary())}</div>
       <div class="q"><span class="t">더 하고 싶은 말</span><textarea data-k="more">${esc(S.a.more || "")}</textarea></div>`;
@@ -529,7 +529,7 @@ async function renderAI() {
     const d = c.design, cands = (d.실장후보 || []).filter((x) => x.이름);
     if (!TITLE) TITLE = (d.설정 && d.설정.직함) || (c.intake && c.intake.a && c.intake.a.chief_title) || "매니저";
     if (!CHIEF) CHIEF = c.chief || (c.intake && c.intake.a && c.intake.a.chief) || "";  // 인터뷰에서 정한 이름을 처음부터 보여 준다 (2026-10-25 대표님)
-    const titles = ["매니저", "비서실장", "실장", "비서"];
+    const titles = ["매니저", "비서", "팀장"];
     d.설정 = d.설정 || {}; if (!SCREEN) SCREEN = d.설정.화면 || "hq";
     const SIX = OS_SCREENS.flatMap(([, , l]) => l.map(([k]) => k));   // 사이트에서 고르는 6가지 — 예전 화면(다이어리·매거진·미니멀·대화만)이 남아 있으면 본사형으로 (2026-11-17)
     SCREEN = "desk"; d.설정.화면 = "desk"; delete d.설정.사무실;
