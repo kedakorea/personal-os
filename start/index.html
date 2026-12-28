@@ -204,8 +204,8 @@ function render() {
       <label class="ntck"><input type="checkbox" id="ntok"> 위 안내를 모두 읽고 이해했습니다</label>
       <div class="mode"><button type="button" id="ntgo" disabled><b>다음 →</b>고객 키를 넣고 업무 파악을 시작합니다.</button></div>`;
     window.scrollTo(0, 0);
-    fetch("../").then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, "text/html").querySelector("section.fine ol"); if (d) $("ntc").innerHTML = "<ol>" + d.innerHTML + REFUND_LI + "</ol>"; else throw 0; })
-      .catch(() => { $("ntc").innerHTML = `<p class="note"><a href="../#apply" target="_blank">퍼스널 OS 사이트 맨 아래 '이용 안내'</a>를 읽어 주세요.</p>`; });
+    fetch("../os/").then((r) => r.text()).then((t) => { const d = new DOMParser().parseFromString(t, "text/html").querySelector("section.fine ol"); if (d) $("ntc").innerHTML = "<ol>" + d.innerHTML + REFUND_LI + "</ol>"; else throw 0; })
+      .catch(() => { $("ntc").innerHTML = `<p class="note"><a href="../os/" target="_blank">퍼스널 OS 사이트 맨 아래 '이용 안내'</a>를 읽어 주세요.</p>`; });
     $("ntok").onchange = () => { $("ntgo").disabled = !$("ntok").checked; };
     $("ntgo").onclick = () => { S.noticeOk = true; S.noticeAt = new Date().toISOString(); save(); render(); };
     return;
