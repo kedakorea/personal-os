@@ -341,7 +341,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 
 .sum .st{border-top-color:var(--wl)}
 .sum .st small{color:#a89c95}
 .sum em{color:var(--wtx)}
-</style><style id="logo1217">/* 12/17 대표님: 메인처럼 브랜디움 로고 흰색 */nav img[src*="logo_butter"],header img[src*="logo_butter"],.logo img[src*="logo_butter"]{filter:brightness(0) invert(1)}</style></head><body>
+</style><style id="logo1217">/* 12/17 대표님: 메인처럼 브랜디움 로고 흰색 */nav img[src*="logo_butter"],header img[src*="logo_butter"],.logo img[src*="logo_butter"]{filter:brightness(0) invert(1)}</style><style id="free1231">/* 12/31 대표님: 코드로 0원이면 결제 칸 감춤 */.free #pmh3,.free .pay.pm,.free #bankonly,.free #cardtax,.free #taxbox{display:none!important}#freemsg{display:none}.free #freemsg{display:block;margin:12px 0 0;padding:12px 14px;border-radius:12px;background:rgba(127,239,189,.12);border:1px solid rgba(127,239,189,.45);font-size:14px;line-height:1.7}</style></head><body>
 <nav><a href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><a href="../account/" style="font-size:13px;opacity:.75">마이페이지</a></nav>
 <main id="m"><p class="sub">불러오는 중…</p></main>
 <footer>주식회사 캐다 · 대표 최유정 · 사업자등록번호 118-86-03525 · 통신판매업신고 제2026-인천부평-1769호<br>인천광역시 부평구 길주로647번길 20, 801호 에이35(삼산동, 삼성프라자) · 010-8225-6242 · kedakorea@gmail.com<br><a href="../terms/">이용약관</a> · <a href="../privacy/"><b>개인정보처리방침</b></a> · <a href="../refund/">환불 규정</a></footer>
@@ -438,7 +438,7 @@ function form(u, m) {
   <label class="f">정한 날짜·시간 (선택 · 기억나시면 적어 주세요)</label><input type="text" id="wdd" placeholder="예: 12월 30일 오전 11시"></div>` : `<h3>세팅 일정</h3><div class="pay">📅 <b>${slotTxt}</b> · 약 3~4시간 <a href="../product/?p=${pick}#book" style="float:right;font-size:13px">바꾸기</a></div>`}
   <div ${CH ? "hidden" : ""}><input type="hidden" id="wd" value="">
   <label class="f">요청 사항 (선택)</label><textarea id="mo" placeholder="${pick === "selfhelp" ? "어느 단계에서 막혔는지, 쓰시는 컴퓨터(맥/윈도우)" : "쓰시는 컴퓨터(맥/윈도우), 궁금한 점 등"}"></textarea></div>
-  <h3>결제 방법</h3>
+  <h3 id="pmh3">결제 방법</h3>
   ${CH ? "" : `<label class="pay pm"><span class="pmh"><input type="radio" name="pm" value="card" checked><span class="pmi"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a09" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6.5 15h4"/></svg></span><span class="pmb"><b>카드 · 간편결제</b><small>신용·체크카드 · 간편결제 · 결제 즉시 예약 확정</small></span><span class="tossb">toss payments</span></span><div class="pmd"><div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span><b>토스페이먼츠 안전결제</b> — 주문하기를 누르면 결제창이 열려요.</span></div><div class="ln"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span>카드 정보는 토스페이먼츠가 처리하고 브랜디움에 저장되지 않아요.</span></div></div></label>`}
   <label class="pay pm" style="margin-top:10px"><span class="pmh"><input type="radio" name="pm" value="bank" ${CH ? "checked" : ""}><span class="pmi"><svg viewBox="0 0 24 24" fill="none" stroke="#0d0a09" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5M4.5 10v8M9.5 10v8M14.5 10v8M19.5 10v8M3 20h18"/></svg></span><span class="pmb"><b>계좌입금</b><small>기업은행 · 주문 후 12시간 안에 입금 · 세금계산서 가능</small></span></span><div id="bankbox" class="bkx" style="${CH ? "" : "display:none"}">기업은행 <span class="ac">114-193627-04-019</span><br>예금주 (주)캐다<br><span class="small">주문하기를 누른 뒤 <b>12시간 안에</b> 입금해 주세요. 주문번호와 입금 안내가 다음 화면에 나옵니다.</span></div></label>
   <div id="bankonly" ${CH ? "" : 'style="display:none"'}>
@@ -452,7 +452,7 @@ function form(u, m) {
   <label class="f">또는 사업자등록증 (사진 또는 PDF)</label><input type="file" id="bc" accept="image/*,application/pdf" style="padding:10px;background:#fff">
   <label class="f">세금계산서 받을 이메일</label><input type="text" id="te" placeholder="tax@example.com"></div>
   <div class="agree">${pick === "trial" ? '<label><input type="checkbox" id="agt"><span>[필수] 체험단 조건(사용 후기·불편 제보·세팅 사례 소개)에 동의합니다</span></label>' : pick === "selfplus" ? '<label><input type="checkbox" id="ags"><span>[필수] 셀프 플러스는 <b>튜토리얼·AI 인터뷰·제안서 확정을 제가 직접</b> 하고, <b>설치만 설치 담당자가 원격으로</b> 해 주는 방식임을 이해했습니다</span></label>' : pick === "self" ? '<label><input type="checkbox" id="ags"><span>[필수] 셀프형은 <b>제 컴퓨터에 직접(터미널·보안 허용 포함) 설치</b>하는 방식이라 컴퓨터에 익숙하지 않으면 어려울 수 있음을 이해했고, 셀프 설치 가이드를 보며 직접 진행하겠습니다</span></label>' : ""}<label><input type="checkbox" id="ag"><span>[필수] ${pick === "self" ? "셀프형은 <b>튜토리얼(0단계) 시작 전 100% · 설치 키트를 받기 전 70% 환불</b>, <b>키트를 받은 뒤에는 환불되지 않음</b>을 확인했고, " : pick === "selfplus" ? "셀프 플러스는 <b>튜토리얼(0단계) 시작 전 100% · 원격 설치를 시작하기 전 70% 환불</b>, <b>원격 설치를 시작한 뒤에는 환불되지 않음</b>을 확인했고, " : ""}주문 내용과 <a href="../refund/" target="_blank" style="margin:0;font-size:14px;opacity:1;text-decoration:underline">환불 규정</a>·<a href="../terms/" target="_blank" style="margin:0;font-size:14px;opacity:1;text-decoration:underline">이용약관</a>을 확인했고 구매에 동의합니다${CH || NS ? "" : " (설치를 시작한 뒤에는 맞춤 작업이라 환불되지 않는다는 점을 확인했습니다)"}</span></label></div>
-  <input type="hidden" id="ch" value="${CH ? 1 : 0}"><div class="sum"><div class="sr"><span>상품 금액</span><span id="s_p"></span></div><div class="sr dc" id="s_dr" hidden><span>코드 할인</span><span id="s_d"></span></div><div class="st"><span>결제하실 금액 <small>VAT 포함</small></span><em id="tot"></em></div></div>
+  <input type="hidden" id="ch" value="${CH ? 1 : 0}"><div class="sum"><div class="sr"><span>상품 금액</span><span id="s_p"></span></div><div class="sr dc" id="s_dr" hidden><span>코드 할인</span><span id="s_d"></span></div><div class="st"><span>결제하실 금액 <small>VAT 포함</small></span><em id="tot"></em></div></div><p id="freemsg">🎁 <b>코드로 0원이 되었어요.</b> 결제 없이 바로 신청돼요.<br>신청하면 <b>고객 키</b>가 바로 나오고, 사전 인터뷰를 지금 시작할 수 있어요.</p>
   <button class="btn dark" id="go" style="margin-top:16px">주문하기</button><p class="err"></p>`;
   const CHP = new URLSearchParams(location.search).get("p")?.startsWith("chip");
   let REF = null;   // { code, partner, price } — 추천인 코드 적용 시 (2026-11-04)
@@ -460,7 +460,7 @@ function form(u, m) {
   const sel = (k) => { M.querySelectorAll(".prod").forEach((l) => { const on = l.dataset.k === k; l.classList.toggle("on", on); l.querySelector("input").checked = on;
       // 2026-12-17 대표님: 코드가 적용되면 상품 칸 가격도 할인가로 (99만으로 보여 헷갈림)
       const pp = P.find((x) => x.k === l.dataset.k), pr = l.querySelector(".pr"), hit = REF && REF.k === l.dataset.k && REF.price < pp.price;
-      if (pr) pr.innerHTML = `<span class="pl">${hit ? "할인 적용가" : "가격"} <small>VAT 포함</small></span><span class="pv">${hit ? `<s>${won(pp.price)}</s>` : pp.list ? `<s>${won(pp.list)}</s>` : ""}<em class="${hit ? "dc" : ""}">${won(hit ? REF.price : pp.price)}</em></span>`; }); { const base = P.find((p) => p.k === k).price, fin = priceOf(k), off = base - fin; $("#s_p").textContent = won(base); $("#s_dr").hidden = !(off > 0); $("#s_d").textContent = "− " + won(off); $("#tot").textContent = won(fin); $("#go").textContent = won(fin) + " 주문하기"; } };
+      if (pr) pr.innerHTML = `<span class="pl">${hit ? "할인 적용가" : "가격"} <small>VAT 포함</small></span><span class="pv">${hit ? `<s>${won(pp.price)}</s>` : pp.list ? `<s>${won(pp.list)}</s>` : ""}<em class="${hit ? "dc" : ""}">${won(hit ? REF.price : pp.price)}</em></span>`; }); { const base = P.find((p) => p.k === k).price, fin = priceOf(k), off = base - fin; $("#s_p").textContent = won(base); $("#s_dr").hidden = !(off > 0); $("#s_d").textContent = "− " + won(off); $("#tot").textContent = won(fin); $("#go").textContent = fin === 0 ? "🎁 무료로 신청하기" : won(fin) + " 주문하기"; M.classList.toggle("free", fin === 0); } };   // 2026-12-31 대표님: 코드로 0원이면 결제 칸 없이 바로 신청
   M.querySelectorAll(".prod").forEach((l) => l.onclick = () => sel(l.dataset.k));
   if (PICK) (async function () {   // 2026-12-17 주문서 안 달력 (상품 화면 달력과 같은 규칙)
     window._pickSlot = null;
@@ -526,10 +526,10 @@ function form(u, m) {
     const v = (id) => $("#" + id).value.trim(), err = (t) => $(".err").textContent = t;
     if (!v("nm")) return err("이름을 적어 주세요.");
     if (!/^01\d{8,9}$/.test(v("ph").replace(/[^0-9]/g, ""))) return err("휴대폰 번호를 확인해 주세요.");
-    const CARD = PM() === "card";
-    if (!CARD && !v("dp")) return err("입금자명을 적어 주세요.");
-    const TAX = !CARD && v("rt") === "세금계산서", BF = ($("#bc").files || [])[0];
-    if (!CARD && v("rt") && !TAX && !v("rn")) return err("증빙에 쓸 번호를 적어 주세요.");
+    const FREE = priceOf(k) === 0, CARD = !FREE && PM() === "card";   // FREE: 코드로 0원 (서버가 다시 계산해 0원일 때만 바로 확정)
+    if (!FREE && !CARD && !v("dp")) return err("입금자명을 적어 주세요.");
+    const TAX = !FREE && !CARD && v("rt") === "세금계산서", BF = ($("#bc").files || [])[0];
+    if (!FREE && !CARD && v("rt") && !TAX && !v("rn")) return err("증빙에 쓸 번호를 적어 주세요.");
     if (TAX && !v("tbn") && !BF) return err("사업자등록번호를 적거나 사업자등록증을 올려 주세요. (둘 중 하나면 돼요)");
     if (TAX && v("tbn") && !/^\d{3}-?\d{2}-?\d{5}$/.test(v("tbn"))) return err("사업자등록번호를 확인해 주세요. (예: 123-45-67890)");
     if (TAX && !/^\S+@\S+\.\S+$/.test(v("te"))) return err("세금계산서 받을 이메일을 적어 주세요.");
@@ -553,9 +553,10 @@ function form(u, m) {
       if (up.error) { $("#go").disabled = false; return err("사업자등록증을 올리지 못했습니다. 다시 시도해 주세요. (" + up.error.message + ")"); }
     }
     const { data, error } = await sb.from("orders").insert({ tax_email: TAX ? v("te") : null, biz_cert: BC, member_id: u.id, product: p.name, price: p.price, name: v("nm"), phone: v("ph"), email: v("em") || null,
-      depositor: CARD ? null : v("dp"), receipt_type: CARD ? null : (v("rt") || null), receipt_no: CARD ? null : (TAX ? (v("tbn") || null) : (v("rn") || null)), pay_method: CARD ? "카드(토스)" : "계좌입금", want_dates: v("wd") || null, ref_code: REF ? REF.code : null, memo: ((PICK && !window._pickSlot ? (window._schedMode === "done" ? "[일정 협의 완료 — 따로 잡은 일정] " : "[희망 일정 요청 — 일정 확정 필요] ") : "") + (pick === "trial" ? "[체험단 조건 동의] " : pick === "self" ? "[셀프 설치 난이도 안내 동의] " : "") + v("mo")).trim() || null, slot_at: SLD && !isNaN(SLD) ? SLD.toISOString() : (window._pickSlot || null), agree_at: new Date().toISOString() }).select().single();
+      depositor: CARD || FREE ? null : v("dp"), receipt_type: CARD || FREE ? null : (v("rt") || null), receipt_no: CARD || FREE ? null : (TAX ? (v("tbn") || null) : (v("rn") || null)), pay_method: FREE ? "무료(코드)" : CARD ? "카드(토스)" : "계좌입금", want_dates: v("wd") || null, ref_code: REF ? REF.code : null, memo: ((PICK && !window._pickSlot ? (window._schedMode === "done" ? "[일정 협의 완료 — 따로 잡은 일정] " : "[희망 일정 요청 — 일정 확정 필요] ") : "") + (pick === "trial" ? "[체험단 조건 동의] " : pick === "self" ? "[셀프 설치 난이도 안내 동의] " : "") + v("mo")).trim() || null, slot_at: SLD && !isNaN(SLD) ? SLD.toISOString() : (window._pickSlot || null), agree_at: new Date().toISOString() }).select().single();
     $("#go").disabled = false;
     if (error) return err(/orders_slot_once|duplicate/.test(error.message) ? "방금 다른 분이 이 시간을 예약했어요. 다른 시간을 골라 주세요." : /예약할 수 없는/.test(error.message) ? "예약할 수 없는 시간이에요. 다른 시간을 골라 주세요." : /추천인 코드/.test(error.message) ? "할인 코드(추천인 코드)를 확인해 주세요. 이 상품에 쓸 수 없는 코드일 수 있어요." : "주문을 저장하지 못했습니다: " + error.message);
+    if (data && data.status === "입금확인" && data.price === 0) return freeDone(data);
     if (CARD) return showPay(u, data);
     done(data);
   };
@@ -573,6 +574,16 @@ function selfDone(key, no, j, plus) {
   <a class="btn dark" href="../start/?k=${encodeURIComponent(key || "")}" style="margin-top:6px">▶ 지금 시작하기 (튜토리얼 → 인터뷰)</a>
   <a class="btn ghost" href="../guide/" target="_blank">📘 셀프 설치 가이드 보기</a>
   <p class="small" style="margin-top:10px">· 튜토리얼(0단계)을 시작하기 전에는 100%, 설치 키트를 받기 전에는 70% 환불돼요. 키트를 받은 뒤에는 환불되지 않습니다.<br>· 막히면 셀프 설치 가이드의 <b>🙋 물어보기</b>로 화면을 보내 주세요. 설치 도우미가 바로 답해요. 그래도 막히면 <a href="./?p=selfhelp">원격 도움(33만 원)</a>으로 설치만 도와 드립니다.</p>${KCH.replace("앞으로 설치 안내는", "문의는").replace("준비물·일정 안내를", "답변을")}`;
+}
+// 2026-12-31 대표님: 코드로 0원 — 결제 없이 바로 확정, 고객 키 + 인터뷰 시작
+function freeDone(o) {
+  window.scrollTo(0, 0);
+  const k = o.key_code || "";
+  M.innerHTML = `<p class="en">THANK YOU</p><h1>신청이 완료되었습니다 🎉</h1><p class="sub">주문번호 <b>${osEsc(o.order_no)}</b> · ${osEsc(o.product)} · <b>0원</b>${o.slot_at ? `<br>📅 설치 일정 <b>${new Date(o.slot_at).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit" })}</b>` : o.want_dates ? `<br>📅 일정 <b>${osEsc(o.want_dates.replace(/^협의 완료( · )?/, "") || "담당자와 협의한 일정")}</b>` : ""}</p>
+  ${k ? `<div class="bank" style="text-align:center"><span style="font-size:14px">내 고객 키</span><br><b style="font-size:24px;letter-spacing:.06em">${osEsc(k)}</b><br><span class="small">마이페이지에서도 언제든 다시 볼 수 있어요</span></div>
+  <a class="btn dark" href="../start/?k=${encodeURIComponent(k)}" style="margin-top:6px">▶ 지금 인터뷰 시작하기</a>
+  <p class="small" style="margin-top:10px">· 설치 날 전에 <b>사전 인터뷰</b>를 끝내 주시면, 그 내용으로 내 퍼스널 OS를 준비해 가요.<br>· 인터뷰는 중간에 멈췄다가 마이페이지에서 이어 할 수 있어요.</p>` : `<p class="small">담당자가 확인 후 카카오톡으로 안내해 드려요.</p>`}${KCH}
+  <a class="btn ghost" href="../account/" style="margin-top:14px">마이페이지에서 주문 보기</a>`;
 }
 function done(o) {
   window.scrollTo(0, 0);
