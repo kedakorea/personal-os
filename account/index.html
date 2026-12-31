@@ -66,11 +66,19 @@ input:focus{outline:none;border-color:var(--mint)}
 .od .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .keybox{margin-top:12px;background:var(--card2);border:1px solid rgba(127,239,189,.35);border-radius:18px;padding:14px 16px}
 .keybox .k{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
-.keybox .k b{font:700 17px 'Josefin Sans',Pretendard;letter-spacing:.08em;color:var(--mint)}
+.keybox .k b{font:700 14px 'Josefin Sans',Pretendard;letter-spacing:.08em;color:var(--mint)}
+/* 2026-12-31 대표님: 키 있는 고객은 맨 위 큰 버튼 하나 — '내 퍼스널 OS 만들기' + 단계별 작은 줄 */
+.osbig{position:relative;display:block;text-decoration:none;margin:-6px 0 14px;padding:22px 64px 21px 22px;border-radius:24px;background:linear-gradient(135deg,#D90368,#a3024e);box-shadow:0 0 34px rgba(217,3,104,.32);transition:transform .15s}
+.osbig:hover{transform:translateY(-2px)}
+.osbig .e{display:block;font:700 11.5px 'Josefin Sans',Pretendard,sans-serif;letter-spacing:.2em;color:#ffd6e8;opacity:.85}
+.osbig .t{display:block;font-size:22px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.3;margin-top:4px}
+.osbig .s{display:inline-block;margin-top:9px;font-size:13.5px;font-weight:800;color:#0d0a09;background:var(--mint);border-radius:999px;padding:5px 12px 4px}
+.osbig::after{content:"→";position:absolute;right:20px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:800 18px/36px Pretendard;text-align:center}
+.keybox.sm{padding:10px 14px;border-color:rgba(127,239,189,.22)}.keybox.sm .acts{margin-top:8px}.keybox.sm .pill{font-size:13px;padding:7px 13px}
 .keybox .acts{margin-top:10px}
 .bankn{margin-top:12px;font-size:13px;color:var(--sub);background:var(--card2);border-radius:14px;padding:10px 14px}
 .trial{background:var(--pink);color:#0d0a09;border-radius:18px;padding:13px 16px;margin:6px 0 16px;font-size:14.5px;line-height:1.6}
-@media(max-width:600px){.quick{grid-template-columns:1fr;gap:8px}.quick a{flex-direction:row;align-items:center;gap:12px;padding:13px 16px;border-radius:18px}.quick a b{flex:1}}
+@media(max-width:600px){.osbig{padding:19px 60px 18px 18px;border-radius:20px}.osbig .t{font-size:20px}.quick{grid-template-columns:1fr;gap:8px}.quick a{flex-direction:row;align-items:center;gap:12px;padding:13px 16px;border-radius:18px}.quick a b{flex:1}}
 footer{background:#0d0a09;border-top:1px solid var(--line);color:#8f827b;font-size:12px;line-height:1.8;padding:24px 22px} footer a{color:var(--sub)}
 </style></head><body>
 <nav class="gn"><a class="lg" href="../"><img src="../logo_butter.png" alt="BRANDiUM"></a><div class="ln"><a href="../os/">Personal OS</a><a href="../setup/">Setup</a><a href="../chips/">Upgrade</a><a href="../class/">Class</a><a href="../#apply">Apply</a></div><a class="me" id="navAcc" href="../account/">로그인</a></nav>
@@ -146,6 +154,8 @@ function joinView(u) {
 const KK_IC = '<svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>';
 const PAID = (o) => !["입금대기", "취소", "환불", "중지"].includes(o.status);
 const isClass = (o) => /자격과정/.test(o.product || "");
+const isSelf = (o) => /^셀프/.test(o.product || "");   // 셀프형·셀프 플러스 — 📘 가이드는 이 분들만 (2026-12-31 대표님)
+const OS_STEP = { before: "첫 단계 · 업무 인터뷰 시작하기 →", interview: "업무 인터뷰 이어하기 →", busy: "설계도 만드는 중 · 확인하기 →", design: "설계도 완성 · 내 설계도 보기 →", done: "설치 완료 · 가이드 보기 →" };
 function myView(u, m, od, cb, cl, en) {
   const pv = { kakao: "카카오", google: "Google", naver: "네이버" }[m.provider] || m.provider || "";
   // 2026-12-18 대표님: 자격과정 산 분은 '내 강의실'로 바로 — 강의실은 기수 명단(class_enroll)에 있어야 열림. 명단이 아직 안 읽히면 결제된 자격과정 주문으로도 보임
@@ -154,15 +164,15 @@ function myView(u, m, od, cb, cl, en) {
   const roomUrl = "../class/room/" + (en && en.length && en[0].cohort && en[0].cohort !== "cert2-1" ? "?c=" + encodeURIComponent(en[0].cohort) : "");
   const quick = [
     hasClass ? `<a class="cls" href="${roomUrl}"><i>🎓</i><b>내 강의실</b><small>자격과정 강의 이어 보기</small></a>` : "",
-    keyOrd ? `<a href="../start/?k=${encodeURIComponent(keyOrd.key_code)}"><i>🛠</i><b>설치 시작하기</b><small>내 고객 키로 바로</small></a>` : "",
     (cl.length || cb > 0) ? `<a href="../chips/"><i>🧩</i><b>확장 상점</b><small>내 칩 ${cb}개 · 기능 더하기</small></a>` : "",
   ].filter(Boolean);
   const stc = (o) => PAID(o) ? "ok" : o.status === "입금대기" ? "wait" : "";
-  const order = (o) => `<div class="od"><div class="hd"><div class="nm">${osEsc(o.product)}<small>${osEsc(o.order_no)} · ${new Date(o.created_at).toLocaleDateString("ko-KR")} · ${o.price.toLocaleString("ko-KR")}원</small></div><span class="st ${stc(o)}">${osEsc(o.status)}</span></div>
+  const order = (o) => `<div class="od"><div class="hd"><div class="nm">${osEsc(o.product)}<small>${osEsc(o.order_no)} · ${new Date(o.created_at).toLocaleDateString("ko-KR")} · ${o.price.toLocaleString("ko-KR")}원</small></div><span class="st ${stc(o)}">${o.pay_method === "무료(코드)" && o.status === "입금확인" ? "신청 완료" : osEsc(o.status)}</span></div>
     ${(isClass(o) && PAID(o)) || (o.status === "입금대기" && o.price > 0) ? `<div class="acts">${isClass(o) && PAID(o) ? `<a class="pill b" href="${roomUrl}">🎓 내 강의실 들어가기 →</a>` : ""}${o.status === "입금대기" && o.price > 0 ? `<a class="pill b" href="../order/?pay=${encodeURIComponent(o.order_no)}">💳 카드로 결제하기 →</a>` : ""}</div>` : ""}
-    ${o.key_code ? `<div class="keybox"><div class="k">🔑 내 고객 키 <b>${osEsc(o.key_code)}</b></div>${isClass(o) ? `<p style="font-size:12.5px;color:#8f827b;margin-top:4px">자격과정에 퍼스널 OS 설치가 함께 들어 있어요</p>` : ""}<div class="acts"><a class="pill m" href="../start/?k=${encodeURIComponent(o.key_code)}">▶ 셀프 설치 시작·이어하기</a><a class="pill o" href="../guide/">📘 가이드</a></div></div>` : ""}</div>`;
+    ${o.key_code ? `<div class="keybox sm"><div class="k">🔑 내 고객 키 <b>${osEsc(o.key_code)}</b></div>${isClass(o) ? `<p style="font-size:12.5px;color:#8f827b;margin-top:4px">자격과정에 퍼스널 OS 설치가 함께 들어 있어요</p>` : ""}${isSelf(o) ? `<div class="acts"><a class="pill o" href="../guide/">📘 셀프 설치 가이드</a></div>` : ""}</div>` : ""}</div>`;
   M.className = "wide";
   M.innerHTML = `<p class="en">MY PAGE</p><h1>${osEsc(m.name)}님, 반갑습니다</h1><p class="sub">브랜디움 회원으로 가입되어 있습니다.</p>
+  ${keyOrd ? `<a class="osbig" id="osbig" href="../start/?k=${encodeURIComponent(keyOrd.key_code)}"><span class="e">MY PERSONAL OS</span><span class="t">내 퍼스널 OS 만들기</span><span class="s" id="osstep">${OS_STEP.before}</span></a>` : ""}
   ${quick.length ? `<div class="quick">${quick.join("")}</div>` : ""}
   <div class="card"><h2>🧾 내 주문</h2>${od.length ? od.map(order).join("") + (od.some((o) => o.status === "입금대기") ? '<p class="bankn">입금 계좌 · 기업은행 114-193627-04-019 (주)캐다</p>' : "") : "<p>아직 주문 내역이 없습니다.</p>"}</div>
   ${cl.length ? `<div class="card"><h2>🪙 내 칩 <span class="r">${cb}칩</span></h2>${cl.map((x) => `<div class="row"><span>${osEsc(x.reason || "")}${x.bonus ? " (보너스)" : ""}<br><small>${new Date(x.created_at).toLocaleDateString("ko-KR")}${x.item_key ? ` · <a href="../chips/?item=${osEsc(x.item_key)}">${x.status === "자동설치" ? "설치 문구 보기" : osEsc(x.status)}</a>` : ""}</small></span><b>${x.delta > 0 ? "+" : ""}${x.delta}</b></div>`).join("")}
@@ -176,6 +186,7 @@ function myView(u, m, od, cb, cl, en) {
   <a class="btn ghost" href="../#apply">상담 먼저 받아 보기</a>
   <a class="btn kk" href="https://pf.kakao.com/_gMxogd" target="_blank" rel="noopener">${KK_IC}카카오톡으로 문의</a>
   <div class="links"><button id="out">로그아웃</button><button id="del">회원 탈퇴</button></div><p class="err"></p>`;
+  if (keyOrd) sb.rpc("my_os_stage", { k: keyOrd.key_code }).then(({ data }) => { const el = document.getElementById("osstep"); if (el && OS_STEP[data]) el.textContent = OS_STEP[data]; }, () => {});   // 단계는 서버(고객 키·설계 상태)에서, 못 읽으면 첫 단계 문구
   $("#out").onclick = async () => { await sb.auth.signOut(); M.className = ""; loginView(); };
   $("#del").onclick = async () => {
     if (!confirm("탈퇴하면 회원 정보가 바로 지워집니다. 탈퇴할까요?")) return;
