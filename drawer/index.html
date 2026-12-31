@@ -98,10 +98,15 @@ footer{text-align:center;color:#6d6963;font-size:11px;margin-top:30px}
 
 @media (min-width:760px){
   .hero{width:230px}
+  nav{margin:0 calc(50% - 50vw)}
   .tabs{justify-content:center}
-  .rail{padding:6px max(20px,calc((100vw - 1080px)/2)) 22px}
-  .sh{padding:0 max(20px,calc((100vw - 1080px)/2)) 14px}
-  .card,.empty{flex-basis:320px}
+}
+@media (min-width:900px){
+  main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px;padding:0 24px}
+  section{min-width:0}
+  .sh{padding:0 14px 14px}
+  .rail{padding:6px 14px 22px;scroll-padding:0 14px}
+  .card,.empty{flex-basis:calc(100% - 8px)}
 }
 </style>
 </head>
